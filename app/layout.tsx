@@ -56,9 +56,10 @@ const texto = localFont({
 // - .ja-aberto: recarregar ou voltar pelo histórico não repete a entrada
 //   da capa. Ver app/movimento.css.
 // - a página abre sempre no topo (14/11, a pedido): o navegador não devolve a posição de antes (na recarga, na aba
-//   reaberta ou duplicada, na volta pelo histórico); com âncora (#), quem leva até ela é ilhas/ancoras.tsx. Só no site
+//   reaberta ou duplicada, na volta pelo histórico, e também quando o Safari devolve a página guardada inteira, o
+//   bfcache, em que este script não roda de novo: daí o pageshow); com âncora (#), quem leva até ela é ilhas/ancoras.tsx. Só no site
 //   do Atlas: as demos (/demos) ficam como estão.
-const primeiraAbertura = `(function(){var h=document.documentElement;h.classList.add("js");try{var n=performance.getEntriesByType("navigation")[0];if(n&&(n.type==="reload"||n.type==="back_forward"))h.classList.add("ja-aberto")}catch(e){}if(location.pathname.indexOf("/demos")!==0&&"scrollRestoration" in history){history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0)}})()`;
+const primeiraAbertura = `(function(){var h=document.documentElement;h.classList.add("js");try{var n=performance.getEntriesByType("navigation")[0];if(n&&(n.type==="reload"||n.type==="back_forward"))h.classList.add("ja-aberto")}catch(e){}if(location.pathname.indexOf("/demos")!==0&&"scrollRestoration" in history){history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0);addEventListener("pageshow",function(e){if(e.persisted&&!location.hash)scrollTo(0,0)})}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(contato.url),
