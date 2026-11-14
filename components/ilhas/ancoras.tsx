@@ -92,48 +92,13 @@ function limparEndereco() {
 function posicaoDe(alvo: HTMLElement) {
   const caixa = alvo.getBoundingClientRect();
   const estilo = getComputedStyle(alvo);
-  // O que sobe sobre a seção de cima ([data-sobe]: o painel do montador do início, desde 16/10) começa o conteúdo.
-  const sobe = alvo.querySelector("[data-sobe]")?.getBoundingClientRect().top ?? Infinity;
-  const topo = Math.min(caixa.top + parseFloat(estilo.paddingTop), sobe);
+  const topo = caixa.top + parseFloat(estilo.paddingTop);
   const conteudo = caixa.bottom - parseFloat(estilo.paddingBottom) - topo;
-  // O cabeçalho conta em repouso: recolhido (o translate do <header>, como em cabecalho-retratil.tsx), o pé dele fica
-  // abaixo de 0, e o destino subiria até colar no alto (o toque num degrau de /planos, no celular); e, na volta para
-  // cima, ele reaparece sobre o destino.
-  const barra = document.querySelector("header")?.getBoundingClientRect();
-  const cabecalho = barra ? barra.bottom - Math.min(0, barra.top) : 0;
+  const cabecalho = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
   const livre = window.innerHeight - cabecalho;
   const acima = conteudo <= livre ? (livre - conteudo) / 2 : FOLGA;
   const maximo = document.documentElement.scrollHeight - window.innerHeight;
   return Math.max(0, Math.min(window.scrollY + topo - cabecalho - acima, maximo));
-}
-
-/** Até onde a galeria corre para o cartão ficar no encaixe: no centro (o celular, desde 16/10) ou na borda (o tablet). */
-function esquerdaNaGaleria(galeria: HTMLElement, alvo: HTMLElement) {
-  const centro = getComputedStyle(alvo).scrollSnapAlign.includes("center");
-  return (
-    galeria.scrollLeft +
-    alvo.getBoundingClientRect().left -
-    galeria.getBoundingClientRect().left -
-    (centro ? (galeria.clientWidth - alvo.offsetWidth) / 2 : 0)
-  );
-}
-
-/**
- * A galeria que abre num cartão marcado ([data-inicial]; os planos, no
- * celular): o CSS faz isso com scroll-initial-target (app/vidro.css); onde o
- * navegador não o tem, a galeria corre até o cartão, instantânea, só se
- * estiver fora da tela e no início (sem salto à vista, sem desfazer o gesto
- * de ninguém). Desde 17/10 (passe 4).
- */
-function abrirGaleriasNoCartaoMarcado() {
-  if (CSS.supports("scroll-initial-target", "nearest")) return;
-  document.querySelectorAll<HTMLElement>(".vd-galeria > [data-inicial]").forEach((cartao) => {
-    const galeria = cartao.parentElement!;
-    const caixa = galeria.getBoundingClientRect();
-    const foraDaTela = caixa.bottom < 0 || caixa.top > window.innerHeight;
-    if (!foraDaTela || galeria.scrollLeft !== 0 || !getComputedStyle(cartao).scrollSnapAlign.includes("center")) return;
-    galeria.scrollLeft = esquerdaNaGaleria(galeria, cartao);
-  });
 }
 
 /** Rola até o destino, centrado, e leva o foco com ele, como um vínculo de âncora comum. */
@@ -143,22 +108,16 @@ function irPara(id: string, instantaneo = false) {
     rolarAte(0, semMovimento);
     return;
   }
-  // As seções com content-visibility (app/globals.css) ainda não desenhadas têm só a altura reservada: todas se desenham
-  // antes da medida e voltam a se poupar dois quadros depois, com a altura de verdade lembrada (27/10). Antes do alvo
-  // (28/10): na carga com âncora, a classe vem do <head> (app/layout.tsx), e sai aqui mesmo se a âncora não existir.
-  const raiz = document.documentElement;
-  raiz.classList.add("ancorando");
-  requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.remove("ancorando")));
   const alvo = document.getElementById(id);
   if (!alvo) return;
   // A resposta de uma dúvida: o <details> abre antes de medir.
   const resposta = alvo.closest("details");
   if (resposta) resposta.open = true;
-  // Um destino numa galeria de deslizar (os planos, no celular): a galeria corre até ele; o encaixe o alinha. Com o
-  // encaixe pelo centro (no celular, desde 16/10), o destino é o cartão no meio da galeria; pelo início (o tablet), na borda.
+  // Um destino numa galeria de deslizar (os planos, no celular): a galeria corre até ele; o encaixe o alinha.
   const galeria = alvo.closest<HTMLElement>(".vd-galeria");
   if (galeria && galeria.scrollWidth > galeria.clientWidth) {
-    galeria.scrollTo({ left: esquerdaNaGaleria(galeria, alvo), behavior: semMovimento ? "instant" : "smooth" });
+    const esquerda = galeria.scrollLeft + alvo.getBoundingClientRect().left - galeria.getBoundingClientRect().left;
+    galeria.scrollTo({ left: esquerda, behavior: semMovimento ? "instant" : "smooth" });
   }
   const chegada = rolarAte(posicaoDe(alvo), semMovimento);
   if (resposta) marcarChegada(resposta, chegada);
@@ -209,12 +168,10 @@ export function Ancoras() {
     // página). O navegador já pulou até ela; o ajuste fino é instantâneo.
     const aoChegarComAncora = () => {
       const destino = ancoraDoEndereco();
-      // Sem destino legível (um "#%E0"), a classe que o <head> pôs na carga sai já (app/layout.tsx).
-      if (!destino) return document.documentElement.classList.remove("ancorando");
+      if (!destino) return;
       limparEndereco();
       requestAnimationFrame(() => irPara(destino, true));
     };
-    abrirGaleriasNoCartaoMarcado();
     aoChegarComAncora();
     window.addEventListener("hashchange", aoChegarComAncora);
 

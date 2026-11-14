@@ -1,12 +1,19 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 
-import { Envelope, Secao } from "@/components/estrutura";
-import { Lide, Titulo } from "@/components/tipografia";
-import { buttonVariants } from "@/components/ui/button";
-import { quemFazDetalhe } from "@/conteudo/paginas/o-atlas";
-import { mensagens, quemFaz } from "@/conteudo/site";
-import { linkWhatsApp } from "@/lib/whatsapp";
+import { Abertura, Envelope, Secao } from "@/components/estrutura";
+import { Globo } from "@/components/marca/globo";
+import { GloboDoLogotipo } from "@/components/marca/logotipo";
+import { quemFaz } from "@/conteudo/site";
+
+// Símbolo do logotipo para a nota sobre o nome: a mesma letra A de
+// public/marca.svg (traçado copiado, não referenciado: o arquivo fica uma
+// semana em cache no navegador, e uma referência nova a ele chegava vazia
+// a quem já o tinha — o "A" sumia) e o globo do próprio logotipo, na mesma
+// cor e com o mesmo recorte (desde 03/10, a pedido: antes, o globo daqui
+// era bronze e sem recorte).
+const LETRA_A =
+  "M52,14 L103,14 L126,80 L146,80 L146,58 L178,58 L178,81 Q178,108 138,111 L156,166 L112,166 L98,120 Q96,110 94,110 L74,110 Q54,110 54,132 L54,166 L0,166 Z M77,50 L85,79 L69,79 Z";
 
 /** Extensões aceitas para a foto de um sócio, na ordem de preferência. */
 const EXTENSOES = [".webp", ".avif", ".jpg", ".jpeg", ".png"];
@@ -21,8 +28,6 @@ type Foto = { src: string; kb: number };
  * nova entra na próxima compilação (no npm run dev, na próxima carga).
  */
 function fotoDe(nome: string): Foto | null {
-  // Desde 03/11, a foto inteira, e não o recorte fechado no rosto de public/socios/tratados/ (pedido do usuário: "que
-  // envolva mais a foto do que apenas a cara"); o quadro 4:5 do CSS tira só as laterais.
   for (const extensao of EXTENSOES) {
     const arquivo = path.join(process.cwd(), "public", "socios", nome + extensao);
     if (existsSync(arquivo)) return { src: `/socios/${nome}${extensao}`, kb: Math.round(statSync(arquivo).size / 1024) };
@@ -42,152 +47,94 @@ function avisoDaVaga(nome: string, foto: Foto | null) {
 }
 
 /**
- * "Quem faz" (desde 28/10, R10; CONTRATO.md, seção 5; a rota e os retratos grandes, desde 02/11, no acabamento): só as
- * pessoas, na pedra, na ordem do lide (venda, desenvolvimento, suporte), e quem conduz cada etapa do trabalho, tirado do
- * kit (producao/esteira/01-processo.md; as fontes, célula a célula, em conteudo/paginas/o-atlas.ts).
- * - O h2 e o lide de hoje, literais. A formação e a origem, ditas uma vez na página, abrem a seção, ligadas à história
- *   e ao nome, logo acima: a sala de aula é a da UFF, e o nome traduz o propósito.
- * - Os três retratos em toda a largura do Envelope, como retrato editorial (03/11, pedido do usuário: "mais mínimo…
- *   clean, luxury, e que envolva mais a foto do que apenas a cara"): a foto inteira num quadro 4:5, sem moldura nem
- *   borda de bronze. O movimento é a passiva P13, só a aproximação lenta, sem véu sobre o rosto.
- * - Embaixo, só o nome completo e a função, no apagado (o site mostra funções, e não títulos: 01-processo.md:24). O
- *   compromisso de cada um [provisório] saiu da vista em 03/11; o texto segue em conteudo/paginas/o-atlas.ts.
- * - A rota: as cinco etapas numa linha, com o marcador que anda (a passiva P16). Na mesa, uma <table> de verdade, com uma
- *   coluna por etapa: em cima, quem responde; embaixo, quem participa. No celular, a mesma rota na vertical, numa lista.
- * - A ação: "Falar com os sócios no WhatsApp", na pílula de metal (sem o halo); o atalho flutuante some enquanto ela
- *   está à vista (data-sem-atalho).
- * Até 02/11: retratos de 160 px à direita de uma coluna vazia, e uma tabela com os sócios nas colunas. Até 28/10: o nome
- * curto de Gabriel e a chapa navy com o vidro líquido, cuja nota sobre o nome passou à origem (secoes/historia.tsx).
+ * Os sócios numa fileira só, entre dois filetes, um por linha (no celular)
+ * ou coluna (a partir de 1024 px), com a foto de cada um (conteudo/site.ts, quemFaz.socios;
+ * arquivos em public/socios/) — e, enquanto a foto não existe, o
+ * monograma das iniciais no mesmo lugar. Em desenvolvimento, a vaga sem
+ * foto aparece com um traço tracejado e o caminho do arquivo esperado,
+ * e a foto acima de 200 KB, com o aviso para convertê-la
+ * (ferramentas/preparar-fotos.mjs). Enquanto a foto carrega, o círculo
+ * pulsa devagar (vd-esqueleto). No hover, o retrato ganha um anel
+ * de bronze. Nas colunas, monograma e nome ficam centrados um
+ * sobre o outro: o nome longo quebra em duas linhas sem desalinhar os
+ * outros. Depois, a origem do nome, num bloco navy com o símbolo da
+ * marca — o globo solto sobre o ombro da letra, que gira como o do
+ * logotipo. No celular, o símbolo abre o bloco, como o ícone dos cartões.
+ * Da branchCto: ao fundo do bloco, o globo da marca ampliado, em traço de
+ * bronze; o texto fica num cartão de vidro líquido que passa sobre ele —
+ * no Chromium com ponteiro fino, os traços se dobram na borda do vidro
+ * (ilha VidroLiquido). O cartão nunca tem mais folga por dentro que o
+ * bloco em volta dele (até 03/10, 20 px dentro de 16 px, no celular).
  */
 export function QuemFaz() {
-  const { ordem, etapas } = quemFazDetalhe;
-  const socios = ordem.map((i) => quemFaz.socios[i]);
-  const fotos = socios.map((socio) => fotoDe(socio.foto));
-  /** O nome e o texto de quem responde pela etapa; os outros, com o nome e o que fazem nela. Sem foto na rota (03/11). */
-  const naEtapa = (papeis: (typeof etapas)[number]["papeis"]) => {
-    const pessoas = papeis.flatMap((papel, s) => (papel ? [{ ...papel, socio: socios[s] }] : []));
-    return { conduz: pessoas.find((p) => p.responde)!, participam: pessoas.filter((p) => !p.responde) };
-  };
   return (
-    // Na pedra (16/10): a névoa da origem, de cima, e a pedra ficam a 0,050 de L, uma virada de cena.
-    <Secao id="atlas" tom="pedra" className="vd-quem-faz">
+    // No creme da história, de cima (desde 14/10): o branco depois do creme ficava a 0,035 de L, uma emenda, não uma virada.
+    <Secao id="atlas" tom="claro">
       <Envelope>
-        <Titulo linhas={quemFaz.titulo} />
-        <Lide className="mt-8">{quemFaz.lide}</Lide>
+        <Abertura titulo={quemFaz.titulo} lide={quemFaz.lide} />
 
-        <p className="vd-socios-formacao">{quemFazDetalhe.formacao}</p>
-
-        <ul className="vd-socios" data-ambiente data-passiva="o-atlas-retratos">
-          {socios.map((socio, s) => {
-            const foto = fotos[s];
+        {/* Direto na névoa, entre dois filetes (até 16/10, num painel branco: mais um cartão na cena; o crítico de fora). */}
+        <ul className="mt-16 grid grid-cols-[minmax(0,1fr)] border-y border-border md:mt-20 lg:grid-cols-3">
+          {quemFaz.socios.map((socio) => {
+            const foto = fotoDe(socio.foto);
             const aviso = avisoDaVaga(socio.foto, foto);
             return (
-              <li key={socio.nome} className="vd-socio">
-                {/* O retrato: a foto, ou as iniciais enquanto ela não existe. Decorativo: o nome está logo abaixo. */}
-                <span aria-hidden="true" data-ambiente className={`vd-retrato${aviso && !foto ? " vd-retrato-vaga" : ""}`} style={{ "--vez": s } as React.CSSProperties}>
-                  <span className="vd-retrato-foto">
-                    {foto ? (
-                      <span className="vd-retrato-lente mov-passiva">
-                        <img src={foto.src} alt="" width={480} height={480} sizes="(min-width: 768px) 30vw, 100vw" loading="lazy" decoding="async" />
-                      </span>
-                    ) : (
-                      socio.iniciais
-                    )}
-                  </span>
+              <li
+                key={socio.nome}
+                className="group flex items-center gap-5 p-6 not-last:border-b md:px-8 lg:flex-col lg:gap-4 lg:py-10 lg:text-center lg:not-last:border-r lg:not-last:border-b-0"
+              >
+                {/* O retrato: a foto, ou as iniciais enquanto ela não existe. Decorativo — o nome está ao lado. */}
+                <span
+                  aria-hidden="true"
+                  className={`grid size-16 flex-none place-items-center overflow-hidden rounded-full bg-secondary font-display text-destaque text-secondary-foreground shadow-[0_0_0_0_transparent] transition-shadow duration-400 ease-atlas group-hover:shadow-[0_0_0_4px_var(--background),0_0_0_6px_var(--primary)] lg:size-24 ${
+                    aviso && !foto ? "outline-1 outline-offset-4 outline-primary outline-dashed" : ""
+                  }`}
+                >
+                  {foto ? (
+                    <img src={foto.src} alt="" width={480} height={480} loading="lazy" decoding="async" className="vd-esqueleto size-full object-cover" />
+                  ) : (
+                    socio.iniciais
+                  )}
                 </span>
-                <h3 className="vd-socio-nome">{socio.nome}</h3>
-                <p className="vd-socio-funcao">{socio.funcao}</p>
-                {aviso && (
-                  <p className="mt-1.5 text-base text-accent">
-                    {aviso.rotulo} {aviso.caminho}
-                  </p>
-                )}
+                <div className="min-w-0">
+                  {/* A função vem acima do nome, na leitura (no HTML, depois dele): as funções ficam na mesma linha nas
+                      três colunas, e só o nome longo desce mais, sem desalinhar os outros. */}
+                  <div className="flex flex-col-reverse">
+                    <h3 className="mt-1.5 text-destaque">{socio.nome}</h3>
+                    <p className="text-rotulo font-semibold text-accent">{socio.funcao}</p>
+                  </div>
+                  {aviso && (
+                    <p className="mt-1.5 font-mono text-rotulo text-accent">
+                      {aviso.rotulo}{" "}
+                      {/* O caminho quebra só nas barras e nos hífens (<wbr>, que não vai junto quando se copia). */}
+                      {aviso.caminho.split(/(?<=[/-])/).map((parte, i) => (
+                        <span key={i}>
+                          {i > 0 && <wbr />}
+                          {parte}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
               </li>
             );
           })}
         </ul>
-      </Envelope>
 
-      {/* A rota: mais larga que o Envelope, para as cinco colunas terem medida. */}
-      <div className="vd-rota" data-ambiente data-passiva="o-atlas-rota">
-        <h3 className="vd-rota-titulo">{quemFazDetalhe.legenda}</h3>
-        <div className="vd-rota-corpo">
-          <div className="vd-rota-janela" aria-hidden="true">
-            <span className="vd-rota-luz mov-passiva" />
+        <div
+          data-tom="escuro"
+          className="mov-giro relative mt-6 grid items-center gap-8 overflow-hidden rounded-xl bg-background p-4 md:grid-cols-[1fr_auto] md:gap-16 md:p-8"
+        >
+          {/* O traço mais apagado (0,45; até 16/10, 0,8): sob o vidro, onde passava sob o texto, o cinza do texto caía a 3,84:1 (Impeccable, Q1). */}
+          <Globo className="pointer-events-none absolute top-1/2 left-[22%] w-[34rem] -translate-y-1/2 opacity-45 md:left-[34%] md:w-[46rem]" />
+          <div data-vidro-liquido data-vidro-desfoque="6" data-vidro-intensidade="1.8" className="vd-vidro-liquido relative rounded-xl p-4 md:p-7">
+            <h3 className="font-display tracking-titulo text-numero font-normal">{quemFaz.nome.titulo}</h3>
+            <p className="mt-4 max-w-[56ch] text-corpo text-muted-foreground">{quemFaz.nome.texto}</p>
           </div>
-          <div className="vd-rota-trilho" aria-hidden="true">
-            <span className="vd-rota-marcador mov-passiva" />
-          </div>
-          {/* A mesa: uma coluna por etapa; a primeira linha diz quem responde, a segunda, quem participa. */}
-          <table className="vd-etapas">
-            <caption className="sr-only">{quemFazDetalhe.legenda}</caption>
-            <thead>
-              <tr>
-                {etapas.map(({ etapa }) => (
-                  <th key={etapa} scope="col">
-                    {etapa}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="vd-etapas-conduz">
-                {etapas.map(({ etapa, papeis }) => {
-                  const { conduz } = naEtapa(papeis);
-                  return (
-                    <td key={etapa}>
-                      <strong className="vd-rota-nome">{conduz.socio.nome}</strong>
-                      <span className="vd-rota-responde">{quemFazDetalhe.responde}</span> {conduz.texto}
-                    </td>
-                  );
-                })}
-              </tr>
-              <tr className="vd-etapas-apoio">
-                {etapas.map(({ etapa, papeis }) => {
-                  const { participam } = naEtapa(papeis);
-                  return (
-                    <td key={etapa}>
-                      {participam.map((p) => (
-                        <p key={p.socio.nome}>
-                          <strong>{p.socio.nome}.</strong> {p.texto}
-                        </p>
-                      ))}
-                    </td>
-                  );
-                })}
-              </tr>
-            </tbody>
-          </table>
-          {/* O celular: a mesma rota, na vertical. */}
-          <ol className="vd-rota-lista">
-            {etapas.map(({ etapa, papeis }) => {
-              const { conduz, participam } = naEtapa(papeis);
-              return (
-                <li key={etapa}>
-                  <h4>{etapa}</h4>
-                  <div className="vd-rota-quem">
-                    <strong className="vd-rota-nome">{conduz.socio.nome}</strong>
-                  </div>
-                  <p>
-                    <span className="vd-rota-responde">{quemFazDetalhe.responde}</span> {conduz.texto}
-                  </p>
-                  {participam.map((p) => (
-                    <p key={p.socio.nome} className="vd-rota-apoio">
-                      <strong>{p.socio.nome}.</strong> {p.texto}
-                    </p>
-                  ))}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </div>
-
-      <Envelope>
-        <div data-sem-atalho className="mt-14 md:mt-16">
-          <a href={linkWhatsApp(mensagens.contato)} target="_blank" rel="noopener" className={buttonVariants({ size: "lg" })}>
-            {quemFazDetalhe.acao}
-          </a>
+          <svg viewBox="-8 -8 204 184" data-globo className="mov-globo relative order-first ml-4 w-24 md:order-none md:mr-6 md:ml-0 md:w-50" aria-hidden="true">
+            <path d={LETRA_A} fill="currentColor" fillRule="evenodd" />
+            <GloboDoLogotipo recorte="globo-do-nome" />
+          </svg>
         </div>
       </Envelope>
     </Secao>

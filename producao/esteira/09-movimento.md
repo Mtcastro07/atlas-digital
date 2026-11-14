@@ -508,3 +508,15 @@ Passa nas cinco perguntas de `11-anti-ia.md`, seção 6. O que continua marca: a
 - `node producao/ferramentas/conferir-pausa.mjs <base> <páginas>`: com a pausa e com movimento reduzido, 0 pixel muda.
 - A régua dos quadros.
 - **O que nenhuma das três vê:** se cada passiva tem mecanismo próprio (regra 1), se o objeto se move ao menos a cada 10 s (regra 5) e se o movimento diz alguma coisa. Isso é do crítico de fora, e das tiras de quadros em tempo real.
+
+## 15. A rolagem suave e a página que abre no topo
+
+> **DECIDIDO em 14.11.2026,** a pedido do usuário, no site do Atlas ("a rolagem estilo Lenis, a 60 fps"; "sempre que for aberta uma nova aba, que o site comece no topo").
+
+**Regra.**
+- **A rolagem suave é o Lenis** (`lenis`, MIT, versão exata pela regra dos 7 dias), numa ilha do layout do site, nunca nas demos de outro site. A configuração: `autoRaf: true`, `lerp: 0.1`, `allowNestedScroll: true` (o menu e o simulador rolam por dentro) e o toque nativo (sem `syncTouch`).
+- **O Lenis sai com o movimento reduzido e com o botão de pausa** (`html.ambiente-pausado`): destrói-se a instância, e a rolagem volta à nativa; ao retomar, volta a suave. Nunca `lenis.stop()`, que trava a página.
+- **O CSS do Lenis entra junto:** `html.lenis { height: auto }` e `.lenis.lenis-smooth { scroll-behavior: auto !important }`. Com o `scroll-behavior: smooth` do `html` por baixo, os dois amortecimentos dão tranco.
+- **A página abre no topo:** no script do `<head>`, antes da primeira pintura, `history.scrollRestoration = "manual"` e `scrollTo(0, 0)` quando não há âncora. Vale na aba nova, na recarga, na aba reaberta e na volta pelo histórico. A âncora (`#`) continua com a ilha das âncoras.
+
+**Como conferir.** Rolar com a roda em três páginas e contar os quadros (no Atlas, 59 a 60 por segundo, nenhum acima de 25 ms fora da primeira pintura de uma seção); com a pausa e com o movimento reduzido, sem a classe `lenis` no `html`; e, depois de rolar, a recarga, a volta e a aba nova em `scrollY` 0.

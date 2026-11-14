@@ -12,15 +12,12 @@ export const metadata: Metadata = { title: "Página não encontrada · Atlas Dig
 /**
  * Página inexistente: o caminho de volta, na mesma linguagem do site — o
  * título no degrau das aberturas (text-display) e o lide do site (até
- * 03/10, uma cópia das classes dele, em Archivo Light). Desde 17/10, na
- * água com a matéria, sem o rótulo à vista acima do título.
+ * 03/10, uma cópia das classes dele, em Archivo Light).
  */
 export default function NaoEncontrada() {
   return (
     // id="conteudo": o destino do vínculo "Ir para o conteúdo", do layout raiz.
-    // vd-materia (17/10, segundo fechamento com o Impeccable): a água do site, com a rampa, como toda cena no navy;
-    // até então, o navy chapado (a marca P2; a avaliação A).
-    <main id="conteudo" tabIndex={-1} data-tom="escuro" className="vd-materia grid min-h-svh items-center text-center">
+    <main id="conteudo" tabIndex={-1} data-tom="escuro" className="grid min-h-svh items-center text-center">
       <Envelope className="py-16">
         <a
           href="/"
@@ -29,11 +26,10 @@ export default function NaoEncontrada() {
         >
           <Logotipo recorte="globo-404" className="h-[34px] w-auto" decorativo />
         </a>
-        {/* "Erro 404", só para o leitor de tela (17/10): à vista, era o rótulo acima do título (a marca T2). */}
-        <p className="sr-only">Erro 404</p>
-        <h1 className="mx-auto mt-14 max-w-[14ch] text-display">Esta página não existe.</h1>
+        <p className="mt-14 text-rotulo font-semibold text-accent">Erro 404</p>
+        <h1 className="mx-auto mt-3 max-w-[14ch] text-display">Esta página não existe.</h1>
         <Lide className="mx-auto mt-6 max-w-[44ch]">
-          O endereço pode ter mudado ou estar digitado errado. O resto do site continua aqui.
+          O endereço pode ter mudado, ou foi digitado com algum caractere a mais. O restante do site continua no lugar.
         </Lide>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
           <a href="/" className={buttonVariants({ size: "lg" })}>
@@ -45,9 +41,8 @@ export default function NaoEncontrada() {
             <IconeSeta className="size-3.5" />
           </a>
         </div>
-        {/* Os dois endereços separados pelo espaço (17/10): até então, ligados por ponto médio (a marca K1). */}
-        <p className="mt-16 flex flex-wrap justify-center gap-x-6 gap-y-1 text-rotulo text-muted-foreground">
-          <span>{contato.dominio}</span> <span>{contato.email}</span>
+        <p className="mt-16 text-rotulo text-muted-foreground">
+          {contato.dominio} · {contato.email}
         </p>
       </Envelope>
     </main>

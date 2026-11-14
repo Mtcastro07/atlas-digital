@@ -1,4 +1,3 @@
-import { duvidas } from "@/conteudo/duvidas";
 import { modulos, planos, precoDoModulo } from "@/conteudo/planos";
 import { contato, metadados, paginas, paraQuem, quemFaz, simulador, trabalho } from "@/conteudo/site";
 import { reais } from "@/lib/moeda";
@@ -18,22 +17,16 @@ export function GET() {
     ...planos.map((p) => `- Plano ${p.nome}: ${reais(p.criacao)} de criação, e ${reais(p.mensal)} por mês. ${p.itens.join("; ")}.`),
     ...modulos.map((m) => {
       const preco = precoDoModulo(m);
-      return `- Extra ${m.nome}: ${m.descricao} ${preco.criacao}, ${preco.mensal}.`;
+      return `- Módulo ${m.nome}: ${m.descricao} ${preco.criacao}, ${preco.mensal}.`;
     }),
     ...trabalho.passos.map((p) => `- ${p.titulo}: ${p.marca.valor} ${p.marca.rotulo}. ${p.texto}`),
     `- Públicos: ${paraQuem.publicos.map((p) => p.titulo).join(", ")}.`,
-    `- ${paraQuem.nichos.rotulo}: ${new Intl.ListFormat("pt-BR").format(paraQuem.nichos.lista)}.`,
     `- Sócios: ${quemFaz.socios.map((s) => `${s.nome} (${s.funcao})`).join("; ")}.`,
     `- Sites de exemplo: ${simulador.aviso}`,
     "",
     "## Páginas",
     "",
     ...paginas.map((p) => `- [${p.menu}](${contato.url}${p.caminho}): ${p.descricao}`),
-    "",
-    // As perguntas de /duvidas, as mesmas do FAQPage (R10, 28/10, D18).
-    "## Perguntas",
-    "",
-    ...duvidas.map((d) => `- ${d.pergunta} ${d.resposta}`),
     "",
   ].join("\n");
   return new Response(texto, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

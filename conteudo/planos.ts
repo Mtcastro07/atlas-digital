@@ -48,10 +48,10 @@ export const planos: Plano[] = [
     itens: [
       "Até seis páginas",
       "Galeria e formulário",
-      "Uma ferramenta sob medida",
+      "Uma funcionalidade sob medida",
       "Relatório mensal de acessos",
       // Até 16/10, "Movimento: galeria, vidro e navegação viva". A navegação viva é o menu que marca a página aberta.
-      "Galeria de fotos para deslizar com o dedo, cabeçalho de vidro e menu que mostra a página aberta",
+      "Galeria de fotos que se passa com o dedo, cabeçalho de vidro e menu que marca a página aberta",
     ],
   },
   {
@@ -61,7 +61,7 @@ export const planos: Plano[] = [
     mensal: 400,
     itens: [
       "Páginas sem limite definido",
-      "Duas ferramentas sob medida",
+      "Duas funcionalidades sob medida",
       "Revisões trimestrais de conteúdo",
       "Atendimento prioritário",
       // Até 16/10, "Movimento: camada completa".
@@ -88,7 +88,8 @@ export const modulos: Modulo[] = [
   {
     id: "pagina-adicional",
     nome: "Página adicional",
-    descricao: "Uma página nova, com texto, montagem e publicação.",
+    descricao:
+      "Redação, diagramação e publicação de uma página nova, quando houver o pedido.",
     criacao: 250,
     porPagina: true,
   },
@@ -105,18 +106,6 @@ export function precoDoModulo(m: Modulo) {
 
 /** Módulos que entram no montador: os de cobrança recorrente. */
 export const modulosDoMontador = modulos.filter((m) => !m.porPagina);
-
-/** O selo do plano com `destaque` (a etiqueta de components/ui/etiqueta-recomendado.tsx). */
-export const seloDoRecomendado = "Recomendado";
-
-/**
- * A condição de fundação, numa redação só no site inteiro (decisão do aprovador, 28/10/2026): o h2 das chapas do
- * início, a nota 1 de /planos, a linha da conta do montador e a pergunta "Quanto custa um site?". A outra parte da
- * condição da ata v3.0, IV.3 (a mensalidade parada por doze meses), saiu do site; a ata não mudou, e o site e a ata
- * divergem até os sócios decidirem (registros/atlas/design-v2/R10/construcao/CONTRATO.md, 7).
- * Aqui, ao lado dos preços: o desconto é só na criação, nunca na mensalidade (a ata de decisões, bloco 07, no topo).
- */
-export const condicaoDeFundacao = "Nos três primeiros contratos, 50% de desconto na criação.";
 
 export const faixaDePreco = {
   minimo: Math.min(...planos.map((p) => p.criacao)),
