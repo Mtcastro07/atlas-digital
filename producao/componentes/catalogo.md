@@ -76,7 +76,7 @@ descricao: "As peças de outras bibliotecas que um site do Atlas pode usar, esco
 
 ## 1. Matéria, luz e superfície
 
-A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`../esteira/00-principios.md`, seção 9; `../esteira/09-movimento.md`, seção 12). O metal, o vidro, o papel e o grão saem daqui como técnica; a matéria é a da marca.
+A camada de matéria, luz e profundidade das sete camadas do acabamento, em todo plano (`../esteira/00-principios.md`, seção 9; `../esteira/09-movimento.md`, seção 12). O metal, o vidro, o papel e o grão saem daqui como técnica; a matéria é a da marca.
 
 ### Ambient CSS ★
 

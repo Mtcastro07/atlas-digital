@@ -26,7 +26,7 @@ descricao: "Fixar quanto um site do Atlas pode pesar e demorar no aparelho de qu
 ## 1. Por que importa
 
 **Regra.**
-- **Nos sites de marca** (cliente e exemplo, de qualquer plano), **não há teto de peso** (DECIDIDO em 08.10.2026, à noite, pedido do usuário: "retire limites de tamanho, e preze por um site muito bem trabalhado e referência"; de antes, na mesma data, 600 KB de script, 300 KB de fontes e 5 MB na carga). Todo site sai no nível de acabamento dos premiados (Awwwards, CSS Design Awards), no computador e no celular, com o piso do acabamento (`00-principios.md`, seção 9). A régua mede e relata o peso de toda página; nada reprova por bytes.
+- **Nos sites de marca** (cliente e exemplo, de qualquer plano), **não há teto de peso** (DECIDIDO em 08.10.2026, à noite, pedido do usuário: "retire limites de tamanho, e preze por um site muito bem trabalhado e referência"; de antes, na mesma data, 600 KB de script, 300 KB de fontes e 5 MB na carga). Todo site sai no nível de acabamento dos premiados (Awwwards, CSS Design Awards), no computador e no celular, com as sete camadas do acabamento (`00-principios.md`, seção 9). A régua mede e relata o peso de toda página; nada reprova por bytes.
 - **O celular recebe o mesmo design:** o passe do celular, depois do da mesa, traduz cada momento premium para o toque (`09-movimento.md`, seção 11). "Mais leve" ali é o gesto, não os bytes.
 - **O que barra o design é a experiência, não o peso:**
   - **o deslocamento da página (CLS):** reprova;

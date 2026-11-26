@@ -27,11 +27,11 @@ Você está no repositório de um site do Atlas Digital, criado por `producao/fe
    - **Antes da etapa 5 e da 6:** o caderno da direção aprovado (o curto, para o MVP; o completo, para a mesa da primeira checagem), com a data e o nome no `identidade.md` (`producao/esteira/04-direcao-de-arte.md`, passo 6.4). Sem ele, nenhuma linha de código do site (`producao/esteira/00-principios.md`, seção 7.1).
 4. Execute a etapa seguindo o roteiro e o comando dela (`.claude/commands/<etapa>.md`).
 5. Ao terminar a etapa, ou ao parar numa parada do condutor:
-   - acrescente uma linha ao "Estado" do `CLAUDE.md` (data, etapa e sub-etapa, resultado, medida; na parada, a pergunta ao condutor);
+   - acrescente uma linha ao "Estado" do `CLAUDE.md` (data, etapa e sub-etapa, resultado, medida; na parada, a pergunta ao condutor, enviada no PDF de decisões (`producao/esteira/12-inspiracao-e-referencias.md`, seção 6.4), nunca como pergunta no chat);
    - registre em `decisoes.md` toda decisão não óbvia;
    - entregue o relatório da etapa no formato do roteiro, seção 5.
 
-**Pare e pergunte ao usuário** quando a etapa exigir:
+**Pare e pergunte ao usuário** quando a etapa exigir (a decisão do condutor vai no PDF de decisões (`producao/esteira/12-inspiracao-e-referencias.md`, seção 6.4), nunca como pergunta no chat):
 - um dado que o `briefing.md` não tem (campo ●);
 - uma parada do condutor (Matheus Castro Oliveira de Luna Garcia, ou outro sócio de desenvolvimento): na N1, se o material basta; na N2, a história e a estrutura; na N3, a escolha da rota; no fim da etapa 4, a aprovação do caderno; na N7, as telas do celular; e as portas da mesa e do celular. O condutor pode juntar paradas, por escrito;
 - uma dependência fora da lista aprovada (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 10.0), ou um programa fora da lista de instalação, ou que peça conta, compra ou senha (`producao/claude/ferramental.md`, seção 1.1);

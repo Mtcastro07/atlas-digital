@@ -31,7 +31,7 @@ Vale em dois momentos, e é também o caminho de "mostrar antes de assumir" (`pr
    - a parte do site, o que se mantém e o risco (a norma, o desempenho, a acessibilidade, a repetição dentro do site).
 
    Nenhum site se copia, nem outro site do Atlas (`npm run unicidade`). Diga também o que não se toma, e por quê.
-7. **Pare e pergunte** (`12`, seção 6.3): mostre o quadro (cada referência com o que inspira e o que se pode fazer igual), as propostas e a recomendação, e o condutor escolhe o que pode e o que não pode ser levado à criação. Nada se aplica no estudo. O que ele aceitar segue pelo comando da etapa em curso: na direção, as telas antes do código; na construção, o desvio ou a melhoria emergente do `/construir`.
+7. **Pare e pergunte** (`12`, seções 6.3 e 6.4: o quadro vai no PDF de decisões, nunca como pergunta no chat): mostre o quadro (cada referência com o que inspira e o que se pode fazer igual), as propostas e a recomendação, e o condutor escolhe o que pode e o que não pode ser levado à criação. Nada se aplica no estudo. O que ele aceitar segue pelo comando da etapa em curso: na direção, as telas antes do código; na construção, o desvio ou a melhoria emergente do `/construir`.
 8. **O registro:**
    - na direção, as referências escolhidas vão ao quadro do `identidade.md` (a ficha da seção 6.1 da `12`); depois dela, a decisão vai ao `decisoes.md`, com a pasta do estudo;
    - uma linha no "Estado";

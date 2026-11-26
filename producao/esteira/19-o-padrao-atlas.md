@@ -19,7 +19,7 @@ descricao: "O que faz um site do Atlas parecer premiado, e como se constrói iss
 > **Atualizado em 08.11.2026,** pelo condutor, Matheus Castro Oliveira de Luna Garcia, na reforma da esteira depois do site de Andreia Meireles (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`): as referências premiadas passam a fonte da direção, com o quadro de referências do projeto como alvo e o Atlas como piso (seções 1, 4.2 e 8.6); a Apple deixa de ser modelo em qualquer lugar do kit (seção 4.2); a cor passa ao mapa de valor desenhado, e as três estratégias viram exemplos (seção 5); os críticos de fora passam a três, com a nota do júri calibrada e sem o "Não elogie" (seções 8.4 e 8.5); e o plano decide a quantidade, nunca a técnica (seção 9). O registro: `99-rastreabilidade.md`, seção 17, e `../estudos/2026-11-08-integracao-3-avaliacao.md`.
 >
 > **Leia com.**
-> - `00-principios.md`, seção 9: o piso do acabamento;
+> - `00-principios.md`, seção 9: as sete camadas do acabamento;
 > - `04-direcao-de-arte.md`, `05-tipografia.md`, `06-cor-forma-e-superficie.md`, `07-composicao.md`;
 > - `09-movimento.md`, seções 4, 11 e 12;
 > - `11-anti-ia.md`, seções 5.10, 5.11 e 6, e o passo 6 (a ficha da troca);
@@ -98,7 +98,7 @@ O plano restringe poucas coisas (seção 9), e o "toque Atlas" é de todos.
      - um gesto de marca;
      - uma cena de rolagem por página;
      - um catálogo anti-IA que marca a luz, o vidro e a faixa que o próprio Atlas usa.
-   - **O contrapeso:** o piso das sete camadas.
+   - **O contrapeso:** as sete camadas do acabamento.
 
    Na dúvida, os agentes cortaram o gesto ousado.
 4. **A hierarquia tirava do Profissional o que o Atlas tem:** o ambiente, a inclinação e o vidro, até 09.10.2026.
@@ -504,7 +504,7 @@ O passe da mesa constrói cena por cena, pelo roteiro.
 1. **As capturas** pelo protocolo de `../qualidade/11-design-e-anti-ia.md`, seção 11.3: `node ferramentas/fotografar.mjs --movimento`, a densidade 2 na mesa e 3 no celular, uma por cena, a página inteira e a primeira tela, mais o hover da ação; os recortes 1:1 das fotos (`node producao/qualidade/regua/conferir-imagem.mjs --recortes=<pasta>`); a tira de quadros do movimento.
 2. **A vitrine ao lado:** as capturas do quadro de referências premiadas do projeto (`identidade.md`, o quadro de referências), com as notas do júri; e só elas, sem os sites do Atlas.
 3. **Os três críticos de fora** (seção 8.5).
-4. **As dez maiores distâncias, cada uma com a proposta,** ordenadas pelo ganho estimado no júri: cada marca com a ficha da troca (`11-anti-ia.md`, passo 6); cada distância com duas ou três propostas e a recomendada, a camada do piso e a seção deste documento; o que acrescentar ou elevar, e não só o que corrigir; e a lista do que está no nível e fica, protegida na rodada seguinte.
+4. **As dez maiores distâncias, cada uma com a proposta,** ordenadas pelo ganho estimado no júri: cada marca com a ficha da troca (`11-anti-ia.md`, passo 6); cada distância com duas ou três propostas e a recomendada, a camada do acabamento e a seção deste documento; o que acrescentar ou elevar, e não só o que corrigir; e a lista do que está no nível e fica, protegida na rodada seguinte.
 5. **A troca,** e o registro da rodada em `registros/lapidacao.md`: as fichas, a nota do painel (a média e a faixa por critério), o desvio de calibração de cada crítico, o que mudou, com as capturas de antes e de depois, e a comparação às cegas de cada troca e de cada retirada.
 
 **Objetivo.** O Atlas chegou ao nível dele em mais de dez rodadas de pedido do usuário, de 01 a 05.10.2026, entre elas a dos efeitos de identidade que tinham saído e voltaram ("coloque de volta"; as decisões do `CLAUDE.md` do repositório do Atlas). Um passe só entrega o rascunho do premium, não o premium. Mas a rodada que só tira empobrece: em vinte rodadas, o site de Andreia Meireles perdeu peças a cada crítica e saiu "liso" (`11-anti-ia.md`, princípio 9).

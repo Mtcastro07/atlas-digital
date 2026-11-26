@@ -994,3 +994,78 @@ Também entram a leitura da resposta marcada à mão (os carimbos do iOS, també
 
 **O que revoga:** nada. Nada fica para os sócios.
 
+
+## 33. Registro de 26.11.2026: o Lenis nos sites de exemplo de nicho, o corte da inércia e toda decisão em PDF
+
+**O pedido** (o condutor, 26.11.2026, no PDF das pendências do site do Atlas, marcado à mão: decisão 38 de `registros/atlas/decisoes.md` do Atlas, itens 8 e "A forma das decisões"). Item 8, "O Lenis nos sites de nicho, no kit": Aprovo. E, junto com o PDF: "Sempre que voce quiser que eu tenha alguma decisão, crie o pdf inves de me questionar no proprio chat, espero que isso ja tenha sido informado dentro da esteira de produção, mas enfim, aqui estao o documento."
+
+**O que mudou:**
+
+| O que | Onde |
+|---|---|
+| O Lenis também nos sites de exemplo de nicho (as demos que o site do Atlas hospeda): a mesma ilha, só na mesa com ponteiro fino, `anchors: true`, destruída pela pausa e pelo movimento reduzido, com `data-lenis-prevent` nas rolagens internas | `esteira/09-movimento.md`, seção 15.3, "No site do Atlas" |
+| O corte da inércia: a tecla e o clique na barra de rolagem param a inércia onde está (`lenis.scrollTo(lenis.actualScroll, { immediate: true, force: true })`, na captura do `keydown` e do `pointerdown` sobre a barra), e daí em diante seguem nativos; é o remédio da issue 107 do Lenis para o teste do item 6 | `esteira/09-movimento.md`, seção 15.3, item 6; a peça `tecnicas/components/ilhas/inercia.tsx` e o `tecnicas/README.md` |
+| Toda decisão que depende do condutor vai no PDF de decisões (`ferramentas/montar-decisoes.mjs`), e nunca como pergunta no chat: as paradas do roteiro, as perguntas de fechamento de etapa, a escolha entre versões e as dúvidas de construção | `esteira/12-inspiracao-e-referencias.md`, seção 6.4, "Toda decisão, sempre em PDF" |
+| A leitura das marcas do iPhone: o traço (`/Line`, `/Ink`) ou o carimbo (`/Stamp`) pelo x do `/Rect` (de cerca de 40 a 100, Aprovo; de cerca de 120 a 200, Não aprovo), a observação em `/FreeText` com o `/Contents` em UTF-16, a árvore de páginas aninhada e os fluxos de objetos, e a imagem da página para conferir | `esteira/12-inspiracao-e-referencias.md`, seção 6.4, "A leitura da resposta" |
+| As paradas e as perguntas ao condutor apontam para a seção 6.4 | `01-roteiro-da-sessao.md` (a etapa 4, "Pare e pergunte"; a etapa 14); `claude/commands/proxima-etapa.md`, `aprendizado.md` e `estudo-de-referencias.md`; `claude/novo-site.md` e a cópia `.claude/commands/novo-site.md` do Atlas; `esteira/04-direcao-de-arte.md`, passo 5 da análise; `qualidade/11-design-e-anti-ia.md`, seção 8, item 2 |
+
+**A prova** (de ponta a ponta, porque a peça de `tecnicas/` mudou): `ferramentas/conferir-ambiente.mjs`, nada bloqueia. O site de exemplo foi montado pelo `novo-site` numa pasta temporária, e as mudanças chegaram a ele (`producao/` e `.claude/commands/`). Nele:
+- `npm ci`, com 0 vulnerabilidade;
+- o `lenis` 1.3.27, exato;
+- a peça copiada para `components/ilhas/inercia.tsx` e `app/inercia.css`, com o `<Inercia />` no layout;
+- `tsc` sem erro, `npm test` 59 de 59 e o build sem erro;
+- a régua aprova: 0 falha, 2 avisos.
+
+No Chrome, a 1440 × 900:
+- o Lenis ligou;
+- só a roda parou em 450;
+- o PageDown apertado no meio da inércia, em 287, levou a página a 1067, e o Espaço, de 242 a 1022: a tecla valeu a partir de onde a inércia parou, sem ser desfeita;
+- com o movimento reduzido, sem o Lenis.
+
+O site de teste foi apagado pelo caminho literal. Os caminhos ausentes continuaram os mesmos 5 de antes.
+
+**O que revoga:** no site do Atlas, o "nunca nas demos de outro site" da seção 15.3 (já revogado no site pela decisão 32). Na seção 6.4, a regra que valia só para as mudanças propostas passa a valer para toda decisão.
+
+**O que fica para os sócios:** o quadro "DEPENDE DOS SÓCIOS" da seção 15.3 continua. Até a revisão da ata v3.0, a inércia fica fora dos contratos em curso de cliente. Esta mudança vale para os sites de exemplo e para o site do Atlas.
+
+## 34. Registro de 26.11.2026: um nome para cada piso, e a regra única do Lenis
+
+**O pedido** (o condutor, 26.11.2026, pelo `/levar-ao-kit`, depois do júri do cofre do Obsidian): "leve apenas ao kit a correção proposta". Na mesma resposta, ele escolheu "Camadas do acabamento" para o piso e "Fonte única na 15.3" para o Lenis.
+
+**O que mudou:**
+- **O piso.** "Piso" tinha dois sentidos vivos: as sete camadas (`00-principios.md`, seção 9) e a nota 6,5 do júri (a Menção Honrosa, desde 25.11.2026). As sete camadas passam a se chamar **as sete camadas do acabamento**, e "piso" fica só para a nota 6,5. Os outros pisos técnicos não mudam: o de navegadores, o de ofício do Impeccable, o do framework e o dos tamanhos de letra.
+- **O Lenis.** A seção 15.3 de `09-movimento.md` passa a ser a regra única. A seção 5, item 8, aponta para ela e traz "só na mesa com ponteiro fino". O bloco do site do Atlas ganha o título que diz que ele vale só para o Atlas e os exemplos que ele hospeda. A trava da ata (DEPENDE DOS SÓCIOS) continua onde está.
+
+| O que | Onde |
+|---|---|
+| As sete camadas do acabamento | `esteira/00-principios.md`, seção 9 (o título do bloco e a linha do premium); `esteira/19-o-padrao-atlas.md` (o quadro do início, a seção 2 e a seção 8.4, item 4); `esteira/03-planos.md` (o rascunho e o quadro); `esteira/04-direcao-de-arte.md` (o quadro do acabamento); `esteira/09-movimento.md` (a lista do `identidade.md`); `esteira/15-desempenho.md`, seção 1; `qualidade/11-design-e-anti-ia.md` (o desempate da complexidade); `esteira/modelos/identidade.md` ("O acabamento"); `componentes/catalogo.md`; `componentes/inventario/conferencia-e-lacunas.md`; `claude/prompt-modelo.md` |
+| O piso do Atlas que sobrou de antes de 25.11 | `referencias/README.md`: os sites do Atlas deixam de ser chamados de piso, como manda `19-o-padrao-atlas.md`, seção 1, desde 25.11.2026 |
+| A regra única do Lenis | `esteira/09-movimento.md`, seção 5, item 8, e o título do bloco do site do Atlas, na seção 15.3 |
+
+**A prova:** os caminhos ausentes continuam os mesmos 5 (`ferramentas/conferir-caminhos.mjs`). O site de exemplo, montado pelo `novo-site` numa pasta temporária e apagado depois, recebeu as três mudanças: o `identidade.md`, o `prompt-modelo.md` e a seção 5 do movimento.
+
+**O que revoga:** o nome "piso" para as sete camadas. As seções antigas desta rastreabilidade e os `estudos/` ficam como estavam. Para os sócios, nada novo: a trava da ata sobre a inércia continua com eles.
+
+## 35. Registro de 26.11.2026: a ferramenta que lê as marcas do PDF de decisões
+
+**O pedido** (o condutor, 26.11.2026, marcando "Aprovo" no item C do PDF de decisões do site do Atlas, `direcao/prototipos/pendencias-n8b/decisoes-feitas.pdf`; decisão 40 do `registros/atlas/decisoes.md` dele): "Criar a ferramenta que lê as marcas do PDF". A proposta veio da parte AV (seção 33), que registrou a leitura à mão na seção 6.4.
+
+**O que mudou:**
+
+| O que | Onde |
+|---|---|
+| A ferramenta nova: lê o PDF marcado no iPhone (as anotações `/Line`, `/Ink`, `/Stamp` pelo centro do `/Rect` na altura da caixa; o `/FreeText` em UTF-16; a árvore aninhada e os `/ObjStm`), acha a página de cada item pelo cabeçalho (o `pdftotext`) ou pela ordem do `montar-decisoes`, lista Aprovo, Não aprovo ou sem marca e a observação, e avisa das duas caixas, de nenhuma, da marca fora das caixas ou no índice, da escrita à mão na observação e de mais de uma alternativa aprovada; `--conferir` grava os recortes, `--json` a saída em JSON, `--autoteste` 7 casos num PDF montado na hora | `ferramentas/ler-decisoes.mjs` (nova); `ferramentas/README.md` |
+| O campo opcional `"alternativas": true` no grupo do `decisoes.json` (o `montar-decisoes` o ignora) | o comentário de `ferramentas/montar-decisoes.mjs` |
+| A leitura da resposta aponta para a ferramenta; a conferência com os olhos continua | `esteira/12-inspiracao-e-referencias.md`, seção 6.4 |
+
+**A prova:**
+- `node --check` e o `--autoteste` (7 casos conferem).
+- Os três PDFs marcados do Atlas, com as respostas iguais às decisões registradas:
+  - `adicoes-r4` (decisão 34): 32-A Aprovo, 32-B Não aprovo, 32-mov sem marca com a observação "Quero que o movimento aconteça com a rolagem da pagina", o resto Aprovo; sai com 1, pelo aviso da caixa vazia;
+  - `pendencias-n8` (decisão 38): 1 Aprovo, 2 Não aprovo, 3 a 9 Aprovo; sai com 0;
+  - `pendencias-n8b` (decisão 40): A, B e C Aprovo; com `"alternativas": true` no grupo das formas, o aviso "2 alternativas aprovadas (A, B)" e a saída 1.
+- O PDF sem marca: todos "sem marca", saída 1. Sem o `pdftotext`, pela ordem do `montar-decisoes`, as mesmas respostas.
+- O site de exemplo pelo `novo-site`, numa pasta temporária: a ferramenta chegou igual e o autoteste passou lá; o site foi apagado depois.
+- Os caminhos ausentes: os mesmos 5, antes e depois (`ferramentas/conferir-caminhos.mjs`).
+
+**O que revoga:** nada. A leitura à mão da seção 6.4 continua como a regra que a ferramenta segue. Para os sócios, nada.

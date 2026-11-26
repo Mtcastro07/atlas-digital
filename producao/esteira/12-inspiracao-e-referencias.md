@@ -384,6 +384,8 @@ O condutor decide o que pode e o que não pode ser levado à criação. Só o qu
 - dos textos novos;
 - das opções da seção 6.3, quando são várias.
 
+**Toda decisão, sempre em PDF** (REVISTO em 26.11.2026, pelo condutor: "Sempre que voce quiser que eu tenha alguma decisão, crie o pdf inves de me questionar no proprio chat"). Não só as mudanças propostas: toda decisão que depende do condutor vai a ele neste PDF, pelo `montar-decisoes.mjs`, e nunca como pergunta no chat. Entram as paradas do roteiro, as perguntas de fechamento de etapa, a escolha entre versões e as dúvidas de construção. No chat vai só o relatório, com o PDF junto; a pergunta sem imagem vai como item de texto ("Hoje:" e "Proposto:") ou com um quadro desenhado.
+
 O caderno da direção de arte segue com as páginas dele (`04-direcao-de-arte.md`, passo 6.4).
 
 **A forma** (`../ferramentas/montar-decisoes.mjs` monta o PDF, em A4):
@@ -410,7 +412,9 @@ O caderno da direção de arte segue com as páginas dele (`04-direcao-de-arte.m
 
 **A leitura da resposta:**
 - Cada caixa e cada observação marcadas se leem e se conferem uma a uma.
-- A marca do iPhone ou do iPad (a Marcação) chega como carimbo (`/Stamp`), às vezes em tinta branca, que some na imagem da página. A posição de cada carimbo (o `/Rect`, contra a coluna das caixas) diz a escolha. O traço está na máscara da imagem do carimbo (`pdfimages -list` e `pdfimages -png`, do poppler); negada, a máscara se lê como escrita.
+- **A ferramenta:** `node producao/ferramentas/ler-decisoes.mjs <decisoes-feitas.pdf> [--conferir]` (desde 26.11.2026, pelo condutor) lê as marcas pelas regras abaixo e lista, por item, Aprovo, Não aprovo ou sem marca, e a observação, com os avisos: as duas caixas, nenhuma, a marca fora das caixas ou no índice, a escrita à mão na observação e, no grupo marcado `"alternativas": true` no `decisoes.json`, mais de uma alternativa aprovada. `--conferir` grava o recorte da caixa de cada página, para a conferência com os olhos, que continua obrigatória.
+- A marca do iPhone ou do iPad (a Marcação) chega como anotação: o traço à mão (`/Line` ou `/Ink`) ou o carimbo (`/Stamp`), às vezes em tinta branca, que some na imagem da página. A posição de cada anotação diz a escolha: no A4 desta forma, o x do `/Rect` entre cerca de 40 e 100 pontos é **Aprovo**; entre cerca de 120 e 200, **Não aprovo**; o y cai na faixa da caixa, no pé da página (perto de 40 a 80). O traço do carimbo está na máscara da imagem dele (`pdfimages -list` e `pdfimages -png`, do poppler); negada, a máscara se lê como escrita.
+- A observação escrita chega como `/FreeText`: o `/Contents` vem em UTF-16 (o prefixo FE FF), com escapes octais. As anotações se leem nos objetos do PDF, percorrendo a árvore de páginas, que pode ser aninhada, e os fluxos de objetos (`/ObjStm`). A imagem da página (`pdftoppm`) confere cada marca lida.
 - A resposta que fere a lei, a norma do conselho, uma licença ou a verdade (a foto de banco apresentada como prova, por exemplo) volta ao condutor antes da construção.
 - As respostas vão ao `decisoes.md`, com a observação palavra por palavra. A aprovação que desfaz uma decisão anterior se anota como revogação, nesse ponto.
 - O PDF marcado fica guardado ao lado do enviado (`decisoes-feitas.pdf`).

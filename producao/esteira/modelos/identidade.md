@@ -273,7 +273,7 @@ Os neutros tingidos: [a rampa, degrau a degrau, com o contraste sobre o fundo]
 | O que não se move | |
 | Onde mora cada efeito (um lugar por efeito, nenhum em série: `producao/esteira/20-repeticao-dentro-do-site.md`) | |
 
-### O acabamento (o piso das sete camadas)
+### O acabamento (as sete camadas)
 
 *Preencha na direção de arte, antes do código, e confira no teste da vitrine de cada passe (`producao/esteira/00-principios.md`, seção 9). Os efeitos da identidade se derivam pelos cinco passos de `producao/esteira/09-movimento.md`, seção 12.*
 

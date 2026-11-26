@@ -9,7 +9,8 @@
 //   controle (a aoMudarOMovimento da ilha de pausa da base): no toque, no reduzido e no zoom do teclado, a rolagem nativa;
 // - anchors: true (o vínculo #parte), e o EVENTO_ANCORA da ilha de âncoras rola pelo lenis.scrollTo;
 // - data-lenis-prevent em todo <dialog> e em [data-rola-dentro] (o menu, a lista com rolagem própria);
-// - tira o scroll-behavior: smooth do <html> enquanto está ligado (09-movimento.md, seção 15.3, item 4) e o devolve ao sair.
+// - tira o scroll-behavior: smooth do <html> enquanto está ligado (09-movimento.md, seção 15.3, item 4) e o devolve ao sair;
+// - a tecla e a barra de rolagem cortam a inércia (09-movimento.md, seção 15.3, item 6; desde 26.11.2026).
 // Com o GSAP: a rolagem do Lenis é a da janela, e o ScrollTrigger a lê; para o sincronismo fino, na cena presa,
 // `inerciaAtual()?.on("scroll", ScrollTrigger.update)`.
 // No layout (servidor): <Inercia /> junto das outras ilhas, e <ControleDoMovimento comReduzir /> no cabeçalho.
@@ -61,7 +62,16 @@ export function Inercia() {
       if (atual && alvo) atual.scrollTo(alvo);
     };
     window.addEventListener(EVENTO_ANCORA, aAncora);
+    // A issue 107 do Lenis: durante a inércia, a rolagem nativa (a tecla, a barra) era desfeita no quadro seguinte.
+    // Para a inércia onde está; dali em diante, a tecla e a barra seguem nativas.
+    const cortarInercia = (e: Event) => {
+      if (e.type === "keydown" || (e as PointerEvent).clientX >= html.clientWidth) atual?.scrollTo(atual.actualScroll, { immediate: true, force: true });
+    };
+    addEventListener("keydown", cortarInercia, true);
+    addEventListener("pointerdown", cortarInercia, true);
     return () => {
+      removeEventListener("keydown", cortarInercia, true);
+      removeEventListener("pointerdown", cortarInercia, true);
       pararMovimento();
       fino.removeEventListener("change", decidir);
       window.removeEventListener(EVENTO_ANCORA, aAncora);

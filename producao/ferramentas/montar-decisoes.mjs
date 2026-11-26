@@ -8,6 +8,7 @@
 //   - decisoes.json: { "marca": "Nome do site", "titulo": "As decisões pendentes", "sub": "<o que são, em uma frase>",
 //       "data": "25 de novembro de 2026", "legenda": "Esboço montado sobre a captura do site de 25.11.",
 //       "grupos": [ { "id": "a", "titulo": "Adições que cabem na direção aprovada", "nota": "<uma frase>" }, … ],
+//       (o grupo de opções excludentes leva "alternativas": true, que só o ler-decisoes.mjs usa: avisa quando mais de uma é aprovada)
 //       "itens": [ { "n": "1", "g": "a", "nome": "…", "oque": "<o que muda, em linguagem simples>",
 //                    "img": "01-par.jpg"  (uma imagem só, já com o hoje e a mudança)
 //                      ou { "hoje": "01-hoje.jpg", "mudanca": "01-mudanca.jpg", "arranjo": "lado" | "pilha" },

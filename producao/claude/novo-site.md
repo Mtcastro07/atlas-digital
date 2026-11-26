@@ -36,7 +36,7 @@ Você vai produzir um site do Atlas Digital pelo kit de produção (`producao/`)
 2. **Classifique o pedido** pelo `producao/00-do-pedido-ao-site.md`, seções 1 a 4:
    - **cliente ou exemplo:** o exemplo é fictício, para a vitrine do Atlas;
    - **o nicho:** um dos doze de `producao/esteira/nichos/`, ou nicho novo, pela seção 3;
-   - **o plano:** se o usuário não disse, recomende pela seção 4 e pergunte;
+   - **o plano:** se o usuário não disse, recomende pela seção 4 e pergunte, no PDF de decisões (`producao/esteira/12-inspiracao-e-referencias.md`, seção 6.4), nunca como pergunta no chat;
    - **os módulos.**
 3. **Pergunte só o que bloqueia:**
    - a lista da seção 5, numa mensagem só, com a sua recomendação em cada item, junto com o ambiente e as permissões ("Antes de tudo"). No cliente: o briefing, o contrato, as fotos e o logotipo (os originais, por link ou como Documento, nunca pela galeria do aplicativo de mensagem: `producao/esteira/08-imagem-e-fotografia.md`, seção 6.1), o domínio, o WhatsApp e a hora do briefing. No exemplo: se o nicho já tem exemplo, e a decisão de 12.09.2026;
