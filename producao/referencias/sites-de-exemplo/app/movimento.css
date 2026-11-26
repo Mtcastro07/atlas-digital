@@ -12,7 +12,10 @@
      painel —, declaradas junto de cada componente.
    Da branchCto (fusão de 01/10): o título da capa que se compõe palavra
    a palavra (a partir de 1024 px), o reflexo da chamada final e o
-   ambiente contínuo pausável. O que se move sem parar ([data-ambiente]:
+   ambiente contínuo pausável. Desde 14/10, as aberturas das páginas
+   internas não têm entrada própria (o texto chega com a transição de
+   página): cada uma tem o momento da sua figura, um por página (abaixo,
+   "os momentos das aberturas"). O que se move sem parar ([data-ambiente]:
    a esfera e o seu halo, a faixa, o reflexo, o globo de O Atlas) só roda
    com script (.js, posto pelo <head> de app/layout.tsx), porque é o
    script que oferece o botão de pausa do cabeçalho (WCAG 2.2.2,
@@ -42,29 +45,18 @@
     padding-bottom: 0.14em;
     margin-bottom: -0.14em;
   }
-  /* Janela com folga dos lados (as linhas das aberturas): a tarja que
-     abre a linha avança 0,1 em sobre a margem (.mov-tarja-na-margem) e não
-     é cortada. A margem negativa devolve a folga: a linha não muda. */
-  .mov-janela-folgada {
-    padding-inline: 0.12em;
-    margin-inline: -0.12em;
-  }
   .mov-palavra {
     display: inline-block;
   }
-  /* Faixa de nichos (secoes/faixa.tsx e a do site da barbearia): as pontas se apagam. */
-  .mov-faixa-pai {
-    -webkit-mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
-    mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
-  }
-
   /* ---------- esfera da capa (components/marca/esfera.tsx) ---------- */
   /* 640 px no computador (700 no site de 28/08, cuja capa era só o
      título): assim a esfera inteira cabe entre o cabeçalho e os aparelhos. */
+  /* Nunca maior que o invólucro da máscara (.mov-esfera-tracos, um contêiner) menos os 48 px do mt-12: o que passa
+     dele, a máscara corta em linha reta (a 768 px, o fundo saía 11 px e era cortado; corrigido em 14/10). */
   .mov-esfera-eixo {
     --lado: min(84vmin, 640px);
-    width: var(--lado);
-    height: var(--lado);
+    width: min(var(--lado), 100cqh - 48px);
+    height: min(var(--lado), 100cqh - 48px);
   }
   .mov-esfera-eixo svg {
     overflow: visible;
@@ -125,6 +117,7 @@
      largura do palco: atrás do texto, a faixa vai de borda a borda da
      esfera. */
   .mov-esfera-tracos {
+    container-type: size;
     position: absolute;
     inset-inline: 0;
     top: calc(-48px * 1.6 - 60%);
@@ -175,9 +168,12 @@
   }
 }
 
+/* No celular, desde 14/10, a esfera passa da largura e emoldura o texto em cima e embaixo, como na mesa (até então,
+   100vmin: ficava inteira atrás do bloco de texto, e só a bacia de baixo aparecia); as laterais saem pela capa
+   (overflow-hidden), e a altura do invólucro da máscara a limita (acima). */
 @media (max-width: 767.98px) {
   .mov-esfera-eixo {
-    --lado: min(100vmin, 440px);
+    --lado: min(150vw, 600px);
   }
 }
 
@@ -188,13 +184,6 @@
     opacity: 0;
     transform: translateY(28px);
     animation: mov-entra 1100ms var(--ease-atlas) forwards;
-    animation-delay: var(--atraso, 0ms);
-  }
-  /* Aberturas das páginas (rótulo, lide e figura): só se acendem, sem
-     crescer nem deslocar. */
-  .mov-surge {
-    opacity: 0;
-    animation: mov-surge 700ms var(--ease-atlas) forwards;
     animation-delay: var(--atraso, 0ms);
   }
   /* Título da capa: cada palavra sobe da própria janela, em sequência —
@@ -208,8 +197,13 @@
       animation-delay: var(--atraso, 0ms);
     }
   }
-  /* Reabertura (recarregar, voltar): a capa chega pronta. */
-  .ja-aberto :is(.mov-entra, .mov-surge, .mov-palavra) {
+  /* Reabertura (recarregar, voltar): a capa chega pronta. As linhas do menu
+     do celular (num [role="dialog"]) ficam de fora desde 15/10: a entrada
+     delas é resposta ao toque, não abertura de página. Até então, depois de
+     uma recarga, o menu abria sem a entrada; e, com a ilha Ancoras tirando
+     o .ja-aberto na primeira troca de página, as linhas recomeçariam a
+     entrada no meio do fechamento. */
+  .ja-aberto :is(.mov-entra, .mov-palavra):not([role="dialog"] *) {
     animation: none;
     opacity: 1;
     transform: none;
@@ -221,17 +215,15 @@
   }
 
   /* Esfera da capa: cada meridiano dá uma volta a cada 16 s, cada um
-     numa fase (--fase); o halo pulsa devagar. Pausa fora de vista
-     (data-pausa, ilhas/esfera-viva.tsx). */
+     numa fase (--fase); o halo pulsa devagar. Pausa fora de vista pelo
+     data-fora de todo ambiente, abaixo (até 14.11.2026, também por um
+     data-pausa próprio, de ilhas/esfera-viva.tsx: dois mecanismos). */
   .js .mov-meridiano {
     animation: mov-meridiano 16s linear infinite;
     animation-delay: var(--fase, 0s);
   }
   .js .mov-esfera-brilho {
     animation: mov-pulsa 8s var(--ease-atlas) infinite alternate;
-  }
-  [data-pausa] :is(.mov-meridiano, .mov-esfera-brilho) {
-    animation-play-state: paused;
   }
 
   /* Globo de O Atlas (marca/globo.tsx, `girando`): cada meridiano percorre
@@ -241,50 +233,32 @@
     animation: mov-longitude 36s linear infinite;
     animation-delay: var(--atraso-longitude, 0s);
   }
-
-  /* Um reflexo atravessa o título da chamada final a cada 8 s, depois que
-     ele entra na tela (data-visivel), pela mesma razão da faixa. */
-  .js .mov-reflexo[data-visivel] {
-    background-image: linear-gradient(100deg, var(--foreground) 0 40%, #ffffff 50%, var(--foreground) 60% 100%);
-    background-size: 260% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: mov-reflexo 8s var(--ease-atlas) infinite;
+  /* O ponto de Niterói anda com o meridiano da marca (marca/globo.tsx, `ponto` com `girando`; a tela p6): a mesma
+     volta e a mesma fase (-6,34 s), o cosseno no translateX, a 35% na metade de trás; pousa uma vez na chegada. */
+  .js [data-visivel] .mov-ponto {
+    animation: mov-ponto-anda 36s linear -6.34s infinite;
   }
-
-  /* A faixa de nichos corre (o ponteiro sobre ela a detém: abaixo, só onde
-     há ponteiro). Só depois de entrar na tela (data-visivel,
-     ilhas/controle-do-movimento.tsx): na carga, ela está abaixo da dobra,
-     e correr ali custaria um recálculo de estilo por quadro, sem ninguém
-     ver. */
-  .js :is([data-visivel] .mov-faixa, .mov-faixa[data-visivel]) {
-    animation: mov-faixa 60s linear infinite;
+  .js [data-visivel] .mov-ponto::after {
+    animation: mov-ponto-pousa 320ms var(--ease-atlas) 360ms backwards;
   }
 
   /* Pausa: fora da tela, ou pelo botão do cabeçalho. A lista nomeia as
      peças que correm (aqui e em app/demos/demos.css), em vez de "tudo
      dentro de [data-ambiente]": um seletor universal seria testado em
      cada elemento da página a cada recálculo de estilo. */
-  .ambiente-pausado :is(.mov-meridiano, .mov-esfera-brilho, .mov-faixa, .mov-reflexo, .mov-cintila-janela, .mov-cintila-luz, .mov-longitude),
-  [data-fora] :is(.mov-meridiano, .mov-esfera-brilho, .mov-faixa, .mov-cintila-janela, .mov-cintila-luz, .mov-longitude),
-  :is(.mov-faixa, .mov-reflexo)[data-fora] {
+  .ambiente-pausado :is(.mov-meridiano, .mov-esfera-brilho, .mov-cintila-janela, .mov-cintila-luz, .mov-longitude, .mov-ponto),
+  [data-fora] :is(.mov-meridiano, .mov-esfera-brilho, .mov-cintila-janela, .mov-cintila-luz, .mov-longitude, .mov-ponto),
+  :is(.ambiente-pausado, [data-fora]) .mov-ponto::after {
     animation-play-state: paused !important;
   }
 }
 
 /* ...e sob o ponteiro, só onde há ponteiro: no toque, quem dispara o giro
    é o aparecimento do logotipo (ilhas/giro-do-globo.tsx). .mov-giro marca
-   um bloco inteiro como área de hover (o símbolo de "O Atlas"). A faixa
-   para sob o ponteiro também só aqui: até 03/10, valia no toque, e a faixa
-   ficava parada depois de tocada. */
+   um bloco inteiro como área de hover (o símbolo de "O Atlas"). */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .mov-globo:is(a:hover *, .mov-giro:hover *) ellipse {
     animation: mov-giro-completo 1.15s var(--ease-atlas) 1;
-  }
-  .mov-faixa-pai:hover .mov-faixa {
-    animation-play-state: paused;
   }
 }
 
@@ -308,27 +282,34 @@
     transform: none;
   }
 }
-@keyframes mov-surge {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes mov-reflexo {
-  0%,
-  55% {
-    background-position: 100% 0;
-  }
-  85%,
-  100% {
-    background-position: 0 0;
-  }
-}
 @keyframes mov-meridiano {
   0% { transform: scaleX(1); }
   25% { transform: scaleX(0); }
   50% { transform: scaleX(-1); }
   75% { transform: scaleX(0); }
   100% { transform: scaleX(1); }
+}
+/* O ponto de Niterói na volta do globo (a tela p6, em cqw do invólucro: 182,4 px de 440 são 41,455%). */
+@keyframes mov-ponto-anda {
+  0% { transform: translateX(41.455cqw); opacity: 0.7; }
+  8.333% { transform: translateX(35.909cqw); opacity: 1; }
+  16.667% { transform: translateX(20.727cqw); }
+  25% { transform: translateX(0); }
+  33.333% { transform: translateX(-20.727cqw); }
+  41.667% { transform: translateX(-35.909cqw); opacity: 1; }
+  50% { transform: translateX(-41.455cqw); opacity: 0.7; }
+  58.333% { transform: translateX(-35.909cqw); opacity: 0.35; }
+  66.667% { transform: translateX(-20.727cqw); }
+  75% { transform: translateX(0); }
+  83.333% { transform: translateX(20.727cqw); }
+  91.667% { transform: translateX(35.909cqw); opacity: 0.35; }
+  100% { transform: translateX(41.455cqw); opacity: 0.7; }
+}
+@keyframes mov-ponto-pousa {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
 }
 /* A largura aparente de um meridiano ao longo da volta é o cosseno da
    longitude: doze pontos, para a passagem não parecer um vaivém linear. */
@@ -364,9 +345,149 @@
   75% { transform: scaleX(0.05); }
   100% { transform: scaleX(1); }
 }
-@keyframes mov-faixa {
-  to {
-    transform: translateX(-50%);
+
+/* ---------- os momentos das aberturas (desde 14/10) ----------
+   Até 14/10, as seis aberturas das páginas internas entravam iguais: o
+   rótulo e o lide que se acendiam, as linhas do título que subiam, a tarja
+   e a figura que se acendia (a marca M1, a mesma entrada em todas as
+   páginas; pedido do usuário, 14/10: "parecendo que você está spamando os
+   mesmos componentes"). Agora o texto chega com a transição de página, e
+   cada página tem o momento da sua figura, diferente de uma para outra:
+   a escada que sobe até o corrimão (Planos), a trena que se gradua e
+   escreve os trechos (O trabalho) e a chegada à pergunta (Dúvidas). O
+   Orçamento abre no próprio montador, que responde à mão (desde 16/10).
+   Saíram em 16/10 (o crítico de fora): os bairros que acendiam de 40% a
+   100% em Para quem (um esmaecimento, a entrada mais genérica que há; os
+   bairros respondem à mão) e a tarja no "UFF" de O Atlas (o segundo gesto
+   de texto do site, com a onda do "24h").
+   Na revisão de 15/10 (o mesmo pedido de 14/10), o traço que se riscava da
+   esquerda para a direita era o momento de três páginas seguidas (o
+   corrimão de Planos, a soma do Orçamento e a trena), a mesma entrada com
+   outro nome: ficou só na trena, onde a direção é o próprio conteúdo (o
+   eixo do tempo). O corrimão e a soma ficam desenhados, parados.
+   Todos cabem no token da entrada das aberturas (600 ms, com o
+   escalonamento até 500 ms; producao/esteira/09-movimento.md, seção 2) e
+   terminam até os 960 ms. Uma vez por visita (html:not(.ja-aberto); a
+   ilha Ancoras retira a classe na primeira troca de página); só transform
+   e opacity; em CSS, sem script, e com a pose final como estado de
+   repouso; com movimento reduzido, a pose final, sem animação.
+   A espera (--depois-da-troca): na navegação interna, a página nova só
+   aparece 160 ms depois do clique e entra em 700 ms; aos 360 ms ela já
+   está a 0,83 de opacidade, e o momento não se perde na transição. Na
+   carga direta, a espera é menor que os 420 ms da figura de antes. */
+:root {
+  --depois-da-troca: 360ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Planos: os três degraus sobem até o corrimão, que fica parado,
+     desenhado desde o primeiro quadro: o traçado primeiro, a obra depois.
+     Partem de 40% da própria altura, visíveis, com o nome do plano à vista
+     (o chão da figura recorta o resto), um depois do outro (--i), 480 ms
+     cada, 60 ms entre um e outro, na curva da casa; o texto sobe junto, sem
+     se deformar. Assentam aos 960 ms. Até 15/10, partiam de 101%,
+     escondidos (a metade direita da abertura ficava vazia por 360 ms), e o
+     corrimão se riscava depois deles, até os 1.500 ms. */
+  html:not(.ja-aberto) .mov-degrau {
+    animation: mov-degrau 480ms var(--ease-atlas) calc(var(--depois-da-troca) + var(--i, 0) * 60ms) backwards;
+  }
+  /* O trabalho: os traços de dia descem da linha da trena, um a um (--d),
+     150 ms cada, 30 ms entre um e outro (16 traços: 450 ms de
+     escalonamento, dentro dos 500 do token; a 40 ms, passava). É traço que
+     se desenha, como o sublinhado do vínculo, e não objeto que cresce do
+     nada. A centragem é a propriedade translate, que não briga com o
+     transform. No mesmo passo, a janela dos trechos corre em 450 ms,
+     linear: chega ao dia d aos 30·d ms, quando o traço dele começa a
+     descer. A janela corre da esquerda para a direita e o conteúdo, ao
+     contrário, dentro dela (os 101% se anulam): os trechos ficam parados e
+     aparecem onde a janela já passou. Só aqui o traço anda da esquerda
+     para a direita: é o eixo do tempo, do dia 0 ao 15. */
+  html:not(.ja-aberto) .mov-risca {
+    transform-origin: top;
+    animation: mov-risca 150ms cubic-bezier(0.05, 0.7, 0.1, 1) calc(var(--depois-da-troca) + var(--d, 0) * 30ms) backwards;
+  }
+  html:not(.ja-aberto) .mov-trena {
+    animation: mov-corrimao 450ms linear var(--depois-da-troca) backwards;
+  }
+  html:not(.ja-aberto) .mov-trena-conteudo {
+    animation: mov-corrimao-traco 450ms linear var(--depois-da-troca) backwards;
+  }
+}
+/* Dúvidas: a pergunta escolhida no mapa acende ao ser alcançada (mostra
+   para onde o clique levou). Uma camada de bronze atrás da pergunta, só de
+   opacidade, em 1.400 ms: acende em 200 ms, segura e se apaga nos últimos
+   150 ms. A espera (--chegada) é a duração da rolagem até lá, que a ilha
+   Ancoras escreve no <details> junto com data-chegou
+   (components/ilhas/ancoras.tsx); sem script, vale a chegada pelo salto
+   nativo (:target), sem espera. Com movimento reduzido, a rolagem é
+   instantânea, e a camada acende sem passagem e se apaga em 150 ms. */
+.vd-duvida > summary {
+  position: relative;
+  isolation: isolate;
+}
+.vd-duvida > summary::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.vd-duvida:is(:target, [data-chegou]) > summary::before {
+  animation: mov-chegada-reduzida 1400ms linear var(--chegada, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vd-duvida:is(:target, [data-chegou]) > summary::before {
+    animation: mov-chegada 1400ms linear var(--chegada, 0ms);
+  }
+}
+/* A janela e o conteúdo da trena (o nome vem do corrimão, que os usou até 15/10). */
+@keyframes mov-corrimao {
+  from {
+    transform: translateX(-101%);
+  }
+}
+@keyframes mov-corrimao-traco {
+  from {
+    transform: translateX(101%);
+  }
+}
+@keyframes mov-risca {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mov-degrau {
+  from {
+    transform: translateY(40%);
+  }
+}
+@keyframes mov-chegada {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  14.286% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  89.286% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mov-chegada-reduzida {
+  0%,
+  89.286% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
+  }
+  100% {
+    opacity: 0;
   }
 }
 
@@ -386,6 +507,25 @@
 }
 ::view-transition-new(.pagina-entra) {
   animation: 700ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both vt-pagina-entra;
+}
+/* O Atlas (app/(atlas)/template.tsx, desde 14.11.2026): a entrada por CSS do
+   kit (components/ilhas/entrada-da-pagina.tsx), sem a captura da View
+   Transition. A página nova sobe e acende em 400 ms na mesa e 300 ms no
+   celular, sem atraso e sem preenchimento: acabada a entrada, a caixa fica
+   sem transform. A que sai some de uma vez. */
+.atlas-pagina-entra {
+  animation: 400ms cubic-bezier(0.22, 1, 0.36, 1) atlas-pagina-entra;
+}
+/* Desde a parte U (24.11.2026; decisoes.md, item 15: "transições mais suaves"): no celular também 400 ms (eram 300), e a
+   subida de 12 px (eram 22, a das demos, que seguem com vt-pagina-entra): a página chega mais macia. */
+@keyframes atlas-pagina-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+:root.ambiente-pausado .atlas-pagina-entra {
+  animation: none;
 }
 ::view-transition-group(cabecalho) {
   animation: none;
@@ -416,6 +556,24 @@
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+  .atlas-pagina-entra {
+    animation: none;
+  }
+}
+
+/* "Reduzir movimento" (ilhas/reduzir-movimento.tsx, 14.11.2026): a visita
+   inteira como com movimento reduzido no sistema. Toda animação e transição
+   vai direto ao estado final; a rolagem deixa de deslizar. */
+:root.movimento-reduzido,
+:root.movimento-reduzido *,
+:root.movimento-reduzido *::before,
+:root.movimento-reduzido *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
 }
 
 /* ---------- componentes do Spell UI (components/ui/spell/) ----------
@@ -424,71 +582,6 @@
    enriqueceria nosso site"), e adaptados às regras daqui: o movimento é a
    entrada (uma vez, sem repetir ao recarregar) ou ambiente (só com script,
    pausável, parado fora da tela); com movimento reduzido, tudo chega pronto. */
-
-/* Gradient Wave Text: uma faixa de cor atravessa a palavra uma vez, da
-   esquerda para a direita. A janela (bordas apagadas pela máscara) corre
-   por cima; dentro, a cópia pintada com o degradê da marca corre ao
-   contrário e fica parada sobre o texto (as duas com o tamanho da peça: os
-   101% se anulam). A peça recorta o que passa dela (contain: paint, que não
-   mexe na linha de base, como overflow: hidden mexeria, e não deixa a janela
-   abrir rolagem lateral), com uma folga por dentro, devolvida pela margem,
-   para as pontas do itálico e as descendentes. Só transform; parada, a
-   janela fica à esquerda, fora, e a cópia, recortada. Até a noite de
-   03/10, a ilha movia o degradê a cada quadro (estilo e pintura: com CPU
-   20×, 716 ms de linha principal e o LCP 0,25 s mais tarde). */
-.mov-onda {
-  position: relative;
-  display: inline-block;
-  contain: paint;
-  padding: 0.1em 0.12em 0.2em 0.04em;
-  margin: -0.1em -0.12em -0.2em -0.04em;
-}
-.mov-onda-janela,
-.mov-onda-tinta {
-  position: absolute;
-  inset: 0;
-}
-.mov-onda-janela {
-  overflow: hidden;
-  pointer-events: none;
-  transform: translateX(-101%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent);
-}
-.mov-onda-tinta {
-  padding: 0.1em 0.12em 0.2em 0.04em;
-  white-space: nowrap;
-  transform: translateX(101%);
-  background: linear-gradient(90deg, var(--primary), var(--accent) 35%, var(--muted-foreground) 50%, var(--accent) 65%, var(--primary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.ja-aberto) .mov-onda-janela {
-    animation: mov-onda-janela 1800ms ease-in-out var(--atraso-onda, 0ms) backwards;
-  }
-  html:not(.ja-aberto) .mov-onda-tinta {
-    animation: mov-onda-tinta 1800ms ease-in-out var(--atraso-onda, 0ms) backwards;
-  }
-}
-@keyframes mov-onda-janela {
-  from {
-    transform: translateX(-101%);
-  }
-  to {
-    transform: translateX(101%);
-  }
-}
-@keyframes mov-onda-tinta {
-  from {
-    transform: translateX(101%);
-  }
-  to {
-    transform: translateX(-101%);
-  }
-}
 
 /* Shimmer Text: um brilho atravessa o texto a cada 3 s (o selo
    "Recomendado"; "Desde 1996", na barbearia). Como a onda: a janela de
@@ -551,11 +644,14 @@
   }
 }
 
-/* Highlighted Text: a tarja de bronze das aberturas. A janela fica parada,
+/* Highlighted Text: a tarja de bronze (de 14 a 16/10, só no "UFF" da
+   abertura de O Atlas; desde 16/10, sem uso no Atlas, e a regra fica com o
+   componente; a variante marca-texto, abaixo, é dos sites de exemplo). A janela fica parada,
    rente à caixa da palavra e 0,12 em abaixo, para as descendentes; dentro,
    a faixa sobe e a cópia do texto em navy desce o mesmo tanto (as duas têm
    a altura da janela: os 101% se anulam). Só transform. Parada (ou ao
-   recarregar), já no lugar.
+   recarregar), já no lugar. Em 600 ms, o token da entrada das aberturas
+   (até 15/10, 800 ms): sobe aos 360 ms e assenta aos 960, com os momentos.
    A caixa da palavra tem entrelinha 1, qualquer que seja a do título: a
    tarja tem sempre a mesma altura (no Archivo Black, de 0,1 em acima do
    acento a 0,08 em abaixo do "g"), e o espaço entre ela e as linhas
@@ -568,11 +664,6 @@
 }
 .mov-tarja:not([data-marcador]) {
   line-height: 1;
-}
-/* A palavra que abre a linha ("Niterói,"): a tarja avança sobre a margem,
-   e a letra fica alinhada com as linhas de baixo (até 05/10, entrava 0,1 em). */
-.mov-tarja-na-margem {
-  margin-inline-start: -0.1em;
 }
 /* Cantos arredondados (pedido do usuário, 03/10: "priorizar arredondamentos
    na interface"): a janela recorta a faixa com eles. */
@@ -598,10 +689,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.ja-aberto) .mov-tarja:not([data-marcador]) .mov-tarja-faixa {
-    animation: mov-tarja-faixa 800ms var(--ease-atlas) var(--atraso-tarja, 0ms) both;
+    animation: mov-tarja-faixa 600ms var(--ease-atlas) var(--atraso-tarja, 0ms) both;
   }
   html:not(.ja-aberto) .mov-tarja:not([data-marcador]) .mov-tarja-tinta {
-    animation: mov-tarja-tinta 800ms var(--ease-atlas) var(--atraso-tarja, 0ms) both;
+    animation: mov-tarja-tinta 600ms var(--ease-atlas) var(--atraso-tarja, 0ms) both;
   }
 }
 /* Variante marca-texto (data-marcador; na nutrição): a faixa por trás do
@@ -680,9 +771,8 @@
 }
 
 /* As cópias são só desenho: fora da seleção, para quem copia o texto não
-   levar a palavra duas vezes (a árvore de acessibilidade e a busca já as
-   ignoram: aria-hidden, data-nosnippet). */
-.mov-onda-janela,
+   levar a palavra duas vezes. A cintilação e a tarja ficam fora da árvore
+   de acessibilidade e da busca por aria-hidden e data-nosnippet. */
 .mov-cintila-janela,
 .mov-tarja-janela {
   -webkit-user-select: none;
@@ -691,8 +781,406 @@
 
 /* Com cores forçadas, as cópias pintadas pelo fundo sairiam sem cor: somem, e fica o texto de baixo. */
 @media (forced-colors: active) {
-  .mov-onda-janela,
   .mov-cintila-janela {
     display: none;
+  }
+}
+
+/* ---------- os hovers refinados (22.11.2026) ----------
+   O esboço direcao/prototipos/mesa-5/hovers/ (hovers-refinados.css; os valores em
+   registros/atlas/construcao-2026-11-19/estudo-hovers-2.md, seção 3), escolhido pelo condutor. Um gesto por papel:
+   o vínculo se desenha, o botão acende por dentro, o cartão aproxima a prévia, a porta leva o ponto (as Portas, em
+   components/paginas/portas.module.css, e a próxima página), o preço sobe o degrau. Só transform e opacidade; a cor
+   não anima. A entrada é a curva da casa; a volta, rápida e sem cauda; a luz, ease; a saída fica entre 0,7 e 0,8 da
+   entrada; o que acompanha o gesto vem 40 ou 60 ms depois. Tudo só com ponteiro fino: no toque e sem ponteiro, o site
+   fica como era (as camadas novas nem se desenham). O teclado (:focus-visible) recebe o estado de cima, seco. A pausa
+   e o movimento reduzido cortam a transição e o deslocamento. Fora da camada: vence os utilitários sem !important. */
+:root {
+  --hover-entra: cubic-bezier(0.22, 1, 0.36, 1); /* a --ease-atlas */
+  --hover-volta: cubic-bezier(0.2, 0, 0, 1);
+  --hover-luz: ease;
+  --hover-luz-entra: 180ms;
+  --hover-luz-sai: 140ms;
+  --hover-traco-entra: 260ms;
+  --hover-traco-sai: 190ms;
+  --hover-seta-entra: 220ms;
+  --hover-seta-sai: 160ms;
+  --hover-rotulo-entra: 280ms;
+  --hover-rotulo-sai: 200ms;
+  --hover-imagem-entra: 600ms;
+  --hover-imagem-sai: 440ms;
+  --hover-troca-entra: 300ms;
+  --hover-troca-sai: 220ms;
+  --hover-percurso: 380ms;
+  --hover-percurso-acende: 100ms;
+  --hover-apaga: 160ms;
+  --hover-retorno: 170ms; /* depois de apagado: 10 ms de folga sobre os 160 da dissolução */
+  --hover-porta-seta-entra: 160ms;
+  --hover-porta-seta-sai: 120ms;
+  --hover-degrau-entra: 240ms;
+  --hover-degrau-sai: 180ms;
+  --hover-mes-entra: 200ms;
+  --hover-mes-sai: 150ms;
+  --hover-segue: 40ms;
+  --hover-assenta: 60ms;
+}
+
+/* As peças que o refinado acrescenta: a segunda linha do rótulo fica escondida embaixo, as camadas não se desenham. */
+.hv-rolo {
+  position: relative;
+  display: block;
+  height: 1lh;
+  overflow: hidden;
+}
+.hv-rolo > span {
+  display: block;
+}
+.hv-rolo > span + span {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.hv-previa {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+:is(.hv-trilho, .hv-leva, .hv-aceso, .hv-forte, .hv-troca) {
+  display: none;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* 1 · o vínculo se desenha: o traço de 1 px nasce da esquerda; a seta, 3 px, 40 ms depois. Inteiro, recolhe para a
+     direita; interrompido, volta pelo mesmo caminho (a origem só troca inteira ou apagada: ilhas/luz-do-cursor.tsx). */
+  .hv-vinc,
+  .hv-vinc:is(:hover, :active, :focus-visible) {
+    text-decoration-line: none;
+  }
+  .hv-vinc {
+    transition: none;
+  }
+  footer .hv-vinc:is(:hover, :active) {
+    color: var(--muted-foreground); /* no rodapé, só o traço, na tinta */
+  }
+  .hv-tx {
+    position: relative;
+  }
+  .hv-tx::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.12em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--hover-traco-sai) var(--hover-volta);
+    pointer-events: none;
+  }
+  footer .hv-tx::after {
+    background: var(--foreground);
+  }
+  .hv-vinc[data-cheio] .hv-tx::after {
+    transform-origin: 100% 50%;
+  }
+  .hv-vinc svg {
+    translate: none;
+    transform: none;
+    transition: transform var(--hover-seta-sai) var(--hover-volta);
+  }
+  .hv-vinc:hover .hv-tx::after {
+    transform: scaleX(1);
+    transition: transform var(--hover-traco-entra) var(--hover-entra);
+  }
+  .hv-vinc:hover svg {
+    transform: translateX(3px);
+    transition: transform var(--hover-seta-entra) var(--hover-entra) var(--hover-segue);
+  }
+
+  /* 2 · o botão acende por dentro: a luz é uma camada que acende por opacidade; na ação de decisão (.hv-rolo), o
+     rótulo rola uma linha 40 ms depois e chega com a luz. A pílula não sobe nem ganha sombra; a faixa de luz sai. */
+  .hv-botao,
+  .hv-pilula {
+    isolation: isolate;
+  }
+  .hv-botao,
+  .hv-botao:hover {
+    translate: none;
+    box-shadow: none;
+  }
+  .hv-botao.bg-primary:hover,
+  .hv-porta-proxima:hover .hv-pilula {
+    background-color: var(--primary);
+    box-shadow: none;
+  }
+  .hv-botao.bg-secondary:hover {
+    background-color: var(--secondary);
+  }
+  :is(.hv-botao, .hv-pilula)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--primary-hover);
+    opacity: 0;
+    transition: opacity var(--hover-luz-sai) var(--hover-luz);
+    pointer-events: none;
+  }
+  .hv-botao.bg-secondary::before {
+    background: var(--secondary-hover);
+  }
+  .hv-botao.vd-brilho::after {
+    display: none;
+  }
+  .hv-rolo > span {
+    transition: transform var(--hover-rotulo-sai) var(--hover-volta);
+  }
+  .hv-botao:hover::before,
+  .hv-porta-proxima:hover .hv-pilula::before {
+    opacity: 1;
+    transition: opacity var(--hover-luz-entra) var(--hover-luz);
+  }
+  .hv-botao:hover .hv-rolo > span {
+    transform: translateY(-100%);
+    transition: transform var(--hover-rotulo-entra) var(--hover-entra) var(--hover-segue);
+  }
+
+  /* 3 · o cartão aproxima a prévia: a aresta acende primeiro e a prévia aproxima 2,5% pelo centro, devagar (é
+     imagem). O nome e a seta ficam parados. Nos planos, a tela da mesa dá lugar à do celular, só por opacidade, 60 ms
+     depois. As prévias ficam numa camada fixa (will-change): sem criar e desfazer a camada no começo e no fim. */
+  .hv-cartao .hv-previa,
+  .hv-cartao-aparelho .vd-tela > img {
+    transform-origin: 50% 50%;
+    transition: transform var(--hover-imagem-sai) var(--hover-volta);
+    will-change: transform;
+  }
+  :is(.hv-cartao-plano, .hv-cartao-escada) .vd-previa::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 24%, transparent);
+    opacity: 0;
+    transition: opacity var(--hover-luz-sai) var(--hover-luz);
+    pointer-events: none;
+  }
+  .hv-cartao :is(img, svg, .hv-previa > span) {
+    translate: none;
+  }
+  .hv-cartao-plano:is(:hover, :active) .text-foreground,
+  .hv-cartao-aparelho a:is(:hover, :active) > span:first-child {
+    color: var(--foreground);
+  }
+  /* a tela do celular, posta como a da mesa: no alto do quadro, cortada embaixo, com a mesma sombra e o mesmo aro */
+  .hv-troca {
+    display: block;
+    position: absolute;
+    top: 14%;
+    left: 34%;
+    width: 32%;
+    height: auto;
+    border-radius: 7px 7px 0 0;
+    box-shadow:
+      0 18px 40px -20px rgb(0 0 0 / 0.7),
+      0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
+    opacity: 0;
+  }
+  .hv-cartao-plano .hv-previa > img {
+    transition: opacity var(--hover-troca-sai) var(--hover-luz);
+  }
+  :is(.hv-cartao-plano, .hv-cartao-escada):hover .vd-previa::after {
+    opacity: 1;
+    transition: opacity var(--hover-luz-entra) var(--hover-luz);
+  }
+  :is(.hv-cartao-plano, .hv-cartao-escada):hover .hv-previa,
+  .hv-cartao-aparelho:has(a:hover) .vd-tela > img {
+    transform: scale(1.025);
+    transition: transform var(--hover-imagem-entra) var(--hover-entra);
+  }
+  .hv-cartao-plano:hover .hv-previa > img:not(.hv-troca) {
+    opacity: 0;
+    transition: opacity var(--hover-troca-entra) var(--hover-luz) var(--hover-assenta);
+  }
+  .hv-cartao-plano:hover .hv-troca {
+    opacity: 1;
+    transition: opacity var(--hover-troca-entra) var(--hover-luz) var(--hover-assenta);
+  }
+
+  /* 4 · a porta leva o ponto: a seta sai; 40 ms depois, o trilho se desenha e o ponto o percorre, na mesma curva e no
+     mesmo tempo (o ponto vai numa caixa do tamanho do trilho, de −100% a 0, preso à ponta do traço). Na saída, nada
+     corre de volta: os dois se apagam no lugar e só então voltam ao começo, invisíveis. A borda e a geometria das
+     Portas ficam em portas.module.css; aqui, o trilho, o ponto e a próxima página, cujo trilho é o traço da página
+     seguinte na régua do percurso. */
+  .hv-porta :is(.hv-trilho, .hv-leva) {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    transition:
+      opacity var(--hover-apaga) var(--hover-luz),
+      transform 0s linear var(--hover-retorno);
+  }
+  .hv-porta .hv-trilho {
+    height: 1px;
+    background: rgb(15 42 71 / 0.2);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .hv-porta .hv-leva {
+    height: 9px;
+    transform: translateX(-100%);
+  }
+  .hv-leva > i {
+    position: absolute;
+    top: 0;
+    right: -4.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hv-porta:hover .hv-trilho {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  .hv-porta:hover .hv-leva {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .hv-porta:hover :is(.hv-trilho, .hv-leva) {
+    transition:
+      opacity var(--hover-percurso-acende) var(--hover-luz) var(--hover-segue),
+      transform var(--hover-percurso) var(--hover-entra) var(--hover-segue);
+  }
+  .hv-porta-proxima .hv-percurso,
+  .hv-porta-proxima:hover .hv-percurso {
+    position: relative;
+    background-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  }
+  .hv-porta-proxima .hv-trilho {
+    inset: 0;
+    height: auto;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+  .hv-porta-proxima .hv-leva {
+    left: 0;
+    right: 0;
+    top: 50%;
+    margin-top: -4.5px;
+  }
+  .hv-porta-proxima:is(:hover, :active) .text-display {
+    color: var(--foreground);
+  }
+
+  /* 5 · o preço sobe o degrau: a caixa fica no corrimão e sobe o preço (o "R$", o valor e a mensalidade), 4 px, com o
+     piso aceso junto; a mensalidade assenta 60 ms depois, numa camada na tinta. Saem o véu e a aresta de hoje. */
+  .hv-preco::after,
+  .hv-preco > span[aria-hidden="true"]:not(.vd-orbe, .hv-aceso) {
+    opacity: 0;
+  }
+  .hv-aceso {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 50% 0%, rgb(217 167 107 / 0.16), rgb(217 167 107 / 0) 70%);
+    opacity: 0;
+    transition: opacity var(--hover-degrau-sai) var(--hover-luz);
+  }
+  .hv-preco-bloco {
+    transition: transform var(--hover-degrau-sai) var(--hover-volta);
+  }
+  .hv-mes {
+    position: relative;
+  }
+  .hv-forte {
+    display: block;
+    position: absolute;
+    inset: 0;
+    color: var(--foreground);
+    opacity: 0;
+    transition: opacity var(--hover-mes-sai) var(--hover-luz);
+  }
+  .hv-preco:hover .hv-preco-bloco {
+    transform: translateY(-4px);
+    transition: transform var(--hover-degrau-entra) var(--hover-entra);
+  }
+  .hv-preco:hover .hv-aceso {
+    opacity: 1;
+    transition: opacity var(--hover-degrau-entra) var(--hover-luz);
+  }
+  .hv-preco:hover .hv-forte {
+    opacity: 1;
+    transition: opacity var(--hover-mes-entra) var(--hover-luz) var(--hover-assenta);
+  }
+
+  /* o teclado: o mesmo estado de cima, sem animar, com o anel de foco do site */
+  .hv-vinc:focus-visible .hv-tx::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .hv-vinc:focus-visible svg {
+    transform: translateX(3px);
+    transition: none;
+  }
+  .hv-botao:focus-visible::before,
+  .hv-porta-proxima:focus-visible .hv-pilula::before,
+  :is(.hv-cartao-plano, .hv-cartao-escada):focus-visible .vd-previa::after,
+  .hv-cartao-plano:focus-visible .hv-troca,
+  .hv-preco:focus-visible :is(.hv-aceso, .hv-forte) {
+    opacity: 1;
+    transition: none;
+  }
+  .hv-botao:focus-visible .hv-rolo > span {
+    transform: translateY(-100%);
+    transition: none;
+  }
+  :is(.hv-cartao-plano, .hv-cartao-escada):focus-visible .hv-previa,
+  .hv-cartao-aparelho:has(a:focus-visible) .vd-tela > img {
+    transform: scale(1.025);
+    transition: none;
+  }
+  .hv-cartao-plano:focus-visible .hv-previa > img:not(.hv-troca) {
+    opacity: 0;
+    transition: none;
+  }
+  .hv-porta:focus-visible :is(.hv-trilho, .hv-leva) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hv-preco:focus-visible .hv-preco-bloco {
+    transform: translateY(-4px);
+    transition: none;
+  }
+
+  /* a pausa do site e o movimento reduzido: nada anima; a luz, o traço e o ponto aparecem no estado final; nada se
+     desloca (o preço, a prévia, a seta e o rótulo) */
+  :root:is(.ambiente-pausado, .movimento-reduzido) :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco),
+  :root:is(.ambiente-pausado, .movimento-reduzido) :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco) *,
+  :root:is(.ambiente-pausado, .movimento-reduzido) :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco, .hv-pilula)::before,
+  :root:is(.ambiente-pausado, .movimento-reduzido) :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco) ::after,
+  :root:is(.ambiente-pausado, .movimento-reduzido) :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco)::after {
+    transition: none !important;
+  }
+  :root:is(.ambiente-pausado, .movimento-reduzido) :is(.hv-rolo > span, .hv-previa, .hv-preco-bloco, .hv-vinc svg, .hv-cartao-aparelho .vd-tela > img) {
+    transform: none !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco),
+  :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco) *,
+  :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco, .hv-pilula)::before,
+  :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco) ::after,
+  :is(.hv-vinc, .hv-botao, .hv-cartao, .hv-porta, .hv-preco)::after {
+    transition: none !important;
+  }
+  :is(.hv-rolo > span, .hv-previa, .hv-preco-bloco, .hv-vinc svg, .hv-cartao-aparelho .vd-tela > img) {
+    transform: none !important;
   }
 }

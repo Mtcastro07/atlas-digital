@@ -5,9 +5,11 @@
 
 # Identidade · Banho e Tosa Fonseca
 
+> **Anterior à reforma de 08.11.2026.** Esta identidade foi feita pelo processo de 08.10.2026: o "sistema do nicho ajustado" no Essencial, o leiaute em esboço ASCII e a aprovação pelas capturas da base. Desde 08.11.2026, por decisão do condutor (Matheus Castro Oliveira de Luna Garcia), a direção de arte é a etapa principal em todo plano: as rotas, os style tiles, as telas-chave da mesa em HTML, exportadas em PNG e PDF, e a aprovação do caderno antes de qualquer código (`producao/esteira/04-direcao-de-arte.md`; o modelo novo em `producao/esteira/modelos/identidade.md`). Este documento continua como gabarito da tradução em tokens, do contraste medido e dos testes; **não** como gabarito da forma da direção. O caderno do exemplo, em `producao/exemplo/direcao/`, é pendência registrada em `producao/estudos/2026-11-08-integracao-1-processo.md`.
+
 - **Plano:** E
 - **Aprovada em:** 08.10.2026, com a base de produção (proposta do Claude Code; a confirmar por Matheus Castro Oliveira de Luna Garcia, como toda identidade)
-- **Ponto de partida:** o sistema do nicho (`producao/esteira/nichos/pet-shop.md`, seção 6), ajustado à marca
+- **Ponto de partida:** o sistema do nicho (`producao/esteira/nichos/pet-shop.md`, seção 6), ajustado à marca (a regra de 08.10.2026; desde 08.11.2026, o sistema do nicho é uma das referências, nunca o resultado)
 
 ## 1. Briefing visual
 
@@ -135,7 +137,7 @@
 - patinha, ossinho, bolhas;
 - a voz do cachorro, diminutivos;
 - desconto com urgência;
-- foto de banco ou gerada;
+- foto de banco como prova da casa, ou imagem gerada;
 - ilustração improvisada (`producao/esteira/nichos/pet-shop.md`, seção 6.8).
 
 ### Princípios (três frases)

@@ -24,4 +24,4 @@ Etapa 3 do processo (`producao/esteira/01-processo.md`; `producao/01-roteiro-da-
 5. Confira se o `briefing.md` tem os campos que a norma exige: o registro, o responsável técnico, o RQE. Campo ● vazio: pare e liste o que pedir.
 6. **A lista de termos:** os cinco nichos regulados (odontologia, advocacia, medicina, psicologia, nutrição) já têm a sua em `ferramentas/verificar-termos.mjs`. Nos outros, ou se a leitura de hoje mudou algo, acrescente ou corrija ali a lista, pela norma lida. O `npm run termos` roda depois do build, na etapa 7.
 
-**Porta:** nenhuma linha de texto do site antes desta lista.
+**Porta:** nenhuma linha de texto do site, e nenhuma direção de arte, antes desta lista: as vedações entram na imersão da etapa 4 (N1) e dizem o que a imagem e o texto não mostram nem prometem (`producao/esteira/04-direcao-de-arte.md`, passo 1).

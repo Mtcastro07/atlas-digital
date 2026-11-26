@@ -1,0 +1,399 @@
+<!doctype html>
+<!--
+  ferramentas/teste-de-cinco-segundos.html — o teste de cinco segundos e das palavras, com uma pessoa de cada vez
+  (producao/esteira/04-direcao-de-arte.md, passos 6.1, acréscimo 1, e 6.3; desde 10.11.2026, a lacuna G4 de
+  producao/estudos/2026-11-10-limitantes-de-design/correcoes/06-F-G-ferramentas-e-lacunas.md).
+
+  Abre-se no Chrome pelo file:// (arraste o arquivo para a janela, ou: open -a "Google Chrome" ferramentas/teste-de-cinco-segundos.html).
+  Um arquivo só, sem rede, sem armazenamento (nada de localStorage, sessionStorage, IndexedDB nem cookie) e sem
+  dependência: a capa e as palavras se escolhem por campos de arquivo e ficam só na memória da aba; ao fechar a aba,
+  nada fica. A pessoa recebe um código (P1 a P9), nunca o nome. No fim de cada pessoa, um CSV baixado
+  (teste-P<n>-<data>.csv), que quem conduz move para material/direcao/teste/ (fora do git). O resumo, com os limites
+  do passo 6.3: node ferramentas/resumir-teste.mjs.
+
+  As palavras (direcao/palavras.json), 20 no total: dez do conjunto desejado (os adjetivos e a "sensação" do Bloco 6
+  do briefing, os sinônimos) e dez negativas ou neutras, entre elas "genérico", "frio", "barato" e "confuso":
+    { "desejadas": ["acolhedor", ...10], "negativas": ["genérico", "frio", "barato", "confuso", ...], "neutras": [...] }
+  ("negativas" + "neutras" = 10). A ordem se sorteia para cada pessoa (Fisher-Yates com crypto.getRandomValues).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>O teste de cinco segundos</title>
+<style>
+  :root {
+    --fundo: #f6f5f2; --papel: #ffffff; --tinta: #1d1c1a; --tinta-2: #4a4843; --borda: #8a877f;
+    --acao: #1f4e79; --acao-tinta: #ffffff; --acao-hover: #163a5c; --foco: #b45309; --erro: #9f1d1d; --ok: #1e5b32;
+    --desligado: #d9d6cf; --desligado-tinta: #5b5954;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fundo); color: var(--tinta); }
+  body { font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 16px; }
+  p { margin: 0 0 16px; }
+  .apoio { color: var(--tinta-2); font-size: 16px; }
+  section[hidden] { display: none; }
+  .cartao { background: var(--papel); border: 1px solid var(--borda); border-radius: 12px; padding: 24px; margin: 0 0 24px; }
+  label, legend { display: block; font-weight: 600; margin: 0 0 8px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  .campo { margin: 0 0 24px; }
+  input[type="text"], input[type="date"], select, textarea {
+    width: 100%; font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--borda);
+    border-radius: 8px; padding: 8px 12px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  input[type="file"] { font: inherit; font-size: 16px; }
+  button {
+    font: inherit; font-weight: 600; border: 2px solid var(--acao); background: var(--acao); color: var(--acao-tinta);
+    border-radius: 999px; padding: 12px 24px; min-height: 48px; cursor: pointer;
+  }
+  button.secundario { background: transparent; color: var(--acao); }
+  button:hover:not(:disabled) { background: var(--acao-hover); border-color: var(--acao-hover); color: var(--acao-tinta); }
+  button:disabled { background: var(--desligado); border-color: var(--desligado); color: var(--desligado-tinta); cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .estado { font-size: 16px; margin: 8px 0 0; }
+  .estado.erro { color: var(--erro); }
+  .estado.ok { color: var(--ok); }
+  .palavras { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .palavras label { font-weight: 400; display: flex; gap: 12px; align-items: center; border: 1px solid var(--borda);
+    border-radius: 8px; padding: 8px 12px; min-height: 48px; background: var(--papel); cursor: pointer; margin: 0; }
+  .palavras input { width: 20px; height: 20px; accent-color: var(--acao); }
+  .palavras input:disabled + span { color: var(--desligado-tinta); }
+  .escala { display: flex; flex-wrap: wrap; gap: 8px; }
+  .escala label { font-weight: 400; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 56px;
+    border: 1px solid var(--borda); border-radius: 8px; padding: 8px; background: var(--papel); cursor: pointer; margin: 0; }
+  .extremos { display: flex; justify-content: space-between; font-size: 16px; color: var(--tinta-2); margin: 8px 0 0; max-width: 520px; }
+  #palco { position: fixed; inset: 0; background: #111; display: none; align-items: center; justify-content: center; z-index: 10; }
+  #palco.aberto { display: flex; }
+  #palco img { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+  .esqueleto { height: 120px; border-radius: 8px; background: var(--desligado); }
+  code { font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- 0. A preparação, por quem conduz. -->
+  <section id="preparo" aria-labelledby="t-preparo">
+    <h1 id="t-preparo">O teste de cinco segundos</h1>
+    <p class="apoio">Para quem conduz. Nada sai desta aba: a capa e as palavras ficam só na memória, e o resultado de cada pessoa sai num CSV baixado, sem nome. O passo: <code>producao/esteira/04-direcao-de-arte.md</code>, 6.3.</p>
+    <div class="cartao">
+      <div class="campo">
+        <label for="capa">A capa (o PNG da tela, de <code>material/direcao/</code>)</label>
+        <input id="capa" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+        <p id="estado-capa" class="estado" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="palavras">As 20 palavras (<code>direcao/palavras.json</code>)</label>
+        <input id="palavras" type="file" accept="application/json,.json">
+        <p class="apoio" style="margin-top:8px">Ou cole o JSON: <code>{"desejadas": [10], "negativas": [...], "neutras": [...]}</code>, com negativas e neutras somando 10.</p>
+        <textarea id="palavras-texto" aria-label="O JSON das palavras, colado"></textarea>
+        <p id="estado-palavras" class="estado" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="servico">O serviço, na pergunta da dor ("Se você procurasse ___ e achasse este site...")</label>
+        <input id="servico" type="text" value="este serviço" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="pessoa">A pessoa (o código, nunca o nome)</label>
+        <select id="pessoa">
+          <option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option>
+          <option>P6</option><option>P7</option><option>P8</option><option>P9</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="data">A data do teste</label>
+        <input id="data" type="date">
+      </div>
+      <div class="acoes">
+        <button id="comecar" type="button" disabled>Passar à pessoa</button>
+      </div>
+      <p id="estado-preparo" class="estado" aria-live="polite">Falta escolher a capa e as palavras.</p>
+    </div>
+  </section>
+
+  <!-- 1. A instrução, para a pessoa. -->
+  <section id="instrucao" hidden aria-labelledby="t-instrucao">
+    <h1 id="t-instrucao" tabindex="-1">Obrigado por participar</h1>
+    <div class="cartao">
+      <p>Você vai ver uma página por cinco segundos, em tela cheia. Ela some sozinha.</p>
+      <p>Depois, algumas perguntas. Não há resposta certa nem errada, e nada aqui pede o seu nome.</p>
+      <div class="acoes"><button id="mostrar" type="button">Mostrar a página</button></div>
+      <div id="carregando" class="esqueleto" hidden aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 2. As perguntas de Perfetti e a de memória. -->
+  <section id="perguntas" hidden aria-labelledby="t-perguntas">
+    <h1 id="t-perguntas" tabindex="-1">O que você viu</h1>
+    <div class="cartao">
+      <div class="campo"><label for="r-o-que-e">O que é este site?</label><textarea id="r-o-que-e"></textarea></div>
+      <div class="campo"><label for="r-para-quem">Para quem é?</label><textarea id="r-para-quem"></textarea></div>
+      <div class="campo"><label for="r-o-que-faria">O que você faria a seguir?</label><textarea id="r-o-que-faria"></textarea></div>
+      <div class="campo"><label for="r-elemento">Que elemento você lembra?</label><textarea id="r-elemento"></textarea></div>
+      <div class="acoes"><button id="para-palavras" type="button">Continuar</button></div>
+    </div>
+  </section>
+
+  <!-- 3. As palavras, em ordem sorteada; escolhem-se cinco. -->
+  <section id="escolha" hidden aria-labelledby="t-escolha">
+    <h1 id="t-escolha" tabindex="-1">Cinco palavras</h1>
+    <div class="cartao">
+      <fieldset>
+        <legend>Escolha as cinco palavras que mais combinam com o que você viu.</legend>
+        <div id="lista-palavras" class="palavras"></div>
+      </fieldset>
+      <p id="contagem" class="estado" aria-live="polite">0 de 5 escolhidas.</p>
+      <div class="acoes"><button id="para-dor" type="button" disabled>Continuar</button></div>
+    </div>
+  </section>
+
+  <!-- 4. A pergunta da dor, de 1 a 7. -->
+  <section id="dor" hidden aria-labelledby="t-dor">
+    <h1 id="t-dor" tabindex="-1">Uma última pergunta</h1>
+    <div class="cartao">
+      <fieldset>
+        <legend id="pergunta-dor">Se você procurasse este serviço e achasse este site, entraria em contato?</legend>
+        <div class="escala" id="escala-dor"></div>
+        <div class="extremos" aria-hidden="true"><span>1 · de jeito nenhum</span><span>7 · com certeza</span></div>
+      </fieldset>
+      <div class="acoes"><button id="concluir" type="button" disabled>Concluir</button></div>
+    </div>
+  </section>
+
+  <!-- 5. O fim: o CSV, e a próxima pessoa. -->
+  <section id="fim" hidden aria-labelledby="t-fim">
+    <h1 id="t-fim" tabindex="-1">Obrigado</h1>
+    <div class="cartao">
+      <p>Pode devolver o computador a quem conduz o teste.</p>
+      <p class="apoio">Para quem conduz: baixe o CSV desta pessoa e mova-o para <code>material/direcao/teste/</code>.</p>
+      <div class="acoes">
+        <button id="baixar" type="button">Baixar o CSV</button>
+        <button id="proxima" type="button" class="secundario" disabled>Próxima pessoa</button>
+      </div>
+      <p id="estado-fim" class="estado" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<div id="palco" aria-hidden="true"><img id="imagem" alt=""></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DURACAO = 5000;
+const estado = { capa: null, capaNome: "", capaLargura: 0, capaAltura: 0, palavras: null, ordem: [], tempoMs: null, telaPx: "" };
+
+// A data de hoje, na hora local.
+const hoje = new Date();
+$("data").value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
+
+function mostrar(id) {
+  for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
+  const titulo = document.querySelector(`#${id} h1`);
+  if (titulo) titulo.focus();
+}
+
+function avisar(id, texto, tipo = "") {
+  const el = $(id);
+  el.textContent = texto;
+  el.className = `estado ${tipo}`.trim();
+}
+
+function prontoParaComecar() {
+  const ok = Boolean(estado.capa && estado.palavras);
+  $("comecar").disabled = !ok;
+  avisar("estado-preparo", ok ? "Pronto. Vire a tela para a pessoa." : `Falta escolher ${!estado.capa && !estado.palavras ? "a capa e as palavras" : !estado.capa ? "a capa" : "as palavras"}.`, ok ? "ok" : "");
+}
+
+// A capa: lida do disco para a memória (um blob: da própria aba), decodificada antes de qualquer pessoa.
+$("capa").addEventListener("change", async (e) => {
+  const arquivo = e.target.files?.[0];
+  estado.capa = null;
+  if (!arquivo) return prontoParaComecar();
+  const url = URL.createObjectURL(arquivo);
+  const img = $("imagem");
+  img.src = url;
+  try {
+    await img.decode();
+    estado.capa = url;
+    estado.capaNome = arquivo.name;
+    estado.capaLargura = img.naturalWidth;
+    estado.capaAltura = img.naturalHeight;
+    avisar("estado-capa", `${arquivo.name}: ${img.naturalWidth} × ${img.naturalHeight} px.`, "ok");
+  } catch {
+    avisar("estado-capa", "A imagem não abriu. Escolha o PNG da tela.", "erro");
+  }
+  prontoParaComecar();
+});
+
+/** Confere o JSON das palavras: 10 desejadas, 10 negativas ou neutras, nenhuma repetida. */
+function lerPalavras(texto) {
+  let dados;
+  try { dados = JSON.parse(texto); } catch { throw new Error("o arquivo não é JSON válido"); }
+  const lista = (k) => (Array.isArray(dados[k]) ? dados[k].map((p) => String(p).trim()).filter(Boolean) : []);
+  const desejadas = lista("desejadas"), negativas = lista("negativas"), neutras = lista("neutras");
+  if (desejadas.length !== 10) throw new Error(`são ${desejadas.length} desejadas; o teste pede 10`);
+  if (negativas.length + neutras.length !== 10) throw new Error(`são ${negativas.length + neutras.length} negativas ou neutras; o teste pede 10`);
+  if (!negativas.length) throw new Error("nenhuma negativa: o teste pede, entre outras, \"genérico\", \"frio\", \"barato\" e \"confuso\"");
+  const todas = [...desejadas, ...negativas, ...neutras];
+  const vistas = new Set();
+  for (const p of todas) { const k = p.toLocaleLowerCase("pt-BR"); if (vistas.has(k)) throw new Error(`"${p}" aparece duas vezes`); vistas.add(k); }
+  const classe = new Map([...desejadas.map((p) => [p, "desejada"]), ...negativas.map((p) => [p, "negativa"]), ...neutras.map((p) => [p, "neutra"])]);
+  return { todas, classe };
+}
+
+function aceitarPalavras(texto, origem) {
+  try {
+    estado.palavras = lerPalavras(texto);
+    avisar("estado-palavras", `${origem}: 20 palavras (10 desejadas, ${[...estado.palavras.classe.values()].filter((c) => c === "negativa").length} negativas).`, "ok");
+  } catch (erro) {
+    estado.palavras = null;
+    avisar("estado-palavras", `${origem}: ${erro.message}.`, "erro");
+  }
+  prontoParaComecar();
+}
+$("palavras").addEventListener("change", async (e) => {
+  const arquivo = e.target.files?.[0];
+  if (arquivo) aceitarPalavras(await arquivo.text(), arquivo.name);
+});
+$("palavras-texto").addEventListener("input", (e) => { if (e.target.value.trim()) aceitarPalavras(e.target.value, "O texto colado"); });
+
+/** Fisher-Yates, com o sorteio do crypto.getRandomValues (sem viés de módulo). */
+function embaralhar(lista) {
+  const a = [...lista];
+  for (let i = a.length - 1; i > 0; i--) {
+    const limite = 2 ** 32 - (2 ** 32 % (i + 1));
+    let r;
+    do { r = crypto.getRandomValues(new Uint32Array(1))[0]; } while (r >= limite);
+    const j = r % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function limparRespostas() {
+  for (const id of ["r-o-que-e", "r-para-quem", "r-o-que-faria", "r-elemento"]) $(id).value = "";
+  estado.tempoMs = null;
+  estado.ordem = [];
+  $("lista-palavras").replaceChildren();
+  $("escala-dor").replaceChildren();
+  $("para-dor").disabled = true;
+  $("concluir").disabled = true;
+  $("proxima").disabled = true;
+  avisar("estado-fim", "");
+}
+
+$("comecar").addEventListener("click", () => {
+  limparRespostas();
+  $("pergunta-dor").textContent = `Se você procurasse ${$("servico").value.trim() || "este serviço"} e achasse este site, entraria em contato?`;
+  mostrar("instrucao");
+});
+
+// Os cinco segundos: a capa já decodificada; o tempo conta do primeiro quadro desenhado ao primeiro sem ela.
+$("mostrar").addEventListener("click", async () => {
+  $("mostrar").disabled = true;
+  const palco = $("palco");
+  try { await palco.requestFullscreen?.({ navigationUI: "hide" }); } catch { /* sem tela cheia (o navegador recusou): o palco cobre a janela */ }
+  palco.classList.add("aberto");
+  const t0 = await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  estado.telaPx = `${innerWidth}x${innerHeight}`;
+  await new Promise((pronto) => {
+    const passo = (t) => (t - t0 >= DURACAO ? pronto() : requestAnimationFrame(passo));
+    requestAnimationFrame(passo);
+  });
+  palco.classList.remove("aberto");
+  const t1 = await new Promise((r) => requestAnimationFrame(r));
+  estado.tempoMs = Math.round((t1 - t0) * 10) / 10;
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+  $("mostrar").disabled = false;
+  mostrar("perguntas");
+});
+
+$("para-palavras").addEventListener("click", () => {
+  estado.ordem = embaralhar(estado.palavras.todas);
+  const lista = $("lista-palavras");
+  lista.replaceChildren(...estado.ordem.map((p, i) => {
+    const rotulo = document.createElement("label");
+    const caixa = Object.assign(document.createElement("input"), { type: "checkbox", value: p, id: `palavra-${i}` });
+    const texto = Object.assign(document.createElement("span"), { textContent: p });
+    rotulo.append(caixa, texto);
+    return rotulo;
+  }));
+  mostrar("escolha");
+});
+
+$("lista-palavras").addEventListener("change", () => {
+  const caixas = [...document.querySelectorAll("#lista-palavras input")];
+  const marcadas = caixas.filter((c) => c.checked).length;
+  for (const c of caixas) c.disabled = !c.checked && marcadas >= 5;
+  $("para-dor").disabled = marcadas !== 5;
+  avisar("contagem", `${marcadas} de 5 escolhidas.`, marcadas === 5 ? "ok" : "");
+});
+
+$("para-dor").addEventListener("click", () => {
+  const escala = $("escala-dor");
+  escala.replaceChildren(...[1, 2, 3, 4, 5, 6, 7].map((n) => {
+    const rotulo = document.createElement("label");
+    const opcao = Object.assign(document.createElement("input"), { type: "radio", name: "dor", value: String(n), id: `dor-${n}` });
+    rotulo.append(opcao, Object.assign(document.createElement("span"), { textContent: String(n) }));
+    return rotulo;
+  }));
+  mostrar("dor");
+});
+$("escala-dor").addEventListener("change", () => { $("concluir").disabled = !document.querySelector('input[name="dor"]:checked'); });
+$("concluir").addEventListener("click", () => mostrar("fim"));
+
+/** Uma célula de CSV (RFC 4180). */
+const celula = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+function montarCsv() {
+  const escolhidas = [...document.querySelectorAll("#lista-palavras input:checked")].map((c) => c.value);
+  const linhas = [
+    ["campo", "valor", "classe"],
+    ["versao", "1", ""],
+    ["pessoa", $("pessoa").value, ""],
+    ["data", $("data").value, ""],
+    ["capa", estado.capaNome, ""],
+    ["capa_px", `${estado.capaLargura}x${estado.capaAltura}`, ""],
+    ["tela_px", estado.telaPx, ""],
+    ["tempo_ms", String(estado.tempoMs), ""],
+    ["servico", $("servico").value.trim(), ""],
+    ["o_que_e", $("r-o-que-e").value.trim(), ""],
+    ["para_quem", $("r-para-quem").value.trim(), ""],
+    ["o_que_faria", $("r-o-que-faria").value.trim(), ""],
+    ["elemento_lembrado", $("r-elemento").value.trim(), ""],
+    ["ordem_das_palavras", estado.ordem.join("; "), ""],
+    ...escolhidas.map((p) => ["palavra", p, estado.palavras.classe.get(p)]),
+    ["dor", document.querySelector('input[name="dor"]:checked')?.value ?? "", ""],
+  ];
+  return "﻿" + linhas.map((l) => l.map(celula).join(",")).join("\r\n") + "\r\n";
+}
+
+$("baixar").addEventListener("click", () => {
+  const blob = new Blob([montarCsv()], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const nome = `teste-${$("pessoa").value}-${$("data").value}.csv`;
+  const a = Object.assign(document.createElement("a"), { href: url, download: nome });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("proxima").disabled = false;
+  avisar("estado-fim", `${nome} baixado. Mova-o para material/direcao/teste/.`, "ok");
+});
+
+$("proxima").addEventListener("click", () => {
+  const sel = $("pessoa");
+  if (sel.selectedIndex < sel.options.length - 1) sel.selectedIndex += 1;
+  limparRespostas();
+  mostrar("preparo");
+  avisar("estado-preparo", `Pronto para ${sel.value}. Vire a tela para a pessoa.`, "ok");
+});
+</script>
+</body>
+</html>

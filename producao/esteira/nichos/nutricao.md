@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de uma nutricionista de consultório precisa, do briefing à entrega: a norma do conselho, as três páginas, o módulo de Agenda, a direção de arte de partida, o texto e a conferência."
+---
+
 # Nutrição · Essencial
 
 > **Para que serve.** Tudo o que o site de uma nutricionista de consultório precisa, do briefing à entrega: a norma do conselho, as três páginas, o módulo de Agenda, a direção de arte de partida, o texto e a conferência. Vale para a profissional que atende sozinha, presencialmente ou por vídeo.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** A Nutrição Icaraí, no repositório do Atlas: `web/app/demos/nutricao/` (três páginas: A consulta, Valores, Consultório), o conteúdo em `web/conteudo/demos/nutricao.ts`.
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira ordenada pelo condutor, Matheus Castro Oliveira de Luna Garcia: o fim dos vetos de técnica que não são da norma (o 3D, o movimento contínuo, a técnica da página guiada pela rolagem, o creme e a Fraunces como veto), a paleta da cliente adaptada (seção 6.4), o banco como repertório e nunca como prova (seção 6.7), as referências premiadas de saúde (seção 8). As normas do conselho ficam, todas. Antes, 08.10.2026.
 
 ---
 
@@ -86,7 +93,7 @@
 | Plano | O que muda |
 |---|---|
 | **Profissional** [P] | Até seis páginas: Início, A consulta (com o preparo), Valores, O consultório e a profissional (galeria: o consultório, a profissional, alimentos reais), a funcionalidade do ofício e o Contato. Formulário só com nome, contato, formato e período — **nunca o motivo clínico**. A funcionalidade do ofício, a escolher com a cliente: "a primeira consulta em três passos, com o preparo" (catálogo de `../14-funcionalidades/README.md`) ou a **biblioteca filtrável** do demo de setembro (rotina, substituição, leitura de rótulo, dúvida comum; conteúdo informativo, sem prescrição) |
-| **Completo** [C] | As duas funcionalidades acima; uma página por tipo de atendimento (primeira consulta, retorno, acompanhamento); conteúdo editorial informativo (art. 55: com a ressalva de que o resultado varia); a revisão trimestral. Sem peça 3D: o assunto não pede |
+| **Completo** [C] | As duas funcionalidades acima; uma página por tipo de atendimento (primeira consulta, retorno, acompanhamento); conteúdo editorial informativo (art. 55: com a ressalva de que o resultado varia); a revisão trimestral |
 
 **No briefing, bloqueante neste nicho:** em todo plano, a primeira consulta e o retorno (o valor, a duração e o que acontece em cada um) e o intervalo sugerido para o retorno; o que a paciente recebe depois (o plano por escrito, em quanto tempo e com as substituições); o método, da consulta ao hábito; o formato (presencial, por vídeo ou os dois); e a regra de cancelamento. No Profissional e no Completo [P][C], o preparo da primeira consulta (o que levar). Só no Completo [C] — ou já no Profissional, se for a funcionalidade escolhida —, o conteúdo da biblioteca filtrável, informativo e sem prescrição: os temas (rotina, substituição, leitura de rótulo, dúvida comum) e as notas de cada um. Sem isso, a página da consulta e a de valores não se escrevem.
 
@@ -134,38 +141,40 @@ O plano impresso que a paciente leva para casa, a feira, a cozinha de verdade, o
 | Alternativa: títulos | **Young Serif** | Serifa macia e encorpada, um peso só: o calor sem o itálico de cartaz |
 | Alternativa: texto | **Source Serif 4** | Serifa de texto com tamanho óptico, sóbria |
 
-- **Evitar:** Fraunces (lista de escolhas por omissão) e serifa itálica de grande corpo no título (`../05-tipografia.md`, seção 2.3) — as duas marcas do exemplo.
+- **Por omissão, não:** a Fraunces e a serifa itálica de grande corpo no título (`../05-tipografia.md`, seção 2.3) — as duas marcas do exemplo. Com o motivo da marca escrito (a fonte do logotipo da cliente, a direção que a pede), entram.
 
 ### 6.4 · Cor
 
-- **Partida:** fundo branco de papel (não creme); a tinta num verde de folha escuro; **um** acento tirado das fotos da cliente (a cor de um alimento real: beterraba, abóbora, folha), com o contraste medido.
-- **Evitar o agrupamento** "fundo creme, serifa de alto contraste e acento terracota": um dos três visuais em que o design gerado se agrupa em 2026, e o do exemplo (palha, tinta verde, damasco queimado) está nele (`../04-direcao-de-arte.md`, seção 5).
+- **Partida, quando a cliente não tem cor própria:** fundo de papel; a tinta num verde de folha escuro; **um** acento tirado das fotos da cliente (a cor de um alimento real: beterraba, abóbora, folha), com o contraste medido.
+- **Quando ela tem logotipo ou material,** a paleta é a dela, adaptada pelo método de `../06-cor-forma-e-superficie.md`, seção 2.1 (o matiz do logotipo intocado; cada cor com papel e área; as pontes; os neutros tingidos; o mapa de valor), inclusive o creme: o creme e o oliva estão em três premiados de saúde e hospitalidade de 2024 a 2026 (HEVA Health, Belgrade Arbor, Tengile Malamala) [FU] (`../../estudos/2026-11-08-cor-e-harmonia.md`, C-33). Até 08.11.2026, a partida dizia "(não creme)", o que contradizia o logotipo da Andreia Meireles, de fundo creme. **REVISTO em 08.11.2026, pelo condutor.**
+- **Por omissão, não, o agrupamento** "fundo creme, serifa de alto contraste e acento terracota": um dos três visuais em que o design gerado se agrupa em 2026, e o do exemplo (palha, tinta verde, damasco queimado) está nele (`../04-direcao-de-arte.md`, seção 5). Ele é marca só quando vem por omissão; a cor da cliente, adaptada, não é (`../11-anti-ia.md`).
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário, RATIFICADO): pílula no botão, raio no cartão. Nada de filetes de jornal: o "jornal de filetes finos e raio zero" é agrupamento de IA, e a avaliação de 07.10 o achou no exemplo ("broadsheet hairlines").
+A forma da direção de arte (`../06-cor-forma-e-superficie.md`, seção 6): o arredondado é o ponto de partida do nicho (pílula no botão, raio no cartão), não a regra. Por omissão, nada de filetes de jornal: o "jornal de filetes finos e raio zero" é agrupamento de IA quando vem sem motivo, e a avaliação de 07.10 o achou no exemplo ("broadsheet hairlines").
 
 ### 6.6 · O gesto
 
-- **Do Spell UI no Essencial:** o **marca-texto**, uma vez, numa palavra-chave do método que **não** esteja no título (no exemplo: "publicados", na entrada; "hábito", quando entra na tela). Destacar palavra do título é a marca de IA mais comum (`../11-anti-ia.md`).
-- **Movimento do Essencial:** a entrada da capa uma vez, a revelação uma vez, a transição entre páginas (`../09-movimento.md`). Nada contínuo.
+- **O gesto da direção** (o do exemplo é o **marca-texto**, numa palavra-chave do método fora do título: "publicados", na entrada; "hábito", quando entra na tela). Destacar palavra do título, por omissão, é a marca de IA mais comum (`../11-anti-ia.md`); entra quando a palavra é o conceito da marca.
+- **Movimento:** o do roteiro de movimento, em qualquer técnica da lista aprovada (`../09-movimento.md`, seção 0): a folha, o alimento, a luz da cozinha podem conduzir a cena ao rolar, prender a cena que conta a consulta ou ganhar volume em 3D. Nunca o corpo, o prato de "resultado" nem a balança (seção 3). O plano muda quantas cenas são coreografadas (`../09-movimento.md`, seção 4). Até 08.11.2026, o nicho dizia "Nada contínuo" e "Sem peça 3D: o assunto não pede": eram leitura de tom, e não da norma. **REVISTO em 08.11.2026, pelo condutor.**
 
 ### 6.7 · O que não fazer
 
 | Não | Por quê |
 |---|---|
-| Creme, serifa de alto contraste e terracota | Agrupamento de IA de 2026 |
-| Serifa itálica no título | Marca `italic-serif-display`; está no exemplo |
+| Creme, serifa de alto contraste e terracota, por omissão | Agrupamento de IA de 2026; com o motivo da marca (a cor dela, a fonte dela), entra |
+| Serifa itálica no título, por omissão | Marca `italic-serif-display`; está no exemplo |
 | Ícone de maçã, balança, fita métrica, prato dividido | Clichê do ramo; e o prato "ideal" sugere prescrição |
 | Calculadora de IMC | Vedada pela leitura de setembro [FU]; avaliação sem consulta |
-| Foto de banco de "alimentação saudável" | Banco de imagens é vedado; e a foto de banco promete um corpo |
+| Foto de banco de "alimentação saudável" com pessoa, corpo, prato de "resultado" ou antes e depois | O conselho veda o corpo e o resultado (CFN 599/2018, art. 58; CFN 856/2026, art. 69); a foto de banco com gente promete um corpo; e o Pexels e o Pixabay vedam retratar alguém "as suffering from, or medicating for, a physical or mental ailment". O banco de textura, de alimento inteiro, de luz e de objeto entra como repertório (`../08-imagem-e-fotografia.md`, seção 2.2) |
+| O corpo, o órgão ou o prato "ideal" em 3D | Imagem corporal vedada (CFN 599/2018, art. 58); o prato "ideal" sugere prescrição. O 3D da folha, do alimento inteiro, da louça e da luz entra |
 | Selo "resultado garantido", contador de quilos | CFN 599/2018, art. 56 |
 
 ---
 
 ## 7. Texto
 
-**Registro.** Impessoal e acolhedor pela precisão: o calor vem da especificidade, nunca da informalidade (`README.md`, seção 3.10).
+**Registro.** A voz é a da nutricionista, fixada na folha de voz da direção de arte, com as frases dela (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal e acolhedor pela precisão"). Em qualquer voz, o acolhimento pela precisão: o calor vem da especificidade (`README.md`, seção 3.10), e nunca da promessa de resultado (seção 3).
 
 **O que dizer:**
 - a duração de cada consulta e o que acontece nela;
@@ -200,12 +209,17 @@ Cantos arredondados (preferência do usuário, RATIFICADO): pílula no botão, r
 | Referência | Endereço | Sob que norma opera | O que aprender | O que não copiar |
 |---|---|---|---|---|
 | MORE Nutrition (SOTD, 03.11.2025, nota 7,39) | https://more-nutrition.webflow.io/ (medido) | Estrangeira; loja de suplemento | Fotografia de produto em série (175 imagens), tipografia condensada própria | Linguagem de emagrecimento, venda de suplemento, as palavras que a animação cola no `h1` ("MatchameetsProtein") |
-| Institute of Health (menção honrosa, 05.02.2026) | https://www.awwwards.com/sites/institute-of-health | Estrangeira; educação em medicina funcional e nutrição, em Webflow, GSAP e WebGL | Branco e quase-preto | O WebGL, o GSAP e as páginas guiadas pela rolagem (*scroll-driven*) como motor da página |
+| Institute of Health (menção honrosa, 05.02.2026) | https://www.awwwards.com/sites/institute-of-health | Estrangeira; educação em medicina funcional e nutrição, em Webflow, GSAP e WebGL | Branco e quase-preto; a página guiada pela rolagem | A forma da página dela (a técnica se aproveita: o WebGL, o GSAP e a página guiada pela rolagem estão na lista aprovada) |
 | Vibrant Wellness (SOTD, 20.02.2026; estúdio Noomo) | https://www.awwwards.com/sites/vibrant-wellness | Estrangeira; diagnóstico de saúde, com navegação 3D pelo corpo | Uma interação do ofício (o "gut zoomer", em Three.js) | O corpo em 3D: imagem corporal é vedada aqui |
 | Institut Nutrition (setembro) | Endereço não registrado na análise | Estrangeira; instituição de pesquisa | Sobriedade | — |
 | Nutritics (setembro) | Endereço não registrado na análise | Estrangeira; programa B2B | — | O `h1` "Home" |
+| Heva Health (Site do Dia, 26.07.2024; 7,11 · 7,18/7,04/7,04/7,25) | https://www.awwwards.com/sites/heva-health | Estrangeira; saúde por assinatura | Creme e oliva, só duas cores; o vídeo em tela cheia; o título a 7,4× o corpo | A linguagem de emagrecimento e o desconto na abertura |
+| Odyssée (Site do Dia, 08.10.2026; 7,38 · 7,56/7,21/7,17/7,63; Minimal, Clean) | https://www.awwwards.com/sites/odyssee | Estrangeira; clínica de estética | A imagem como título; uma linha de texto; dois tons | O resultado estético e o corpo como imagem (vedados pelo CFN) |
+| Frequency Breathwork (Menção Honrosa, 18.12.2025; Minimal) | https://www.awwwards.com/sites/frequency-breathwork | Estrangeira; respiração e bem-estar | Um conceito (a respiração) em toda a página; duas cores; a serifa de exibição | O som sem a ação do visitante |
+| Q Psychology (Menção Honrosa, 23.01.2025) | https://www.awwwards.com/sites/q-psychology | Estrangeira; consultório de psicologia | O título em serifa fina a 6,1× o corpo sobre a foto da sala; o botão de acessibilidade à vista | — |
+| Maxima Therapy (Site do Dia, 07.04.2026; 7,73; criatividade 8,12) | https://www.awwwards.com/sites/maxima-therapy | Estrangeira; terapia infantil | Como um mundo de ilustração leva a criatividade acima de 8 | As personagens e o desenho deles |
 
-**Lacuna:** nenhum par verdadeiro em setembro (nenhuma nutricionista individual). Antes do primeiro cliente, achar uma referência de nutricionista brasileira de consultório e registrá-la aqui (`../12-inspiracao-e-referencias.md`).
+**Lacuna:** até 08.11.2026, nenhuma premiada é consultório individual de nutrição. Os premiados de saúde de 2024 a 2026, acima, dão a direção do nível (`../../estudos/2026-11-08-referencias-e-menos-e-mais.md`, M30). Em cada cliente, de três a cinco referências premiadas do nicho e de fora dele, com as notas do júri, entram na imersão, como fonte da direção (`../12-inspiracao-e-referencias.md`; `../../01-roteiro-da-sessao.md`); o par de consultório, brasileiro ou não, continua a buscar no Awwwards, no SiteInspire (Health & Fitness) e no Recent (Health).
 
 ---
 
@@ -234,7 +248,7 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-nutricao.md`, no r
 - **CFN 856/2026** lido em fonte secundária [FU]; ler o texto integral antes do primeiro cliente.
 - **Teleconsulta:** resolução do CFN não lida [NV].
 - **Cliente-piloto da rede pessoal:** as cinco travas valem; o estudo de caso exige autorização assinada no início.
-- **Marcas de IA do exemplo** (creme com serifa e terracota, Fraunces em itálico no título, filetes de jornal): registradas para a decisão dos sócios; não repetir num cliente.
+- **Marcas de IA do exemplo** (creme com serifa e terracota, Fraunces em itálico no título, filetes de jornal): registradas para a decisão dos sócios; num cliente, não por omissão (com a cor e a fonte da cliente, adaptadas e com o motivo, entram).
 - **Nenhuma referência brasileira** de consultório individual.
 
 ---
@@ -250,6 +264,7 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-nutricao.md`, no r
 - [ ] Nenhuma calculadora de IMC ou de calorias.
 - [ ] A Agenda, se contratada, não pede motivo clínico, peso nem medida.
 - [ ] Onde há orientação, a ressalva de que o resultado varia de pessoa para pessoa.
-- [ ] O marca-texto está fora do título e acontece uma vez.
-- [ ] Nada de creme com serifa itálica e terracota (avaliação anti-IA).
+- [ ] O gesto está onde é o momento, nunca em série; no título, só com o motivo escrito.
+- [ ] Nada de creme com serifa itálica e terracota por omissão (avaliação anti-IA); a paleta da cliente adaptada pelo método de `../06-cor-forma-e-superficie.md`, seção 2.1.
+- [ ] Nenhum corpo, órgão ou prato "ideal" em foto, em ilustração, em 3D ou em banco; o banco só como repertório (textura, alimento inteiro, luz, objeto), com a licença registrada.
 - [ ] Exibição serena na capa (razão ≥ 4); os efeitos da identidade; o teste da vitrine.

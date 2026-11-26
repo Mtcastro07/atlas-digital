@@ -1,0 +1,69 @@
+/* app/escala.css — GERADO por ferramentas/gerar-escala.mjs a partir de app/escala.ts (npm run escala). Não edite à mão:
+   mude app/escala.ts e gere de novo; o prebuild e o npm run pronto recusam a folha que não confere com ele.
+   A escala fixa da direção (producao/esteira/05-tipografia.md, seção 6.0; producao/03-da-identidade-ao-codigo.md, seção 3):
+   o caráter Editorial, a razão 1,333 na mesa e 1,2 no celular, o corpo de 18 e 16 px,
+   fluida de 390 a 1440 px pela conta do Utopia. Um tamanho por papel; nenhum tamanho fora deles.
+
+   Papel      Degrau (celular, mesa)   Celular → mesa
+   rotulo     -1, -1                   13,33 → 13,5 px
+   legenda    -1, -1                   13,33 → 13,5 px
+   corpo      0, 0                     16 → 18 px
+   lide       1, 1                     19,2 → 23,99 px
+   h3         2, 2                     23,04 → 31,98 px
+   h2         4, 4                     33,18 → 56,83 px
+   h1         6, 6                     47,78 → 100,98 px
+   display    7, 7                     57,33 → 134,61 px
+*/
+
+@theme {
+  /* Os tamanhos de fábrica do Tailwind saem: text-sm, text-xl e afins não existem neste site (seção 6.0, item 8). */
+  --text-xs: initial; --text-sm: initial; --text-base: initial; --text-lg: initial; --text-xl: initial; --text-2xl: initial; --text-3xl: initial; --text-4xl: initial; --text-5xl: initial; --text-6xl: initial; --text-7xl: initial; --text-8xl: initial; --text-9xl: initial;
+
+  --text-rotulo: clamp(0.8333rem, 0.8294rem + 0.0162vw, 0.844rem); /* o rótulo, degrau -1 e -1: 13,33 → 13,5 px */
+  --text-rotulo--line-height: 1.4;
+  --text-legenda: clamp(0.8333rem, 0.8294rem + 0.0162vw, 0.844rem); /* a legenda, degrau -1 e -1: 13,33 → 13,5 px */
+  --text-legenda--line-height: 1.4;
+  --text-corpo: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem); /* o corpo, degrau 0 e 0: 16 → 18 px */
+  --text-corpo--line-height: 1.6;
+  --text-lide: clamp(1.2rem, 1.0887rem + 0.4566vw, 1.4996rem); /* o lide, degrau 1 e 1: 19,2 → 23,99 px */
+  --text-lide--line-height: 1.4;
+  --text-h3: clamp(1.44rem, 1.2324rem + 0.8518vw, 1.999rem); /* o h3, degrau 2 e 2: 23,04 → 31,98 px */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h2: clamp(2.0736rem, 1.5245rem + 2.2528vw, 3.552rem); /* o h2, degrau 4 e 4: 33,18 → 56,83 px */
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h1: clamp(2.986rem, 1.7508rem + 5.0675vw, 6.3115rem); /* o h1, degrau 6 e 6: 47,78 → 100,98 px; 5,6 vezes o corpo na mesa */
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-display: clamp(3.5832rem, 1.7892rem + 7.3601vw, 8.4132rem); /* o display, degrau 7 e 7: 57,33 → 134,61 px; só com data-papel="display", no máximo um por página */
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+
+  /* Os apelidos dos nomes antigos da base (até 08.11.2026: text-nota, text-destaque, text-numero, text-titulo), para
+     a peça ou a página anterior que ainda os use; a base e os módulos do kit já usam os papéis. Saem quando o site
+     não os usar mais (apelidos: false em app/escala.ts). O text-display antigo já é o papel display. */
+  --text-nota: var(--text-legenda);
+  --text-nota--line-height: var(--text-legenda--line-height);
+  --text-destaque: var(--text-lide);
+  --text-destaque--line-height: var(--text-lide--line-height);
+  --text-numero: var(--text-h3);
+  --text-numero--line-height: var(--text-h3--line-height);
+  --text-numero--letter-spacing: var(--text-h3--letter-spacing);
+  --text-titulo: var(--text-h2);
+  --text-titulo--line-height: var(--text-h2--line-height);
+  --text-titulo--letter-spacing: var(--text-h2--letter-spacing);
+}
+
+/* Os degraus da razão, só para a composição tipográfica (data-papel="composicao", uma por cena): font-size: var(--degrau-5). */
+:root {
+  --degrau-menos-1: clamp(0.8333rem, 0.8294rem + 0.0162vw, 0.844rem); /* 13,33 → 13,5 px */
+  --degrau-0: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem); /* 16 → 18 px */
+  --degrau-1: clamp(1.2rem, 1.0887rem + 0.4566vw, 1.4996rem); /* 19,2 → 23,99 px */
+  --degrau-2: clamp(1.44rem, 1.2324rem + 0.8518vw, 1.999rem); /* 23,04 → 31,98 px */
+  --degrau-3: clamp(1.728rem, 1.3801rem + 1.4273vw, 2.6647rem); /* 27,65 → 42,63 px */
+  --degrau-4: clamp(2.0736rem, 1.5245rem + 2.2528vw, 3.552rem); /* 33,18 → 56,83 px */
+  --degrau-5: clamp(2.4883rem, 1.6539rem + 3.4232vw, 4.7348rem); /* 39,81 → 75,76 px */
+  --degrau-6: clamp(2.986rem, 1.7508rem + 5.0675vw, 6.3115rem); /* 47,78 → 100,98 px */
+  --degrau-7: clamp(3.5832rem, 1.7892rem + 7.3601vw, 8.4132rem); /* 57,33 → 134,61 px */
+}

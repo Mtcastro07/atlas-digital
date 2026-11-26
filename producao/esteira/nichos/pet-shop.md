@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de um banho e tosa de bairro precisa, do briefing à entrega: a norma (que só existe se houver veterinário), as três páginas, a tabela por porte e pelagem, o leva e traz, a direção de arte de partida, o texto e a…"
+---
+
 # Pet shop (banho e tosa) · Essencial
 
 > **Para que serve.** Tudo o que o site de um banho e tosa de bairro precisa, do briefing à entrega: a norma (que só existe se houver veterinário), as três páginas, a tabela por porte e pelagem, o leva e traz, a direção de arte de partida, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Banho e Tosa São Francisco") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-petshop--2026-09-02.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -125,7 +132,7 @@ Toalhas, a banheira, o secador, a mesa de tosa, a escova, a coleira na parede. O
 ### 6.2 · Fotografia
 
 - **O que fotografar:** a loja, a mesa de tosa, o banho em andamento, os animais reais (consentimento escrito do tutor), a equipe (autorização), a fachada.
-- **A ilustração** é o substituto que as referências usam (JustRussel: 48 de 80 imagens em SVG; Kindred: Lottie), mas a produção de figuras do Atlas está **suspensa**: em setembro, dez figuras improvisadas foram recusadas, inclusive a mesa de tosa e a tesoura. Ilustração só **encomendada**, e só no Completo.
+- **A ilustração** é o substituto que as referências usam (JustRussel: 48 de 80 imagens em SVG; Kindred: Lottie), mas a produção de figuras do Atlas está **suspensa**: em setembro, dez figuras improvisadas foram recusadas, inclusive a mesa de tosa e a tesoura. A peça-assinatura ilustrada, só **encomendada**, e só no Completo. A ilustração de biblioteca, transformada, entra em todo plano no estado vazio, na 404 e no passo a passo (`../08-imagem-e-fotografia.md`, seção 2.3), nunca no lugar das fotos dos animais da casa.
 
 ### 6.3 · Tipografia
 
@@ -152,7 +159,7 @@ Cantos bem arredondados (preferência do usuário): a pílula, o raio generoso; 
 
 - **Do Spell UI no Essencial:** o **marca-texto**, uma vez, numa palavra que **não** esteja no título — por exemplo, "por porte" na frase do preço.
 - **Do ofício** (no Profissional): a tabela que responde porte × pelagem com o tempo e o preço.
-- **Movimento do Essencial:** entrada da capa, revelação uma vez, transição entre páginas.
+- **Movimento:** o do roteiro de movimento, em qualquer técnica da lista aprovada (o Lottie e o Rive que as referências usam incluídos); o plano muda quantas cenas são coreografadas (`../09-movimento.md`, seção 4).
 
 ### 6.7 · A peça-assinatura (só no Completo)
 
@@ -163,21 +170,21 @@ Ilustração **encomendada** a um ilustrador (os animais da casa, a mesa de tosa
 | Não | Por quê |
 |---|---|
 | Patinha, ossinho, bolhas | O padrão de design de 08.10 veda a patinha; as 17 bolhas do demo de setembro "não representam o ofício" |
-| A voz do cachorro (no premiado Don't Board Me: "Our Services, Woof") | Funciona lá; aqui é o oposto do registro da casa |
-| Diminutivo e informalidade afetuosa ("aumigo", "rabinhos felizes") | O calor vem da especificidade (`README.md`, seção 3.10) |
+| A voz do cachorro (no premiado Don't Board Me: "Our Services, Woof") no lugar do fato | Funciona lá. Aqui, só se for a voz do dono, nas publicações dele e na folha de voz, e nunca no lugar do preço, do tempo e do porte (REVISTO em 08.11.2026, pelo condutor; antes, "o oposto do registro da casa") |
+| Diminutivo e informalidade afetuosa ("aumigo", "rabinhos felizes") no lugar do fato | O calor vem da especificidade (`README.md`, seção 3.10); a forma afetuosa, só se for a do dono, na folha de voz |
 | Faixa de "-10% hoje" | Urgência artificial; o PetSpot faz o contrário do que o Atlas defende |
-| Foto de banco ou gerada | Vedado; o tutor quer ver a loja real |
-| Ilustração improvisada | Ofício; produção suspensa |
+| Foto de banco ou gerada no lugar da loja e dos animais | Vedado como prova; o tutor quer ver a loja real (o banco de textura e de objeto entra como repertório) |
+| Ilustração improvisada pelo agente | Ofício; produção suspensa (a de biblioteca, transformada, não é improvisada: `../08-imagem-e-fotografia.md`, seção 2.3) |
 
 ---
 
 ## 7. Texto
 
-**Registro.** Impessoal, cuidadoso, com números.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, cuidadosa, com números.
 
 **O que dizer:** o valor e o tempo por porte e pelagem; o que cada serviço compreende; a condição do pelo com nó; o leva e traz com dia, janela e valor; como o animal é tratado (sem sedação, se for a política; quem cuida); o horário; com veterinário, o responsável técnico e o CRMV.
 
-**O que evitar:** "o melhor banho de Niterói"; "pet feliz garantido"; diminutivos; urgência de desconto; com veterinário, preço de procedimento que pede avaliação e qualquer garantia de resultado.
+**O que evitar:** "o melhor banho de Niterói"; "pet feliz garantido"; o diminutivo no lugar do fato (só entra se for a voz do dono, na folha, e ao lado do fato); urgência de desconto; com veterinário, preço de procedimento que pede avaliação e qualquer garantia de resultado.
 
 **Exemplos no registro certo** (demo de setembro):
 - "Uma mesa para cada porte." (título)
@@ -221,7 +228,7 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-petshop.md`, no re
 
 - **A posição mais fraca da ordem**; a troca com a oficina espera a ratificação.
 - **CFMV 1.649/2025** lida em fonte secundária [FU]; conferir o texto antes de cliente com veterinário.
-- **Ilustração suspensa:** sem fotos reais, o site fica sem imagem — o briefing não pode sair sem o material visual.
+- **Ilustração suspensa:** sem fotos reais, o site fica sem imagem — o briefing não pode sair sem o material visual. Desde 08.11.2026, a ilustração de biblioteca transformada cobre o estado vazio, a 404 e o passo a passo.
 - **Altura:** a página tende a crescer com a tabela; usar fichas no celular, não tabela encolhida.
 
 ---

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Como construir as páginas e as funcionalidades de um site sobre a base (`base/`), sem reinventar o que ela já resolve e sem quebrar o que a régua confere."
+---
+
 # 04 · A construção
 
 > **Para que serve.** Como construir as páginas e as funcionalidades de um site sobre a base (`base/`), sem reinventar o que ela já resolve e sem quebrar o que a régua confere. Traz:
@@ -6,9 +13,9 @@
 > - o que cada plano acrescenta;
 > - a conferência a cada passo.
 >
-> **Quando ler.** Na etapa 6, com o `identidade.md` aprovado e o `conteudo/` escrito.
+> **Quando ler.** Na etapa 6, com o caderno da direção aprovado (as telas-chave em `material/direcao/`, o HTML em `direcao/`), o `app/identidade.css` dele e o `conteudo/` escrito. Sem o caderno aprovado no `identidade.md`, a construção não começa (`producao/esteira/00-principios.md`, seção 7.1).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira pedida pelo condutor (Matheus Castro Oliveira de Luna Garcia): a página se constrói a partir das telas-chave aprovadas, com as mesmas âncoras e a grade da direção, e não pela caixa centrada em toda seção; o h1 sem classe de tamanho; as fotos já escolhidas na direção, sem alteração; o repertório de banco com licença; as dependências pela lista aprovada. Antes, 08.10.2026.
 
 ---
 
@@ -30,7 +37,7 @@
 
 **Dentro do limite do plano**, que está no `CLAUDE.md`. As páginas legais não contam.
 
-**A abertura de cada página interna é o momento dela** (09.10.2026): o dispositivo sai do conteúdo da página (o cardápio que se desdobra, o mapa que se desenha, a ficha que vira), e não a mesma entrada de título em todas (`producao/esteira/19-o-padrao-atlas.md`, seção 6). A receita abaixo dá as funções; a forma é do roteiro.
+**A abertura de cada página interna é o momento dela** (09.10.2026): o dispositivo sai do conteúdo da página (o cardápio que se desdobra, o mapa que se desenha, a ficha que vira), e não a mesma entrada de título em todas (`producao/esteira/19-o-padrao-atlas.md`, seção 6). A receita abaixo dá as funções; **a composição é a da tela-chave aprovada** da página (`material/direcao/`; `producao/esteira/04-direcao-de-arte.md`, passo 6.1), e a da página sem tela própria segue o sistema do caderno.
 
 1. **O id:**
    - acrescente o id ao tipo `Pagina["id"]`, em `conteudo/site.ts`;
@@ -50,18 +57,23 @@
      const pagina = paginaDe("equipe");
      return (
        <main id="conteudo" tabIndex={-1} className="outline-none">
-         <section className="envelope mx-auto max-w-pagina pt-14 pb-10 md:pt-20">
-           <h1 className="max-w-[18ch] text-display font-semibold">{pagina.titulo}</h1>
-           <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">{equipePagina.lide}</p>
+         {/* A composição é a da tela-chave aprovada (material/direcao/equipe@2x.png); as âncoras são as dela.
+             A grade é a da base (app/globals.css: grade, sangria, conteudo, subgrade; producao/03-da-identidade-ao-codigo.md, seção 3). */}
+         <section data-ancora="equipe-abertura" className="grade pt-14 pb-10 md:pt-20">
+           <div className="conteudo subgrade">
+             <h1 data-ancora="equipe-titulo" className="col-span-4 max-w-[18ch] lg:col-span-8">{pagina.titulo}</h1>
+             <p data-ancora="equipe-lide" className="col-span-4 mt-6 max-w-[52ch] text-lide text-muted-foreground lg:col-span-6">{equipePagina.lide}</p>
+           </div>
          </section>
-         <section className="envelope mx-auto max-w-pagina py-12">…</section>
+         <section data-ancora="equipe-cena-2" className="grade py-12">…</section>
        </main>
      );
    }
    ```
 
    **Regras da página:**
-   - um `<h1>`;
+   - a composição de cada seção vem da tela-chave aprovada, com os mesmos `data-ancora`: a caixa centrada (`envelope mx-auto max-w-pagina`) é uma das composições possíveis, nunca a de toda seção;
+   - um `<h1>`, sem classe de tamanho: o tamanho vem da folha global, o mesmo em todas as páginas (`producao/03-da-identidade-ao-codigo.md`, seção 3); nenhum tamanho fora dos papéis da escala, nem em colchete;
    - `id="conteudo"` no `<main>`, porque "Ir para o conteúdo" leva até ele;
    - os títulos de seção em `<h2>`, sem saltar nível;
    - a ação na primeira tela do celular, nas páginas de decisão;
@@ -69,7 +81,8 @@
 4. **A conferência:**
    - `npm run build`;
    - `npm run regua -- --base=http://localhost:3100 --pagina=/equipe` (com `--rapida` durante o trabalho; sem, antes de dizer que está pronta);
-   - as capturas: a 1440 px no passe da mesa, a 390 px no passe do celular, cada um na sua vez (`producao/esteira/00-principios.md`, seção 5).
+   - as capturas: a 1440 px, a dpr 2, no passe da mesa, ao lado da tela aprovada; a 390 px no passe do celular, ao lado da tela do celular aprovada, cada um na sua vez (`producao/esteira/00-principios.md`, seção 5);
+   - a fidelidade às âncoras (`node ferramentas/conferir-fidelidade.mjs --base=http://localhost:3100 --tela=equipe`) e a escala (`node producao/qualidade/regua/conferir-escala.mjs --base=http://localhost:3100 --pagina=/equipe`; `producao/03-da-identidade-ao-codigo.md`, seção 1, item 8). O desvio vai ao condutor.
 
 **As páginas que não contam no limite:**
 - as legais (privacidade, acessibilidade);
@@ -79,7 +92,7 @@
 
 ## 2b. A página inicial da base é andaime
 
-**Regra** (DECIDIDO em 09.10.2026, pedido do usuário: "nossos clientes querem sites tão trabalhados como o Atlas"). Da página inicial da base ficam as **funções** (os componentes do cabeçalho, do horário, do endereço, do mapa, do rodapé legal, os metadados), nunca a **composição**: a ordem das seções, a capa em duas colunas com o cartão à direita, o fundo claro único, a grade de "o que não se faz aqui", o rodapé em três colunas. A composição sai do roteiro de cenas do `identidade.md` (`producao/esteira/19-o-padrao-atlas.md`, seções 4 e 8.1).
+**Regra** (DECIDIDO em 09.10.2026, pedido do usuário: "nossos clientes querem sites tão trabalhados como o Atlas"). Da página inicial da base ficam as **funções** (os componentes do cabeçalho, do horário, do endereço, do mapa, do rodapé legal, os metadados), nunca a **composição**: a ordem das seções, a capa em duas colunas com o cartão à direita, o fundo claro único, a grade de "o que não se faz aqui", o rodapé em três colunas. A composição sai das telas-chave aprovadas (`material/direcao/`; `producao/esteira/04-direcao-de-arte.md`, passo 6.1), com as mesmas âncoras, e se confere pela fidelidade (`producao/03-da-identidade-ao-codigo.md`, seção 1, item 8); o roteiro de cenas do `identidade.md` registra a decisão (`producao/esteira/19-o-padrao-atlas.md`, seções 4 e 8.1).
 
 **Objetivo.** Os dois sites de 09.10.2026, a odontologia e o restaurante, repetiram o esqueleto da base seção por seção, com a fonte e a cor da marca por cima, e ficaram abaixo do Atlas e da barbearia.
 
@@ -88,7 +101,7 @@
 ## 3. Receita: seção nova e peça da marca
 
 - **Componente de servidor,** um arquivo por seção em `components/secoes/<nome>.tsx` (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 2). A base, de três páginas pequenas, mantém as seções no arquivo da página. Ao acrescentar uma seção, ou numa página com mais de três, mova-as para `components/secoes/`.
-- **O texto** vem de `conteudo/`; a cor, de um token; o espaço, da escala de 4 px.
+- **O texto** vem de `conteudo/`; a cor, de um token; o tamanho, de um papel da escala; o espaço, dos tokens de 4 px e dos espaços fluidos da direção; a composição, da tela aprovada, na grade de 12 colunas, com a sangria onde a tela a mostra.
 - **A composição** (`producao/esteira/07-composicao.md`; `producao/esteira/11-anti-ia.md`):
   - nenhuma grade de cartões iguais para conteúdo que não é igual;
   - numeração (01, 02) só para o que é sequência;
@@ -97,7 +110,7 @@
 
   O exemplo da base: Serviços é tabela na mesa e fichas no celular, sem duplicar títulos no DOM.
 - **Peça desenhada** (figura, mapa do bairro, ilustração):
-  - SVG próprio, com o desenho à mão;
+  - SVG próprio, com o desenho à mão, ou a ilustração de biblioteca de licença livre transformada pela marca (`producao/esteira/08-imagem-e-fotografia.md`, seção 2.3);
   - passa no teste do desconhecido (`producao/esteira/04-direcao-de-arte.md`, passo 8);
   - nunca ilustração improvisada que finge foto.
 
@@ -107,8 +120,8 @@ Só onde há estado: menu, galeria, montador, calculadora, agendador. A esteira 
 
 1. **Onde:** em `components/ilhas/<nome>.tsx`, com `"use client"` na primeira linha.
 2. **O que recebe:** só os campos que usa, por props ou `children`. **Nunca importa `conteudo/site.ts`:** ele iria serializado para o script de toda página. Pode importar `conteudo/contato.ts`.
-3. **Sem `cn`, sem biblioteca nova.** Componente do shadcn, só pela receita de `03-da-identidade-ao-codigo.md`, seção 7. Peça de outra biblioteca, só pelo catálogo, com a licença relida e o aviso ao lado do código (`componentes/README.md`, seção 2).
-4. **Movimento:** com movimento reduzido, nada se desloca, e o estado diz a verdade (`producao/esteira/09-movimento.md`, seção 5).
+3. **Sem `cn`, e sem biblioteca fora da lista aprovada** (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 10.0). Componente do shadcn, só pela receita de `03-da-identidade-ao-codigo.md`, seção 7. Peça de outra biblioteca, só pelo catálogo, com a licença relida e o aviso ao lado do código (`componentes/README.md`, seção 2).
+4. **Movimento:** o do roteiro aprovado e do protótipo da direção, com as técnicas da lista aprovada; com movimento reduzido, nada se desloca, e o estado diz a verdade (`producao/esteira/09-movimento.md`, seções 5 e 15).
 5. **Sem script:** a página continua usável. O menu leva ao índice do rodapé; o montador mostra a tabela.
    **Preso à tela:** nada com `position: fixed` dentro de `app/template.tsx`: a caixa da entrada animada vira a referência dele. Vai no layout, ou num portal para o `<body>` depois da hidratação (`producao/esteira/15-desempenho.md`, seção 5.15).
 6. **Medir:** o script inicial pela régua, no bloco 5, antes e depois. Nos sites de marca não há teto desde 08.10.2026, à noite (eram 600 KB, e 180 até a véspera), e a base dá 116,1 KB: o peso compra o acabamento que se vê, nunca dependência sem efeito na tela.
@@ -135,8 +148,8 @@ Só onde há estado: menu, galeria, montador, calculadora, agendador. A esteira 
 
 ## 6. As fotos
 
-1. **O material cru** fica fora do git e de `public/`, em `material/`, que está no `.gitignore`.
-2. **Prepare cada foto:**
+1. **O material cru** fica fora do git e de `public/`, em `material/`, que está no `.gitignore`. Chega em arquivo original (por link ou como Documento) e passa por `node ferramentas/conferir-fotos.mjs` no dia (`producao/esteira/08-imagem-e-fotografia.md`, seções 6.1 e 6.2). As fotos já foram escolhidas e recortadas na direção de arte, nas molduras das telas-chave: a construção as prepara, e não as escolhe.
+2. **Prepare cada foto,** nos pixels de tela da moldura da tela aprovada (a largura em px CSS × 1 e × 2, e, no celular, × 2 e × 3), pelas opções da versão da base em uso (`ferramentas/README.md`):
 
    ```bash
    node ferramentas/preparar-fotos.mjs material/fachada.jpg fachada --proporcao=3:2
@@ -144,14 +157,18 @@ Só onde há estado: menu, galeria, montador, calculadora, agendador. A esteira 
    ```
 
    O resultado:
-   - WebP de qualidade 82, nas larguras que a foto alcança;
+   - as larguras que o original alcança, no formato e na qualidade da versão da ferramenta (`producao/esteira/08-imagem-e-fotografia.md`, seção 8);
    - sem metadados de localização;
    - o `<img>` com `srcSet`, `sizes`, `width` e `height`, para colar.
+
+   **A ampliação efetiva** se confere na página servida: `node producao/qualidade/regua/conferir-imagem.mjs <endereço>` (a foto não se estica além do que o original aguenta numa tela Retina).
+
+   **As fotos do cliente quase não se alteram:** o recorte, a exposição e o equilíbrio de cor dentro do natural; nenhum filtro nem véu sobre rosto, nenhuma ampliação por IA, nada apagado nem acrescentado (`producao/esteira/08-imagem-e-fotografia.md`, seção 5.1).
 3. **O `alt`** vai em `conteudo/`, descrevendo o que a foto mostra para quem decide: "a fachada azul, com a vitrine de rações", e não "foto da loja".
 4. **A foto da primeira tela:** sem `loading="lazy"`, com `fetchPriority="high"`. As de baixo, preguiçosas, com esqueleto se demorarem (`producao/esteira/08-imagem-e-fotografia.md`).
-5. **Sem foto:**
-   - os substitutos de `producao/esteira/08-imagem-e-fotografia.md`: tipografia em escala, mapa do bairro, número como elemento gráfico, espaço;
-   - nunca banco de imagens nem IA;
+5. **Sem foto do cliente:**
+   - os substitutos de `producao/esteira/08-imagem-e-fotografia.md` (tipografia em escala, mapa do bairro, número como elemento gráfico) e o repertório de banco que não se passa pelo cliente (a textura, o material, o alimento inteiro, a luz), escolhido na direção, com a licença registrada em `registros/licencas-de-imagem.md` (`producao/esteira/08-imagem-e-fotografia.md`, seção 2.2);
+   - nunca o banco como prova do cliente (o lugar, a equipe, o paciente, o trabalho, o resultado), nem imagem de IA fora da exceção marcada (seção 2.1 de lá);
    - a foto que falta vai para o "Estado" como pendência, com o pedido ao sócio do briefing.
 6. **Pessoas e animais:** só com a autorização de imagem assinada (`producao/esteira/modelos/autorizacao-de-imagem.md`); na do animal, a do tutor.
 
@@ -168,11 +185,11 @@ Para ver como cada camada ficou num site real, os três sites de exemplo do Atla
 | **[P]** | Relatório mensal de acessos | `producao/esteira/14-funcionalidades/04-relatorio-de-acessos.md` | Sem código: o método decidido lê o painel da Hostinger toda semana. Só a alternativa não decidida, a contagem própria, pediria o `mysql2` |
 | **[P][C]** | Os gestos: copiar, espera; a onda, o brilho, a inclinação, a pausa do ambiente | `producao/gestos/` | **Prontos e verificados** (compilam com a base; régua sem falha nos gestos) |
 | **[todos]**, com a marca de plano de cada peça | As peças de terceiros, com a licença conferida para site vendido: objetos com gesto, galeria, transição, fundo vivo, 3D, ícones, blocos | `producao/componentes/` (o catálogo e o inventário) | **Catálogo de consulta:** nenhuma peça copiada nem medida; cada uma entra adaptada, medida e registrada no site (`componentes/README.md`, seção 2) |
-| **[C]** | A segunda funcionalidade e a peça-assinatura (3D nas cinco condições) | `producao/esteira/14-funcionalidades/07` e `08`; `producao/esteira/09-movimento.md`, seção 7 | Especificação |
+| **[C]** | A segunda funcionalidade e a peça-assinatura sob medida | `producao/esteira/14-funcionalidades/07` e `08`; o 3D, em todo plano, nas condições de `producao/esteira/09-movimento.md`, seção 7 | Especificação |
 | **Módulo** | Agenda | `producao/esteira/14-funcionalidades/05-agenda.md`; código em `modulos/agenda/` | Pronta, com 87 testes, conferida contra banco real (MariaDB e MySQL): horários livres, conflito, convite, cancelamento, lembrete, painel com senha e sessão, e a caixa de consentimento da psicologia. O banco e o e-mail usam o `mysql2` e o `nodemailer`, aprovados em 08.10.2026 (`modulos/README.md`, seção 3) |
 | **Módulo** | Presença | `producao/esteira/14-funcionalidades/06-presenca.md` | Serviço fora do site; sem código |
 
-**As dependências.** As do kit entram sem novo pedido: a pilha da base, o Playwright da régua, o `@playwright/test` 1.64.0 e o `@axe-core/playwright` 4.13.0, das suítes de ponta a ponta e de acessibilidade (aprovados em 08.10.2026), e, nos módulos, o `nodemailer` e o `mysql2` (aprovados pelo usuário em 08.10.2026; `modulos/README.md`, seção 3). **Qualquer outra** pede autorização antes de instalar, com o motivo e o custo (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 9); até a resposta, a funcionalidade entra na versão sem servidor que a esteira prevê, quando houver: o talão que compõe a mensagem e envia pelo WhatsApp (`producao/esteira/14-funcionalidades/02-formulario.md`, seção 10).
+**As dependências.** As da lista aprovada entram sem novo pedido, quando a direção ou a funcionalidade as pede, com a razão no `decisoes.md` (a lista única: `producao/esteira/13-tecnologia-e-estrutura.md`, seção 10.0; liberada pelo condutor em 08.11.2026): a pilha da base, o Playwright da régua, o `@playwright/test` 1.64.0 e o `@axe-core/playwright` 4.13.0, das suítes de ponta a ponta e de acessibilidade (aprovados em 08.10.2026), nos módulos, o `nodemailer` e o `mysql2` (aprovados pelo usuário em 08.10.2026; `modulos/README.md`, seção 3), e os pacotes de movimento, de 3D, de imagem, de cor e de ícones da seção 10.0. **Qualquer outra** pede autorização antes de instalar, com o motivo e o custo (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 9); até a resposta, a funcionalidade entra na versão sem servidor que a esteira prevê, quando houver: o talão que compõe a mensagem e envia pelo WhatsApp (`producao/esteira/14-funcionalidades/02-formulario.md`, seção 10).
 
 ## 8. O modo servidor
 
@@ -187,7 +204,7 @@ Para ver como cada camada ficou num site real, os três sites de exemplo do Atla
 | Quando | O quê |
 |---|---|
 | A cada arquivo | `npm run build` (o TypeScript estrito para o build) |
-| A cada página | A régua da página (`--pagina=/x --rapida`) e as capturas |
+| A cada página | A régua da página (`--pagina=/x --rapida`), as capturas ao lado da tela aprovada, a fidelidade das âncoras e a escala |
 | A cada ilha | O script inicial, antes e depois |
 | A cada texto | `npm run pronto` (os marcadores, o `[EXEMPLO]`, os campos) |
 | Antes de dizer "pronto" | A régua inteira, sem `--rapida`; `npm test`; `npm run pronto`; e a etapa 7 do roteiro |

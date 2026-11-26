@@ -5,9 +5,11 @@
    (.ja-aberto); o ambiente (o brilho) só com script, depois de entrar na tela, e pausável. */
 
 :root {
-  /* As curvas da esteira (09-movimento.md, seção 3), as mesmas da revelação e da troca de página da base. */
-  --curva-entrada: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --curva-saida: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* As curvas da esteira, pelos tokens da base (app/movimento.css; 09-movimento.md, seções 3 e 16, desde 10.11.2026).
+     Pedem a base de 10.11.2026 ou posterior: num site anterior, copie antes o app/movimento.css da base e importe-o no
+     globals.css. Sem reserva escrita aqui, porque o testes/movimento.test.ts recusa curva à mão nos CSS de app/. */
+  --curva-entrada: var(--mov-curva-entrada);
+  --curva-saida: var(--mov-curva-saida);
 }
 
 /* Gradient Wave Text: uma faixa de cor atravessa a palavra uma vez, da
@@ -320,4 +322,23 @@
   .mov-passiva::after {
     animation: none !important;
   }
+}
+
+/* "Reduzir movimento" (a ilha de pausa com `comReduzir`, no site com a rolagem com inércia ou a cena presa;
+   producao/esteira/09-movimento.md, seção 15.3, item 7): <html class="movimento-reduzido"> leva toda animação e toda
+   transição do CSS ao estado final, de uma vez, como faria a versão reduzida, para quem não ajustou o sistema. O que só
+   o script move (o Lenis, a cena presa do GSAP, o 3D) ouve o aviso da ilha (aoMudarOMovimento). Vale só para a visita.
+   O seletor universal fica atrás da classe da <html>: sem ela, o navegador descarta a regra pelo ancestral (filtro de
+   Bloom), sem custo por quadro. Desde 08.11.2026. */
+html.movimento-reduzido {
+  scroll-behavior: auto !important;
+}
+html.movimento-reduzido *,
+html.movimento-reduzido *::before,
+html.movimento-reduzido *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0s !important;
 }

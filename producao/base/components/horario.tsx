@@ -14,7 +14,7 @@ export function Horario({ className = "" }: { className?: string }) {
         ))}
       </dl>
       {fechamentos.length > 0 && (
-        <ul className="mt-4 text-nota text-muted-foreground">
+        <ul className="mt-4 text-legenda text-muted-foreground">
           {fechamentos.map((f) => (
             <li key={f.data} className="tabular">{`${f.data.split("-").reverse().join(".")}: fechado (${f.motivo})`}</li>
           ))}

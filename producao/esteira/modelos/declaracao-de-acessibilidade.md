@@ -22,6 +22,7 @@ Em [dia de mês de ano]:
 - os alvos de toque de pelo menos 44 px;
 - a leitura com [VoiceOver, no iPhone, e NVDA, no Windows];
 - o site sem JavaScript e com a preferência por movimento reduzido: nada se move, e nenhum conteúdo some;
+- [se o site tem cena ligada à rolagem, cena presa, 3D, animação ou rolagem com inércia:] a versão reduzida de cada uma, no estado final, com a rolagem nativa do navegador;
 - a pausa de tudo o que se move sozinho.
 
 ## Limitações conhecidas

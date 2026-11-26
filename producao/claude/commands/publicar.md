@@ -1,6 +1,6 @@
 ---
-description: Etapas 8 e 11 — publica o rascunho (noindex) ou o site, SÓ com pedido explícito, e confere no ar
-argument-hint: "rascunho | site"
+description: Etapas 8 e 11 — publica o MVP ou o rascunho (noindex) ou o site, SÓ com pedido explícito, e confere no ar
+argument-hint: "mvp | rascunho | site"
 ---
 
 Etapas 8 e 11 (`producao/esteira/18-publicacao-e-manutencao.md`; `producao/01-roteiro-da-sessao.md`, etapas 8 e 11). Modo: $ARGUMENTS
@@ -8,12 +8,14 @@ Etapas 8 e 11 (`producao/esteira/18-publicacao-e-manutencao.md`; `producao/01-ro
 **Só com pedido explícito do usuário nesta conversa.** Publicar é ação externa: confirme antes.
 
 1. Confira a porta anterior:
-   - **rascunho:** a etapa 7, sem falha;
-   - **site:** as etapas 9 e 10, com a aprovação do cliente por escrito.
+   - **mvp** (publicado no fim da tarde do D+1, para a apresentação ao cliente no fim do dia): o caderno curto aprovado pelo condutor e a régua sem falha nos blocos de acessibilidade e de conformidade (`producao/esteira/01-processo.md`, seção 3, e etapa 8); no mesmo endereço temporário, com `noindex`, vão depois as versões da primeira checagem;
+   - **rascunho** (o site da segunda checagem, até D+9): a etapa 7, sem falha;
+   - **site** (a entrega final, até D+15): as etapas 9 e 10, com o aceite do cliente por escrito na segunda checagem.
 2. Antes do site final:
    - a reavaliação anti-IA com o texto e as fotos finais, na mesa e no celular;
    - **o aparelho real,** em todo plano: um Android intermediário e um iPhone, em pé e deitado, no endereço do rascunho, com a lista de `producao/qualidade/08-desempenho.md`, seção 8. É de pessoa: sem ele marcado na lista de publicação, o site não vai ao ar;
-   - `npm run pronto` sem falha.
+   - `npm run pronto` sem falha;
+   - a conferência manual (`producao/qualidade/14-ciclo-de-qa.md`, seção 4), com o teste da tarefa (item 9) e o navegador do júri (item 10), desde 10.11.2026.
 3. Compile no modo do `CLAUDE.md` ("Onde roda"):
    - **Estático, rascunho:** `RASCUNHO=1 npm run build`. Grava o `noindex` no `.htaccess`, além do `noindex` da página, se for exemplo.
    - **Estático, site:** `npm run build`. Envie o conteúdo de `out/`, com o `.htaccess` (arquivo oculto), pela seção 3.3.

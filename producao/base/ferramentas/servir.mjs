@@ -37,6 +37,16 @@ const TIPOS = {
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
+  // Os das técnicas, como o AddType do .htaccess (producao/esteira/13-tecnologia-e-estrutura.md, seção 5.4).
+  ".wasm": "application/wasm",
+  ".m3u8": "application/vnd.apple.mpegurl",
+  ".m4s": "video/mp4",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".m4a": "audio/mp4",
+  ".riv": "application/octet-stream",
+  ".lottie": "application/zip",
+  ".glb": "model/gltf-binary",
 };
 const COMPRIMIVEL = /\.(html|js|css|txt|json|xml|svg|webmanifest)$/;
 

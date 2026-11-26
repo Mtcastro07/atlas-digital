@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Especifica a galeria do Profissional e do Completo: a fila de deslizar no celular, a grade no computador, o trilho do avanço, as setas, o teclado, as imagens e o que nunca se faz (o carrossel que anda sozinho)."
+---
+
 # A galeria [P][C]
 
 > **Para que serve.** Especifica a galeria do Profissional e do Completo: a fila de deslizar no celular, a grade no computador, o trilho do avanço, as setas, o teclado, as imagens e o que nunca se faz (o carrossel que anda sozinho).
@@ -181,7 +188,7 @@ O vão entre as peças é o utilitário `gap-*` da lista, o mesmo na fila e na g
 
 **Objetivo.** Dizer onde se está na fila, já que a barra de rolagem fica escondida.
 
-**Não é animação que acompanha a rolagem da página.** É um indicador de posição, como uma barra de rolagem, ligado à rolagem horizontal da própria galeria, pela mão de quem desliza. A regra "nada ligado à posição da rolagem" excetua o indicador de progresso e pede a guarda do `@supports`: sem ela, o navegador sem suporte dispara a animação inteira na carga (`../09-movimento.md`, seção 5, item 7). Por isso a `animation` e a `animation-timeline` do polegar ficam **dentro** do `@supports`, e não só o `display` do trilho: é o que a verificação do CSS compilado confere (`../../qualidade/03-estatica.md`, seção 5, regra 3), e a declaração fora dele reprovaria o build. O trilho não se move sozinho e fica igual com movimento reduzido, como fica uma barra de rolagem.
+**Não é animação que acompanha a rolagem da página.** É um indicador de posição, como uma barra de rolagem, ligado à rolagem horizontal da própria galeria, pela mão de quem desliza. A animação ligada à rolagem pede a guarda do `@supports`: sem ela, o navegador sem suporte dispara a animação inteira na carga (`../09-movimento.md`, seções 5, item 7, e 15.1). Por isso a `animation` e a `animation-timeline` do polegar ficam **dentro** do `@supports`, e não só o `display` do trilho: é o que a verificação do CSS compilado confere (`../../qualidade/03-estatica.md`, seção 5, regra 3), e a declaração fora dele reprovaria o build. O trilho não se move sozinho e fica igual com movimento reduzido, como fica uma barra de rolagem.
 
 ---
 
@@ -266,6 +273,12 @@ export function SetasDaGaleria({ alvo, rotulos }: { alvo: string; rotulos: [stri
 
 **Cantos.** Pílula ou círculo, pela preferência de cantos arredondados (`CLAUDE.md` do Atlas, 03.10). A referência do depósito é quadrada pela identidade da marca, que segue em aberto.
 
+### 5.1 · A imagem que responde ao gesto (desde 10.11.2026)
+
+**Regra.** A distorção ou o deslocamento pela velocidade do arraste (em CSS ou em WebGL) entra pela direção, **só em imagem sem pessoa** (`../09-movimento.md`, seção 15.8; `../17-conformidade-e-normas.md`, seção 3.6), parada com movimento reduzido. O trilho nativo continua por baixo, e a galeria funciona sem script; as setas e o teclado (seções 5 e 6) continuam obrigatórios.
+
+- **Como conferir:** a régua dos quadros, gesto `figura`, com o seletor da galeria em `prepararFigura` (`../../qualidade/02-regua.md`, seção 12, ponto 3), e o roteiro de teclado da seção 6.
+
 ---
 
 ## 6. Teclado e leitor de tela
@@ -329,9 +342,9 @@ export function SetasDaGaleria({ alvo, rotulos }: { alvo: string; rotulos: [stri
 | Proibido | Por quê |
 |---|---|
 | **Carrossel que anda sozinho** | A NN/g mostra que o carrossel automático é ignorado e irrita: tira o controle de quem lê, e a mensagem passa antes de ser lida (https://www.nngroup.com/articles/auto-forwarding/) [V]. Movimento automático acima de 5 s exige pausa (WCAG 2.2.2) |
-| Fila infinita (a primeira peça depois da última) | Quem chega ao fim não sabe que voltou ao começo |
+| Fila infinita **sem aviso** | Quem chega ao fim não sabe que voltou ao começo. **O laço entra quando o fim é anunciado** (desde 10.11.2026): o contador diz "7 de 7 · a seguir, a primeira", e o leitor de tela recebe o mesmo texto |
 | Vídeo que toca sozinho com som | — |
-| Rolagem com inércia própria (biblioteca) | A rolagem é a nativa (`../nichos/README.md`, seção 3.5) |
+| O arraste que interpola enquanto o dedo segura, ou a soltura que ignora a velocidade | O gesto é 1:1 e herda a velocidade (`../09-movimento.md`, seção 16). **O arraste próprio entra** (desde 10.11.2026) como camada sobre o trilho nativo: sem script, o `scroll-snap`; com script e ponteiro fino, o arraste pelo mouse com o elástico nos limites e a soltura pela velocidade (o Motion com `domMax`, `../15-desempenho.md`, seção 5.5, ou o utilitário de arraste próprio, a lacuna L11 do estudo de 10.11.2026); no toque, a rolagem nativa do trilho, que já é 1:1 e já tem inércia, com o elástico só nas pontas. Nenhuma inércia própria além disso: a inércia da página, quando houver, leva `data-lenis-prevent` no trilho (`../09-movimento.md`, seção 15.3) |
 | Galeria de terceiro embutida (Instagram, Google Fotos) | Pedido externo, cookie de terceiro, política de conteúdo quebrada; o conteúdo some se a conta mudar |
 
 ---

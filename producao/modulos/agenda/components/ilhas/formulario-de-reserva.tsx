@@ -28,7 +28,7 @@ function IconeDeAlerta({ className }: { className?: string }) {
 /** O erro em texto, com um ícone: a cor não é o único sinal. */
 function Erro({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <p id={id} className="mt-2 flex items-start gap-2 text-nota font-semibold">
+    <p id={id} className="mt-2 flex items-start gap-2 text-legenda font-semibold">
       <IconeDeAlerta className="mt-0.5 size-4 shrink-0 text-accent" />
       <span>{children}</span>
     </p>
@@ -247,7 +247,7 @@ export function FormularioDeReserva({
       )}
 
       {/* O aviso no ponto da coleta (producao/esteira/17-conformidade-e-normas.md, seção 5.2), com o prazo que o cliente definiu. */}
-      <div className="text-nota text-muted-foreground">
+      <div className="text-legenda text-muted-foreground">
         <p>{textos.aviso}</p>
         <Link href="/privacidade" className="inline-flex min-h-11 items-center text-accent hover:underline">
           {textos.vinculoDoAviso}

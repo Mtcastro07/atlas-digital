@@ -1,18 +1,25 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Organizar a página: grade, espaço, hierarquia, primeira tela, ordem das seções, leitura, disposição do celular."
+---
+
 # 07 · Composição
 
 > **Para que serve.** Organizar a página: grade, espaço, hierarquia, primeira tela, ordem das seções, leitura, disposição do celular. A composição decide se o visitante acha o que procura em segundos.
 >
-> **Quando ler.** Depois da identidade (`04-direcao-de-arte.md`) e da escala (`05-tipografia.md`), antes de montar as seções. De novo, na revisão.
+> **Quando ler.** Na direção de arte, antes das telas-chave (`04-direcao-de-arte.md`, passo 6.1): a composição é parte da direção, desenhada e aprovada com ela, na escala fixa do caráter (`05-tipografia.md`, seção 6.0). De novo, na construção e na revisão.
 >
 > **Depende de.** `03-planos.md` (o número de páginas e o que cada uma precisa ter), `nichos/<nicho>.md` (a estrutura de páginas do ramo), `10-texto-e-conteudo.md` (o texto que ocupa a composição), `11-anti-ia.md` (os leiautes que denunciam um site gerado).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, pelo condutor (a reforma da esteira: a composição sai das telas-chave aprovadas, a grade de 12 colunas com sangria, os tamanhos só da escala, a ordem das cenas pela direção); no mesmo dia, a grade entrou na base (seção 2; `../estudos/2026-11-08-integracao-5-codigo.md`). Antes, 08.10.2026.
 
 ---
 
-## 1. Estrutura convencional, identidade na camada da marca
+## 1. A navegação convencional; a composição sai da direção
 
-**Regra.** A **navegação** segue a convenção que o visitante espera: menu no alto, ação à vista, contato no rodapé. A convenção diz **onde** as coisas ficam, não **como** elas são: a composição das cenas e a forma de cada componente saem do mundo da marca (`19-o-padrao-atlas.md`, seções 3 e 4; revisto em 09.10.2026). Até então, a regra mandava a diferença para uma "camada da marca" de tipo, cor e um momento, e os sites de 09.10.2026 saíram com o esqueleto da base pintado por cima.
+**Regra.** A **navegação** segue a convenção que o visitante espera: menu no alto, ação à vista, contato no rodapé. A convenção diz **onde** as coisas ficam, não **como** elas são: a composição de cada cena, a grade, a escala, a imagem e a forma de cada componente saem do mundo da marca e da direção de arte desenhada, nas telas-chave aprovadas (`04-direcao-de-arte.md`, passos 6.1 e 6.4; `19-o-padrao-atlas.md`, seções 3 e 4; revisto em 09.10.2026 e em 08.11.2026). Até então, a regra mandava a diferença para uma "camada da marca" de tipo, cor e um momento, e os sites de 09.10.2026 saíram com o esqueleto da base pintado por cima.
 
 **Objetivo.** A primeira impressão se forma em 17 a 50 ms e favorece o simples e o familiar (Tuch et al., 2012, https://doi.org/10.1016/j.ijhcs.2012.06.003; resumo do Google: https://research.google/blog/users-love-simple-and-familiar-designs-why-websites-need-to-make-a-great-first-impression/) [V]. Quebrar a convenção de navegação piora essa impressão; quebrar a convenção visual, com motivo, distingue.
 
@@ -35,17 +42,49 @@
 **Objetivo.** Uma grade estável deixa variar a escala e a posição das peças sem que a página pareça desarrumada (Andy Clarke, *Art Direction for the Web*, https://www.smashingmagazine.com/2019/04/art-direction-release) [V].
 
 **Como fazer.**
-- **Coluna de leitura limitada.** No Atlas, `--container-pagina: 70rem` (1.120 px) e o envelope `mx-auto w-full max-w-pagina px-6 md:px-10`.
+- **A grade da direção e a coluna de leitura** (revisto em 08.11.2026, pelo condutor). A página tem a grade de 12 colunas da direção, de borda a borda, com as linhas de sangria nomeadas (na mesa, `grid-template-columns: [sangria-inicio] minmax(<margem>, 1fr) [conteudo-inicio] repeat(12, minmax(0, var(--grade-coluna))) [conteudo-fim] minmax(<margem>, 1fr) [sangria-fim]`): a foto e o campo de cor atravessam até a sangria, e o texto fica nas colunas, salvo a quebra decidida (seção 2.1); 8 colunas na faixa média e 4 no celular, com a margem fixa. A coluna de leitura limitada (no Atlas, `--container-pagina: 70rem`, 1.120 px, e o envelope `mx-auto w-full max-w-pagina px-6 md:px-10`) é uma das composições possíveis, e não a caixa de toda cena. **Os utilitários estão na base desde 08.11.2026** (`app/globals.css`): `grade`, `sangria`, `conteudo` e `subgrade`, com a margem e a coluna em tokens da direção no `app/identidade.css` (`--grade-margem-celular`, `--grade-margem`, `--grade-coluna`; o uso e a medida em `../03-da-identidade-ao-codigo.md`, seção 3). **Objetivo:** a caixa centrada em toda cena é o molde que o diagnóstico de 08.11.2026 mediu no site de Andreia Meireles (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`, fator 4).
 - **`minmax(0, 1fr)`, nunca `1fr`, nas colunas de grade.** O `1fr` deixa o conteúdo esticar a coluna; causou transbordo duas vezes, em nichos diferentes, em setembro de 2026.
 - **`grid-cols-1` explícito no celular.** Uma grade sem colunas declaradas no celular cria uma coluna `auto` que cresce até a largura mínima do conteúdo. No talão do depósito de exemplo, isso empurrava a página 3 px para o lado em 320 px. Corrigido em 07.10.2026 com `grid grid-cols-1 lg:grid-cols-12`.
 - **`white-space: nowrap` só em valor curto** (um preço, um horário, um código). Frase nunca: foi a armadilha mais reincidente de setembro, três vezes em três nichos. O `minmax(0, 1fr)` não salva o que está proibido de quebrar.
 - **Palavra longa precisa de ponto de quebra.** E-mail, endereço de site e código longo não quebram sozinhos: no tablet, o e-mail do rodapé do Atlas saía da tela (03.10.2026). A quebra vai depois do "@" (`<wbr>`), ou o vínculo leva `overflow-wrap: anywhere`. **Como conferir:** régua, bloco 1, em todas as larguras.
 
+### 2.1 · A quebra decidida da grade (desde 10.11.2026)
+
+> **DECIDIDO em 10.11.2026,** pelo condutor (Matheus Castro Oliveira de Luna Garcia); antes, "o texto fica nas colunas" e o contraste de escala "sempre na mesma grade", sem exceção.
+
+**Regra.** A grade é a regra, e a quebra é a exceção desenhada: a peça, a foto ou o título saem da coluna, sobrepõem-se ou atravessam-se quando a tela-chave aprovada o mostra, com o motivo no roteiro de cenas. Há três formas:
+1. **A sobreposição na mesma grade:** o título e a foto ocupam as mesmas linhas de grade (a mesma `grid-area`), com a camada declarada no contexto da cena (`isolation: isolate` e `z-index`), e nunca por `position: absolute` solto.
+2. **O atravessamento:** o objeto ou a figura recortada (`08-imagem-e-fotografia.md`, seção 5.1, o recorte de contorno) passa à frente de parte das letras. A palavra continua legível inteira: o teste do desconhecido lê a palavra, e o texto inteiro está no DOM e no nome acessível.
+3. **A sangria do texto:** o display, e só ele, corta na borda da tela, com a palavra inteira no DOM.
+
+**As conferências,** na tela-chave e no site, a 1440 e a 390 px:
+- o contraste no pior ponto do texto sobre a imagem (`06-cor-forma-e-superficie.md`, seção 4: 4,5:1, ou 3:1 no texto de 24 px ou mais);
+- o texto a 200% e o espaçamento do WCAG 1.4.12 sem que a sobreposição cubra texto (Q16);
+- a ordem do DOM igual à ordem de leitura e à do foco (WCAG 1.3.2 e 2.4.3), sem `order` nem posição que as invertam;
+- no celular, a quebra se recompõe pela seção 8, e não se encolhe;
+- a régua dos quadros, se a camada se move;
+- a contagem da série (`20-repeticao-dentro-do-site.md`): a quebra num ponto escolhido, e não em toda cena.
+
+O texto não passa sobre o rosto de pessoa real: o rosto é a prova.
+
+**A receita e a prova** (desde 10.11.2026, pelo condutor; a lacuna LD3):
+1. **Declarada na tela-chave:** o elemento que sai das colunas leva `data-quebra="<o motivo, numa frase>"`; no máximo uma quebra por cena, como ponto de partida.
+2. **As utilidades na base** (`app/globals.css`): `camadas` (a célula comum, com `isolation: isolate`) e `camada` (o filho em `grid-area: 1 / 1`, para sobrepor sem `position: absolute`); `quebra-esq` e `quebra-dir` (da linha `sangria-inicio` à `conteudo-fim`, e da `conteudo-inicio` à `sangria-fim`); e a ordem por tokens: `--z-fundo`, `--z-objeto`, `--z-texto`, `--z-objeto-frente` (`z-(--z-texto)`).
+3. **A ordem do documento é a da leitura:** o texto vem antes do objeto no HTML; a cópia decorativa leva `aria-hidden`.
+4. **O objeto à frente da letra** só cruza o display ou o `h1` (três vezes o corpo ou mais), nunca o corpo nem o rótulo, e cobre no máximo 20% de cada palavra [I: a calibrar no primeiro site].
+5. **A degradação:** abaixo de 64 rem, e por isso também com o zoom de 200% na mesa, a `camada` cede à pilha, salvo a tela do celular aprovada que a desenhe (`camada-sempre`; WCAG 1.4.4 e 1.4.10).
+
+**A ferramenta** (aviso até a calibração, como as outras sondas novas, `../qualidade/02-regua.md`, seção 10): `node ferramentas/regua/conferir-camadas.mjs --base=<endereço> --pagina=/ [--larguras=1440,390]` avisa o elemento que cruza uma linha de conteúdo da `.grade` sem `data-quebra`, a fração coberta de cada palavra pelo objeto que passa à frente (os pixels da letra com e sem o objeto, a técnica do bloco 4 da régua), o objeto à frente de texto menor que três vezes o corpo e a ordem visual contra a do documento (WCAG 1.3.2 e 2.4.3); o contraste no pior ponto continua no bloco 4 (`../qualidade/02-regua.md`, seção 17). **No roteiro:** a N4, item 1, desenha a quebra na tela-chave, com o `data-quebra`; a N6, item 6, roda a conferência por página, ao lado da escala e da fidelidade.
+
+**Objetivo.** O título que a foto atravessa, o objeto que corta as letras e a colagem em camadas criam a tensão que os premiados usam (a CRISP, Menção Honrosa em 11.08.2026, com o título partido por uma foto, `19-o-padrao-atlas.md`, seção 4.1; a Praxis Leandra Isler, Site do Dia, 7,39, com a urtiga recortada atravessando as letras, `../estudos/2026-11-10-percepcao-premium/04-percepcao-e-lacunas.md`, B0.1) e ficavam sem permissão nem método.
+
 ---
 
 ## 3. O espaço
 
-**Regra.** Todo espaço é **múltiplo de 4 px**, pelos utilitários do Tailwind, **sem colchetes**. Meio degrau (`2.5` = 10 px) só em valores pequenos. Diretrizes de Design Premium, regra 2; decisão do usuário de 03.10.2026, ratificada em 08.10.2026.
+**Regra.** Todo espaço é **múltiplo de 4 px**, pelos utilitários do Tailwind, **sem colchetes**. Meio degrau (`2.5` = 10 px) só em valores pequenos. Diretrizes de Design Premium, regra 2; decisão do usuário de 03.10.2026, ratificada em 08.10.2026. **Os espaços da direção** (desde 08.11.2026): as três medidas de espaço entre cenas e os espaços fluidos do caderno (`04-direcao-de-arte.md`, passo 6.4, o sistema) entram como tokens com nome no `@theme` (por exemplo, `--spacing-cena: clamp(6rem, …, 9rem)`, com as pontas em múltiplos de 4 px) e se usam pelo utilitário (`py-cena`), nunca escritos à mão em cada componente.
+
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V.1, regra 2, diz: "Espaçamento Controlado: Utilize estritamente a escala do Tailwind (p-4, p-6, p-8). Evite paddings exagerados ou desalinhados." A regra nova lê o token de espaço da direção, declarado no `@theme`, como parte da escala do Tailwind, e não limita o respiro que a direção desenha (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.3). Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.
 
 **Objetivo.** Espaço numa escala só dá ritmo e alinhamento sem medir à mão; o valor solto (22 px, 38 px) desalinha.
 
@@ -55,7 +94,7 @@
 - **Recuo dos cartões:** `p-8 md:p-10`. Um filho nunca tem mais recuo que o pai.
 - **O passe das diretrizes no Atlas (03.10.2026).** Mudou: três famílias e 62 tamanhos viraram uma família e sete degraus; a margem lateral foi de 22 para 24 px; a pílula do cabeçalho, de 56 para 52 px; as caixas empilhadas ficaram a 16 px uma da outra; o texto do menu passou de ~15 para 14 px. Conferido pela régua nas sete páginas, a 390 e a 1440 px: uma família, nenhum tamanho fora da escala, nenhuma sombra pesada, nenhum espaço fora da grade, nenhuma rolagem lateral; o script inicial ficou igual (±0,2 KB), o CSS ficou 0,8 KB menor e a fonte baixada foi de 52,5 para 22,9 KB. O contraste do menu não foi remedido pixel a pixel, porque o vidro e as cores não mudaram.
 - **Ritmo vertical.** As medidas verticais em múltiplos da entrelinha do corpo, quando possível (Rutter, https://24ways.org/2006/compose-to-a-vertical-rhythm/) [V].
-- **Respiro entre seções.** O do Atlas: 96 px no celular e 144 px na mesa.
+- **Respiro entre seções.** As três medidas de espaço entre cenas são da direção, desenhadas nas telas-chave e escritas no sistema do caderno. O do Atlas: 96 px no celular e 144 px na mesa.
 - **As medidas do Atlas** (caso de referência; especificação do site, seção 3, no repositório do Atlas): coluna de 1.120 px com margem lateral de 24 px (40 px a partir de 768 px; até 03.10, 22 px, fora da escala de 4 px); seção com 96 px de respiro vertical (144 px a partir de 768 px; em 02.10 eram 112 e 160, e antes, 96 e 128); 64 px entre a abertura da seção e o conteúdo (80 px a partir de 768 px); cabeçalho de 72 px, com a pílula de 52 px (até 03.10, 56 px) e o logotipo com 31 px de altura visível (34 px a partir de 768 px); ação principal com 48 px de altura e texto de 16 px.
 - **Duas seções seguidas no mesmo tom não somam respiros.** A segunda começa sem o de cima, para que o intervalo entre dois conteúdos seja um respiro só. No Atlas, uma regra global:
   ```css
@@ -82,8 +121,8 @@
 
 **Regra.** Em cada tela:
 - **um ponto focal**;
-- **no máximo dois elementos grandes**;
-- **no máximo três tamanhos de tipo**.
+- **dois elementos grandes, por tela, como ponto de partida** (revisto em 08.11.2026; antes, "no máximo dois");
+- **os tamanhos só da escala** (`05-tipografia.md`, seção 6.0), com um papel dominante: o `h1` ou o display na abertura, o `h2` na cena (revisto em 08.11.2026; antes, "no máximo três tamanhos de tipo", o que proibia a tela editorial com o título, o lide, o corpo e a legenda).
 
 (NN/g, hierarquia visual: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/ [V].)
 
@@ -91,8 +130,8 @@
 
 **Como fazer.**
 - **O ponto focal da primeira tela** é o que o negócio é, ou o momento-assinatura. Nunca os dois brigando.
-- **Contraste de escala entre seções** (leiaute editorial): uma seção com um número enorme e pouco texto, a seguinte com texto em coluna. Sempre na mesma grade.
-- **Simetria nas peças paralelas** (pedido do usuário de 02.10.2026, "simetria maior"; aplicado no site do Atlas em 02 e 03.10; ratificado em 08.10.2026): peças do mesmo nível, lado a lado, têm a mesma largura e a mesma altura, e o dado de cada uma fica na mesma linha (as portas do início, os aparelhos da vitrine, as colunas do rodapé, o cabeçalho). **Objetivo:** tamanhos diferentes em peças iguais se leem como erro, ou como uma hierarquia que não existe. **Não confundir com centralizar:** a capa inteira centralizada é marca de IA (`11-anti-ia.md`, L1); a simetria é entre peças do mesmo nível.
+- **Contraste de escala entre seções** (leiaute editorial): uma seção com um número enorme e pouco texto, a seguinte com texto em coluna. Na mesma grade, salvo a quebra decidida (seção 2.1).
+- **Simetria nas peças paralelas, salvo a assimetria decidida na direção** (pedido do usuário de 02.10.2026, "simetria maior"; aplicado no site do Atlas em 02 e 03.10; ratificado em 08.10.2026; REVISTO em 08.11.2026, pelo condutor: a regra de 02.10.2026 continua no site do Atlas; nos sites de cliente, vale quando a tela aprovada não desenha a assimetria): peças do mesmo nível, lado a lado, têm a mesma largura e a mesma altura, e o dado de cada uma fica na mesma linha (as portas do início, os aparelhos da vitrine, as colunas do rodapé, o cabeçalho). **Objetivo:** tamanhos diferentes em peças iguais se leem como erro, ou como uma hierarquia que não existe. **Não confundir com centralizar:** a capa inteira centralizada é marca de IA (`11-anti-ia.md`, L1); a simetria é entre peças do mesmo nível.
 
 **Como conferir: o teste do desfoque.** Desfoque a captura (ou aperte os olhos): o que continua legível é o que manda. Se mandam três coisas, não manda nenhuma.
 
@@ -148,9 +187,9 @@ Diretrizes G2, G4, G12 e G85 da NN/g (https://www.nngroup.com/articles/113-desig
 
 ## 7. A ordem da página e a altura
 
-**Regra.** A ordem das seções responde, nesta sequência, ao que o visitante quer saber: **o quê → onde → quando → quanto → contato**. Celular com **no máximo 16 telas** de altura.
+**Regra.** A página responde ao que o visitante quer saber (**o quê, onde, quando, quanto e contato**), e a primeira tela responde ao o quê, ao onde e à ação. A ordem das cenas é decisão da direção, desenhada nas telas-chave (`04-direcao-de-arte.md`, passos 1.1 e 6.1). Celular com **no máximo 16 telas** de altura (a régua avisa).
 
-**Objetivo.** Responder na ordem das perguntas evita que o visitante procure. Página longa demais esconde o contato.
+**Objetivo.** Responder às perguntas evita que o visitante procure; página longa demais esconde o contato. Até 08.11.2026, a regra prescrevia a ordem "nesta sequência", e a ordem prescrita foi a primeira causa de construção do diagnóstico de 09.10.2026 (`19-o-padrao-atlas.md`, seção 2): as perguntas continuam obrigatórias, a sequência é da direção.
 
 **Como fazer.**
 - **O valor antes do preço.** Com o preço primeiro, a decisão gira em torno de quanto o produto vale pelo dinheiro; com o produto primeiro, em torno de quanto ele é desejado (Karmarkar, Shiv e Knutson, *Journal of Marketing Research*, 2015, https://doi.org/10.1509/jmr.13.0488) [FU]. Na ordem do início do Atlas: capa → destaques → os passos do trabalho → o orçamento → a condição de fundação → as portas → a chamada final.
@@ -161,7 +200,7 @@ Diretrizes G2, G4, G12 e G85 da NN/g (https://www.nngroup.com/articles/113-desig
   - **A ordem do argumento da ata** (IV.1): padrão de execução, eficiência, preço declarado.
 - **Cada fato uma vez.** Repetir o mesmo fato em três seções (a barbearia de setembro dizia "trinta anos" três vezes) alonga a página sem dizer nada.
 - **A estrutura de páginas de cada nicho** está em `nichos/<nicho>.md`; o número de páginas, em `03-planos.md`.
-- **A dobra de altura** (ESTEIRA v2.1, bloco 6, no repositório do Atlas, sobre as referências medidas em setembro de 2026; RATIFICADO): a primeira seção ocupa no máximo 1,5 tela, e uma amostra de valores (um preço, ou a duração onde o preço é vedado) aparece acima da dobra; um título como "Corte e barba: R$ 70" já é a amostra. A régua mede a ação e as 16 telas (bloco 6), não a primeira seção nem a amostra.
+- **A dobra de altura** (ESTEIRA v2.1, bloco 6, no repositório do Atlas, sobre as referências medidas em setembro de 2026; RATIFICADO; REVISTO em 10.11.2026, pelo condutor, para a capa presa): a primeira seção ocupa no máximo 1,5 tela **de conteúdo**, e uma amostra de valores (um preço, ou a duração onde o preço é vedado) aparece acima da dobra; um título como "Corte e barba: R$ 70" já é a amostra. A capa presa pode ter o curso de `09-movimento.md`, seção 15.2 (até três alturas), desde que o primeiro quadro, antes de qualquer rolagem, seja a capa composta: o que o negócio faz, a ação e a amostra de valores à vista (seção 6). A régua mede a ação e as 16 telas (bloco 6), não a primeira seção nem a amostra.
 
 **Como conferir.** A régua mede a altura em telas no celular (bloco 6, aviso acima de 16).
 
@@ -171,7 +210,7 @@ Diretrizes G2, G4, G12 e G85 da NN/g (https://www.nngroup.com/articles/113-desig
 
 **Regra.** Peça que não cabe no celular ganha **disposição própria**; **nunca só encolhida**.
 
-**Objetivo.** Encolher deixa a peça ilegível ou faz a página rolar para o lado. A disposição própria se desenha no passe do celular, depois da porta da mesa, com foco total, e leva junto a versão de toque de cada momento premium (`00-principios.md`, seção 5; `09-movimento.md`, seção 11). No site do Atlas, vale a ordem do `CLAUDE.md` dele (celular primeiro).
+**Objetivo.** Encolher deixa a peça ilegível ou faz a página rolar para o lado. A disposição própria se desenha no passe do celular, depois da porta da mesa, nas telas do celular aprovadas antes do código (`04-direcao-de-arte.md`, passo 6.1), com foco total, e leva junto a versão de toque de cada momento premium (`00-principios.md`, seção 5; `09-movimento.md`, seção 11). No site do Atlas, vale a ordem do `CLAUDE.md` dele (celular primeiro).
 
 **Como fazer** (soluções que já funcionaram no Atlas e nos sites de exemplo):
 
@@ -230,14 +269,14 @@ Detalhes em `11-anti-ia.md`; aqui, os de composição:
 
 ## 11. Lista de conferência
 
-1. Estrutura e navegação convencionais; a diferença está na camada da marca.
+1. A navegação convencional; a composição, a grade e a escala, das telas-chave aprovadas.
 2. Grade com colunas em `minmax(0, 1fr)`; `grid-cols-1` explícito no celular; `nowrap` só em valor curto.
-3. Espaço em múltiplos de 4 px, sem colchetes; respiro entre seções padronizado; seções do mesmo tom sem respiro dobrado.
+3. Espaço em múltiplos de 4 px, sem colchetes; os espaços da direção em tokens; as três medidas entre cenas do sistema; seções do mesmo tom sem respiro dobrado.
 4. Mais espaço acima do título que abaixo; grupos apertados, separações folgadas.
-5. Um ponto focal por tela; até dois elementos grandes; até três tamanhos; teste do desfoque.
+5. Um ponto focal por tela; dois elementos grandes como ponto de partida; os tamanhos só da escala, com um papel dominante; teste do desfoque.
 6. Títulos com a palavra-chave na frente; alinhado à esquerda; centralizado só até três linhas; nada justificado.
 7. Primeira tela: o que é, onde fica, a ação até 60% (celular) e 45% (mesa), o contato.
-8. Ordem: o quê → onde → quando → quanto → contato; até 16 telas no celular.
+8. As perguntas respondidas (o quê, onde, quando, quanto, contato), na ordem de cenas da direção; até 16 telas no celular.
 9. Disposição própria no celular para tudo o que não cabe; nada encolhido até ficar ilegível.
 10. Paridade: credencial, contato e fatos iguais na mesa e no celular.
 11. Nenhuma das marcas da seção 10 sem motivo escrito.

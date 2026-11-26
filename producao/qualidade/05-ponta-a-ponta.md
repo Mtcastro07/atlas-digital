@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Provar, num navegador de verdade e contra o build de produção, que cada funcionalidade faz o que promete: a mensagem do WhatsApp sai certa, o menu abre e devolve o foco, o formulário recusa o robô, a Agenda não marca duas pessoas no…"
+---
+
 # 05 · Testes de ponta a ponta
 
 > **Para que serve.** Provar, num navegador de verdade e contra o build de produção, que cada funcionalidade faz o que promete: a mensagem do WhatsApp sai certa, o menu abre e devolve o foco, o formulário recusa o robô, a Agenda não marca duas pessoas no mesmo horário, a página de erro aparece em português. Inclui o comportamento sem script de cada funcionalidade e os estados abertos (menu, diálogo, mensagem), que a régua não vê.
@@ -150,7 +157,7 @@ export { expect };
 | Funcionalidade | Plano | Fluxo com script | O que se afirma | Sem script |
 |---|---|---|---|---|
 | **Menu do celular** | [todos] | Tocar em "Menu"; Tab até o fim; Esc | O painel abre; o foco entra nele; o Tab não sai dele; Esc fecha; o foco volta ao botão | "Menu" é um vínculo para o índice no fim da página (`#indice`) |
-| **Navegação entre páginas** | [todos] | Ir de uma página a outra pelo menu | O h1 da nova página aparece; a rolagem começa no topo, também no voltar, no avançar e na recarga, e com âncora vai à âncora (`../esteira/13-tecnologia-e-estrutura.md`, seção 3.7, regra 9); o item do menu fica com `aria-current="page"`; os efeitos que aparecem na entrada (o giro do globo, no Atlas) acontecem também na página aberta pela navegação interna | Vínculos comuns |
+| **Navegação entre páginas** | [todos] | Ir de uma página a outra pelo menu | O h1 da nova página aparece; a ida e a recarga começam no topo; o voltar e o avançar, onde se estava (a menos de 8 px do y de saída, a 390 e a 1440 px; no site com as seções poupadas, no topo também), e com âncora vai à âncora (`../esteira/13-tecnologia-e-estrutura.md`, seção 3.7, regra 9, revista em 10.11.2026); o item do menu fica com `aria-current="page"`; os efeitos que aparecem na entrada (o giro do globo, no Atlas) acontecem também na página aberta pela navegação interna | Vínculos comuns |
 | **Âncoras** | [todos] | Abrir `/#%E0`, `/#`, `/#inexistente`, `/duvidas#<id real>` | A página abre inteira, sem erro de página; a âncora real leva ao destino | O navegador pula sozinho |
 | **Página inexistente** | [todos] | Abrir `/nao-existe` | Status 404; título próprio; `noindex`; **sem** endereço canônico de outra página; vínculo de volta ao início | Igual |
 | **Página de erro** | [todos] | Provocar um erro de renderização (seção 5.4) | O título em português, "Tentar de novo" e o vínculo para o início; `lang` em português também na página de erro global | — |
@@ -344,7 +351,7 @@ export default function ErroDeTeste() {
 
 *O servidor de teste sobe com `ATLAS_ROTAS_DE_TESTE=1 npm run start`; o de produção, nunca. A régua já ignora `/ferramentas`.*
 
-**Atenção (achado ao aplicar a revisão de código, 08.10.2026):** no Next 16.3.8, o `_global-error.html` do build não sai da `global-error.tsx` do site. É a página estática de 500 do próprio Next (`next/dist/client/components/builtin/app-error.js`: "500: This page couldn’t load", `<html id="__next_error__">`, sem `lang`), conferida no build do Atlas de 08.10. O primeiro teste acima, como está, reprova em todo build. A `global-error.tsx` (que chama o `retry` e traz as fontes do site) só aparece quando o próprio layout raiz lança [NV: como provocá-la num teste, e se o arquivo estático deve ser conferido de outro modo].
+**Atenção (achado ao aplicar a revisão de código, 08.10.2026):** no Next 16.3.8, o `_global-error.html` do build não sai da `global-error.tsx` do site. É a página estática de 500 do próprio Next (`next/dist/client/components/builtin/app-error.js`: "500: This page couldn’t load", `<html id="__next_error__">`, sem `lang`), conferida no build do Atlas de 08.10 e, igual, no build da base com o Next 16.4.5, em 10.11.2026. O primeiro teste acima, como está, reprova em todo build. A `global-error.tsx` (que chama o `retry` e traz as fontes do site) só aparece quando o próprio layout raiz lança [NV: como provocá-la num teste, e se o arquivo estático deve ser conferido de outro modo].
 
 ### 5.5 · Tempo: o estado da loja com relógio fixo
 

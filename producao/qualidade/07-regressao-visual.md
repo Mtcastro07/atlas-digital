@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Provar que uma mudança mudou na tela só o que devia."
+---
+
 # 07 · Regressão visual
 
 > **Para que serve.** Provar que uma mudança mudou na tela **só** o que devia. Capturas da versão aprovada e da versão nova, comparadas pixel a pixel, com o ruído medido antes.

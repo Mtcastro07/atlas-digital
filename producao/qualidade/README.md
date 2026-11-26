@@ -1,3 +1,10 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-15
+descricao: "O manual de garantia de qualidade dos sites do Atlas — o próprio, os de exemplo e os de cliente."
+---
+
 # Qualidade · como provar que um site do Atlas está certo
 
 > **O que é.** O manual de garantia de qualidade dos sites do Atlas — o próprio, os de exemplo e os de cliente. Cobre:
@@ -25,6 +32,8 @@
 > - as medições de desempenho de 30.09 a 08.10;
 > - todos os defeitos que o projeto já teve, cada um com a causa e a regra que deixou (`12-ataque-a-falhas.md`).
 >
+> **Atualizado em 08.11.2026,** na reforma da esteira pedida pelo condutor, Matheus Castro Oliveira de Luna Garcia: os três críticos de fora com a régua do júri e o protocolo das capturas a densidade 2 (`11-design-e-anti-ia.md`, seção 11); a ficha da troca no veredito anti-IA; as réguas da imagem, da cor e da escala (`02-regua.md`, seções 13 a 15; `regua/conferir-imagem.mjs`, `conferir-cor.mjs`, `conferir-escala.mjs`); o Impeccable 4.8.0 e o uso dele ao lado dos críticos (`15-revisao-do-impeccable.md`, seção 1); a nota do júri na porta do rascunho (`14-ciclo-de-qa.md`, seção 3, item 11). O registro: `../estudos/2026-11-08-integracao-3-avaliacao.md`.
+>
 > **Estado.** A régua (`02-regua.md`) **existe e está em uso** desde 07.10.2026. Todo o resto — lint, testes de unidade e de ponta a ponta, acessibilidade automatizada, regressão visual, Lighthouse em CI, integração contínua, ganchos — foi estudado e documentado e é **RATIFICADO como plano** em 08.10.2026, com a ordem de adoção de `13-integracao-continua.md`, seção 9. **Não está implantado:** o usuário pediu, em 07.10, "apenas busque entender, sem colocar nada na prática, ainda", e a ratificação aprovou o plano, sem pedir a implantação. As exceções: os testes de unidade, que existem no `node:test` (`04-unidade.md`), e os dos módulos.
 
 ---
@@ -36,7 +45,7 @@
 | Como fazer o site: plano, nicho, design, funcionalidade, tecnologia | Como provar que ele foi feito certo |
 | Os orçamentos de peso (`../esteira/15-desempenho.md`) | Como medir sem se enganar (`08-desempenho.md`) |
 | As regras de acessibilidade (`../esteira/16-acessibilidade.md`) | Como verificá-las, com máquina e com leitor de tela (`06-acessibilidade.md`) |
-| O método anti-IA (`../esteira/11-anti-ia.md`) | Quando ele é porta e quem decide (`11-design-e-anti-ia.md`) |
+| O método anti-IA (`../esteira/11-anti-ia.md`): a marca que se troca | Quando ele é porta, quem decide e os três críticos com a régua do júri (`11-design-e-anti-ia.md`) |
 | As normas dos conselhos (`../esteira/nichos/`, `../esteira/17-conformidade-e-normas.md`) | O léxico de termos vedados e a leitura humana (`10-conteudo-normas-e-texto.md`) |
 | O processo e as portas (`../esteira/01-processo.md`) | O que precisa estar verde em cada porta (`14-ciclo-de-qa.md`) |
 
@@ -50,18 +59,18 @@
 2. `01-metodologia.md`: a estratégia, a severidade, o ciclo de defeito e o que a automação não pega.
 3. `02-regua.md`: a verificação que já existe e roda hoje.
 4. As camadas: `03-estatica.md`, `04-unidade.md`, `05-ponta-a-ponta.md`, `06-acessibilidade.md`, `07-regressao-visual.md`, `08-desempenho.md`, `09-seguranca-e-privacidade.md`, `10-conteudo-normas-e-texto.md`.
-5. `11-design-e-anti-ia.md`: a qualidade que nenhuma máquina mede sozinha.
+5. `11-design-e-anti-ia.md`: a qualidade que nenhuma máquina mede sozinha, e, na seção 11, os três críticos de fora, a régua do júri e o protocolo das capturas.
 6. `12-ataque-a-falhas.md`: como caçar defeito de propósito, com o histórico de defeitos do projeto.
 7. `13-integracao-continua.md`: como tudo vira porta antes do ar.
 8. `14-ciclo-de-qa.md`: quando rodar o quê, do rascunho ao fim do contrato.
-9. `15-revisao-do-impeccable.md`: a última porta de cada site. O Impeccable roda a 100%, o resultado é comparado com o kit anti-IA, as mudanças são feitas e o relatório vai ao chat (16.10.2026).
+9. `15-revisao-do-impeccable.md`: a última porta de cada site. O Impeccable roda a 100%, o resultado é comparado com o kit anti-IA, as mudanças são feitas e o relatório vai ao chat (16.10.2026); desde 08.11.2026, a 4.8.0, o que ele cobre e o que não cobre, e o uso ao lado dos críticos.
 10. `modelos/`: os formulários para registrar defeito, exploração, risco, publicação e relatório.
 
 **Por situação:**
 
 | Situação | Leia primeiro |
 |---|---|
-| Projeto novo, antes do rascunho de 24 horas | `00`, `02`, `11`, `14` (seção 3) |
+| Projeto novo, antes do MVP e do rascunho da segunda checagem | `00`, `02`, `11`, `14` (seção 3) |
 | Antes da publicação | `14` (seção 5), `modelos/checklist-de-publicacao.md` |
 | Um defeito apareceu | `01` (seção 9, o ciclo de um defeito; seção 5, antes de acusar, verificar o instrumento), `12` (o histórico: talvez já tenha acontecido), `modelos/relatorio-de-defeito.md` |
 | Adotar a esteira de testes | `13` (seção 9, a ordem de adoção), depois a camada da vez |
@@ -84,7 +93,7 @@
 | **Desempenho** | O travamento, o ritmo dos quadros, o peso e o tempo (`08`) | A régua (a barreira do travamento e os bytes), a régua dos quadros e o Lighthouse 13 (diagnóstico) | Junto da régua; a dos quadros, ~30 a 50 min por sessão; o Lighthouse, ~10 min | Lighthouse manual | Nos sites de marca, a barreira do travamento e o ritmo dos quadros (desde 28.10.2026); no Atlas, também os bytes e a regressão relativa |
 | **Segurança e privacidade** | Dependência vulnerável, cabeçalho faltando, entrada malformada, abuso de formulário (`09`) | `npm audit`, teste de cabeçalhos, testes de entrada | Segundos a minutos | `npm audit` manual | Sim |
 | **Conteúdo, normas e texto** | h1, metadados, `noindex`, termos vedados pelo conselho, registro verbal (`10`) | Script sobre o HTML pré-renderizado, léxico, leitura humana | Segundos; a leitura, ~30 min | A régua cobre parte; o léxico, não | A lista legal, sim; o registro, aviso |
-| **Design e anti-IA** | Cara de gerado, identidade fraca, falta de unicidade (`11`) | Avaliação anti-IA, lista de 22 itens, teste de unicidade | ~1–2 h por site | Método registrado; a linha de base de 07.10 | Sim, por decisão humana registrada |
+| **Design e anti-IA** | Cara de gerado, identidade fraca, falta de unicidade, a distância até as referências premiadas (`11`) | Avaliação anti-IA com a ficha da troca, lista de 22 itens, teste de unicidade, os três críticos de fora e a régua do júri (seção 11); as réguas da imagem, da cor e da escala (`02`, seções 13 a 15) | ~1–2 h por site; os críticos, sete agentes por rodada | Método registrado; a linha de base de 07.10; as três réguas com autoteste desde 08.11.2026 | Sim, por decisão humana registrada; a imagem e a escala, por falha da régua; a nota do painel abaixo de 6,5 reprova |
 
 ---
 
@@ -93,6 +102,7 @@
 | Quem | O que roda | Por quê |
 |---|---|---|
 | **O Claude Code**, ao construir | A régua nas páginas tocadas (`--pagina`, `--rapida`) a cada mudança de interface; a régua inteira antes de dizer "pronto"; a avaliação anti-IA no fim de cada passe de design | Quem constrói prova o que construiu; o usuário não pode ser o primeiro a ver o defeito |
+| **Os três críticos de fora** (subagentes novos, desde 08.11.2026) | O de IA e o de qualidade, em duas instâncias; o painel de direção de arte, em três, calibrado contra as âncoras do júri (`11-design-e-anti-ia.md`, seção 11) | Quem construiu não julga o próprio site sozinho; o painel de três tem menos viés que o juiz único |
 | **Matheus Castro Oliveira de Luna Garcia** (desenvolvimento, CTO a ratificar) | Revê a avaliação anti-IA e o relatório da régua; decide falha × aviso; faz o roteiro do leitor de tela antes da publicação | A decisão de design e a leitura humana são de pessoa |
 | **Matheus Azevedo Abreu** (parte legal) | Confere a porta de conformidade: aviso de privacidade, registro do conselho, contrato de operador | É a parte legal da sociedade (ata v3.0, I.1) |
 | **Gabriel Ribeiro Ota Yida** (vendas e briefing) | Confere se o briefing foi atendido: os campos, o tom, o que o cliente pediu | Foi ele quem ouviu o cliente |
@@ -123,7 +133,7 @@ As mesmas de `../esteira/README.md`, seção 3:
 |---|---|
 | `00-entender-o-projeto.md` | O que ler, o que mapear e a matriz de risco, antes de testar |
 | `01-metodologia.md` | Estratégia por risco, camadas, porta determinística, exploração, oráculos, severidade, ciclo de defeito |
-| `02-regua.md` | A régua: blocos, limites, calibração, resultados, como portar para um repositório novo; a régua dos quadros (seção 12) e a conferência das passivas |
+| `02-regua.md` | A régua: blocos, limites, calibração, resultados, como portar para um repositório novo; a régua dos quadros (seção 12) e a conferência das passivas; desde 08.11.2026, a régua da imagem (seção 13), a conferência da cor (seção 14) e a da escala (seção 15) |
 | `03-estatica.md` | Tipos, ESLint 10 com as regras da casa, Prettier, verificação do CSS compilado |
 | `04-unidade.md` | O `node:test`: o que testar e como, com exemplos; quando o Vitest |
 | `05-ponta-a-ponta.md` | Playwright Test: configuração, fixture de vigia, fluxos nomeados |
@@ -132,9 +142,9 @@ As mesmas de `../esteira/README.md`, seção 3:
 | `08-desempenho.md` | A barreira do travamento e o ritmo dos quadros como portas; a régua dos quadros sem se enganar (seção 11); Lighthouse sem se enganar; no Atlas, bytes e regressão relativa |
 | `09-seguranca-e-privacidade.md` | Dependências, cabeçalhos, entradas malformadas, formulário, painel, cron |
 | `10-conteudo-normas-e-texto.md` | Metadados, `noindex`, léxico de termos vedados, registro verbal |
-| `11-design-e-anti-ia.md` | A avaliação anti-IA como porta; os 22 itens; o teste de unicidade |
+| `11-design-e-anti-ia.md` | A avaliação anti-IA como porta, com a ficha da troca; os 22 itens; o teste de unicidade; os três críticos de fora, a régua do júri com as notas reais, o protocolo das capturas e os textos prontos (seção 11) |
 | `12-ataque-a-falhas.md` | Caçar falhas por categoria; o histórico de defeitos do projeto |
 | `13-integracao-continua.md` | GitHub Actions, ramo `producao`, ganchos locais e do Claude Code, dependências, ordem de adoção |
 | `14-ciclo-de-qa.md` | Quando rodar o quê; o aceite por plano; quem assina |
-| `15-revisao-do-impeccable.md` | O fechamento de cada site: o Impeccable a 100%, o mapa de convergência com o kit anti-IA, as mudanças e o relatório no chat |
+| `15-revisao-do-impeccable.md` | O fechamento de cada site: o Impeccable a 100%, o mapa de convergência com o kit anti-IA, as mudanças e o relatório no chat; a 4.8.0 com o pacote conferido, o que ele cobre e o que não cobre, e o uso ao lado dos críticos (seção 1) |
 | `modelos/` | Relatório de defeito, carta de exploração, matriz de risco, checklist de publicação, relatório de QA |

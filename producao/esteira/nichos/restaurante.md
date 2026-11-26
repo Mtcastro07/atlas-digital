@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de um restaurante de bairro precisa, do briefing à entrega: as regras de consumo e de alimento, o cardápio, o montador de pedido, o vídeo de capa, a direção de arte de partida, o texto e a conferência."
+---
+
 # Restaurante · Profissional
 
 > **Para que serve.** Tudo o que o site de um restaurante de bairro precisa, do briefing à entrega: as regras de consumo e de alimento, o cardápio, o montador de pedido, o vídeo de capa, a direção de arte de partida, o texto e a conferência. Vale para o restaurante de prato do dia, a cozinha caseira e o delivery próprio.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Cozinha do Ingá") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-restaurante--2026-09-07.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -148,13 +155,13 @@ Azulejo, ágata e louça esmaltada, o quadro-negro do prato do dia, a panela, o 
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário): a borda da louça esmaltada, a pílula no botão.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6): a borda da louça esmaltada, a pílula no botão.
 
 ### 6.6 · O gesto
 
 - **Do ofício:** o **prato do dia** que muda com o dia da semana, no servidor.
 - **Do Spell UI no Profissional:** o **copiar** do pedido e a **espera** visível; um gesto por marca, no ponto de decisão (o total do pedido).
-- **Movimento do Profissional:** o do Essencial, mais a resposta à ação, a galeria de deslizar, a navegação viva (o estado "aberto agora") e o vidro no cabeçalho.
+- **Movimento do Profissional, como ponto de partida:** a resposta à ação, a galeria de deslizar, a navegação viva (o estado "aberto agora") e o vidro no cabeçalho; a técnica é a do roteiro de movimento, em todo plano (`../09-movimento.md`, seções 0 e 4).
 
 ### 6.7 · A peça-assinatura (só no Completo)
 
@@ -166,7 +173,7 @@ Cantos arredondados (preferência do usuário): a borda da louça esmaltada, a p
 |---|---|
 | Vídeo pesado ou com som; vídeo sem pausa | Le Saint Georges pesava 108,3 MB e Ballena Cabo, 60,1 MB; WCAG 2.2.2 |
 | Primeira ação longe do topo | Le Saint Georges: 7.365 px; o demo de setembro: 620 px |
-| Rolagem com inércia | 3 de 6 referências, todas de hospitalidade de alto padrão |
+| Rolagem com inércia por omissão | 3 de 6 referências, todas de hospitalidade de alto padrão: entra quando a marca a pede, nas condições de `../09-movimento.md`, seção 15.3 |
 | Interface que imita o aplicativo de entrega | O site é a casa, não um catálogo de plataforma |
 | Foto de banco ou gerada | Engana sobre o prato (CDC, art. 37) |
 | "O melhor da cidade" | Não se prova |
@@ -175,7 +182,7 @@ Cantos arredondados (preferência do usuário): a borda da louça esmaltada, a p
 
 ## 7. Texto
 
-**Registro.** Impessoal, concreto, com o nome dos pratos.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, concreto, com o nome dos pratos.
 
 **O que dizer:** o prato do dia; a porção; o preço; o frete por bairro; o tempo de entrega; a retirada; os alérgenos declarados; o horário; o que a casa não faz (não congela o prato do dia, por exemplo, se for verdade).
 

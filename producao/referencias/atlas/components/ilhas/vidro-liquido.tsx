@@ -68,6 +68,9 @@ function suportaRefracao() {
   return /Chrome\//.test(navigator.userAgent);
 }
 
+/** Refrata onde o motor pinta o filtro e o sistema não pede menos transparência (em qualquer ponteiro, desde a parte L). */
+const podeRefratar = () => suportaRefracao() && !window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
+
 function raioEmPx(calculado: string, w: number, h: number) {
   const valor = parseFloat(calculado) || 0;
   return calculado.trim().endsWith("%") ? (valor / 100) * Math.min(w, h) : valor;
@@ -270,19 +273,18 @@ function refratar(el: HTMLElement) {
  * - data-vidro-desfoque: o blurRadius do shader (padrão 2, vidro claro).
  * - data-vidro-intensidade: multiplica a dobra da borda (padrão 1).
  * - --vidro-filtro (CSS): funções de filtro somadas depois da refração.
- * Só no Chromium, com ponteiro fino (computador) e sem pedido de menos
- * transparência; nos demais — inclusive no celular, onde assar os mapas
- * custaria processador num aparelho modesto —, fica o backdrop-filter do
- * CSS (vidro fosco). Os mapas são assados com o navegador ocioso, depois
+ * Só no Chromium e sem pedido de menos transparência; nos demais (o
+ * Safari, que não pinta o filtro), fica o backdrop-filter do CSS (vidro
+ * fosco). Até 23.11.2026, só com ponteiro fino: o celular ficava sem, pelo
+ * custo de assar os mapas num aparelho modesto; desde a parte L, também no
+ * toque (o condutor: "não se preocupe com custo ou processamento"). Os mapas são assados com o navegador ocioso, depois
  * da carga, e refeitos quando o elemento ou a janela mudam de tamanho —
  * e a cada troca de página (fica no layout). Não desenha nada.
  */
 export function VidroLiquido() {
   const caminho = usePathname();
   useEffect(() => {
-    if (!suportaRefracao()) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+    if (!podeRefratar()) return;
 
     let desligar: (() => void)[] = [];
     let espera: ReturnType<typeof setTimeout> | undefined;

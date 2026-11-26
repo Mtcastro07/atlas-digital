@@ -1,3 +1,10 @@
+---
+tipo: registro
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Inventário do catálogo de componentes (`../README.md`): a frente 5 da pesquisa de 12 e 13.10.2026, guardada como veio, com as citações."
+---
+
 # Frente 5 — conferência das divergências e caça às lacunas (13/10/2026)
 
 > **Inventário do catálogo de componentes** (`../README.md`): a frente 5 da pesquisa de 12 e 13.10.2026, guardada como veio, com as citações. É registro datado: a licença se reconfere no ato de usar (`../README.md`, seção 3), e «frente N» remete ao arquivo desta pasta pela tabela de `../README.md`, seção 7.

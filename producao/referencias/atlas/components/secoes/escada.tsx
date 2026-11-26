@@ -4,23 +4,24 @@ import { EscadaDemo } from "@/components/ilhas/escada-demo";
 import { Simulador } from "@/components/ilhas/simulador";
 import { buttonVariants } from "@/components/ui/button";
 import { BarsSpinner } from "@/components/ui/spell/bars-spinner";
-import { ShimmerText } from "@/components/ui/spell/shimmer-text";
-import { TiltCard } from "@/components/ui/spell/tilt-card";
+import { Apoio } from "@/components/tipografia";
 import { planos } from "@/conteudo/planos";
 import { escada, planosSecao, simulador } from "@/conteudo/site";
 import { reais } from "@/lib/moeda";
 
 /**
  * "A distância não está na lista. Está na tela.": um site completo em cada
- * plano, no palco da escada. O seletor dos três níveis troca o site em
- * cena, e a troca é encenada com a camada de movimento de cada nível (ilha
- * EscadaDemo: no Essencial, tudo surge de uma vez; no Profissional, em
- * camadas; no Completo, o nome se compõe palavra a palavra e os blocos
- * assentam). Cada site traz o plano, o nome, o nicho, o resumo e a prévia
- * no computador e no celular (public/simulador/); "Abrir no simulador" e a
- * própria prévia abrem o site vivo num diálogo (ilha Simulador, à maneira
- * do Webild). Os três ficam desenhados aqui, no servidor: sem script,
- * aparecem um embaixo do outro, e os vínculos levam ao site em nova aba.
+ * nicho, agrupados por plano, no palco da escada (desde 08/10, até quatro
+ * por plano; antes, um). O seletor dos três níveis escolhe o plano, e o de
+ * nichos, o site dele em cena; a troca é encenada com a camada de
+ * movimento de cada nível (ilha EscadaDemo: no Essencial, tudo surge de
+ * uma vez; no Profissional, em camadas; no Completo, o nome se compõe
+ * palavra a palavra e os blocos assentam). Cada site traz o plano, o nome,
+ * o nicho, o resumo e a prévia no computador e no celular
+ * (public/simulador/<nicho>-*.webp); "Abrir no simulador" e a própria
+ * prévia abrem o site vivo num diálogo (ilha Simulador, à maneira do
+ * Webild). Todos ficam desenhados aqui, no servidor: sem script, aparecem
+ * um embaixo do outro, e os vínculos levam ao site em nova aba.
  */
 export function Escada() {
   // `abrir` é só do palco; o resto dos rótulos vai ao diálogo.
@@ -31,15 +32,15 @@ export function Escada() {
       <Envelope>
         <Abertura titulo={escada.titulo} lide={escada.lide} />
         <Simulador dados={{ textos, sites }}>
-          <EscadaDemo niveis={escada.niveis}>
+          <EscadaDemo niveis={escada.niveis} sites={sites.map(({ id, plano, rotulo }) => ({ id, plano, rotulo }))} rotuloDosNichos={escada.nichos}>
             {sites.map((site, i) => {
               const plano = planos.find((p) => p.id === site.plano)!;
               const palavras = site.nome.split(" ");
               return (
-                <div key={site.plano} data-site={site.plano} className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+                <div key={site.id} className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
                   <div>
                     <p data-parte="texto" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="text-rotulo font-semibold text-accent">{plano.nome}</span>
+                      <span className="text-rotulo font-semibold text-accent">{plano.nome}</span>{" "}
                       <span className="text-nota text-muted-foreground tabular-nums">
                         {reais(plano.criacao)} {textos.criacao}
                       </span>
@@ -67,15 +68,15 @@ export function Escada() {
                       {site.resumo}
                     </p>
                     <div data-parte="texto" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      <a href={site.caminho} target="_blank" rel="noopener" data-simulador={i} className={buttonVariants({ size: "lg" })}>
+                      <a href={site.caminho} target="_blank" rel="noopener noreferrer" data-simulador={i} className={buttonVariants({ size: "lg", className: "hv-botao" })}>
                         <span className="vd-espera-rotulo">{abrir}</span>
                         {/* Enquanto o simulador baixa (aria-busy, ilhas/simulador.tsx): as barras no lugar do rótulo. */}
                         <span aria-hidden="true" className="vd-espera">
                           <BarsSpinner tamanho={18} />
                         </span>
-                      </a>
-                      <a href={site.caminho} target="_blank" rel="noopener" className={buttonVariants({ variant: "link", size: "link" })}>
-                        {textos.novaAba}
+                      </a>{" "}
+                      <a href={site.caminho} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "link", size: "link", className: "hv-vinc" })}>
+                        <span className="hv-tx">{textos.novaAba}</span>
                         <IconeSeta className="size-3.5" />
                       </a>
                     </div>
@@ -85,15 +86,16 @@ export function Escada() {
                   <a
                     href={site.caminho}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     data-simulador={i}
                     data-parte="bloco"
                     aria-label={`${abrir}: ${site.nome}`}
-                    className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="hv-cartao hv-cartao-escada group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
-                    {/* A prévia inclina em 3D sob o ponteiro, com um brilho (Spell UI, Tilt Card; desde 03/10). */}
-                    <TiltCard limite={6} raio="var(--radius-xl)">
-                      <span data-tom={site.tom} className="vd-previa relative block aspect-[16/11] overflow-hidden rounded-xl border border-border">
+                    {/* Com ponteiro fino, a prévia aproxima (os hovers refinados, app/movimento.css; de 03/10 a 22.11.2026,
+                        inclinava em 3D sob o ponteiro, com um brilho: o Tilt Card do Spell UI). O isolate guarda o contexto
+                        de empilhamento que a perspectiva dele dava ao selo e à espera. */}
+                      <span data-tom={site.tom} className="vd-previa relative isolate block aspect-[16/11] overflow-hidden rounded-xl border border-border">
                         {/* Enquanto o simulador baixa, as barras num disco, no centro da prévia. */}
                         <span aria-hidden="true" className="vd-espera z-20">
                           <span className="grid size-14 place-items-center rounded-full bg-background/85 text-foreground">
@@ -102,13 +104,14 @@ export function Escada() {
                         </span>
                         {plano.destaque && (
                           <span className="absolute top-3 right-3 z-10 rounded-full bg-primary px-3 py-1 text-rotulo font-semibold text-primary-foreground">
-                            <ShimmerText>{planosSecao.seloDestaque}</ShimmerText>
+                            {planosSecao.seloDestaque}
                           </span>
                         )}
                         {/* As duas telas flutuam com sombras de 75 e 80% de preto (saíram em 03/10 pela regra 3 das
                             Diretrizes de Design Premium e voltaram no mesmo dia, a pedido do usuário: são parte da
                             identidade do site); enquanto a imagem não chega, o lugar dela pulsa devagar (vd-esqueleto),
                             em vez de ficar vazio. */}
+                        <span className="hv-previa">
                         <span className="absolute top-[9%] left-[6%] w-[80%] overflow-hidden rounded-[10px] bg-deep shadow-[0_24px_50px_-24px_rgb(0_0_0/0.75)] ring-1 ring-foreground/10 transition-transform duration-500 ease-atlas group-hover:-translate-y-1">
                           <span aria-hidden="true" className="flex h-4 items-center gap-1 bg-card px-2">
                             {[0, 1, 2].map((k) => (
@@ -116,7 +119,7 @@ export function Escada() {
                             ))}
                           </span>
                           <img
-                            src={`/simulador/${site.plano}-computador.webp`}
+                            src={`/simulador/${site.id}-computador.webp`}
                             alt=""
                             width={720}
                             height={450}
@@ -127,7 +130,7 @@ export function Escada() {
                         </span>
                         <span className="vd-moldura-de-celular absolute right-[5%] bottom-[-12%] w-[23%] overflow-hidden rounded-[16px] border-[3px] shadow-[0_24px_50px_-20px_rgb(0_0_0/0.8)] transition-transform duration-500 ease-atlas group-hover:-translate-y-2">
                           <img
-                            src={`/simulador/${site.plano}-celular.webp`}
+                            src={`/simulador/${site.id}-celular.webp`}
                             alt=""
                             width={293}
                             height={633}
@@ -136,14 +139,17 @@ export function Escada() {
                             className="vd-esqueleto block w-full rounded-[13px]"
                           />
                         </span>
+                        </span>
                       </span>
-                    </TiltCard>
                   </a>
                 </div>
               );
             })}
           </EscadaDemo>
         </Simulador>
+        {/* Os sites do palco são de estabelecimentos fictícios: o aviso em texto, fora do diálogo que só abre com script,
+            centrado logo abaixo da nota do nível, como uma legenda só do palco (o da vitrine também é centrado). */}
+        <Apoio className="mx-auto mt-2 text-center text-nota">{textos.aviso}</Apoio>
       </Envelope>
     </Secao>
   );

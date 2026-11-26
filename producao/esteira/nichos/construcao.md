@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que um site de depósito de material de construção precisa, do briefing à entrega: a norma, as páginas, a calculadora, a direção de arte de partida, o texto e a conferência."
+---
+
 # Material de construção · Profissional
 
 > **Para que serve.** Tudo o que um site de depósito de material de construção precisa, do briefing à entrega: a norma, as páginas, a calculadora, a direção de arte de partida, o texto e a conferência. Vale para o depósito de bairro que vende no balcão e entrega com caminhão próprio.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** O Depósito Engenhoca, no repositório do Atlas: `web/app/demos/deposito/` (seis páginas), o conteúdo em `web/conteudo/demos/deposito.ts`, a calculadora em `web/components/ilhas/demos/calculadora.tsx`, o estado da loja em `estado-da-loja.tsx`.
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -135,7 +142,7 @@ Kraft do saco de cimento, aço galvanizado, estêncil de saco e de placa de obra
 - **O que fotografar:** o pátio; o material empilhado, de frente e em 45°; o caminhão da casa; o balcão; a fachada dos dois lados e em horas diferentes.
 - **Sem pessoas** (dispensa autorização; o material é o assunto).
 - **Mínimo:** 20 a 30 fotos na sessão guiada do Profissional, pelo protocolo de `../08-imagem-e-fotografia.md`.
-- **Nunca** banco de imagens nem imagem gerada: "capacete branco sorrindo" é o clichê do ramo.
+- **Nunca** banco de imagens como prova nem imagem gerada: "capacete branco sorrindo" é o clichê do ramo (o banco de textura de material entra como repertório: `../08-imagem-e-fotografia.md`, seção 2.2).
 
 ### 6.3 · Tipografia
 
@@ -159,7 +166,7 @@ Kraft do saco de cimento, aço galvanizado, estêncil de saco e de placa de obra
 
 ### 6.5 · Forma
 
-- **Cantos arredondados**, por preferência do usuário (03.10.2026, RATIFICADO): pílula no botão, raio nos cartões (`../06-cor-forma-e-superficie.md`, seção 6).
+- **A forma da direção de arte** (`../06-cor-forma-e-superficie.md`, seção 6): o arredondado é o ponto de partida (pílula no botão, raio nos cartões), e o canto vivo da ficha técnica, como o do depósito de exemplo, é o caso natural do ramo.
 - **O exemplo** tem cantos retos e botão chanfrado, por ser uma ficha técnica de obra: exceção **a decidir** pelo usuário. Num cliente, canto reto só com motivo escrito no `identidade.md` e pergunta ao usuário.
 
 ### 6.6 · O gesto
@@ -178,14 +185,14 @@ A planta do depósito em traço técnico, com cotas e o norte, desenhada a parti
 | Faixa zebrada de obra e papel quadriculado como fundo | Marcas de IA da lista ("repeating-stripes-gradient", "codex-grid-background"); o exemplo as tem e está na linha de base de 07.10 (`../11-anti-ia.md`) |
 | Rótulos em monoespaçada caixa-alta ("01 MATERIAIS") e navegação numerada | Monoespaçada como fantasia de "técnico" e navegação numerada: marcas da avaliação de 07.10 |
 | Grade de cinco cartões iguais | O "kit de cartões" genérico, também acusado no exemplo |
-| Foto de pessoa de capacete, de banco | Banco de imagens é vedado; o material é o assunto |
+| Foto de pessoa de capacete, de banco | O banco como prova é vedado; o material é o assunto |
 | Animação pesada de canteiro (guindaste, tijolos caindo) | Peso e enfeite; o aparelho do pedreiro é modesto |
 
 ---
 
 ## 7. Texto
 
-**Registro.** Impessoal, com o vocabulário do balcão. O número do ofício no lugar do adjetivo.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, o vocabulário do balcão e o número do ofício no lugar do adjetivo.
 
 **O que dizer:**
 - o preço, a unidade de venda e a data da tabela;
@@ -268,7 +275,7 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-construcao.md`, no
 - [ ] "Enviar a lista" fica desabilitado com a lista vazia; "Copiar" só confirma se copiou.
 - [ ] Sem script, a tabela de índices e a instrução de pedir pelo WhatsApp aparecem.
 - [ ] O estado ao vivo usa o fuso de São Paulo e tem faixa de sábado e de feriado.
-- [ ] Nenhuma foto com pessoa; nenhuma de banco ou gerada.
+- [ ] Nenhuma foto com pessoa; nenhuma de banco como prova nem gerada.
 - [ ] A postura tipográfica é exibição (razão ≥ 5, régua `razaoDoTitulo`).
 - [ ] Nenhuma faixa zebrada, quadriculado ou monoespaçada de fantasia (avaliação anti-IA).
 - [ ] O `h1` descreve a página e é o mesmo para a tela e o leitor de tela.

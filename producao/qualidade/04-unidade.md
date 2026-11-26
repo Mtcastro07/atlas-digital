@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Provar em segundos que as contas, as datas, a codificação e as regras de preço estão certas, sem navegador."
+---
+
 # 04 · Testes de unidade
 
 > **Para que serve.** Provar em segundos que as contas, as datas, a codificação e as regras de preço estão certas, sem navegador. São as partes do site que erram em silêncio: a tela mostra um número, e ninguém confere se é o número certo.

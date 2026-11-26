@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useMenosMovimento } from "@/lib/menos-movimento";
+import { useEffect, useRef } from "react";
 
 /**
  * O palco da esfera da capa (marca/esfera.tsx). Duas tarefas, ambas
@@ -8,8 +9,10 @@ import { useEffect, useRef, useState } from "react";
  * que oferece o botão de pausa do cabeçalho, que a para junto com o resto
  * do movimento contínuo, [data-ambiente]; sem script, a esfera fica
  * parada, em leque):
- * - pausa os meridianos e o brilho quando a capa sai de vista, para não
- *   gastar processador com o que ninguém vê;
+ * - fora de vista, não inclina (os meridianos e o brilho param pelo data-fora
+ *   que ilhas/controle-do-movimento.tsx põe em todo [data-ambiente]; até
+ *   14.11.2026, esta ilha tinha o seu próprio, data-pausa: dois mecanismos
+ *   para a mesma pausa);
  * - com ponteiro fino (computador), inclina o eixo conforme o ponteiro
  *   cruza a tela, como no site de 28/08. Nada disso com movimento reduzido.
  * O desenho vem pronto do servidor, como children. O halo quente que pulsa
@@ -19,22 +22,16 @@ import { useEffect, useRef, useState } from "react";
  */
 export function EsferaViva({ children }: { children: React.ReactNode }) {
   const palco = useRef<HTMLDivElement>(null);
+  const menos = useMenosMovimento();
   const eixo = useRef<HTMLDivElement>(null);
-  const [pausada, setPausada] = useState(false);
 
   useEffect(() => {
     if (!palco.current || !eixo.current) return;
     const alvo = eixo.current;
-    let foraDeVista = false;
-
-    const observador = new IntersectionObserver(([entrada]) => {
-      foraDeVista = !entrada.isIntersecting;
-      setPausada(foraDeVista);
-    });
-    observador.observe(palco.current);
+    const caixa = palco.current;
 
     const comPonteiro = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const semMovimento = menos;
     let quadro = 0;
     let x = 0;
     let y = 0;
@@ -46,23 +43,21 @@ export function EsferaViva({ children }: { children: React.ReactNode }) {
     const aoMover = (evento: PointerEvent) => {
       x = evento.clientX / window.innerWidth - 0.5;
       y = evento.clientY / window.innerHeight - 0.5;
-      if (!quadro && !foraDeVista) quadro = requestAnimationFrame(inclinar);
+      if (!quadro && !caixa.hasAttribute("data-fora")) quadro = requestAnimationFrame(inclinar);
     };
 
     if (comPonteiro && !semMovimento) window.addEventListener("pointermove", aoMover, { passive: true });
     return () => {
-      observador.disconnect();
       window.removeEventListener("pointermove", aoMover);
       cancelAnimationFrame(quadro);
     };
-  }, []);
+  }, [menos]);
 
   return (
     <div
       ref={palco}
       aria-hidden="true"
       data-ambiente
-      data-pausa={pausada || undefined}
       className="pointer-events-none absolute inset-x-0 top-12 bottom-0 flex items-center justify-center"
     >
       <span className="mov-esfera-brilho absolute" />

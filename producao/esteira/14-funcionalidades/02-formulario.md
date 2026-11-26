@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-14
+descricao: "Especifica o formulário de contato do Profissional e do Completo: os campos, o envio que funciona sem script, a proteção sem serviço de terceiros, a entrega por e-mail, a guarda dos dados e o que se testa."
+---
+
 # O formulário [P][C]
 
 > **Para que serve.** Especifica o formulário de contato do Profissional e do Completo: os campos, o envio que funciona sem script, a proteção sem serviço de terceiros, a entrega por e-mail, a guarda dos dados e o que se testa. Diz também o que fazer no site **sem servidor**, onde não há formulário: o talão que compõe a mensagem do WhatsApp.
@@ -38,7 +45,7 @@
 | Um segredo no servidor | A assinatura do carimbo de tempo (seção 5.2) |
 | O MySQL do plano | O limite de envios por IP (seção 5.3): o web app dorme sem tráfego, e o que mora só na memória some |
 | Uma caixa de e-mail do domínio | A entrega (seção 6) |
-| Duas dependências | `nodemailer` (o e-mail) e `mysql2` (o banco), **aprovadas pelo usuário em 08.10.2026**, nas versões de `../../modulos/README.md`, seção 3 (`nodemailer` 10.0.13, que traz os próprios tipos, e `mysql2` 3.24.5) |
+| Duas dependências | `nodemailer` (o e-mail) e `mysql2` (o banco), **aprovadas pelo usuário em 08.10.2026**, nas versões de `../../modulos/README.md`, seção 3 (`nodemailer` 10.3.1, que traz os próprios tipos, e `mysql2` 3.24.5) |
 
 ---
 

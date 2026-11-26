@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Testar o que importa, não o que é fácil. Antes da primeira verificação, quem testa precisa saber o que o site é, para quem, em que plano e nicho, o que ele faz com dados, o que a norma do conselho exige e o que pode dar errado. Este…"
+---
+
 # 00 · Entender o projeto antes de testar
 
 > **Para que serve.** Testar o que importa, não o que é fácil. Antes da primeira verificação, quem testa precisa saber o que o site é, para quem, em que plano e nicho, o que ele faz com dados, o que a norma do conselho exige e o que pode dar errado. Este documento diz o que ler, o que mapear e como montar a matriz de risco.

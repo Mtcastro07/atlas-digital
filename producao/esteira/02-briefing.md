@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "O que se levanta no estabelecimento do cliente, campo por campo, com o motivo de cada um; o que varia por plano, por módulo e por nicho; e o que interrompe a produção."
+---
+
 # 02 · O briefing
 
 > **Para que serve.** O que se levanta no estabelecimento do cliente, campo por campo, com o motivo de cada um; o que varia por plano, por módulo e por nicho; e o que interrompe a produção. O modelo para preencher está em `modelos/briefing.md`.
@@ -9,7 +16,7 @@
 >
 > **A folha impressa.** Desde 03.11.2026, o formulário 2.0 (`modelos/formulario-de-briefing.html`) leva estes campos para a visita, com a numeração do modelo; ele substitui o v1.0, que ainda pedia depoimento, e-mail profissional, o módulo "Conteúdo" e o mínimo de seis fotos, e não tinha o CNPJ, o registro do conselho, a direção de arte, os campos de plano, de módulo e de nicho (`99-rastreabilidade.md`, seção 13).
 >
-> **Estado.** RATIFICADO em 08.10.2026; os campos bloqueantes vêm da ESTEIRA v2.1 (II.1) e do formulário v1.0.
+> **Estado.** RATIFICADO em 08.10.2026; os campos bloqueantes vêm da ESTEIRA v2.1 (II.1) e do formulário v1.0. **Revisto em 08.11.2026, pelo condutor** (a reforma da esteira: `00-principios.md`, seção 7.1): o Bloco 6 ganhou o ponto de vista do dono, o objetivo da marca, o público e a dor, a sensação, a marca de referência e o que pode ser mostrado, que alimentam a direção de arte; os sites que o dono acha bonitos entram no quadro de referências; as fotos e o logotipo chegam em arquivo original; e os prazos contam da direção de arte (seção 1).
 
 ---
 
@@ -19,8 +26,8 @@
 - **Duração:** 30 minutos no Essencial, 45 no Profissional, 1 hora no Completo, mais as fotos. É conversa, não interrogatório: as perguntas são o roteiro.
 - **Campos com ● são bloqueantes:** sem eles o site não sai, e a visita não termina sem eles.
 - **"Não sei" é resposta útil:** significa que o Atlas decide. O que não pode é ficar em branco.
-- **Fotos e logotipo chegam no mesmo dia.** No Essencial, o cliente envia as fotos, orientado pelo protocolo na visita; no Profissional e no Completo, o sócio do briefing as faz no local (`03-planos.md`, seção 2; decisão do usuário de 08.10.2026). "Depois eu mando" é a causa número um de atraso.
-- **O relógio das 24 horas só começa** quando o briefing completo, as fotos, o logotipo e o contrato chegam ao grupo. Faltando material, anota-se a data em que chegou e o prazo se recalcula.
+- **Fotos e logotipo chegam no mesmo dia, em arquivo original.** No Essencial, o cliente envia as fotos, orientado pelo protocolo na visita; no Profissional e no Completo, o sócio do briefing as faz no local (`03-planos.md`, seção 2; decisão do usuário de 08.10.2026). As fotos e o logotipo chegam como arquivo original, por link ou pelo WhatsApp como Documento, nunca pela galeria do aplicativo de mensagem, que reduz a imagem, e passam pela conferência do recebimento no mesmo dia (`ferramentas/conferir-fotos.mjs`; `08-imagem-e-fotografia.md`, seção 6). "Depois eu mando" é a causa número um de atraso. **Objetivo:** a direção de arte parte das fotos (`04-direcao-de-arte.md`, passo 1); a foto que chega reduzida limita o tamanho em que ela pode aparecer, e o site de 08.11.2026 saiu com originais de 1.280 px (`../estudos/2026-11-08-imagem-e-qualidade.md`, seção 2.6).
+- **O relógio começa** quando o briefing completo, as fotos e o logotipo em arquivo original e o contrato chegam ao grupo: é o D0 do calendário do cliente (DECIDIDO pelos três sócios em 11.11.2026; fixado em 15.11.2026: `01-processo.md`, seção 3). Dele saem, em dias corridos, o MVP no D+1, a primeira checagem no D+5, a segunda no D+10 e a entrega final no D+15. Faltando material, ou chegando reduzido, anota-se a hora em que chegou o original, e o calendário conta dela.
 
 ---
 
@@ -80,25 +87,37 @@ Cada campo traz **por que** existe. As marcas [E], [P] e [C] indicam os campos q
 | ● **Ação principal (uma só)** | Quando alguém entrar, o que o senhor quer que faça? | Chamar no WhatsApp, ligar, ir até a loja, pedir orçamento, marcar horário: **uma**, que vira a ação da primeira tela |
 | **O problema de hoje** | O que o senhor perde por não ter site? | Com as palavras dele: serve ao texto e lembra o valor na renovação |
 | ● [P][C] **Três concorrentes locais** | Quem são? Algum tem site? | O teste de unicidade do Profissional e do Completo compara o site com eles (`04-direcao-de-arte.md`, passo 9). No Essencial, útil para o texto e não bloqueante. Num exemplo fictício, não se aplica: o teste compara com os outros exemplos e com as referências do nicho (seção 8 do arquivo do nicho) |
-| **Sites que o dono acha bonitos** | Existe algum site que o senhor ache bonito? | Não precisa ser do ramo; se não souber, pular. Serve para entender o gosto, nunca como modelo a copiar |
+| **Sites, perfis e marcas que o dono acha bonitos** | Existe algum site, perfil ou marca, de qualquer ramo, que o senhor ache bonito? Por quê? | Entram no quadro de referências da direção, com o que se tira de cada um (`04-direcao-de-arte.md`, passo 3.2); nunca como modelo a copiar. Se não souber, pular |
 
 ### Bloco 6 · Direção de arte
 
 | Campo | Como perguntar | Por quê |
 |---|---|---|
-| ● **Três adjetivos da marca**, por pares de opostos | "O senhor diria que aqui é mais tradicional ou mais moderno? Mais sóbrio ou mais caloroso? Mais popular ou mais exclusivo? Mais técnico ou mais acolhedor?" | Os adjetivos são a base dos painéis de estilo (Warren, *Style Tiles*) [V]; perguntados por opostos, saem respostas que se usam |
-| ● **O que é do ofício e do lugar** | Fotografar: o letreiro, a fachada, os materiais, as ferramentas, o uniforme, a embalagem, o cardápio impresso | As **referências do mundo físico** (mínimo cinco) são de onde sai a identidade, não de sites premiados (`04-direcao-de-arte.md`) |
+| ● **Três adjetivos da marca**, por pares de opostos | "O senhor diria que aqui é mais tradicional ou mais moderno? Mais sóbrio ou mais caloroso? Mais popular ou mais exclusivo? Mais técnico ou mais acolhedor?" | Os adjetivos são a base dos style tiles (Warren, *Style Tiles*) [V] e do caráter da escala tipográfica (`05-tipografia.md`, seção 6.0); perguntados por opostos, saem respostas que se usam |
+| ● **O que é do ofício e do lugar** | Fotografar: o letreiro, a fachada, os materiais, as ferramentas, o uniforme, a embalagem, o cardápio impresso | As **referências do mundo físico** (mínimo cinco) dão a matéria da identidade; a direção sai delas, do quadro de referências premiadas e do repertório de inspiração, montados no mesmo momento (`04-direcao-de-arte.md`, passos 3 e 3.2; `22-repertorio.md`) |
 | **Cores da empresa** | Tem cores? Quais? | Se há logotipo, as cores saem dele; se não há, o Atlas propõe |
-| **O que o dono não quer** | Tem alguma cor, estilo ou coisa que o senhor não gosta? | Evita uma rodada inteira |
+| **O que o dono não quer** | Tem alguma cor, estilo, palavra ou imagem que o senhor não quer de jeito nenhum? | Evita uma rodada inteira |
+| ● **O ponto de vista do dono** | "O que o senhor pensa sobre o seu ofício que gostaria que todo cliente soubesse? O que faz diferente dos outros? De que mais se orgulha?" | É a origem do conceito da direção (`04-direcao-de-arte.md`, passo 1) |
+| ● **O objetivo da marca** | "Daqui a dois anos, como o senhor quer que falem do seu negócio? Que cliente o site precisa trazer, e qual o senhor prefere não atrair?" | Dele sai a tarefa de cada tela-chave (`04-direcao-de-arte.md`, passo 1.1) |
+| ● **O público e a dor** | "Quem procura o senhor: o que já tentou antes? Que dúvida ou medo traz na primeira conversa? O que procura na internet e não acha? Por onde chega, e o que o faz desistir?" | É o critério da atratividade, medido antes do código (`04-direcao-de-arte.md`, passo 6.3) |
+| **A sensação** | "Que três palavras o senhor quer que a pessoa sinta ao abrir o site?" (depois dos pares de opostos) | Entram na lista de palavras do teste com o público (`04-direcao-de-arte.md`, passo 6.3) |
+| **A marca de referência** | "Que marca, de qualquer ramo, tem o jeito que o senhor gostaria de ter?" | Vai para o quadro de referências (`04-direcao-de-arte.md`, passo 3.2) |
+| ● **As perguntas práticas que mais ouve** (desde 10.11.2026) | "O que o cliente pergunta antes de marcar ou de comprar? Quanto tempo leva, o que precisa levar, como funciona a primeira vez, onde estaciona, o que acontece depois?" | Viram texto, como respostas com fato e origem no briefing (`10-texto-e-conteudo.md`, seção 8.1). Na saúde, o design decide a rejeição do site, e as respostas às dúvidas práticas e a identidade de quem atende decidem a escolha (Sillence et al., CHI 2004 [V]); o júri da direção da Andreia Meireles pediu exatamente isso |
+| ● **O que pode e o que não pode ser mostrado** | "O que o senhor pode mostrar no site, e o que não pode?" | Põe a norma do conselho na conversa: a dor do público orienta a direção, mas não autoriza promessa de resultado, depoimento nem imagem de paciente (`nichos/<nicho>.md`, normas; `00-principios.md`, seção 2) |
+| ● [P][C] **Os artefatos do ofício, no original** (desde 10.11.2026, P10) | "O senhor tem algum papel, carimbo ou objeto que use no atendimento? Posso escanear ou fotografar agora?" O receituário, o carimbo (num papel em branco), a folha timbrada, a embalagem, o cardápio, a ficha de atendimento **sem dados de pessoa**. Fotografados de frente, planos, sob luz difusa, com o celular a 1×, ou escaneados a 600 ppp (o digitalizador de documentos do celular serve), e enviados como Documento. No Essencial, útil e não bloqueante | A peça-assinatura e a matéria da marca saem do objeto real, e não da reconstrução (`04-direcao-de-arte.md`, passo 3; `14-funcionalidades/08-peca-assinatura.md`). **Nunca uma folha preenchida:** o receituário com nome ou conduta de paciente é dado de saúde (LGPD, art. 11) e sigilo profissional |
+| ● **A ousadia aceita**, de 1 a 5 (desde 10.11.2026, P10) | O vendedor mostra a ficha da ousadia (`modelos/ficha-da-ousadia.md`, que o condutor prepara por nicho antes da visita; desde 10.11.2026, G9): os pontos 1 a 3 com os sites de exemplo do Atlas e o site do Atlas, impressos (são do Atlas); os pontos 4 e 5 abertos no celular, nos sites premiados do quadro do nicho, ao vivo, no endereço deles, sem imprimir. "Até onde o senhor iria?" Anotar o número e o porquê. "Não sei" vale 3 | Diz à direção até onde a rota-desafiante pode ir (`04-direcao-de-arte.md`, passo 4) e quem a sustentará diante do cliente. **A resposta informa a estratégia (passo 1.1) e não poda as rotas.** A captura de um premiado não se imprime nem se entrega: é obra de terceiro, de uso interno (`12-inspiracao-e-referencias.md`, seção 6) |
+
+**O limite legal destas perguntas** (fica): as perguntas do público e da dor servem à direção, e não ao texto. **As perguntas práticas são a exceção** (desde 10.11.2026): elas servem ao texto, como respostas de fato (a duração, o preparo, o lugar, o caminho), sem promessa de resultado e sem depoimento, conferidas contra a norma do nicho. Elas orientam a composição e a hierarquia, mas não autorizam promessa de resultado, depoimento nem imagem de paciente; a norma do conselho continua a mandar no que o site diz e mostra (`00-principios.md`, seção 2). **Objetivo** das perguntas novas (pedido do condutor, 08.11.2026): a direção de arte se forma "de acordo com o comércio e pontos de vista do cliente, o objetivo da marca", e o site atrai quem tem a dor; sem essas respostas, ela sai do andaime (`../estudos/2026-11-08-direcao-de-arte-e-tipografia.md`, seção 3.3).
 
 ### Bloco 7 · Material visual
 
 | Campo | Como | Por quê |
 |---|---|---|
-| ● **Logotipo** | Arquivo digital (PNG, SVG ou PDF) pedido na hora pelo WhatsApp; se só impresso, fotografar de frente, sem sombra, sobre superfície clara; se não há, anotar | Sem logotipo, o Atlas usa o nome em letreiro tipográfico, o que abre a venda de identidade depois. Nunca redesenhar a marca do cliente sem contrato |
-| ● **Fotos pelo protocolo** | No mínimo três por categoria do nicho (fachada de cada lado e em horas diferentes, interior, produtos ou serviço, equipe com autorização, trabalho em andamento); luz do dia, 1×, sem zoom, nas duas orientações; o protocolo inteiro em `08-imagem-e-fotografia.md` | A distância entre os sites do Atlas e as referências é **fotográfica**: zero imagens nos demos de setembro, de 8 a 397 nas referências, de 14 a 251 nos premiados medidos em outubro |
+| ● **Logotipo** | Arquivo digital (SVG, PDF ou PNG) pedido na hora: pelo WhatsApp como Documento (não como foto), por e-mail ou por link; se só impresso, fotografar de frente, sem sombra, sobre superfície clara; se não há, anotar | Sem logotipo, o Atlas usa o nome em letreiro tipográfico, o que abre a venda de identidade depois. Nunca redesenhar a marca do cliente sem contrato |
+| ● **Fotos pelo protocolo** | No mínimo três por categoria do nicho (fachada de cada lado e em horas diferentes, interior, produtos ou serviço, equipe com autorização, trabalho em andamento); luz do dia, 1×, sem zoom, nas duas orientações; enviadas como arquivo original (por link ou como Documento); o protocolo inteiro em `08-imagem-e-fotografia.md`, seção 6 | A distância entre os sites do Atlas e as referências é **fotográfica**: zero imagens nos demos de setembro, de 8 a 397 nas referências, de 14 a 251 nos premiados medidos em outubro |
 | **Autorização de imagem** de quem aparece | Escrita, uma por pessoa | Código Civil, art. 20; sem ela, a pessoa não aparece |
 | **Vídeo curto** (restaurante, academia) | Até 15 s, sem som, na horizontal | Cinco de seis referências de restaurante tinham vídeo na capa (setembro de 2026) |
+| [P][C] **O vídeo da luz do lugar** (desde 10.11.2026, P10) | De 10 a 15 s, sem som, na horizontal, o espaço vazio de gente, em duas horas do dia (a da manhã e a da tarde), com o celular parado; e uma foto da janela | Serve à direção (a luz, a cor das paredes, a hora; o sistema de fundo "a luz do lugar", `06-cor-forma-e-superficie.md`, seção 9.2), e não ao site. Sem paciente (CFN 599/2018, art. 58); quem aparecer por acaso assina a autorização ou sai do quadro (Código Civil, art. 20) |
 
 **Material visual por nicho:**
 
@@ -110,7 +129,7 @@ Cada campo traz **por que** existe. As marcas [E], [P] e [C] indicam os campos q
 | Odontologia | Consultório, o dentista, os equipamentos com registro na Anvisa | **Sem antes e depois** (vedado na clínica pela leitura do CFO de 16.01.2026; política do Atlas no consultório) |
 | Restaurante | Pratos, cozinha, salão; **vídeo curto de capa** | — |
 | Pet shop | Loja, banho e tosa, animais (com o consentimento do dono do animal) | Sem desenho de "patinha"; com veterinário, as regras da CFMV 1.649/2025 |
-| Oficina | Pátio, elevador, bancada, carro na rampa | **Nunca banco de imagens**: a pesquisa do ramo aponta que destrói confiança |
+| Oficina | Pátio, elevador, bancada, carro na rampa | **Nunca banco de imagens no lugar das fotos da oficina**: a pesquisa do ramo aponta que destrói confiança (o repertório de banco entra só pela regra de `08-imagem-e-fotografia.md`, seção 2.2) |
 | Academia | Estúdio e aparelhos, professores | **Sem aluno identificável**: peso e medida são dado sensível pela LGPD |
 | Psicologia | O consultório vazio, a profissional | **Sem paciente** |
 | Medicina | Consultório, o médico | **Sem paciente** (política do Atlas; a CFM 2.336/2023 permite antes e depois com condições) |
@@ -149,8 +168,10 @@ Cada campo traz **por que** existe. As marcas [E], [P] e [C] indicam os campos q
 | ● Criação: valor, forma, data da primeira parcela (metade, no briefing) | A segunda metade vem na publicação |
 | ● Mensalidade: valor e dia de vencimento | Começa no mês seguinte à publicação (afirmação do site, A CONFIRMAR) |
 | ● Contrato assinado (sim ou não, com foto) | Contrato de uma página, mesmo com parente (trava 2) |
-| ● Rascunho prometido para (data e hora) e canal de envio | O relógio das 24 horas; o cliente sabe quando e por onde |
-| ● Publicação prometida até | Dentro dos prazos do plano (`01-processo.md`, etapa 11) |
+| ● A forma da apresentação do MVP e das duas checagens (chamada ou visita; o melhor horário) e o canal das mensagens | As datas saem do D0 (seção 1): o vendedor as manda ao cliente no dia em que o material completo chega ao grupo |
+| ● Quem aprova pelo cliente | O nome de quem decide nas checagens e quem mais precisa ver o site antes (o sócio, o cônjuge): evita uma rodada perdida |
+| Os dias em que o cliente não pode | Viagem, feriado, evento nos 15 dias: as checagens se marcam fora deles |
+| ● A entrega final prometida até | O D+15, salvo outra data combinada e escrita (`01-processo.md`, seção 3) |
 | Autorização do estudo de caso (Condição de Fundação) | Trava 3: assinada no início |
 
 ---
@@ -161,15 +182,16 @@ Cada campo traz **por que** existe. As marcas [E], [P] e [C] indicam os campos q
 - [ ] Fotos pelo protocolo no celular, no mínimo três por categoria do nicho, e as autorizações de imagem assinadas (modelo em `modelos/autorizacao-de-imagem.md`; com animal, a do tutor).
 - [ ] Logotipo recebido ou fotografado.
 - [ ] Registro do conselho e responsável técnico anotados (nichos regulados).
-- [ ] Três adjetivos por pares de opostos e cinco referências do mundo físico fotografadas.
+- [ ] Três adjetivos por pares de opostos, o ponto de vista do dono, o objetivo da marca, o público e a dor anotados, e cinco referências do mundo físico fotografadas.
 - [ ] Três concorrentes locais anotados (bloqueante no Profissional e no Completo).
+- [ ] A ousadia aceita anotada, de 1 a 5, com o porquê ("Não sei" vale 3); os artefatos do ofício escaneados ou fotografados em branco, sem dado de pessoa (bloqueante no Profissional e no Completo); o vídeo da luz do lugar, sem gente ([P][C]) (desde 10.11.2026).
 - [ ] Contrato assinado e fotografado; primeira parcela paga ou com data.
 - [ ] Domínio verificado no registro.br, com duas alternativas.
 - [ ] Endereço conferido no mapa.
 - [ ] WhatsApp do cliente salvo com o nome do negócio.
-- [ ] O cliente sabe que o **rascunho** chega em 24 horas, por qual canal, e que **não é o site publicado**.
+- [ ] O cliente sabe as cinco datas (o D0, o MVP no D+1, as checagens no D+5 e no D+10, a entrega final no D+15), por qual canal, e que o **MVP** é um protótipo, **não o site publicado**.
 - [ ] Com formulário [P][C] ou Agenda: o cliente sabe que a coleta de dados entra só depois do contrato de operador (`../00-do-pedido-ao-site.md`, seção 4).
-- [ ] Briefing, fotos, logotipo e contrato enviados ao grupo no mesmo dia.
+- [ ] Briefing, fotos, logotipo e contrato enviados ao grupo no mesmo dia; as fotos e o logotipo como arquivo original (link ou Documento).
 
 ---
 
@@ -178,7 +200,8 @@ Cada campo traz **por que** existe. As marcas [E], [P] e [C] indicam os campos q
 | Falta | O que a produção faz |
 |---|---|
 | Campo bloqueante | Para; pede ao vendedor; recalcula o prazo |
-| Foto de uma categoria | Segue com os substitutos sem foto (tipografia em escala, número como elemento gráfico, mapa do bairro, espaço) e pede a foto; **nunca** preenche com banco de imagens ou IA |
+| Foto de uma categoria | Segue com os substitutos sem foto ou com o repertório de banco que não se passe pela categoria (`08-imagem-e-fotografia.md`, seção 2.2), e pede a foto; **nunca** preenche a categoria com banco nem com IA |
+| Foto reduzida (a cópia do aplicativo de mensagem, o print) | Pede o original no dia, por link ou como Documento, e avisa o condutor; o prazo da direção conta da chegada do original (`08-imagem-e-fotografia.md`, seção 6) |
 | Logotipo | Letreiro tipográfico com o nome de fachada, registrado em `decisoes.md` |
 | Preço (quando permitido) | Duração e "o que compreende" no lugar; o preço entra quando o dono mandar |
 | Adjetivos | O Atlas propõe a partir das fotos do lugar e registra; o dono confirma no rascunho |

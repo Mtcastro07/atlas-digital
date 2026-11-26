@@ -19,18 +19,22 @@ import { useEffect, useState } from "react";
  * Com movimento reduzido não há ambiente, e o botão não aparece. A lista
  * do ambiente é refeita a cada troca de página (navegação no cliente).
  */
-export function ControleDoMovimento() {
-  const [disponivel, setDisponivel] = useState(false);
+export function ControleDoMovimento({ doServidor = false }: { doServidor?: boolean }) {
+  // doServidor (o cabeçalho do Atlas; a parte AA, 25.11.2026): o botão já vem à vista no HTML do servidor, com a classe .js
+  // (posta no <head> antes da primeira pintura, app/layout.tsx), e não na hidratação, que no WebKit chegava 2 s depois do
+  // giro do globo. Sem script e com movimento reduzido, o lugar fica reservado e vazio (visibility: hidden). As demos
+  // seguem como eram.
+  const [disponivel, setDisponivel] = useState(doServidor);
   const [pausado, setPausado] = useState(false);
   const caminho = usePathname();
 
   useEffect(() => {
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const atualizar = () => setDisponivel(!reduzir.matches);
+    const atualizar = () => setDisponivel(doServidor || !reduzir.matches);
     atualizar();
     reduzir.addEventListener("change", atualizar);
     return () => reduzir.removeEventListener("change", atualizar);
-  }, []);
+  }, [doServidor]);
 
   useEffect(() => {
     const observador = new IntersectionObserver((entradas) => {
@@ -44,7 +48,10 @@ export function ControleDoMovimento() {
   }, [caminho]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("ambiente-pausado", pausado);
+    const html = document.documentElement;
+    // Com "Reduzir movimento" ligado (ilhas/reduzir-movimento.tsx), o ambiente segue parado mesmo ao tirar a pausa.
+    html.classList.toggle("ambiente-pausado", pausado || html.classList.contains("movimento-reduzido"));
+    html.toggleAttribute("data-pausa-pedida", pausado);
   }, [pausado]);
 
   // Antes da hidratação, e com movimento reduzido, o lugar fica reservado e vazio.
@@ -55,7 +62,7 @@ export function ControleDoMovimento() {
       aria-hidden={!disponivel || undefined}
       onClick={() => setPausado((p) => !p)}
       disabled={!disponivel}
-      className="grid size-11 flex-none cursor-pointer place-items-center rounded-full text-foreground/85 transition-[color,background-color,opacity] duration-300 ease-atlas hover:bg-foreground/10 hover:text-foreground disabled:pointer-events-none disabled:opacity-0"
+      className={`grid ${doServidor ? "size-[44px]" : "size-11"} flex-none cursor-pointer place-items-center rounded-full text-foreground/85 transition-[color,background-color,opacity] duration-300 ease-atlas hover:bg-foreground/10 hover:text-foreground disabled:pointer-events-none disabled:opacity-0${doServidor ? " motion-reduce:invisible [html:not(.js)_&]:invisible" : ""}`}
     >
       <span className="sr-only">Pausar animações</span>
       {pausado ? (

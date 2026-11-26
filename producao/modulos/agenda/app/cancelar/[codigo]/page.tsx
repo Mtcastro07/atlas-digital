@@ -54,8 +54,8 @@ export default async function Cancelar({ params, searchParams }: { params: Promi
 
   return (
     <main id="conteudo" tabIndex={-1} className="envelope mx-auto max-w-pagina pt-14 pb-10 outline-none md:pt-20">
-      <h1 className="max-w-[18ch] text-display font-semibold">{titulo}</h1>
-      <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">{texto}</p>
+      <h1 className="max-w-[18ch] font-semibold">{titulo}</h1>
+      <p className="mt-6 max-w-[52ch] text-lide text-muted-foreground">{texto}</p>
 
       {/* Os dados da reserva, sem o nome nem o contato da pessoa. */}
       {(situacao.tipo === "pode-cancelar" || situacao.tipo === "fora-do-prazo") && (

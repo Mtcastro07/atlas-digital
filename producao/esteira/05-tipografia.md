@@ -1,12 +1,19 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Decidir, licenciar, hospedar, recortar, escalonar e conferir as fontes de um site do Atlas."
+---
+
 # 05 · Tipografia
 
 > **Para que serve.** Decidir, licenciar, hospedar, recortar, escalonar e conferir as fontes de um site do Atlas. A tipografia carrega a personalidade da página: é a escolha visual que mais aparece e a que menos custa em peso.
 >
-> **Quando ler.** Antes de registrar a identidade (`04-direcao-de-arte.md`) e antes de escrever o primeiro componente. De novo, na revisão (seção 11).
+> **Quando ler.** Na direção de arte, antes dos style tiles: a família, o par e a escala do caráter se escolhem e se fixam nela (`04-direcao-de-arte.md`, passos 4 e 5; a escala, seção 6.0 deste documento). De novo, na passagem ao código e na revisão (seção 11).
 >
 > **Depende de.** `04-direcao-de-arte.md` (o briefing visual e os adjetivos), `nichos/<nicho>.md` (a direção de arte do ramo), `11-anti-ia.md` (as fontes e os tratamentos que denunciam um site gerado), `15-desempenho.md` (o orçamento).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, pelo condutor (a reforma da esteira): a escala fixa por caráter, com os oito papéis, o mesmo `h1` em todas as páginas e a conferência "nenhum tamanho fora da escala" (seção 6.0); a terceira família pela direção (seção 2.2); as licenças da Fontshare, da Pangram Pangram, da Adobe e dos kits do Canva conferidas (seção 3). No mesmo dia, a base passou a gerar a escala de `app/escala.ts` (`npm run escala`), com o h1 único na folha global e a exceção do título de rótulo (seção 6.0, itens 4 e 8; `../estudos/2026-11-08-integracao-5-codigo.md`). Antes, 08.10.2026.
 
 ---
 
@@ -56,11 +63,11 @@ Hospedadas junto ao site (`web/app/fontes/`, no repositório do Atlas). A pilha 
 **Objetivo.** Doze sites com o mesmo corpo de texto se parecem na vitrine, onde são vistos lado a lado. A fonte é o primeiro sinal de que alguém escolheu.
 
 **Como fazer.**
-1. **No máximo duas famílias, cada uma com um papel fixo:** a de exibição (títulos, números grandes) e a de texto (corpo, interface). "A maioria dos documentos tolera uma segunda fonte. Poucos toleram uma terceira" (Butterick, https://practicaltypography.com/mixing-fonts.html) [V].
+1. **Duas famílias por padrão, cada uma com um papel fixo:** a de exibição (títulos, números grandes) e a de texto (corpo, interface). "A maioria dos documentos tolera uma segunda fonte. Poucos toleram uma terceira" (Butterick, https://practicaltypography.com/mixing-fonts.html) [V].
 2. **Uma família só também vale**, desde que os pesos e o tamanho óptico separem os papéis.
 3. **A família só muda entre blocos** (de um parágrafo a outro, de um título ao texto), nunca no meio da frase (Butterick) [V].
 4. **Monoespaçada só para código, dado ou medida.** Nunca como fantasia de "técnico" (piso de ofício do Impeccable, https://github.com/pbakaus/impeccable) [FU].
-   - **Uma terceira família, de dados, não entra:** a decisão do usuário de 07.10.2026 é "no máximo duas famílias" (`CLAUDE.md` do repositório do Atlas). O depósito de exemplo (Oswald nos títulos, Barlow no texto, IBM Plex Mono nos códigos e nas medidas) é divergência registrada, a decidir pelos sócios; até lá, dado e medida usam uma das duas famílias, com algarismos tabulares (RATIFICADO).
+   - **Uma terceira família entra pela direção, com papel e motivo** (REVISTO em 08.11.2026, pelo condutor: o que limita a criação muda). Duas famílias por padrão (Butterick, acima); a terceira (a mono de dado e de medida, a caligráfica de assinatura) só quando as telas-chave aprovadas a mostram com uma função própria (`04-direcao-de-arte.md`, passo 6.1), com o motivo e a licença no `identidade.md`. A decisão do usuário de 07.10.2026 ("no máximo duas famílias", `CLAUDE.md` do repositório do Atlas) continua no site do Atlas e deixa de valer para os sites de cliente. O depósito de exemplo (Oswald nos títulos, Barlow no texto, IBM Plex Mono nos códigos e nas medidas) fica coberto pela regra nova: a terceira tem função, os códigos e as medidas. Sem a função mostrada na tela aprovada, dado e medida usam uma das duas famílias, com algarismos tabulares.
    - **Rótulo de formulário em monoespaçada** ("01 NOME", no talão do depósito) já é fantasia: marca de IA registrada na linha de base (`11-anti-ia.md`).
    - **O código mostrado como tema** (`19-o-padrao-atlas.md`, seção 4.3) usa a mono do próprio aparelho, sem `@font-face`, 0 byte: não conta como família.
 5. **Uma fonte de sistema não serve como voz de exibição** de um mundo próprio (Impact, Arial Black, a sans da plataforma). "A fonte instalada mais próxima é uma falha, não uma reserva" (piso de ofício do Impeccable) [FU]. A exceção é o Atlas, por decisão registrada (2.1).
@@ -72,13 +79,23 @@ Hospedadas junto ao site (`web/app/fontes/`, no repositório do Atlas). A pilha 
    - pesos e estilos usados;
    - data.
 
-**Varia por.** Nicho: tabela 2.4 e `nichos/<nicho>.md`. Plano:
-- **[E]** pode partir da tipografia do sistema do nicho, ajustada à marca;
-- **[P] [C]** têm tipografia escolhida para a marca, com a avaliação anti-IA conferindo a escolha.
+**Varia por.** Nicho: tabela 2.4 e `nichos/<nicho>.md`, como ponto de partida. Plano: nada (revisto em 08.11.2026, pelo condutor; antes, o Essencial podia partir da tipografia do sistema do nicho). **[E] [P] [C]** têm a tipografia escolhida para a marca, na direção de arte, com a escala do caráter (seção 6.0) e a avaliação anti-IA conferindo a escolha.
+
+**Os critérios do par** (na fase dos style tiles; `../estudos/2026-11-08-direcao-de-arte-e-tipografia.md`, seção 4.7):
+1. **O par sai do caráter e do conceito,** e não do hábito; a lista de escolhas por omissão continua valendo (seção 2.3).
+2. **O contraste é de estrutura,** e não de detalhe: serifa com sem serifa, ou uma superfamília com tamanho óptico. Duas sem serifa parecidas leem como erro.
+3. **As proporções conversam:** a altura de x parecida e a largura média compatível. O par se julga no espécime do caderno, com o `h1`, o lide e o corpo lado a lado.
+4. **O português está inteiro:** ã, õ, ç, é, ê, â, ô, à, ú, º e ª, e as aspas curvas.
+5. **Os algarismos tabulares existem** (`tnum`), para o preço e o horário (seção 8).
+6. **Os pesos e os eixos de que o desenho precisa existem no arquivo.** O tamanho óptico (`opsz`) vale mais que um segundo peso.
+7. **A licença de web comercial está conferida,** com a hospedagem própria (seção 3).
+8. **A ferramenta ajuda, mas não escolhe:** o Fontpair, o FontBrief e o Typewolf servem para descobrir (o repertório em `22-repertorio.md`); o espécime no caderno decide.
 
 ### 2.3 · Escolhas por omissão: marcas de IA
 
 **Regra.** Uma família que aparece em qualquer site gerado, escolhida **sem motivo escrito**, é marca de IA. A lista vale para o eixo livre; se o briefing escolher uma delas com motivo, ela vale.
+
+**A lista que vale é a de `11-anti-ia.md`, T4 e T5** (com o peso, a evidência e o vernáculo premiado, seção 5): a tabela abaixo fica como o registro das fontes de 07.10.2026 e não se atualiza aqui (REVISTO em 10.11.2026, pelo condutor: uma lista num lugar só).
 
 | Escolha por omissão | Por que denuncia | Fonte |
 |---|---|---|
@@ -148,8 +165,11 @@ Fonte das posturas: a proposta de setembro de 2026 (ESTEIRA v2.1, bloco 6, no re
 
    Guarde a nota fiscal ou o recibo e a licença em `app/fontes/LICENCAS.md`. Referências de preço, a conferir na compra:
    - **Plau**, fundição do Rio: a partir de US$ 19 por estilo; famílias de US$ 89 a 149 (https://www.myfonts.com/collections/plau-font-niramekko; https://fontspring.com/sku/NMKO1122294) [FU];
-   - **Pangram Pangram:** licença de web a partir de ~US$ 30 por família, segundo guia de terceiros (https://licenseorg.com/guide/fonts/pangram-pangram) [FU];
-   - **Fontshare** (Indian Type Foundry): gratuita, inclusive para uso comercial (https://www.indiantypefoundry.com/news/introducing-fontshare) [FU].
+   - **Pangram Pangram:** o teste grátis não serve a projeto comercial ("free to try for personal use as long as it is not used in a commercial project", https://pangrampangram.com/faq [V]); a licença de web é por domínio e "limited to a certain number of page views per month" (EULA, item 2.4, https://pangrampangram.com/pages/eula [V]); compra-se em nome do cliente, depois da aprovação do caderno;
+   - **Fontshare** (Indian Type Foundry): a ITF Free Font License permite o uso comercial e a hospedagem própria ("You may self-host the Font Software on your own servers", https://www.fontshare.com/licenses/itf-ffl [V]), mas proíbe repassar o arquivo a agência ou contratado ("Any third party wishing to use the Font Software must obtain their own copy directly from Fontshare"): a cópia se baixa em nome do cliente, e o registro diz isso (A CONFIRMAR com Matheus Azevedo Abreu);
+   - **Velvetyne:** a licença é por fonte (muitas na OFL: a Format 1452, por exemplo, https://gitlab.com/velvetyne/format-1452/-/blob/master/LICENSE.txt [V]); confere-se a de cada uma;
+   - **Adobe Fonts: não entra.** O uso na web passa pelo código da Adobe, sem hospedagem própria (o trecho da página da Adobe, que não abriu na conferência de 08.11.2026: "The Terms of Use don't allow you to self-host the web font files", https://helpx.adobe.com/fonts/using/webfont-licensing.html [NV]), o que fere o princípio 3 (`00-principios.md`);
+   - **As fontes de um kit do Canva:** entram só com a licença de web da família conferida na fundição dela (muitas são do Google Fonts, com a OFL); o uso dentro do Canva não autoriza o site [NV: as páginas de licença do Canva não abriram em 08.11.2026] (`04-direcao-de-arte.md`, passo 3.1).
 3. **Google Fonts: nunca pelo endereço do Google** (`fonts.googleapis.com`). Baixe os arquivos e hospede-os junto ao site. O pedido ao Google transmite o IP do visitante para fora do país e quebra a política de nenhum pedido externo (`17-conformidade-e-normas.md`).
 4. **San Francisco: nunca embutida nem hospedada.** Só pelo `system-ui` (2.1).
 
@@ -230,6 +250,8 @@ No layout do site (e na `global-error.tsx`, que troca o documento inteiro e não
 
 **A lição do Atlas.** Com o Inter em `swap`, a troca tardia refazia o leiaute da página inteira e custava ~50 ms a mais de TBT com CPU 20× (334 ms contra 293 ms; `documentacao/atlas--arquitetura-web.md`, seção 7, no repositório do Atlas) [V]. Em `optional`, a troca some.
 
+**A fonte da capa nunca em `optional`** (desde 10.11.2026): o `optional` fica só na fonte do corpo, e só quando a troca tardia pesa no TBT medido; a do título da capa é sempre `swap` e sempre pré-carregada (`15-desempenho.md`, seção 5.6, itens 4 e 5).
+
 O Atlas declara `adjustFontFallback: false` porque a reserva é a própria fonte do sistema e não há troca depois da primeira pintura.
 
 ### 4.3 · A pilha de reserva
@@ -309,13 +331,90 @@ pyftsubset pesos.woff2 --unicodes="$LATIM" \
 
 ## 6. A escala
 
+### 6.0 · A escala fixa da direção (DECIDIDO em 08.11.2026)
+
+**Regra** (pedido do condutor, Matheus Castro Oliveira de Luna Garcia: "Fixe a escala de tipografia dentro dos projetos de acordo com a forma como o site é dirigido na arte, mas não deixe tudo de forma randomizada, crie critérios para que seja utilizado um mesmo padrão de tipografia"):
+1. **A razão sai do caráter da direção** (os adjetivos e o conceito: `04-direcao-de-arte.md`, passos 2 e 4) e se fixa no style tile da rota escolhida (passo 5). Depois disso, ela não muda sem reabrir a direção com o condutor.
+
+   | Caráter | Razão na mesa | Razão no celular | O `h1` (corpo de 18 px na mesa e 16 px no celular) |
+   |---|---|---|---|
+   | Sereno, acolhedor (a escuta, a saúde) | 1,25 (Major Third) | 1,2 | degrau 7: 86 px na mesa, 57 no celular (4,8 vezes o corpo) |
+   | Editorial, literário | 1,333 (Perfect Fourth) | 1,2 | degrau 6: 101 e 48 px (5,6) |
+   | Expressivo, de cartaz | 1,5 (Perfect Fifth) | 1,25 | degrau 4 na mesa e 5 no celular: 91 e 49 px (5,1) |
+   | Monumental (um só momento de cartaz) | 1,618 (Golden Ratio) | 1,333 | degrau 4: 123 e 51 px (6,9) |
+
+   A razão sai do caráter e se fixa. **O corpo e o degrau do `h1` são da direção, numa faixa** (desde 10.11.2026, pelo condutor): o corpo de 17 a 20 px na mesa e de 16 a 18 px no celular; o `h1` no degrau da tabela ou num vizinho, desde que a razão entre o título e o corpo fique em 4 ou mais (a exibição serena) ou em 5 ou mais (a plena) (`00-principios.md`, seção 9, camada 1). No Sereno, só o degrau 7 ou um acima (1,25⁶ dá 3,81); no Expressivo, o 4 ou um acima [conta]. O corpo e o degrau se escolhem no espécime do caderno e se fixam com a razão, em `app/escala.ts` (`corpo` e `degrauH1`); o `npm run escala` grava os valores e avisa o que sai da faixa. É o que deixa dois sites do mesmo caráter com valores próprios (`19-o-padrao-atlas.md`, seção 7).
+
+   Os nomes das razões são os do Type Scale (https://www.typescale.com/) [V]. A escala modular é "a sequence of numbers that relate to one another in a meaningful way" (Tim Brown, https://alistapart.com/article/more-meaningful-typography/) [V]. Uma marca técnica fica no Sereno ou no Editorial, conforme a postura (seção 6.3). As escalas inteiras, papel a papel, estão no estudo (`../estudos/2026-11-08-direcao-de-arte-e-tipografia.md`, seção 4.2).
+2. **A escala é fluida, pelo método do Utopia** (https://utopia.fyi/) [V]: cada papel é um `clamp()` entre o valor do celular, a 390 px, e o da mesa, a 1440 px, as duas larguras das telas-chave. Abaixo de 390 px vale o mínimo; acima de 1440, o máximo. A conta, para o tamanho `a` a 390 px e `b` a 1440 px:
+
+   ```
+   inclinação = (b − a) ÷ (1440 − 390)      →  o termo em vw = inclinação × 100
+   intercepto = a − inclinação × 390          →  o termo em rem = intercepto ÷ 16
+   --text-<papel>: clamp(a ÷ 16 rem, intercepto ÷ 16 rem + inclinação × 100 vw, b ÷ 16 rem)
+   ```
+
+   Na escala Editorial, o `h1` dá `clamp(2.986rem, 1.7508rem + 5.0675vw, 6.3115rem)`: 47,78 px a 390 px e 100,98 px a 1440 px, medido no Chrome em 08.11.2026 [V]. Se o `h1` do celular ficar abaixo de 40 px, ou um `clamp` passar de 2,5 vezes (seção 6.4), o papel sobe um degrau da escala do celular: o valor continua na escala. Uma faixa maior que 2,5 vezes entra só com a `conferir-zoom` sem falha (seção 6.4); o título grande da mesa com a palavra longa no celular se resolve pela composição do celular, e não baixando a mesa (seção 6.4, item 3).
+3. **Oito papéis, um tamanho cada:**
+
+   | Papel | Token | Degrau | Onde |
+   |---|---|---|---|
+   | Display (opcional) | `--text-display` | Um acima do `h1` | O evento de cartaz da direção (item 5) |
+   | Display ajustado (opcional; desde 10.11.2026) | `--text-display-ajuste-min` e `--text-display-ajuste-max` (o mínimo e o máximo, da escala); a razão `--ajuste` de cada linha, medida | Calculado: a razão da largura do contêiner, `clamp(var(--text-display-ajuste-min), calc(var(--ajuste) * 100cqi), var(--text-display-ajuste-max))`, num ancestral com `container-type: inline-size` | O título-imagem que enche a largura do seu contêiner, com `data-papel="display-ajuste"` numa linha por `<span>`. A razão nunca é um número solto: sai de `node ferramentas/ajustar-titulo.mjs --pagina=/ [--gravar]`, que mede cada linha a 100 px na fonte carregada do build e grava `lib/ajustes-do-titulo.ts` (quatro casas, para baixo), com a data. Conta como um display por contêiner (item 5) |
+   | `h1` | `--text-h1` | O da tabela do item 1 | O título de toda página |
+   | `h2` | `--text-h2` | 4 no Sereno e no Editorial; 3 no Expressivo e no Monumental | O título de cena e de seção |
+   | `h3` | `--text-h3` | +2 | O subtítulo, o título de item, o número de destaque e o preço |
+   | Lide | `--text-lide` | +1 | O lide e a citação |
+   | Corpo | `--text-corpo` | 0 | O texto corrido, a interface e o campo de formulário (16 px ou mais no celular: seção 8) |
+   | Legenda e rótulo | `--text-legenda`, `--text-rotulo` | −1, com o piso de 13 px na mesa e 12 px no celular | A legenda de foto, a nota, o metadado; o rótulo curto, o registro do conselho, a marcação. Os dois se separam pelo peso, pela caixa e pelo espaçamento |
+
+   O site usa de seis a oito tamanhos. Dois textos do mesmo papel se separam pelo peso, pela cor ou pelo estilo, nunca por um tamanho novo. Entre os títulos vizinhos (`h1` e `h2`; `h2` e `h3`), o salto é de pelo menos 1,25× na mesa e de 1,2× no celular.
+
+   **A composição tipográfica** (desde 10.11.2026, pelo condutor). A peça em que o tipo é a imagem (a frase em três corpos, o índice de iniciais, o número do ofício como figura) usa os degraus da mesma razão (corpo × razão elevada a n, inclusive os degraus que nenhum papel usa, até o display), dentro de um recipiente com `data-papel="composicao"`, um por cena. Nunca um valor fora da razão. A peça conta como um tamanho na contagem deste item, tem um só elemento de título semântico e o texto inteiro no nome acessível. Os degraus vêm prontos em `app/escala.css`, fora do `@theme`: `--degrau-menos-1` a `--degrau-<n>`, até o degrau do maior papel (`font-size: var(--degrau-5)`), e só valem dentro da composição.
+4. **O mesmo `h1` em todas as páginas.** O `h1`, o `h2` e o `h3` recebem o tamanho na folha global (`app/globals.css`), e nenhuma página põe classe de tamanho neles. O `h1` da capa não ganha um tamanho maior: se a capa pedir mais escala, ela ganha o display. **A exceção, o título de rótulo:** o título que o leitor de tela pede (WCAG 1.3.1, lei) e que tem o papel do rótulo, e não o de cena (os títulos das colunas do rodapé da base), é um `<h2>` com a classe `text-rotulo` e o motivo num comentário ao lado; o resto dos títulos não leva classe de tamanho. Desde 08.11.2026, a base gera os tokens a partir da direção: a direção escreve o caráter em `app/escala.ts`, `npm run escala` grava `app/escala.css`, e o `app/globals.css` da base já traz o h1, o h2, o h3 e o display (`../03-da-identidade-ao-codigo.md`, seção 3).
+5. **O display** é o evento de cartaz da direção (a palavra, o nome ou o número que é o conceito), no máximo **um por cena**, só onde a tela aprovada o mostra, com `data-papel="display"` (desde 10.11.2026, pelo condutor; antes, um por página). Quantos a página tem vem do roteiro de cenas do `identidade.md`, onde cada momento de cartaz tem a cena e o motivo, e a página o declara em `<main data-displays="N">` (sem o atributo, vale 1); acima de 3, a conferência avisa o cartaz em série (`20-repeticao-dentro-do-site.md`). Nunca é dado operacional, salvo a exceção do item 6.
+
+   **5a. O momento das aberturas** (desde 10.11.2026, pelo condutor). O `h1` fixo é o sistema; o momento de cada página interna sai de um destes dispositivos, que não mudam o tamanho do `h1`:
+
+   | Dispositivo (`data-abertura`) | O que muda | Exemplo |
+   |---|---|---|
+   | O display da página (`display`) | Uma palavra ou um número do conteúdo, em display (um por página) | A palavra-conceito da página, em cartaz, com o `h1` ao lado |
+   | A composição do `h1` (`composicao`) | A posição, o alinhamento, a quebra e a sangria, no mesmo tamanho | O `h1` na base da tela, em duas linhas desencontradas |
+   | O `h1` com objeto (`objeto`) | A quebra decidida da grade (`07-composicao.md`, seção 2.1) | A foto que atravessa o título |
+   | A cinética (`cinetica`) | O `h1` que se compõe, uma vez (`19-o-padrao-atlas.md`, seção 3.1; `09-movimento.md`, seção 2) | O título que se desenha pelo traço |
+   | A imagem como título (`imagem`) | O `h1` pequeno e preciso sob a foto dominante (seção 6.3; `11-anti-ia.md`, T7) | A foto de borda a borda com o título de rótulo |
+
+   **As regras:** duas páginas vizinhas na navegação não usam o mesmo dispositivo; o dispositivo sai do conteúdo da página e se escreve numa frase; o display segue o item 5 (um por cena, no número declarado pela página). **A ficha das aberturas** (no `identidade.md`): uma linha por página, com o dispositivo, a frase de origem, o papel da escala usado e a tela-chave. Cada abertura construída leva `data-abertura="<dispositivo>"` na primeira seção. **A tira:** `node ferramentas/fotografar.mjs --aberturas` monta as primeiras telas de todas as páginas lado a lado, a 1440 e a 390 px, com o rótulo do dispositivo de cada uma e o aviso dos vizinhos repetidos (`ferramentas/README.md`). Na N4, item 4, a ficha se preenche e a tira se monta sobre as telas servidas; na N6, item 8, e em cada rodada da N8, sobre o site (`../01-roteiro-da-sessao.md`).
+6. **O dado operacional tem teto:** o horário, o preço e o telefone não passam do `h2`, salvo quando o sistema de fundo é "a luz do lugar" ou "o fundo como medida" (`06-cor-forma-e-superficie.md`, seção 9.2) e a tela-chave desenha o dado como imagem: aí ele sobe ao display ou à composição (item 3), com o valor e a unidade juntos (Q18) e os algarismos tabulares (desde 10.11.2026, pelo condutor). O `h1` é o maior texto da primeira tela de toda página, salvo o display declarado.
+7. **A entrelinha e o espaçamento entre letras,** por papel, nos tokens `--text-<papel>--line-height` e `--text-<papel>--letter-spacing`:
+
+   | Papel | Entrelinha | Espaçamento |
+   |---|---|---|
+   | Display | 0,90 a 1,00 | −0,03 a −0,04 em |
+   | `h1` | 0,95 a 1,05 | −0,02 a −0,035 em |
+   | `h2` | 1,05 a 1,15 | −0,015 a −0,025 em |
+   | `h3` | 1,15 a 1,30 | −0,01 a −0,015 em |
+   | Lide | 1,35 a 1,45 | −0,005 a 0 em |
+   | Corpo | 1,50 a 1,65 | 0, ou a métrica da fonte (a do Inter na seção 7) |
+   | Legenda | 1,40 a 1,50 | 0 a +0,01 em |
+   | Rótulo | 1,20 a 1,40 | +0,04 a +0,08 em, só em caixa-alta curta |
+
+   **O espaçamento e a ligadura** (desde 10.11.2026, pelo condutor): onde a fonte tem ligadura opcional que a direção quer ver no título, o papel declara `font-feature-settings: "liga" 1`: a CSS Text 4 manda não aplicar as ligaduras opcionais com o espaçamento diferente de zero, e a propriedade explícita prevalece (`../estudos/2026-11-10-percepcao-premium/01-conceitos.md`, conceito 2).
+
+   A direção afina esses valores no espécime da fonte (a página de tipografia do caderno) e os fixa. Todo texto aguenta o teste do WCAG 1.4.12 (`16-acessibilidade.md`, seção 3.8): é ele que decide se a entrelinha apertada do display e do `h1` fica (lei: fica).
+8. **Nenhum tamanho fora da escala.** `node producao/qualidade/regua/conferir-escala.mjs --base=<endereço> --pagina=/ [--pagina=/outra]` coleta o `font-size` computado de todo texto visível, a 1440 e a 390 px, compara com os tokens `--text-<papel>` e reprova: o tamanho fora da escala, o `h1` de interface que muda entre as páginas (o `h1` que é a abertura própria da página, marcado `data-papel="display"` ou `"display-ajuste"`, fica de fora), o texto maior que o `h1` fora do display, do display ajustado e da composição, e mais displays que os declarados. Desde 10.11.2026, aceita dentro de `[data-papel="composicao"]` qualquer degrau da razão (`--degrau-<n>`), e reprova o resto como antes; confere o display ajustado pela conta dele (o `font-size` igual a `--ajuste` × a largura do contêiner, entre o mínimo e o máximo, com 0,5 px de tolerância); e avisa a palavra mais longa de um título que não cabe a 320 px (item 2 da seção 6.4). Roda sobre as telas-chave, antes da aprovação do caderno (com o caderno servido por `npm run direcao -- --servir=<porta>` e a base `http://127.0.0.1:<porta>/direcao`: pelo `file://`, a conferência não lê as folhas e não confere), e na porta de cada passe. No site, ela vem portada em `ferramentas/regua/conferir-escala.mjs`.
+
+**Objetivo.** No site de Andreia Meireles, o `h1` ia de 71 a 140 px entre as páginas, o maior texto do Início (o horário) tinha 252 px, e havia 35 combinações de tamanho sem razão fixa (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`, seção 2.3; medido de novo em `../estudos/2026-11-08-direcao-de-arte-e-tipografia.md`, seção 4.1). A escala solta não é liberdade: é a direção que não decidiu.
+
+**Como conferir.** A conferência da escala sem falha; a escala, a razão e o caráter escritos no `identidade.md` e mostrados na página de tipografia do caderno da direção (`04-direcao-de-arte.md`, passo 6.4).
+
 ### 6.1 · Escala modular a partir do corpo
 
-**Regra.** O tamanho do corpo é a base; os outros degraus saem de uma razão escolhida. Os números são ponto de partida, não lei (Tim Brown, https://alistapart.com/article/more-meaningful-typography/) [V].
+**Regra.** O tamanho do corpo é a base; os outros degraus saem de uma razão escolhida. A razão e o corpo são escolhidos na direção (seção 6.0) e, depois de aprovados, são lei do projeto: nenhum tamanho fora deles (Tim Brown, https://alistapart.com/article/more-meaningful-typography/) [V]. Até 08.11.2026, a regra dizia "os números são ponto de partida, não lei" (REVISTO em 08.11.2026, pelo condutor).
 
 **Objetivo.** Hierarquia legível e consistente. Página com 62 tamanhos (o Atlas até 03.10.2026) não tem hierarquia.
 
-**Exemplo: os sete degraus do Atlas** (`web/app/globals.css`):
+**O registro: os sete degraus do site do Atlas** (`web/app/globals.css`). Eles não são modelo: os saltos vão de 1,17 a 1,71, sem razão fixa. O modelo dos sites de marca é a seção 6.0.
 
 | Degrau | Tamanho | Entrelinha | Uso |
 |---|---|---|---|
@@ -329,9 +428,9 @@ pyftsubset pesos.woff2 --unicodes="$LATIM" \
 
 **Pesos, medida e teto.** Títulos e números em 600; o lide e o `h3` em 400 ou 600; o corpo em 400; a interface e as notas em 400 a 600; os rótulos em 600 (o Inter hospedado só tem 400 a 700: seção 5). O lide tem no máximo 48 caracteres por linha (seção 8). Os três degraus maiores são fluidos e chegam ao teto perto de 1.150 px de largura de janela.
 
-**Como fazer no Tailwind 4.** Cada degrau é um token `--text-<nome>` com `--text-<nome>--line-height` no `@theme`. **Nenhum tamanho fora da escala** nas páginas do site: nada de `text-[19px]` em componente.
+**Como fazer no Tailwind 4.** Cada papel é um token `--text-<papel>` no `@theme`, com `--text-<papel>--line-height` e `--text-<papel>--letter-spacing`, gerados de `app/escala.ts` para `app/escala.css` (`npm run escala`; seção 6.0, item 4). **Nenhum tamanho fora da escala** nas páginas do site, nem em colchete (`text-[19px]`, `text-[clamp(...)]`), nem em CSS escrito à mão: a conferência da escala reprova (seção 6.0, item 8).
 
-**Exceção.** Os sites de marca têm a escala da sua identidade. Os sites de exemplo usam tamanhos em colchete (`text-[clamp(60px,8.6vw,140px)]`) porque cada um tem a sua escala, mas a escala precisa existir, escrita no `identidade.md`. Em 03.10.2026, a nutrição de exemplo tinha 41 tamanhos de fonte distintos em 70 ocorrências (auditoria das diretrizes nos exemplos): escala que não está escrita não existe.
+**Sem exceção** (REVISTO em 08.11.2026, pelo condutor; antes, os sites de exemplo podiam usar tamanhos em colchete). Cada site, de marca ou de exemplo, tem a escala da sua direção, nos tokens dos papéis. O tamanho em colchete não entra, porque é a escala que não está escrita: em 03.10.2026, a nutrição de exemplo tinha 41 tamanhos de fonte distintos em 70 ocorrências (auditoria das diretrizes nos exemplos).
 
 ### 6.2 · A armadilha do `tailwind-merge`
 
@@ -339,7 +438,7 @@ pyftsubset pesos.woff2 --unicodes="$LATIM" \
 
 **Objetivo.** Sem configuração, o tailwind-merge toma um token como `text-destaque` por uma **cor** e o descarta ao lado de `text-muted-foreground`. O título perde o tamanho sem aviso (achado no Atlas em 03.10.2026).
 
-**Como fazer.** Com o pacote `cn` (o que os itens do shadcn importam desde setembro de 2026): `createCn` de `cn/config`, estendendo o tema `text` com os nomes da escala. É o que `web/lib/utils.ts` do Atlas faz (código em `13-tecnologia-e-estrutura.md`, seção 3.4, item 2). Com o tailwind-merge direto, o equivalente é `extendTailwindMerge({ extend: { classGroups: { "font-size": [{ text: ["rotulo", "nota", "corpo", "destaque", "numero", "titulo", "display"] }] } } })`.
+**Como fazer.** Com o pacote `cn` (o que os itens do shadcn importam desde setembro de 2026): `createCn` de `cn/config`, estendendo o tema `text` com os nomes da escala. É o que `web/lib/utils.ts` do Atlas faz (código em `13-tecnologia-e-estrutura.md`, seção 3.4, item 2). Com o tailwind-merge direto, o equivalente é `extendTailwindMerge({ extend: { classGroups: { "font-size": [{ text: ["rotulo", "legenda", "corpo", "lide", "h3", "h2", "h1", "display"] }] } } })`, com os papéis da seção 6.0 (num site anterior a 08.11.2026, que ainda tem os nomes da base de então, os dela: `rotulo`, `nota`, `corpo`, `destaque`, `numero`, `titulo` e `display`; na base de hoje, eles são apelidos dos papéis, `--text-nota: var(--text-legenda)` e afins, até o site desligá-los).
 
 **Atenção:**
 - **Código que vai ao navegador** (as ilhas e `ui/`) não usa `cn`: o motor custava ~9 ms de CPU na carga, 180 ms com CPU 20× (`13-tecnologia-e-estrutura.md`).
@@ -353,7 +452,7 @@ pyftsubset pesos.woff2 --unicodes="$LATIM" \
 |---|---|---|
 | **Exibição plena** | **5 ou mais** | O cartaz: peso, condensação, caixa ou itálico de cartaz |
 | **Exibição serena** | **4 ou mais** | Os nichos de saúde e de escuta: peso leve, entrelinha aberta, poucas palavras, muito ar em volta |
-| Abaixo de 4 na capa | — | **Não se usa:** é o título que não se comprometeu; a régua avisa |
+| Abaixo de 4 na capa | — | **Só quando o dominante da capa não é o texto:** a foto ou o objeto, o vídeo, a interação ou a cena (os tipos de capa de `04-direcao-de-arte.md`, passo 4), declarado na tela-chave e no atributo `data-capa` (`tipografica`, `objeto`, `foto`, `interacao`, `video` ou `cena`) da primeira seção. O momento de exibição da camada 1 é então o dominante, e a letra fica pequena e precisa (`12-inspiracao-e-referencias.md`, seção 3.6, princípio 4). **Na capa tipográfica, ou sem a declaração, não se usa:** é o título que não se comprometeu; a régua avisa (REVISTO em 10.11.2026, pelo condutor; antes, "não se usa" em toda capa) |
 
 **A contenção** (2 ou menos) fica para as páginas de leitura (os guias, os textos legais, os artigos), onde o texto é o assunto.
 
@@ -372,15 +471,18 @@ Os doze demos do Atlas ficavam entre 58 e 84 px, no meio. O que une os extremos 
 
 **Nuances.**
 - **Exibição pede título curto.** Uma frase inteira em corpo de exibição domina a tela e não deixa espaço para o resto (Impeccable, `oversized-h1`) [FU]. Exibição bem feita é uma ou duas palavras, um número, um nome.
-- **Escala achatada também denuncia.** Degraus vizinhos a menos de 1,25× um do outro deixam a hierarquia plana (Impeccable, `flat-type-hierarchy`) [FU].
+- **Escala achatada também denuncia.** Entre os papéis de título vizinhos (`h1` e `h2`; `h2` e `h3`), o salto é de pelo menos 1,25× na mesa e de 1,2× no celular (Impeccable, `flat-type-hierarchy`) [FU]. O lide, a legenda e o rótulo se separam do corpo também pelo peso, pela cor ou pelo estilo. Até 08.11.2026, a regra pedia 1,25× entre quaisquer degraus vizinhos, o que reprovaria a escala modular de razão 1,2 do celular.
 
 ### 6.4 · Faixas fluidas e o zoom
 
-**Regra.** Em todo `clamp()`, o máximo é **no máximo 2,5 vezes o mínimo**.
+**Regra** (revista em 10.11.2026, pelo condutor). A regra é o teste do WCAG 1.4.4: o texto chega a 200% sem perda. A razão de 2,5 entre o máximo e o mínimo é a forma de cumpri-lo sem medir, e vale também para os degraus por consulta de mídia: a regra dos 2,5 vale "for non-fluid responsive type as well", para "any function describing a font size with a known minimum and maximum" (Barvian, Smashing Magazine, 07.11.2023, https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/) [V]. Uma faixa maior entra só com a medida da `conferir-zoom` sem falha. Na escala da seção 6.0, com o `clamp` de 390 a 1440 px, a conta dá o mesmo 2,5: a ferramenta prova a exceção, e não a promete.
+1. **Em todo `clamp()`,** o máximo é **no máximo 2,5 vezes o mínimo**, salvo a `conferir-zoom` sem falha.
+2. **A ferramenta:** `node producao/qualidade/regua/conferir-zoom.mjs --base=<endereço> --pagina=/` (no site, portada em `ferramentas/regua/`). Para cada display e cada `h1`, em cada largura de janela da régua (320, 390, 768, 1024, 1440 e 1920 px), mede o tamanho computado f(W) e simula o zoom Z pela janela de W ÷ Z px CSS. Aprova quando, em toda largura, algum Z até 5 dá Z × f(W ÷ Z) ≥ 2 × f(W). Repete com a fonte padrão a 32 px (o `rem` dobrado). A simulação é inferência [I], e um caso por site se confere no zoom real do Chrome. Na base, em 10.11.2026: o `h1` aprova, com o zoom de 200% a 320 px e o de 500% a 1440 px (a faixa de 2,11 vezes do Editorial), e com a fonte padrão a 32 px.
+3. **O título grande na mesa, com a palavra longa no celular, se resolve pela composição.** O display do celular fica em pelo menos o máximo ÷ 2,5, e o título se recompõe em mais linhas: `text-wrap: balance`; a hifenização manual nas palavras longas do display (`&shy;`, com `hyphens: manual` e `lang="pt-BR"`), conferida a 320 px; e a conta da palavra mais longa, que a `conferir-escala` avisa (caso h): a largura da palavra, projetada a 320 px, contra 320 − 2 × a margem [conta].
 
-**Objetivo.** Garantir o redimensionamento de texto do WCAG 1.4.4 com zoom de até 500% (OddBird, https://www.oddbird.net/2025/08/26/type-visual/) [FU]. As faixas do Atlas cumprem: o `text-display` vai de 40 a 80 px, 2×.
+**Objetivo.** Garantir o redimensionamento de texto do WCAG 1.4.4 com zoom de até 500% (OddBird, https://www.oddbird.net/2025/08/26/type-visual/) [FU]; é acessibilidade exigida em lei (`00-principios.md`, seção 6), e fica. As faixas do Atlas cumprem: o `text-display` vai de 40 a 80 px, 2×. As escalas-modelo da seção 6.0 também cumprem: a maior razão entre o máximo e o mínimo é a do `h1` do Monumental, 2,44.
 
-**Como conferir.** Para cada token fluido, divida o máximo pelo mínimo. Na mão, um zoom de 200% no navegador não deixa nenhum texto cortado.
+**Como conferir.** Para cada token fluido, divida o máximo pelo mínimo; acima de 2,5, a `conferir-zoom` sem falha. Na mão, um zoom de 200% no navegador não deixa nenhum texto cortado.
 
 ---
 
@@ -405,7 +507,7 @@ Os doze demos do Atlas ficavam entre 58 e 84 px, no meio. O que une os extremos 
 | Texto | Entrelinha | Fonte |
 |---|---|---|
 | Corpo | 1,5 a 1,6 | WCAG 1.4.8 (AAA): ≥ 1,5 (https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) [V] |
-| Títulos | 1,0 a 1,1 | Prática do Atlas e do padrão de design |
+| Títulos | 0,90 a 1,30, pelo papel (seção 6.0, item 7) | Prática do Atlas e do padrão de design; os premiados, de 0,9 a 1 no título (`19-o-padrao-atlas.md`); o teste do 1.4.12 decide |
 | Texto de várias linhas | Nunca abaixo de 1,3 | Impeccable, `tight-leading` [FU] |
 
 **Espaço entre parágrafos:** pelo menos 1,5 vez a entrelinha (WCAG 1.4.8) [V].
@@ -451,7 +553,7 @@ Os doze demos do Atlas ficavam entre 58 e 84 px, no meio. O que une os extremos 
 1. Recortar (seção 5).
 2. Recortar o eixo de peso ao que se usa.
 3. Tirar o itálico que não aparece.
-4. Evitar a terceira família.
+4. A terceira família, só com função (seção 2.2).
 5. Pré-carregar só a fonte da primeira tela.
 
 ---
@@ -465,17 +567,17 @@ O manual de identidade visual v3.1 da marca Atlas pede Archivo Black e Archivo, 
 ## 11. Lista de conferência
 
 1. As famílias estão no `identidade.md`, com papel, origem, versão, licença e data.
-2. No máximo duas famílias, cada uma com um papel (a terceira do depósito de exemplo é divergência registrada: seção 2.2).
+2. Duas famílias por padrão, cada uma com um papel; a terceira, só com papel, motivo e a tela aprovada que a mostra (seção 2.2).
 3. Nenhuma fonte da lista de excesso (2.3) sem motivo escrito; nenhuma fonte de sistema como voz de exibição (salvo o Atlas).
 4. Toda fonte vem do próprio domínio, pelo `next/font/local`, no layout do próprio site; nenhuma página importa a fonte de outro site.
 5. A pilha de reserva não tem nome terminado em número; com a fonte bloqueada, o título cai na reserva certa.
 6. `display: swap` na fonte de identidade; `optional` na de texto com reserva próxima; pré-carga só na primeira tela.
 7. Arquivos recortados (latino, pesos, recursos); nenhum peso usado fora do arquivo; `font-synthesis-weight: none`.
-8. A escala está escrita; nenhum tamanho fora dela; o `cn`, se houver, conhece a escala.
-9. A postura está declarada (razão ≥ 5 ou ≤ 2) ou o motivo do meio está escrito; o título de exibição é curto.
+8. A escala do caráter está escrita e mostrada no caderno; a conferência da escala sem falha, a 1440 e a 390 px; o mesmo `h1` em todas as páginas; o `cn`, se houver, conhece os papéis.
+9. A postura está declarada: a exibição plena (`h1` ≥ 5 vezes o corpo, na mesa) ou a serena (≥ 4); a contenção (≤ 2) só nas páginas de leitura (seção 6.3); o título de exibição é curto.
 10. Toda faixa `clamp` tem máximo ≤ 2,5× o mínimo.
 11. Espaçamento entre letras por tamanho; piso de −0,04 em; texto corrido nunca acima de +0,05 em; caixa-alta só em rótulo curto.
-12. Entrelinha de 1,5 a 1,6 no corpo e de 1,0 a 1,1 no título; nunca abaixo de 1,3 em texto de várias linhas.
+12. Entrelinha de 1,5 a 1,65 no corpo e a de cada papel de título (seção 6.0, item 7); nunca abaixo de 1,3 em texto corrido de várias linhas; o teste do 1.4.12 sem corte.
 13. Algarismos tabulares nos preços e horários; `balance` nos títulos; `pretty` nos parágrafos.
 14. Campos com 16 px ou mais; medida de 45 a 75 caracteres; nada justificado.
 15. Fontes na carga dentro do orçamento (régua, bloco 5).
@@ -487,7 +589,9 @@ O manual de identidade visual v3.1 da marca Atlas pede Archivo Black e Archivo, 
 
 - Butterick, *Practical Typography* — combinar fontes e algarismos: https://practicaltypography.com/mixing-fonts.html · https://practicaltypography.com/alternate-figures.html
 - Bringhurst, medida da linha (via Rutter): http://webtypography.net/2.1.2
-- Tim Brown, escala modular: https://alistapart.com/article/more-meaningful-typography/
+- Tim Brown, escala modular: https://alistapart.com/article/more-meaningful-typography/ · a calculadora: https://www.modularscale.com/
+- Type Scale, os nomes das razões: https://www.typescale.com/ · Utopia, a escala fluida: https://utopia.fyi/
+- Pangram Pangram: https://pangrampangram.com/faq · https://pangrampangram.com/pages/eula · Fontshare: https://www.fontshare.com/licenses/itf-ffl
 - Inter, métricas dinâmicas: https://d.rsms.me/inter-website/v3/dynmetrics/ · https://rsms.me/inter/
 - Apple, tipografia: https://developer.apple.com/design/human-interface-guidelines/typography · licença das fontes: https://developer.apple.com/fonts/
 - Next.js, `next/font`: https://nextjs.org/docs/app/api-reference/components/font

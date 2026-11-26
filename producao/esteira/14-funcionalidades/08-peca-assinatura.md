@@ -1,10 +1,17 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Especifica a peça-assinatura do Completo: o objeto que só aquela marca tem, tirado do ofício, que faz o site ser lembrado."
+---
+
 # A peça-assinatura [C]
 
-> **Para que serve.** Especifica a peça-assinatura do Completo: o objeto que só aquela marca tem, tirado do ofício, que faz o site ser lembrado. Cobre as quatro formas (o 3D em WebGL próprio, o mapa do bairro desenhado, a ilustração encomendada e o som), as condições de cada uma, a implementação de referência do 3D e quando não fazer.
+> **Para que serve.** Especifica a peça-assinatura do Completo: o objeto que só aquela marca tem, tirado do ofício, que faz o site ser lembrado. Cobre as quatro formas (o 3D, pelo three.js da lista aprovada ou pelo motor próprio, o mapa do bairro desenhado, a ilustração encomendada e o som), as condições de cada uma, a implementação de referência do 3D e quando não fazer.
 >
 > **Quando ler.** Na direção de arte de um site [C] (`../04-direcao-de-arte.md`), antes de escolher a peça, e de novo antes de construí-la.
 >
-> **Depende de.** `README.md`, `../04-direcao-de-arte.md` (o teste do desconhecido, o teste de unicidade), `../09-movimento.md` (seção 7: o 3D e as cinco condições), `../13-tecnologia-e-estrutura.md` (seção 9.2), `../15-desempenho.md`, `../16-acessibilidade.md`, `01-base-de-todo-site.md` (seções 3 e 15: o mapa e a pausa).
+> **Depende de.** `README.md`, `../04-direcao-de-arte.md` (o teste do desconhecido, o teste de unicidade), `../09-movimento.md` (seção 7: o 3D e as seis condições; seção 15.5: o 3D em React), `../13-tecnologia-e-estrutura.md` (seções 9.2 e 10.0), `../15-desempenho.md`, `../16-acessibilidade.md`, `01-base-de-todo-site.md` (seções 3 e 15: o mapa e a pausa).
 >
 > **Implementação de referência.** No repositório do Atlas:
 > - **O palco 3D da Barbearia Santa Rosa:** `web/components/ilhas/demos/palco-3d.tsx` (a ilha), `palco-3d/motor.ts` (o motor) e `palco-3d/cena.ts` (o desenho), com a reserva em `web/app/demos/barbearia/barbearia.css` (`.bb-reserva`). A cópia para estudo, num projeto que só tem o kit: `../../referencias/sites-de-exemplo/`, com os mesmos caminhos.
@@ -12,10 +19,10 @@
 >
 > **Estado.**
 > - **RATIFICADO:** o 3D em WebGL no site de exemplo da barbearia (pedido do usuário em 01.10.2026; o registro de decisões o marcava "ratificar" e "diverge da ESTEIRA, VII"; ratificado em 08.10.2026).
-> - **RATIFICADO:** a peça-assinatura como item do Completo de cliente (a ata v3.0, IV.2.1, não a lista; o item 6, ratificado em 08.10.2026, deixa a direção de arte por plano com a esteira) e o 3D só no Completo e só nas cinco condições (`documentacao/atlas--tecnologia.md`, seção 3.2, de 07.10.2026, no repositório do Atlas).
+> - **RATIFICADO:** a peça-assinatura como item do Completo de cliente (a ata v3.0, IV.2.1, não a lista; o item 6, ratificado em 08.10.2026, deixa a direção de arte por plano com a esteira) e, até 08.11.2026, o 3D só no Completo e só nas cinco condições (`documentacao/atlas--tecnologia.md`, seção 3.2, de 07.10.2026, no repositório do Atlas). **REVISTO em 08.11.2026, pelo condutor:** o 3D é técnica da direção em todo plano, nas seis condições de `../09-movimento.md`, seção 7; a **peça-assinatura sob medida** continua sendo do Completo (`../09-movimento.md`, seção 4).
 > - **RATIFICADO:** o resto.
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026 (o 3D em todo plano, o three.js e o React Three Fiber na lista aprovada, a rolagem com inércia possível). Antes, 08.10.2026.
 
 ---
 
@@ -34,11 +41,11 @@ Ela fica onde a marca se apresenta (a capa, a página "A casa") e repete, discre
 | **Mapa do bairro desenhado** | O lugar é parte do que se vende (o bairro, o raio de entrega, a rua conhecida) | SVG de 10 a 30 KB (RATIFICADO) |
 | **Ilustração encomendada** | O ofício tem um objeto que se desenha melhor do que se fotografa | SVG ou imagem, conforme o desenho |
 | **Som** | Raro: o ofício tem um som reconhecível, e o cliente o quer | O arquivo, carregado só no pedido |
-| **Objeto 3D em WebGL próprio** | O objeto do ofício tem volume, material e luz que a foto não dá (as fichas de latão da barbearia) | ~16 KB de motor, carregado com o navegador ocioso |
+| **Objeto 3D** (three.js com o React Three Fiber, ou WebGL próprio) | O objeto do ofício tem volume, material e luz que a foto não dá (as fichas de latão da barbearia) | ~16 KB do motor próprio, ou o three.js (185,7 KB com gzip, o módulo inteiro), carregado depois do LCP; o peso se mede e não reprova |
 
 **Objetivo.** O Completo custa R$ 2.400 porque faz o site ser **lembrado** (`../03-planos.md`, seção 5). A peça-assinatura é o que o visitante descreve depois a outra pessoa: "o site da barbearia com as fichas de latão que viram como moeda". Uma peça que caberia em qualquer site não é assinatura: é enfeite, e enfeite é marca de site genérico (`../11-anti-ia.md`).
 
-**No rascunho de 24 horas**, a peça entra na **versão de reserva**, estática: a mesma que aparece sem WebGL ou sem script (`../03-planos.md`, seção 5.7). A versão final chega até a publicação.
+**No MVP**, a peça entra na **versão de reserva**, estática: a mesma que aparece sem WebGL ou sem script (`../03-planos.md`, seção 5.7). A versão final chega até a publicação.
 
 ---
 
@@ -49,17 +56,17 @@ Cinco perguntas, nesta ordem:
 2. **Passa no teste do desconhecido?**
    - **O manômetro de setembro:** desenhado para a oficina, foi lido como *relógio*, porque doze graduações em volta de um ponteiro central se leem como relógio antes de qualquer outra coisa.
    - **As dez figuras recusadas:** em setembro, dez figuras desenhadas foram recusadas — panela, mesa de tosa, tesoura, elevador, manômetro, entre outras. Só o globo do Atlas passou, porque foi **medido** do cartão impresso (94,9% de sobreposição), não inventado (`../04-direcao-de-arte.md`).
-3. **Cabe no orçamento?** As cinco condições do 3D (seção 3); os orçamentos de `../15-desempenho.md` para as outras formas.
+3. **Cabe nas condições?** As seis condições do 3D (`../09-movimento.md`, seção 7); a barreira e os quadros de `../15-desempenho.md` para as outras formas.
 4. **Cabe na norma e no tom do nicho?** Veja a seção 7.
 5. **Quem mantém?** O mapa muda quando a rua muda; as fichas, quando os serviços mudam. A peça se desenha a partir do conteúdo tipado: as faces das fichas vêm de `fichas`, no conteúdo da barbearia de exemplo. Assim, a manutenção mensal a mantém sem redesenho.
 
 ---
 
-## 3. O objeto 3D em WebGL próprio
+## 3. O objeto 3D
 
-### 3.1 · As cinco condições
+### 3.1 · As condições, e como a referência as cumpriu
 
-**Regra.** O 3D entra **só no Completo** e **só se** cumprir as cinco (`../09-movimento.md`, seção 7):
+**Regra.** A peça-assinatura sob medida é do Completo; o 3D dela, como todo 3D, segue as seis condições de `../09-movimento.md`, seção 7 (a ferramenta da lista, a carga depois do LCP, os 60 quadros pela qualidade, a página sem o 3D, a acessibilidade, a privacidade e a licença). A tabela abaixo é como a barbearia cumpriu as condições de 01.10.2026, que continuam o melhor exemplo das quatro primeiras:
 
 | # | Condição | Como a referência cumpre |
 |---|---|---|
@@ -69,7 +76,7 @@ Cinco perguntas, nesta ordem:
 | 4 | **Com movimento reduzido, o objeto fica parado** | Sem giro nem ponteiro; só redesenha quando a rolagem muda a cena; as viradas são imediatas |
 | 5 | **O objeto é do ofício** e passa no teste do desconhecido | Fichas de latão, alpaca, cobre e bronze, com o nome do serviço em relevo: as fichas de uma barbearia antiga |
 
-**Por que um motor próprio, e não o three.js.** Até 01.10, o 3D era vedado por medição: 639 KB de script, e sem script a página não existia. A barbearia de exemplo tratou as duas razões (`../13-tecnologia-e-estrutura.md`, seção 9.2). Uma biblioteca nova continua sujeita à regra de tecnologia: só com pedido explícito.
+**Motor próprio ou three.js.** Até 01.10, o 3D era vedado por medição: 639 KB de script, e sem script a página não existia. A barbearia de exemplo tratou as duas razões com um motor próprio (`../13-tecnologia-e-estrutura.md`, seção 9.2). Desde 08.11.2026, o three.js, o React Three Fiber e o drei estão na lista aprovada (`../13-tecnologia-e-estrutura.md`, seção 10.0), pela receita de `../09-movimento.md`, seção 15.5; o motor próprio continua uma opção quando basta (a peça de uma forma só, desenhada por *raymarching*, como as fichas).
 
 ### 3.2 · A ilha: carregar sem atrasar a página
 
@@ -147,11 +154,10 @@ O motor da referência tem ~30 KB de fonte e ~16 KB entregues. O desenho é um �
 | Perda de contexto | No `webglcontextlost`, para e marca `data-sem-3d`: a reserva aparece | A placa de vídeo pode ser tomada por outra aba; a página não pode ficar com um buraco |
 | Nada gravado | — | Privacidade (`README.md`, regra 5) |
 
-**A ligação com a rolagem é a exceção do Completo.**
-- **A regra geral:** nada ligado à posição da rolagem, salvo o indicador de progresso e as assinaturas decididas (`../09-movimento.md`, seção 5, item 7).
-- **A exceção:** no Completo de referência, a ficha gira com a rolagem e vira de uma seção para a outra, e as cenas em CSS 3D e SVG se desenham ao rolar. Decisão do usuário em 01.10.2026: "o site do plano Completo se desenha ao rolar" (registro de decisões).
-- **As regras da exceção:**
-  - a rolagem é a nativa, sem inércia;
+**A ligação com a rolagem** (desde 08.11.2026, técnica de todo plano: `../09-movimento.md`, seções 0, 5, item 7, e 15.1).
+- **A referência:** no Completo da barbearia, a ficha gira com a rolagem e vira de uma seção para a outra, e as cenas em CSS 3D e SVG se desenham ao rolar. Decisão do usuário em 01.10.2026: "o site do plano Completo se desenha ao rolar" (registro de decisões).
+- **As regras:**
+  - a rolagem é a nativa; a inércia, se a direção a pede, pelas condições de `../09-movimento.md`, seção 15.3;
   - uma escrita por quadro, só nas cenas perto da tela;
   - sem script ou com movimento reduzido, cada cena fica no estado parado escrito no HTML (`style="--p: …"`), completo e legível.
 
@@ -273,6 +279,8 @@ O `--ease-marca` é o token da curva de entrada da marca, num lugar só (`../09-
 
 ## 6. O som
 
+**O plano** (desde 10.11.2026, pelo condutor): o som é técnica de todo plano, nas garantias desta seção (a receita é a lacuna L10 do estudo de 10.11.2026); a peça-assinatura **sonora sob medida** é do Completo.
+
 **Regra.** Raro, e só com três garantias:
 - **Só com o consentimento da pessoa:** um botão "Ligar o som", desligado por padrão. Nunca toca sozinho.
 - **Pausa sempre à mão.**
@@ -282,7 +290,7 @@ O som não leva informação: o site diz tudo sem ele.
 
 **Objetivo.** Som que toca sozinho é o jeito mais rápido de a pessoa fechar o site, no ônibus ou no consultório. A WCAG 1.4.2 exige controle de áudio que toca por mais de 3 s [V]. O botão deixa o som como presente para quem quer, nunca imposto.
 
-**Quando cabe.** Quando o ofício tem um som reconhecível e o cliente o quer: a navalha no couro, numa barbearia. Nenhum site do Atlas tem som hoje; a primeira vez se valida com o usuário.
+**Quando cabe.** Quando o ofício tem um som reconhecível e o cliente o quer: a navalha no couro, numa barbearia. Nenhum site do Atlas tem som hoje; a primeira vez se valida com o usuário. **A receita técnica** (desde 10.11.2026): `../09-movimento.md`, seção 15.9 (o contexto de áudio só no clique, a rampa de 150 ms, o volume à vista, a pausa e a aba oculta que suspendem), com a peça da base, `lib/som.ts` e `components/ilhas/chave-do-som.tsx`, sem dependência.
 
 ---
 
@@ -290,9 +298,9 @@ O som não leva informação: o site diz tudo sem ele.
 
 | Nicho | Peça | Por quê | No lugar |
 |---|---|---|---|
-| **Oficina** | **3D só no Completo**, como em todo nicho (o nicho é Profissional) | Até 08.10.2026, à noite, "sem 3D" pelo celular médio do público; desde então, o peso não é motivo, e só a barreira do travamento barra (`../15-desempenho.md`, seção 2.1) | O diagrama do carro como objeto de vitrine, com a matéria da oficina (o aço, a graxa, a luz da bancada): regiões navegáveis, funciona sem script, e vira 3D no Completo |
-| **Psicologia, advocacia** | Sem som; sem 3D chamativo | A sobriedade é o tom e a norma; não é a ausência de acabamento | A tipografia de cartaz como peça, com a matéria (o papel, a tinta, o couro da encadernação) e a luz da marca; no Completo, o objeto do ofício em CSS 3D, no tom sereno |
-| **Medicina** | **Serena:** sem dramatizar sintoma nem cura; 3D só com o objeto do ofício e a leitura de risco do cliente | A CFM 2.336/2023 veda o sensacionalismo no conteúdo; o acabamento, não (`../03-planos.md`, seção 5.6, revisto em 08.10.2026, à noite) | O objeto do ofício em CSS 3D ou WebGL, no tom sereno; a ilustração técnica encomendada; o mapa do bairro |
+| **Oficina** | O 3D das zonas de serviço, em todo plano, quando a direção o desenha; nunca o carro genérico | Até 08.10.2026, à noite, "sem 3D" pelo celular médio do público; desde então, o peso não é motivo, e só a barreira do travamento barra (`../15-desempenho.md`, seção 2.1); desde 08.11.2026, o 3D não tem plano | O diagrama do carro como objeto de vitrine, com a matéria da oficina (o aço, a graxa, a luz da bancada): regiões navegáveis, funciona sem script, e é a reserva do 3D |
+| **Psicologia, advocacia** | Sem som; o 3D, se entrar, sóbrio | A sobriedade é o tom e a norma; não é a ausência de acabamento nem de técnica | A tipografia de cartaz como peça, com a matéria (o papel, a tinta, o couro da encadernação) e a luz da marca; o objeto do ofício em 3D ou em CSS 3D, no tom sereno |
+| **Medicina** | **Serena:** sem dramatizar sintoma nem cura; nunca o corpo nem o órgão em 3D (CFM 2.336/2023); o 3D do objeto do ofício, com a leitura de risco do cliente | A CFM 2.336/2023 veda o sensacionalismo no conteúdo; o acabamento, não (`../03-planos.md`, seção 5.6, revisto em 08.10.2026, à noite) | O objeto do ofício em CSS 3D ou WebGL, no tom sereno; a ilustração técnica encomendada; o mapa do bairro |
 | **Odontologia** | Sem o corpo e sem o "sorriso perfeito" | Promessa de resultado (`../nichos/odontologia.md`) | O mapa dos dentes como objeto de vitrine: as arcadas em cerâmica e esmalte, em relevo, em CSS 3D ou WebGL, com o traço como reserva (`../nichos/odontologia.md`, seção 6.7); o instrumento do ofício, em ilustração encomendada (seção 5) |
 | **Imobiliária** | O mapa do bairro com a carteira | O lugar é o produto | O mapa com os imóveis (`07-funcionalidades-do-oficio.md`, seção 8) |
 
@@ -302,9 +310,9 @@ O som não leva informação: o site diz tudo sem ele.
 
 - [ ] A peça é do ofício e passou no teste do desconhecido, com o registro de quem viu e da primeira palavra.
 - [ ] É uma só, e aparece onde a marca se apresenta, não em toda seção.
-- [ ] **3D:** as cinco condições, cada uma com a medição da seção 3.6.
+- [ ] **3D:** as seis condições de `../09-movimento.md`, seção 7, cada uma com a medição da seção 3.6.
 - [ ] **Mapa:** o crédito da fonte de dados; desenhado uma vez; já desenhado com movimento reduzido; o endereço em texto ao lado.
 - [ ] **Ilustração:** o contrato com a cessão de direitos, guardado pelo cliente.
 - [ ] **Som:** desligado por padrão, com pausa, carregado só no pedido.
-- [ ] O rascunho de 24 horas com a reserva; a versão final até a publicação.
+- [ ] O MVP com a reserva; a versão final até a segunda checagem (D+10).
 - [ ] O teste de unicidade contra três concorrentes locais (`../04-direcao-de-arte.md`, passo 9).

@@ -1,0 +1,138 @@
+/* app/movimento.css — os tokens de movimento da interface, num lugar só (producao/esteira/09-movimento.md, seções 2, 3 e 16;
+   o estudo: producao/estudos/2026-11-10-percepcao-premium/02-animacoes.md, seção 3). Desde 10.11.2026.
+   A interface lê estes tokens; a cena coreografada (a capa, a cena presa, a passagem ligada à rolagem) tem a duração e a curva
+   do roteiro de movimento do identidade.md (09, seção 2), e a curva dela, se for nova, entra aqui com o nome da marca.
+   Faixas por contexto, e não um valor único: o tipo (pressão, entrada, saída), o tamanho (P até 64 px, M até 480 px,
+   G painel, folha e diálogo, T tela cheia), o aparelho e o movimento reduzido. Tokens estáticos: nenhum deles se escreve
+   a cada quadro (09, seção 5, item 2). */
+
+:root {
+  /* As curvas, pelo papel (09, seção 3). A curva sai do ponto de partida: o que começa invisível entra desacelerando;
+     o que começa e termina à vista se move pela curva padrão; o que sai da tela acelera e é curto. */
+  --mov-curva-entrada: cubic-bezier(0.05, 0.7, 0.1, 1); /* Material 3, "emphasized decelerate" */
+  --mov-curva-entrada-viva: cubic-bezier(0.23, 1, 0.32, 1); /* entrada curta e seca, até 200 ms (Kowalski) */
+  --mov-curva-saida: cubic-bezier(0.3, 0, 0.8, 0.15); /* Material 3, "emphasized accelerate": só o que sai da tela */
+  --mov-curva-move: cubic-bezier(0.2, 0, 0, 1); /* Material 3, "standard": o que começa e termina à vista */
+  --mov-curva-recolhe: cubic-bezier(0.2, 0, 0, 1); /* o que volta ao gatilho, à vista (a mesma curva, outro papel) */
+  --mov-curva-move-longo: cubic-bezier(0.77, 0, 0.175, 1); /* percurso longo, revelação por máscara (Kowalski) */
+  --mov-curva-folha: cubic-bezier(0.32, 0.72, 0, 1); /* a folha que sobe da borda (a curva do Vaul) */
+  --mov-curva-produtivo: cubic-bezier(0.2, 0, 0.38, 0.9); /* IBM Carbon, "standard productive": a tarefa */
+  --mov-curva-expressivo: cubic-bezier(0.4, 0.14, 0.3, 1); /* IBM Carbon, "standard expressive": o momento */
+  --mov-curva-respira: cubic-bezier(0.37, 0, 0.63, 1); /* as passivas que respiram (09, seção 14) */
+  --mov-curva-assenta: cubic-bezier(0.33, 0, 0.2, 1); /* o primeiro trecho do que assenta amortecido (09, seção 14) */
+  --mov-curva-cor: ease; /* a troca de cor no hover */
+  --mov-curva-tempo: linear; /* o tempo que passa: segurar para confirmar, o progresso */
+
+  /* As durações da interface, na mesa (09, seção 2). A saída fica entre 0,75 e 0,8 da entrada. Pelo teclado: 0. */
+  --mov-dur-toque: 120ms;
+  --mov-dur-entrada-p: 150ms;
+  --mov-dur-saida-p: 110ms;
+  --mov-dur-entrada-m: 200ms;
+  --mov-dur-saida-m: 150ms;
+  --mov-dur-entrada-g: 300ms;
+  --mov-dur-saida-g: 230ms;
+  --mov-dur-pagina: 400ms;
+  --mov-dur-saida-t: 300ms;
+  --mov-dur-icone: 300ms;
+  --mov-dur-cor: 200ms;
+  --mov-dur-confirma: 500ms; /* a confirmação, uma vez, nunca em laço: de 400 a 600 ms */
+  /* A folha que sobe da borda do celular: a de borda inteira, de 400 a 500 ms com a curva íngreme, que parece rápida;
+     a pequena, flutuante, ~200 ms (decisão do condutor, Matheus Castro Oliveira de Luna Garcia, em 10.11.2026). */
+  --mov-dur-folha: 450ms;
+  --mov-dur-folha-pequena: 200ms;
+
+  /* Os gestos da base: a revelação, o marca-texto e o atraso dele (a camada do Essencial, globals.css). */
+  --mov-dur-revela: 500ms;
+  --mov-dur-marca: 600ms;
+  --mov-atraso-marca: 300ms;
+
+  /* As escalas: nunca de 0. A pressão encolhe de 2 a 5 px, pelo tamanho. */
+  --mov-escala-pressao-p: 0.96;
+  --mov-escala-pressao-m: 0.97;
+  --mov-escala-pressao-g: 0.985;
+  --mov-escala-entrada-dica: 0.97;
+  --mov-escala-entrada-menu: 0.95;
+  --mov-escala-entrada-dialogo: 0.96;
+  --mov-escala-entrada-icone: 0.25; /* só com o desfoque e a opacidade, na troca de ícone */
+
+  /* Os deslocamentos e o desfoque (o teto do desfoque animado: 10 px; 09, seção 5, item 1). */
+  --mov-desloca-p: 4px;
+  --mov-desloca-m: 8px;
+  --mov-desloca-g: 16px;
+  --mov-desfoque-troca: 2px;
+  --mov-desfoque-icone: 4px;
+
+  /* O escalonamento: o passo; o teto total vem pela frequência (lib/movimento.ts, passo()): 0 na lista de uso diário,
+     300 ms na ocasional, 500 ms uma vez por visita; só os seis primeiros itens escalonam. */
+  --mov-passo: 40ms;
+
+  /* A cena (09, seção 2, "A interface e a cena" e "As peças que podem ser cena"; desde 10.11.2026). Valores de partida,
+     que a direção sobrescreve no roteiro de movimento do identidade.md [I: a ajustar pelo olho do condutor e pela régua].
+     Nenhum destes é token de interface. A partitura de cada cena (as batidas) é dado, em lib/cena.ts. */
+  --cena-curva-marca: var(--mov-curva-expressivo); /* a curva da marca, com nome, quando a direção a desenhar */
+  --cena-dur-batida: 700ms; /* uma peça que entra: de 600 a 900 ms */
+  --cena-dur-abertura: 1200ms; /* a composição inteira da capa: de 900 a 1.400 ms */
+  --cena-passo: 100ms; /* entre batidas: de 80 a 120 ms */
+  --cena-sobreposicao: 0.3; /* a fração da batida anterior que a seguinte cobre */
+  /* A peça de interface declarada como cena no roteiro (o menu de tela cheia, a troca com a assinatura, a abertura da
+     página interna, o fim de um fluxo): a abertura inteira até este teto [I: ponto de partida, a confirmar no protótipo
+     de movimento da N5]. A saída dela é sempre interface (--mov-dur-saida-t). */
+  --cena-teto-interface: 900ms;
+}
+
+/* No celular, o teto de 300 ms para o tamanho G e o T (09, seção 11); a folha de borda inteira é a exceção decidida. */
+@media (width < 64rem) {
+  :root {
+    --mov-dur-entrada-g: 260ms;
+    --mov-dur-saida-g: 200ms;
+    --mov-dur-pagina: 300ms;
+    --mov-dur-saida-t: 220ms;
+    --cena-teto-interface: 700ms; /* a peça-cena de interface no celular (09, seção 11) */
+  }
+}
+
+/* Com movimento reduzido: "menos e mais suave, não zero". Nada se desloca, nada escala, nada espera; a entrada vira
+   dissolução de até 150 ms e a saída, de até 100 ms. O mesmo código de cada componente vira dissolução, sem um segundo
+   bloco por componente. O arraste 1:1 fica, porque é da pessoa (09, seção 16). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mov-escala-pressao-p: 1;
+    --mov-escala-pressao-m: 1;
+    --mov-escala-pressao-g: 1;
+    --mov-escala-entrada-dica: 1;
+    --mov-escala-entrada-menu: 1;
+    --mov-escala-entrada-dialogo: 1;
+    --mov-escala-entrada-icone: 1;
+    --mov-desloca-p: 0px;
+    --mov-desloca-m: 0px;
+    --mov-desloca-g: 0px;
+    --mov-desfoque-troca: 0px;
+    --mov-desfoque-icone: 0px;
+    --mov-passo: 0ms;
+    --mov-dur-entrada-p: 150ms;
+    --mov-dur-entrada-m: 150ms;
+    --mov-dur-entrada-g: 150ms;
+    --mov-dur-pagina: 150ms;
+    --mov-dur-folha: 150ms;
+    --mov-dur-folha-pequena: 150ms;
+    --mov-dur-saida-p: 100ms;
+    --mov-dur-saida-m: 100ms;
+    --mov-dur-saida-g: 100ms;
+    --mov-dur-saida-t: 100ms;
+    /* A cena: a batida, a abertura e o passo a 0, e ela fica no estado final; a peça de interface declarada como cena vira a
+       dissolução da interface (--mov-dur-pagina, 150 ms). */
+    --cena-dur-batida: 0ms;
+    --cena-dur-abertura: 0ms;
+    --cena-passo: 0ms;
+    --cena-teto-interface: 150ms;
+  }
+}
+
+/* No Tailwind 4, as curvas viram utilidades pelo namespace --ease-* (ease-mov-entrada), e as durações entram pela
+   variável, sem colchetes: duration-(--mov-dur-entrada-m). */
+@theme inline {
+  --ease-mov-entrada: var(--mov-curva-entrada);
+  --ease-mov-saida: var(--mov-curva-saida);
+  --ease-mov-move: var(--mov-curva-move);
+  --ease-mov-folha: var(--mov-curva-folha);
+}

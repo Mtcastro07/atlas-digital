@@ -12,7 +12,7 @@ export function Cabecalho() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/95">
       <div className="mx-auto flex min-h-16 max-w-pagina items-center justify-between gap-4 envelope">
         <Link href="/" className="flex min-h-11 flex-col justify-center no-underline">
-          <span className="font-display text-destaque font-semibold leading-none">{negocio.nome}</span>{" "}
+          <span className="font-display text-lide font-semibold leading-none">{negocio.nome}</span>{" "}
           {negocio.registro && <span className="mt-1 text-rotulo text-muted-foreground">{negocio.registro}</span>}
         </Link>
         <div className="flex items-center gap-2">

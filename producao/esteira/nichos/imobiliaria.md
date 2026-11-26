@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de uma imobiliária de bairro precisa, do briefing à entrega: a lei do corretor e a resolução do CRECI, a página de cada imóvel, o filtro da carteira, o custo de entrada na escritura, a direção de arte de partida, o…"
+---
+
 # Imobiliária · Completo
 
 > **Para que serve.** Tudo o que o site de uma imobiliária de bairro precisa, do briefing à entrega: a lei do corretor e a resolução do CRECI, a página de cada imóvel, o filtro da carteira, o custo de entrada na escritura, a direção de arte de partida, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Imóveis Piratininga") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-imobiliaria--2026-09-03.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -163,7 +170,7 @@ A planta baixa, a rosa dos ventos e o norte, a areia e a lagoa (na região oceâ
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário); as fichas de imóvel com raio; a planta em traço técnico.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6); as fichas de imóvel com raio; a planta em traço técnico.
 
 ### 6.6 · O gesto
 
@@ -178,7 +185,7 @@ O mapa dos bairros da casa, desenhado a partir do OpenStreetMap com o traço da 
 
 | Não | Por quê |
 |---|---|
-| Rolagem com inércia | 8 de 11 referências de alto padrão a usam; é assinatura de luxo |
+| Rolagem com inércia sem as condições | 8 de 11 referências de alto padrão a usam; é assinatura de luxo, e entra quando a marca a pede, nas condições de `../09-movimento.md`, seção 15.3 |
 | "Valor sob consulta" | Convenção do alto padrão; a casa de bairro vende por preço |
 | Busca que imita portal | O vídeo da "Imobiliária Lima" (TikTok, setembro): o portal ganha nesse jogo |
 | Foto com selo de IA, "+2.500 clientes" sem contagem | A "Casa Nova Imóveis" (TikTok) fazia os dois |
@@ -190,7 +197,7 @@ O mapa dos bairros da casa, desenhado a partir do OpenStreetMap com o traço da 
 
 ## 7. Texto
 
-**Registro.** Impessoal, preciso, de corretor que conhece a rua.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, precisa, de corretor que conhece a rua.
 
 **O que dizer:** os bairros da carteira; a metragem, os dormitórios, as vagas, a distância da praia, o sol; o valor, o condomínio e o IPTU; a data das fotos; a conta da escritura; o CRECI; o registro da incorporação quando couber.
 
@@ -266,4 +273,4 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-imobiliaria.md`, n
 - [ ] A conta da escritura usa a alíquota e a tabela informadas pelo cliente e diz "estimativa".
 - [ ] Nenhum endereço exato de imóvel; o mapa com dado aberto credita o OpenStreetMap.
 - [ ] Nenhum imóvel vendido ou alugado na carteira.
-- [ ] Nenhuma rolagem com inércia; nenhum azul-marinho.
+- [ ] Se há rolagem com inércia, as condições de `../09-movimento.md`, seção 15.3; nenhum azul-marinho.

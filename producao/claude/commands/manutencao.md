@@ -8,7 +8,7 @@ Etapa 13 (`producao/esteira/18-publicacao-e-manutencao.md`, manutenção). A mud
 1. **Classifique a mudança:**
    - **incluída na mensalidade:** texto, preço e horário (`producao/esteira/03-planos.md`, seção 2; `producao/esteira/18-publicacao-e-manutencao.md`, manutenção);
    - **fora dela:** foto nova, página, funcionalidade, módulo. Orça-se antes, e o valor de cada um é decisão dos sócios.
-2. **Faça a mudança** em `conteudo/` (texto, preço, horário). A foto orçada e aprovada vai para `public/fotos/`, preparada por `ferramentas/preparar-fotos.mjs`:
+2. **Faça a mudança** em `conteudo/` (texto, preço, horário). A foto orçada e aprovada chega como original (por link ou como Documento), passa por `ferramentas/conferir-fotos.mjs` e vai para `public/fotos/`, preparada por `ferramentas/preparar-fotos.mjs`, sem alterar a pessoa nem o lugar (`producao/esteira/08-imagem-e-fotografia.md`, seção 5.1):
    - preço novo leva o mês de referência;
    - horário muda no expediente;
    - os fechamentos vão em `fechamentos`;

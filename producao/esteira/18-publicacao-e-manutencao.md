@@ -1,8 +1,15 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Dizer onde cada site roda, como se publica (no web app Node.js da Hostinger e como site estático), o que se confere depois de publicar, como o ramo `producao` e a homologação protegem o site no ar, e como se faz a manutenção mensal."
+---
+
 # 18 · Publicação e manutenção
 
 > **Para que serve.** Dizer onde cada site roda, como se publica (no web app Node.js da Hostinger e como site estático), o que se confere depois de publicar, como o ramo `producao` e a homologação protegem o site no ar, e como se faz a manutenção mensal. Cobre também as atualizações em ondas, as cópias de segurança, o fim do contrato e o crédito.
 >
-> **Quando ler.** Antes do rascunho de 24 horas (que já é publicado num endereço de homologação), na publicação (etapa 11 de `01-processo.md`), a cada mês de manutenção e antes de qualquer atualização de segurança em vários sites.
+> **Quando ler.** Antes do MVP (que já é publicado num endereço de homologação), na publicação (etapa 11 de `01-processo.md`), a cada mês de manutenção e antes de qualquer atualização de segurança em vários sites.
 >
 > **Depende de.**
 > - `01-processo.md` (etapas 8, 11, 12 e 13) e `03-planos.md` (o que cada plano inclui no acompanhamento);
@@ -18,7 +25,7 @@
 > - **Prazos de resposta, janela mensal e ondas:** RATIFICADO.
 > - **A busca e as respostas de IA na publicação** (seção 5, itens 16 a 20; seção 5.1): DECIDIDO em 16.10.2026, para todo site, em todo plano (`21-busca-e-ias.md`).
 >
-> **Atualizado em:** 16.10.2026. Antes, 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira: a foto nova da manutenção pelo recebimento e pelo preparo nos pixels de tela (seção 7.2), os créditos e as licenças de terceiros na conferência no ar (seção 5, item 21), os pacotes da lista aprovada nas ondas (seção 8) e os originais guardados para refazer o preparo (seção 9). Antes, 16.10.2026.
 
 ---
 
@@ -87,10 +94,10 @@
 | 1 | O repositório | Privado, na conta do GitHub em que está o repositório do Atlas (hoje a pessoal, `gabriel-yida`; uma organização do Atlas é A CONFIRMAR). O ramo **`producao`** aponta para o commit aprovado (seção 6.1) | A Hostinger publica `producao`, nunca a `main`: só vai ao ar o que passou |
 | 2 | Criar o web app | No hPanel, um web app Node.js a partir do repositório do GitHub (os nomes exatos dos menus: A CONFIRMAR no painel) | — |
 | 3 | Origem | Repositório do cliente, ramo `producao`, **diretório raiz**: `.` num repositório de um site só; `web` no repositório do Atlas; `apps/clientes/<cliente>` no monorepo proposto | Só o diretório raiz é compilado |
-| 4 | Compilação | Framework Next.js; script `build`; diretório de saída `.next`; Node 22 | É a configuração recomendada para o Atlas em 03.10 (especificação do site, seção 9) |
-| 5 | Variáveis | `SITE_HOMOLOGACAO=1` enquanto for rascunho; `SITE_NO_DOMINIO` vazia; os segredos do formulário e da Agenda (seção 2.3) | O rascunho fica fora da busca (seção 6.2); o endereço temporário serve para conferir |
+| 4 | Compilação | Framework Next.js; script `build` (na base, `next build --webpack`, com `experimental.cpus: 1`, desde 14.11.2026); diretório de saída `.next`; Node 22 | É a configuração recomendada para o Atlas em 03.10 (especificação do site, seção 9). O webpack porque, no hPanel, o Turbopack falhou no site da Andreia Meireles (13.11.2026): o processo de Node do PostCSS saía "with status 0 before connecting", no CSS da fonte do `next/font/local`, e o mesmo build passava na máquina local; com o webpack, passou no hPanel, igual pixel a pixel nas 10 páginas. Volta ao Turbopack quando a causa for conferida no servidor |
+| 5 | Variáveis | `SITE_HOMOLOGACAO=1` enquanto for rascunho; `SITE_NO_DOMINIO` vazia; os segredos do formulário e da Agenda (seção 2.3) | O rascunho fica fora da busca (seção 6.2); o endereço temporário serve para conferir. Desde 14.11.2026, o `*.hostingersite.com` leva o `noindex` pelo nome, mesmo sem a variável: no site da Andreia Meireles, posta no hPanel, ela não chegou ao build (`base/next.config.ts`) |
 | 6 | Implantar | Acompanhe o registro da compilação até o fim | Erro de tipo derruba a compilação, como deve |
-| 7 | Conferir no endereço temporário (`*.hostingersite.com`) | A conferência da seção 5, menos o domínio. Com formulário, um envio real de ponta a ponta | É aqui que o rascunho de 24 horas é entregue ao cliente (etapa 8 de `01-processo.md`) |
+| 7 | Conferir no endereço temporário (`*.hostingersite.com`) | A conferência da seção 5, menos o domínio. Com formulário, um envio real de ponta a ponta | É aqui que o MVP e as versões das duas checagens são entregues ao cliente (etapa 8 e seção 3 de `01-processo.md`) |
 | 8 | A porta de publicação | Todos os itens de `17-conformidade-e-normas.md`, seção 9 | Nenhum site de cliente vai ao domínio sem ela |
 | 9 | O domínio | Apontar o domínio para o web app (seção 4) e esperar o certificado | — |
 | 10 | A virada | Tirar `SITE_HOMOLOGACAO`; ligar `SITE_NO_DOMINIO=1`; ligar o "forçar HTTPS" do painel, se existir para o app (A CONFIRMAR); reimplantar | Só então o endereço temporário converge para o domínio, e o `www` sempre converge |
@@ -182,7 +189,7 @@ Nada disso faz falta a um site sem formulário, com as imagens já preparadas (`
   A causa não foi determinada: arquivo ausente, fora do lugar ou não lido. O Gerenciador de Arquivos da Hostinger só mostra arquivos iniciados por ponto com "mostrar arquivos ocultos" ligado, e isso já causou dois diagnósticos falsos.
 - **Nunca republicar** o pacote `rascunhos/site-2026-08-29/` do repositório do Atlas: o `.htaccess` dele tem os dois defeitos acima.
 
-**O modelo** (`ferramentas/htaccess.modelo`; `__DOMINIO__` e `__DOMINIO_RE__` são trocados pelo gerador):
+**O modelo** (`ferramentas/htaccess.modelo`; `__DOMINIO__`, `__DOMINIO_RE__` e, desde 10.11.2026, `__POLITICA__` são trocados pelo gerador; o trecho abaixo é o resumo, e o arquivo da base é a fonte):
 ```apache
 # .htaccess do site estático (export do Next), na raiz do que se publica (a pasta out/).
 # Gerado no postbuild por ferramentas/gerar-htaccess.mjs: não edite o de out/.
@@ -211,7 +218,8 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://__DOMINIO__ https://*.__DOMINIO__"
+  # A política de conteúdo sai de ferramentas/politica.mjs, a mesma do next.config.ts (13-tecnologia-e-estrutura.md, seção 5.4).
+  Header always set Content-Security-Policy "__POLITICA__"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   # O navegador ignora o HSTS recebido em http. Sem includeSubDomains: nem todo subdomínio tem HTTPS garantido.
@@ -240,6 +248,7 @@ ErrorDocument 404 /404.html
 - `RASCUNHO=1` e, desde 16.10.2026, o site de exemplo (`exemplo: true` em `conteudo/negocio.ts`) acrescentam o `X-Robots-Tag`;
 - um bloco `mod_deflate` de compressão [NV: conferir no ar];
 - desde 16.10.2026, o `AddDefaultCharset UTF-8`, para o `llms.txt` sair com o acento certo [NV: conferir no ar]. O `llms.txt` não leva `X-Robots-Tag` próprio (`21-busca-e-ias.md`, seção 7).
+- desde 10.11.2026, a política de conteúdo pela marca `__POLITICA__`, preenchida pela mesma função do `next.config.ts` (`ferramentas/politica.mjs`, com os blocos de `politica.json`): o estático e o servidor saem iguais por construção, e o gerador para se o modelo voltar a ter a política escrita à mão; e os tipos que os blocos pedem (`AddType application/wasm .wasm`, `application/vnd.apple.mpegurl .m3u8`, `video/mp4 .m4s`) (`13-tecnologia-e-estrutura.md`, seção 5.4).
 
 O `.htaccess` gerado foi conferido localmente pelo `servir.mjs`, que aplica os mesmos cabeçalhos. A publicação estática **nunca foi executada**, e o que está marcado [NV] se confere no primeiro site (seção 5).
 ```js
@@ -317,13 +326,14 @@ if (existsSync("out")) {
 | 11 | Desempenho no ar | O protocolo de `15-desempenho.md` (seção 4.3) contra o domínio, na página inicial | LCP e TBT na faixa medida localmente; diferença grande é investigada |
 | 12 | Primeiro byte e partida a frio (Node) | `curl -s -o /dev/null -w "%{time_starttransfer}\n" https://<domínio>/`, uma vez depois de uma pausa longa sem visitas e outra logo em seguida | Os dois números registrados. **A CONFIRMAR:** a partida a frio nunca foi medida, nem o tempo de inatividade que faz o app dormir |
 | 13 | Formulário e Agenda (Node) | Um envio real, uma marcação e um cancelamento no endereço publicado | Chegam à caixa do cliente; nada fica preso por origem (`14-funcionalidades/02-formulario.md`, seção 4) |
-| 14 | Crédito e rodapé | Olhar o rodapé de três páginas | "Site por Atlas Digital" em texto (seção 11); o rodapé de conformidade completo (`17-conformidade-e-normas.md`, seção 4) |
+| 14 | Crédito e rodapé | Olhar o rodapé de três páginas | "Site por Atlas Digital" em texto (seção 11); o rodapé de conformidade completo (`17-conformidade-e-normas.md`, seção 4); o vínculo da página de créditos, quando há ativo com crédito exigido (`14-funcionalidades/01-base-de-todo-site.md`, seção 20) |
 | 15 | Rascunho fora da busca | `curl -sI <endereço do rascunho> \| grep -i x-robots-tag` | `noindex, nofollow` enquanto for rascunho; **ausente** no site publicado |
 | 16 | O `robots.txt` por robô | `curl -s https://<domínio>/robots.txt` | Cliente: só o `*` liberado, nenhum robô de IA barrado. Exemplo: mais o grupo dos 11 robôs de IA com `Disallow: /` (`21-busca-e-ias.md`, seção 2) |
 | 17 | O `X-Robots-Tag` só onde é previsto | `curl -sI https://<domínio>/ \| grep -i x-robots-tag` e o mesmo em `/llms.txt` | Cliente publicado: nada em `/` nem em `/llms.txt`. Exemplo: `noindex, nofollow` em toda resposta |
 | 18 | O texto, os dados e o `llms.txt` | `node ferramentas/texto-do-robo.mjs https://<domínio>` e `curl -s https://<domínio>/llms.txt \| head -20` | Sai com 0 (nenhuma palavra colada; JSON-LD válido, com `WebSite` e o negócio na capa do cliente); o `llms.txt` começa por `# <Nome>`; no cliente, as páginas pelo canônico, nenhuma `noindex`; no exemplo, só o nome e o selo |
 | 19 | O IndexNow **[cli]** | `node ferramentas/avisar-indexnow.mjs --ensaio <páginas>`, depois sem `--ensaio` | `200` ou `202`, só com as páginas que mudaram (na primeira publicação, todas) (`21-busca-e-ias.md`, seção 8) [NV: o envio nunca foi executado; o primeiro será o do site do Atlas] |
 | 20 | Search Console e Bing **[cli]** | Com o dono (seção 5.1) | O mapa do site aceito nos dois; o controle de IA generativa do Search Console em incluir |
+| 21 | As imagens e os ativos de terceiros no ar | `node ferramentas/regua/conferir-imagem.mjs --base=https://<domínio> --pagina=/` (a régua da imagem, `../qualidade/regua/conferir-imagem.mjs`); `exiftool` sobre três fotos baixadas do endereço; o registro de licenças contra os arquivos de `public/` | Nenhuma foto acima de 1,25× a densidade-alvo; nenhuma coordenada nem aparelho nos metadados; todo arquivo de terceiro com a linha no registro (`17-conformidade-e-normas.md`, seção 3.6) e servido do próprio domínio |
 
 Os itens 19 e 20 vêm depois do site no ar e não voltam a publicação: o que falhar neles fica como pendência registrada, com quem a tem.
 
@@ -366,7 +376,7 @@ O Claude Code não faz commit, push nem publicação sem pedido (`01-processo.md
 ### 6.2 · A homologação
 
 **Regra (RATIFICADO):**
-1. **O rascunho de 24 horas** e as rodadas de ajuste ficam no **endereço temporário** do próprio site do cliente. É o web app ou o site estático que depois recebe o domínio, com `noindex` por cabeçalho (seção 2.2, passo 5). O vínculo vai ao cliente pelo canal combinado no briefing.
+1. **O MVP**, as versões das duas checagens e as rodadas de ajuste ficam no **endereço temporário** do próprio site do cliente. É o web app ou o site estático que depois recebe o domínio, com `noindex` por cabeçalho (seção 2.2, passo 5). O vínculo vai ao cliente pelo canal combinado no briefing.
 2. **Depois da publicação,** as mudanças se conferem no build local, com a régua, antes de avançar `producao`.
 3. **Homologação permanente:** um segundo web app num subdomínio gratuito, publicando o ramo `homologacao` com o mesmo `noindex`, onde os sócios conferem antes do ar. Só entra se a cota de web apps permitir (seção 1, A CONFIRMAR).
 
@@ -430,6 +440,7 @@ A alternativa e as opções avaliadas estão em `13-tecnologia-e-estrutura.md`, 
 1. **O pedido chega** pelo canal combinado (o WhatsApp do suporte). Matheus Azevedo Abreu, no suporte, responde no prazo do plano (seção 7.1).
 2. **O registro:** o pedido vai para `decisoes.md`, com a data e as palavras do cliente.
 3. **A mudança:** o Claude Code a faz em `conteudo/` (texto, preço, horário) ou em `public/` (foto preparada).
+   - A foto nova chega como arquivo original, por canal aceito, e passa pela conferência do recebimento (`node ferramentas/conferir-fotos.mjs`) antes do preparo nos pixels de tela (`node ferramentas/preparar-fotos.mjs`; `08-imagem-e-fotografia.md`, seções 6 e 8); a foto do cliente não recebe filtro nem ampliação por IA.
    - Preço com o mês de referência.
    - Texto conferido contra a norma do nicho (`nichos/<nicho>.md`).
    - A data do mapa do site (`ultimaAlteracao`, em `conteudo/negocio.ts`) passa à do dia, só se o conteúdo mudou (`21-busca-e-ias.md`, seção 3).
@@ -467,7 +478,7 @@ Uma semana fixa por mês para cada cliente. O pedido do cliente não espera a ja
 
 | Classe | O que é | Como vai ao ar |
 |---|---|---|
-| **Segurança e infraestrutura** | Next, React, a política de conteúdo, a versão do Node | Uma mudança agrupada, igual para todos, **em ondas**: primeiro os canários (os três sites de exemplo, no repositório do Atlas), depois um ou dois clientes, depois o resto. Cada site com o build, a régua e a comparação de telas a 390 e 1440 px antes de avançar a onda |
+| **Segurança e infraestrutura** | Next, React, a política de conteúdo, a versão do Node; e, nos sites que os usam, os pacotes da lista aprovada (o GSAP, o Lenis, o three.js e o React Three Fiber, o Rive, o Lottie; `13-tecnologia-e-estrutura.md`, seção 10.0), com a quarentena de 7 dias e a régua dos quadros nas cenas que eles movem | Uma mudança agrupada, igual para todos, **em ondas**: primeiro os canários (os três sites de exemplo, no repositório do Atlas), depois um ou dois clientes, depois o resto. Cada site com o build, a régua e a comparação de telas a 390 e 1440 px antes de avançar a onda |
 | **Melhoria de peça** | Um componente que ficou melhor num site (a galeria, o formulário) | Opcional, por cliente, na janela mensal (seção 7.3), num pedido de mescla aberto pelo agente, com relatório do que mudou e do que a régua mediu (RATIFICADO; vem do relatório do `shadcn create`, 07.10.2026) |
 | **Identidade** | Fonte, paleta, forma, gesto, peça-assinatura | **Nunca compartilhada.** Cada site tem a sua (`04-direcao-de-arte.md`) |
 
@@ -493,7 +504,7 @@ Uma semana fixa por mês para cada cliente. O pedido do cliente não espera a ja
 | O quê | Onde está a cópia | O que conferir |
 |---|---|---|
 | **O código e o conteúdo** (textos, preços, fotos preparadas) | O próprio repositório no GitHub: o site inteiro se refaz a partir dele | Que o ramo `producao` corresponde ao que está no ar |
-| **As fotos originais** | Fora de `public/` (`08-imagem-e-fotografia.md`) | Que existem, com as autorizações de imagem |
+| **As fotos originais** | Fora de `public/` e fora do git, em `material/fotos/<sessão>/originais/`, só para leitura (`08-imagem-e-fotografia.md`, seção 6.2): é deles que o preparo se refaz, numa geração só | Que existem, na resolução recebida, com as autorizações de imagem; e as páginas das licenças de terceiros guardadas em `material/licencas/` |
 | **Os arquivos no servidor** | A cópia automática diária da Hostinger cobre os arquivos do site e o MySQL [FU]. A CONFIRMAR: se cobre os web apps Node, e por quantos dias guarda | Que a cópia do dia existe |
 | **Os dados do formulário e da Agenda** | A mesma cópia diária do MySQL | **Restaurar uma vez por trimestre,** num banco de teste: cópia nunca restaurada não é cópia (`../qualidade/09-seguranca-e-privacidade.md`, seção 9) |
 | **As leituras do relatório de acessos** | As capturas semanais, na pasta do cliente | Uma por semana do mês |

@@ -1,0 +1,604 @@
+/* O montador (components/ilhas/montador.tsx). Desde 23.11.2026, a parte T: a estrutura do site publicado em todas as
+   larguras (registros/atlas/decisoes.md, telas do celular, item 4), com o acabamento daqui: a pílula escolhida em
+   contorno e véu, com o "✓"; as caixas dos totais com filete e luz no alto; o rolo de algarismos nelas. Na mesa, fica
+   ainda a rota do início (a tela 05). Fora das camadas do Tailwind, este módulo vence os utilitários do componente. Todo
+   movimento é transform ou opacity. */
+
+/* ---------- As pílulas: em repouso, o filete; escolhida, o contorno navy de 1,5 px e o véu navy a 6% (os valores da
+   parte V), numa camada que acende por opacidade, e o "✓" bronze à frente do nome ---------- */
+.pilula {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 0.75rem; /* 12 px; com o lugar do "✓" (20 px), sem escolha o nome fica a 22 px de cada lado */
+}
+.pilula::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px; /* sobre o filete: o contorno toma o lugar dele */
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--foreground);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-atlas);
+}
+.pilula[aria-pressed="true"]::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .pilula:hover {
+    border-color: color-mix(in srgb, var(--foreground) 55%, transparent);
+  }
+}
+/* o nome e o "✓" num bloco só: sem escolha, o bloco recua meio lugar do "✓" (fica no centro); escolhida, volta, e o
+   "✓" acende. A largura da pílula não muda: nada ao lado se move */
+.dentro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-10px);
+  transition: transform 240ms var(--ease-atlas);
+}
+.visto {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--accent);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms var(--ease-atlas),
+    transform 240ms var(--ease-atlas);
+}
+[aria-pressed="true"] > .dentro,
+[aria-pressed="true"] .visto {
+  opacity: 1;
+  transform: none;
+}
+@media (forced-colors: active) {
+  .pilula[aria-pressed="true"] {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* ---------- As caixas dos totais: no lugar do fundo chapado (o campo bege da página), um véu navy de 3% sobre o branco,
+   o filete e uma linha de luz no alto, por dentro ---------- */
+.caixa {
+  background: color-mix(in srgb, var(--foreground) 3%, var(--card));
+  box-shadow:
+    inset 0 0 0 1px var(--border),
+    inset 0 2px 0 0 var(--card);
+}
+
+/* Em /orcamento, na mesa, os dois totais numa folha só, como um recibo, no lugar das duas caixas (a adição 26; decisões 28
+   e 29, 25.11.2026): a pele da caixa passa à folha; entre os dois, o filete; sob os rótulos, a linha da conta. */
+@media (width >= 64rem) {
+  .recibo {
+    gap: 0;
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--foreground) 3%, var(--card));
+    box-shadow:
+      inset 0 0 0 1px var(--border),
+      inset 0 2px 0 0 var(--card);
+  }
+  .recibo .caixa {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .recibo .caixa + .caixa {
+    box-shadow: inset 1px 0 0 0 var(--border);
+  }
+  .recibo .caixa > dt {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ---------- O rolo de algarismos (da parte F): cada algarismo é uma fita de 0 a 9 numa janela de uma linha; a máscara
+   apaga as pontas da fita enquanto ela corre. No alto da linha, com o "R$" na mesma linha de base ---------- */
+.rolo {
+  --linha: 1.1em;
+  position: relative;
+  display: inline-flex;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.digito,
+.ponto,
+.fita > i {
+  display: block;
+  height: var(--linha);
+  line-height: var(--linha);
+}
+.digito {
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.fita {
+  display: flex;
+  flex-direction: column;
+  transition: transform 460ms var(--ease-atlas);
+}
+.fita > i {
+  font-style: normal;
+  text-align: center;
+}
+/* o rolo do botão e da faixa do pé (a adição 16; decisões 28 e 29, 25.11.2026): em 0,3 s, na linha do texto */
+.rapido {
+  white-space: nowrap;
+}
+.rapido .rolo {
+  --linha: 1.25em;
+}
+.rapido .fita {
+  transition-duration: 300ms;
+}
+
+/* ---------- Os cartões do celular, abaixo de 1024 px (decisoes.md, item 14, 24.11.2026: as telas m09-p4, m04 e m11-a):
+   os planos em três degraus que sobem (o nome e o preço), os módulos em cartões (o nome, a descrição e o "+" que gira a
+   "×"). O contorno e o véu da escolha são os da pílula (.pilula::before). Na mesa, o preço, a descrição e o "+" ficam
+   em display: none, e nada disto vale: o orçamento da parte T fica igual ---------- */
+.preco,
+.descricao,
+.alvo {
+  display: none;
+}
+@media (width < 64rem) {
+  .degraus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
+  }
+  .degrau {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-height: 64px;
+    padding: 10px clamp(6px, 2.6vw, 10px) 11px;
+    border-radius: 14px 14px 4px 4px;
+    background: var(--card);
+    text-align: left;
+  }
+  .degrau:nth-child(2) {
+    min-height: 80px;
+  }
+  .degrau:nth-child(3) {
+    min-height: 96px;
+  }
+  .degrau .dentro {
+    transform: none;
+    font-size: clamp(11px, 3.2vw, 12.5px);
+    line-height: 1.2;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .degrau[aria-pressed="true"] .dentro {
+    color: var(--accent);
+  }
+  .degrau .visto,
+  .modulo .visto {
+    display: none;
+  }
+  .preco {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(13px, 4.1vw, 16px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .modulos {
+    display: grid;
+    gap: 8px;
+  }
+  .modulo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    column-gap: 12px;
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 6px 10px 16px;
+    border-radius: 16px;
+    background: var(--card);
+    text-align: left;
+  }
+  .modulo .dentro {
+    grid-area: 1 / 1;
+    transform: none;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .descricao {
+    display: block;
+    grid-area: 2 / 1;
+    font-size: 13.3px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+  .alvo {
+    position: relative;
+    display: block;
+    grid-area: 1 / 2 / 3 / 3;
+    width: 44px;
+    height: 44px;
+    color: var(--foreground);
+    transition: transform 240ms var(--ease-atlas);
+  }
+  /* o "+" em dois traços; escolhido, gira 45° e vira o "×", em bronze */
+  .alvo::before,
+  .alvo::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 21.25px;
+    width: 14px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .alvo::after {
+    transform: rotate(90deg);
+  }
+  .modulo[aria-pressed="true"] .alvo {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  /* ---------- A maquete (a m11-a; o desenho da parte F, na escala do celular): as chapas empilhadas, numa cor. Cada chapa
+     recua 14 × 9 px por chapa acesa à frente dela; a apagada fica 9 px abaixo do lugar dela, transparente ---------- */
+  .maquete {
+    position: relative;
+    width: 234px; /* a chapa (150) e o recuo de seis chapas acesas à frente (6 × 14), no Completo com os dois módulos */
+    height: 150px;
+    margin: 0 auto 24px;
+  }
+  .chapa {
+    --x: calc(var(--fundo) * 14px);
+    --y: calc(var(--fundo) * -9px);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 150px;
+    height: 96px;
+    padding: 10px 11px;
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--foreground) 70%, transparent),
+      0 12px 22px -16px color-mix(in srgb, var(--foreground) 70%, transparent);
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 9px));
+    transition:
+      transform 300ms var(--ease-atlas),
+      opacity 200ms var(--ease-atlas);
+  }
+  .chapa[data-acesa] {
+    opacity: 1;
+    transform: translate(var(--x), var(--y));
+  }
+  .chapa > i {
+    display: block;
+    height: 4px;
+    width: 38%;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--foreground) 16%, transparent);
+  }
+  /* a página: o cabeçalho, a capa (o bloco navy, só na chapa da frente) e duas linhas */
+  .site > i:nth-child(2) {
+    height: 32px;
+    width: 100%;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: var(--foreground);
+    transition: opacity 200ms var(--ease-atlas);
+  }
+  .site:not([data-frente]) > i:nth-child(2) {
+    opacity: 0;
+  }
+  .site > i:nth-child(3) {
+    width: 82%;
+    margin-top: 8px;
+  }
+  .site > i:nth-child(4) {
+    width: 56%;
+    margin-top: 6px;
+  }
+  /* a Agenda: a grade dos horários, três marcados */
+  .agenda {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 14px;
+    gap: 4px;
+    align-content: start;
+  }
+  .agenda > i {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+  .agenda > b {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--foreground) 12%, transparent);
+  }
+  .agenda > b[data-marcado] {
+    background: var(--foreground);
+  }
+  /* a Presença (a m11-a não a desenha; o desenho da parte F): as cinco estrelas e o alfinete no mapa */
+  .estrelas {
+    display: flex;
+    gap: 3px;
+    margin-top: 8px;
+    color: var(--foreground);
+  }
+  .estrelas svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+  .mapa {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+    color: var(--foreground);
+  }
+  .mapa svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+}
+
+/* ---------- O estado final, sem animar: a ação do teclado ([data-seco], posto pelo componente), a pausa do cabeçalho e o
+   movimento reduzido (o "Reduzir movimento" do rodapé já põe 1 ms em tudo, em app/movimento.css) ---------- */
+[data-seco] :is(.dentro, .visto, .fita, .alvo, .chapa, .chapa > i),
+[data-seco] .pilula::before,
+:global(html.ambiente-pausado) :is(.dentro, .visto, .fita, .alvo, .chapa, .chapa > i),
+:global(html.ambiente-pausado) .pilula::before {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.dentro, .visto, .fita, .alvo, .chapa, .chapa > i),
+  .pilula::before {
+    transition: none;
+  }
+}
+
+@media (width >= 64rem) {
+  /* ---------- A rota (a tela 05): o desenho é fixo; só o aria-current acompanha o montador ---------- */
+  .rota {
+    position: relative;
+    letter-spacing: 0;
+    width: 100%;
+    height: 330px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rota::before,
+  .rota::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    width: 0;
+  }
+  .rota::before {
+    top: 12px;
+    height: 200px;
+    border-left: 2px solid var(--foreground);
+  }
+  .rota::after {
+    top: 212px;
+    height: 100px;
+    border-left: 2px solid var(--borda-claro);
+  }
+  .rota > li {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: 24px;
+    font-size: var(--text-corpo-mesa);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .rota > li:nth-child(2) {
+    top: 100px;
+  }
+  .rota > li:nth-child(3) {
+    top: 200px;
+  }
+  .rota > li:nth-child(4) {
+    top: 300px;
+  }
+  .rota > li::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+  /* Plano e Módulos: feitos (o ponto cheio, com a névoa em volta, sobre o fio) */
+  .feito::before {
+    background: radial-gradient(circle, var(--foreground) 0 5px, var(--background) 5.5px 11px, transparent 11.5px);
+  }
+  /* Conta: o passo da tela (o anel e o miolo). Com .rota na frente, como a tela 05 (.rota .atual): sem ela, .rota > li
+     (0,1,1) vencia (D-1 e D-2, etapa 7), e "Conta" saía a 500 e 18 px, e "Mensagem", na tinta forte. */
+  .rota > .atual {
+    font-size: var(--text-etapa);
+    font-weight: 700;
+  }
+  .atual::before {
+    border: 2px solid var(--foreground);
+    background: radial-gradient(circle, var(--foreground) 0 5px, var(--background) 5.5px);
+  }
+  /* Mensagem: o que falta (o anel apagado, vazio) */
+  .rota > .depois {
+    color: var(--muted-foreground);
+  }
+  .depois::before {
+    border: 1.5px solid var(--muted-foreground);
+    background: radial-gradient(circle, var(--background) 0 9px, transparent 9.5px);
+  }
+}
+
+/* ---------- O celular, abaixo de 1024 px (a parte AA, 25.11.2026; decisoes.md, item 23): a rota deitada da tela m04 e o
+   total grande da m11-a ---------- */
+@media (width < 64rem) {
+  /* A rota, deitada acima do painel do início: o fio, as quatro estações (feitas, a da vez, a que falta) e o ponto de
+     bronze pousado em Plano, como a tela m04. O desenho é fixo; só o aria-current acompanha o montador. */
+  .rota {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    letter-spacing: 0;
+  }
+  .rota::before {
+    content: "";
+    position: absolute;
+    left: 17.75px;
+    right: 36.1px;
+    top: 8px;
+    border-top: 2px solid var(--foreground);
+  }
+  .rota > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-nota);
+    line-height: 1.2;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .rota > li::before {
+    content: "";
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--foreground) 0 4px, var(--background) 4.5px 8.5px, transparent 9px);
+  }
+  .rota > .atual {
+    color: var(--foreground);
+    font-weight: 700;
+  }
+  .rota > .atual::before {
+    border: 2px solid var(--foreground);
+    background: radial-gradient(circle, var(--foreground) 0 4px, var(--background) 4.5px);
+  }
+  .rota > .depois::before {
+    border: 1.5px solid var(--borda-claro);
+    background: var(--background);
+  }
+  /* o ponto de bronze (o do narrador da mesa: o anel de 26 px a 50% e o miolo), pousado na estação Plano */
+  .rota > li:first-child::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    border: 1.6px solid rgb(138 90 36 / 0.5);
+    border-radius: 50%;
+    background: radial-gradient(circle, #8a5a24 0 4.7px, transparent 5.2px);
+  }
+  /* Os totais sem as caixas: o filete em cima, o rótulo à esquerda e o número à direita, com o "R$" pequeno no alto */
+  .totais {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    gap: 18px;
+  }
+  .totais .caixa {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .totais .caixa > dt {
+    padding-bottom: 6px;
+    font-size: var(--text-nota);
+    color: var(--foreground);
+  }
+  .totais .caixa > dd {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 0;
+    font-size: 54px;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .totais .caixa + .caixa > dd {
+    font-size: 26px;
+  }
+  .moeda {
+    margin-top: 0.12em;
+    font-size: 17px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--muted-foreground);
+  }
+  .totais .caixa + .caixa .moeda {
+    margin-top: 0.05em;
+    font-size: 13px;
+  }
+}
+
+/* ---------- A faixa do pé, abaixo de 1024 px (a parte L, 23.11.2026; decisoes.md, 23.11.2026, item 7; o estudo do vidro
+   líquido, 4.5): a ilha de vidro claro, a 10 px das bordas e acima da área segura, com 28 px de raio, a branca de 0,80 a
+   0,68, 18 px de desfoque e o aro claro; onde o navegador refrata, a refração (data-vidro-liquido, montador.tsx), que
+   soma o --vidro-filtro. Fora de vista, desce a própria altura e a folga. Até 23.11.2026, a faixa ia de borda a borda,
+   em bg-card/95 com 12 px de desfoque. ---------- */
+.faixa {
+  --vidro-filtro: saturate(180%);
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  isolation: isolate;
+  padding: 12px 16px;
+  border: 1px solid rgb(15 42 71 / 0.1);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.68));
+  -webkit-backdrop-filter: blur(18px) var(--vidro-filtro);
+  backdrop-filter: blur(18px) var(--vidro-filtro);
+  box-shadow:
+    0 10px 30px rgb(15 42 71 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(255 255 255 / 0.4),
+    inset 0 -1px 0 rgb(255 255 255 / 0.55);
+}
+.faixaFora {
+  translate: 0 calc(100% + 10px + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .faixa {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

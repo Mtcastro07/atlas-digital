@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Como provar que um site do Atlas cumpre a WCAG 2.2 AA: o que a régua já mede, o que o axe acrescenta, o roteiro de teclado, o roteiro de leitor de tela, o zoom, o espaçamento de texto, as cores forçadas, e as lacunas conhecidas do site…"
+---
+
 # 06 · Acessibilidade
 
 > **Para que serve.** Como **provar** que um site do Atlas cumpre a WCAG 2.2 AA: o que a régua já mede, o que o axe acrescenta, o roteiro de teclado, o roteiro de leitor de tela, o zoom, o espaçamento de texto, as cores forçadas, e as lacunas conhecidas do site do Atlas. *O que* cumprir, e como construir para cumprir, está em `../esteira/16-acessibilidade.md`. Aqui está como conferir.

@@ -1,8 +1,15 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-26
+descricao: "A régua é a verificação automática que toda página de um site do Atlas passa antes de publicar."
+---
+
 # 02 · A régua
 
 > **Para que serve.** A régua é a verificação automática que toda página de um site do Atlas passa antes de publicar. São dez blocos, medidos no Chrome contra o build de produção. Este documento diz o que ela mede, com que limite, por quê; como rodá-la e ler o resultado; como foi calibrada; e **como levá-la para um repositório novo**.
 >
-> **Estado.** DECIDIDO: em uso desde 07.10.2026, por escolha do usuário entre três leituras de "na parte da régua, atualize o gerador para o estado atual de decisão de desenvolvimento". O código fica em `web/ferramentas/regua/`, no repositório do Atlas, com README próprio. Substitui, para os sites em Next.js, o `demos/producao/verificar.py`, que media os doze demos estáticos de arquivo único e cobria só seis dos dez blocos. **A régua dos quadros** (`quadros.mjs`, seção 12), o ritmo de 60 quadros por segundo, roda à parte desde 22.10.2026 e é porta de entrega de todo site desde 28.10.2026 (`../esteira/15-desempenho.md`, seção 2.4).
+> **Estado.** DECIDIDO: em uso desde 07.10.2026, por escolha do usuário entre três leituras de "na parte da régua, atualize o gerador para o estado atual de decisão de desenvolvimento". O código fica em `web/ferramentas/regua/`, no repositório do Atlas, com README próprio. Substitui, para os sites em Next.js, o `demos/producao/verificar.py`, que media os doze demos estáticos de arquivo único e cobria só seis dos dez blocos. **A régua dos quadros** (`quadros.mjs`, seção 12), o ritmo de 60 quadros por segundo, roda à parte desde 22.10.2026 e é porta de entrega de todo site desde 28.10.2026 (`../esteira/15-desempenho.md`, seção 2.4). **Desde 08.11.2026,** três réguas à parte, com autoteste: **a da imagem** (`conferir-imagem.mjs`, seção 13: a ampliação efetiva de cada foto, que reprova acima de 1,25× a densidade 2), **a da cor** (`conferir-cor.mjs`, seção 14: os fundos, os saltos e as emendas entre as cenas, só aviso até a calibração) e **a da escala** (`conferir-escala.mjs`, seção 15: o tamanho fora da escala declarada reprova).
 
 ---
 
@@ -68,6 +75,7 @@ Cada página é aberta cinco vezes, cada uma num contexto limpo do navegador. A 
 | **2 · Toque** | 390 × 844, celular com toque | Movimento reduzido | Composição no celular (6), degradação com movimento reduzido (2), paridade (7), contraste a 390 (4), geometria em onze larguras de 320 a 1024 e no celular deitado, 844 × 390 (1); o que fica preso à tela deitada (6) | O celular é a prioridade; o movimento reduzido tira o acaso da animação |
 | **2b · O aparelho médio** | 390 × 844, celular com toque | "4G lento" e CPU 4× (o "Mid-tier mobile" do DevTools), movimento normal | **A barreira do travamento** (5): as tarefas longas na carga e numa rolagem da página inteira, os quadros da rolagem, o LCP; os bytes, só medidos | Só se age quando a página trava até num aparelho médio (Gabriel Ribeiro Ota Yida, 08.10.2026: "o tamanho do site não importa, e sim só seu design") |
 | **3 · Mesa** | 1440 × 900 | Movimento reduzido | Composição na mesa (6), geometria em 1280, 1440 e 1920 (1), contraste a 1440 (4), teclado (4) | Teclado e foco se testam com ponteiro fino; o movimento reduzido estabiliza as fotos |
+| **3b · O contraste sobre mídia** (desde 10.11.2026) | 1440 × 900 e 390 × 844 | Movimento normal | O contraste do texto sobre o vídeo, o canvas, a cena ligada à rolagem e o `[data-sobre-midia]`, quadro a quadro (4); só na página que os tem | Com o movimento reduzido, o vídeo fica no pôster e o 3D na pose final: o pior quadro que passa sob o título nunca se mediria |
 | **4 · Sem script** | 390 × 844 | JavaScript desligado | Degradação sem script (2) | O HTML do servidor precisa bastar |
 
 **Antes de qualquer script da página**, a régua instala dois vigias: um ouvinte de `securitypolicyviolation` (violação da política de conteúdo) e um `PerformanceObserver` de `layout-shift` (o CLS, sem os deslocamentos causados pelo próprio visitante).
@@ -82,13 +90,14 @@ Cada página é aberta cinco vezes, cada uma num contexto limpo do navegador. A 
 |---|---|---|
 | Rolagem lateral | Falha | `scrollWidth − clientWidth > 0`, em 14 larguras: 320, 360, 375, 390, 414, 430, 480, 600, 768, 820, 1024 (toque) e 1280, 1440, 1920 (mesa) |
 | Elemento que sai da tela | Falha | Borda além da janela, exceto: posição fixa; invisível (não desenhado ou opacidade < 0,05); dentro de algo que rola ou recorta (`overflow-x` diferente de `visible`, `contain: paint/strict/content`, `clip-path`) |
-| Alvo de toque menor que 44 px | Falha | Só nas larguras de toque (até 1024). Mede a **altura** (< 43,5 px). Exceção: o vínculo no meio do texto corrido (WCAG 2.5.8), detectado quando o bloco em volta tem mais texto que o próprio vínculo |
+| Alvo de toque menor que 44 px | Falha | Só nas larguras de toque (até 1024). Mede a **área de acerto**, nos dois lados (desde 10.11.2026; `../esteira/16-acessibilidade.md`, seção 3.6): no alvo cuja caixa tem menos de 43,5 px de altura ou de largura, uma grade de células de 4 px na caixa estendida 24 px para cada lado; a célula conta quando `document.elementFromPoint` no centro dela é o alvo ou um descendente (o pseudoelemento é do elemento no teste de acerto). Aprova quando as células de acerto cobrem um quadrado de 44 × 44 px (11 × 11). Exceção: o vínculo no meio do texto corrido (WCAG 2.5.8), detectado quando o bloco em volta tem mais texto que o próprio vínculo. Custo: até ~300 consultas por alvo pequeno, só nos que a caixa já reprovaria; na base, de 7 a 23 ms por largura (antes, de 11 a 188 ms, pelo ruído da máquina) |
+| A área de acerto que invade a de outro alvo | Falha | A célula do alvo A que cai na caixa de outro alvo B não conta para A, e vira a falha "a área de A invade a de B" (o pseudoelemento grande demais, ou o vizinho perto demais). No celular deitado, aviso |
 | No celular deitado (844 × 390): rolagem lateral, elemento que sai da tela, alvo menor que 44 px | Aviso | A mesma geometria das larguras de pé, numa tela baixa. Aviso desde 08.10.2026, até as dez rodadas da seção 10 |
 | Rótulo de controle em mais de uma linha | Aviso | Controle fora do texto corrido (`display` diferente de `inline`), com rótulo de até 40 caracteres e sem quebra própria, desenhado em mais de uma linha, em qualquer das 14 larguras. As linhas se contam pelos retângulos de cada pedaço de texto (`Range.getClientRects`), sem o texto só para leitor de tela. Um aviso por elemento, com a primeira largura em que partiu. Achado do teste de 08.10.2026: a ação do cabeçalho, numa fonte mais larga, partia em duas linhas, e só a captura mostrava |
 
 **Objetivo.** O celular é a prioridade, e o celular estreito (320 px) é onde o conteúdo quebra: palavras longas, preços grandes, códigos de barras. A galeria de deslizar e a faixa não contam: estão contidas de propósito.
 
-**Limite conhecido.** A régua mede só a altura do alvo; a largura fica com o axe e a revisão (`06-acessibilidade.md`).
+**A autoconferência do alvo** (desde 10.11.2026): `node producao/qualidade/regua/autoconferencia-alvos.mjs` (sete verificações sobre `autoconferencia-alvos.html`, a 390 px com toque: o ícone de 20 px com `::after` de `inset: -12px` aprova; o mesmo com o vizinho a 8 px reprova pela invasão; o botão de 44 × 20 px reprova pela altura; o de 30 × 48 px, pela largura; o de 44 × 44 aprova; e a sonda devolve a rolagem ao lugar). Na primeira passagem, a largura reprovou dois vínculos do rodapé da base ("Início", 37 × 44 px, e "Onde", 39 × 44 px, de 320 a 1024 px), corrigidos com `min-w-11` em `components/rodape.tsx`.
 
 ### Bloco 2 · Degradação (`ocultos`)
 
@@ -178,6 +187,14 @@ Cada página é aberta cinco vezes, cada uma num contexto limpo do navegador. A 
 
 **Objetivo.** "Contraste medido no que o navegador desenha, não calculado do hexadecimal", inclusive sobre degradê, imagem, vidro e WebGL. É obrigação legal (Lei 13.146/2015, art. 63; WCAG 2.2 AA, 1.4.3).
 
+**O contraste sobre mídia em movimento** (a passagem 3b, desde 10.11.2026; `contraste.mjs`, `medirContrasteSobreMidia`). Com o movimento normal, a 1440 e a 390 px, só na página com `<video>`, `<canvas>`, `animation-timeline` ou `[data-sobre-midia]`:
+1. **O que mede:** todo texto cuja linha tem o centro sobre um vídeo, um canvas ou um elemento com `animation-timeline` (pela geometria, porque o canvas decorativo costuma ter `pointer-events: none`), ou dentro de `[data-sobre-midia]`; o texto coberto por outra camada fica de fora, como no resto do bloco.
+   **O que fica de fora ou se mede de outro modo** (desde 25.11.2026, pela parte AI do site do Atlas, as mesmas regras da passagem estática, `textosNaTela`): a letra pintada pelo fundo (`background-clip: text`, o degradê), o texto com desenho no próprio fundo (o risco) e o que tem cópia decorativa por cima (`aria-hidden`) vão à conferência à mão, porque a foto sem o texto ainda mostra o degradê ou o risco, e a razão sai falsa (1:1); o texto num ancestral com `mix-blend-mode` se mede pela cor desenhada (`contrasteDesenhado`), não pela declarada; e a leitura dos textos espera as animações finitas acabarem (a revelação, a cascata), até 3 s, para não medir a letra no meio da entrada.
+2. **Como congela cada quadro** (o método de sempre pede duas fotos iguais, com e sem o texto): **o vídeo**, pausado e posto em 24 instantes do laço (`currentTime = k × duração ÷ 24`, esperando o `requestVideoFrameCallback`); **o WebGL, o Rive e o Lottie**, que rodam, e a cada 250 ms durante 6 s a sonda liga a classe `ambiente-pausado` da `<html>` (a ilha de pausa, `../gestos/README.md`, passo 3), fotografa com e sem o texto e solta; **a cena ligada à rolagem**, dez posições do curso, de 0 a 100%.
+3. **O critério:** o 5º percentil de cada quadro contra 4,5:1 (3:1 no texto grande); **falha** se um quadro fica abaixo. O relatório diz o pior quadro e a fração de quadros abaixo, e grava a foto dele em `.regua/contraste-midia/<página>-<largura>-<quadro>.png`.
+4. **Os consertos, nesta ordem, sem afrouxar:** reposicionar o texto para a zona calma do quadro (a tela-chave já marca o espaço do texto, `../esteira/08-imagem-e-fotografia.md`, seção 7, item 2); escurecer a zona do texto no próprio vídeo, no preparo (`ferramentas/preparar-video.mjs --zona-texto`), só em vídeo sem pessoa; a placa ou o degradê com direção atrás do texto, nunca sobre rosto (`08`, seção 5.1).
+5. **À parte:** `node ferramentas/regua/contraste.mjs --midia --base=<endereço> --pagina=/ [--larguras=1440,390]`, que grava `.regua/contraste-midia.json`. **A autoconferência:** `node producao/qualidade/regua/autoconferencia-midia.mjs`, sobre `autoconferencia-midia.html` (numa página própria, para não mexer nas 23 verificações de `autoconferencia.html`): o texto branco sobre um vídeo que alterna o preto e o branco reprova (12 de 24 quadros abaixo, o pior a 1:1) e sobre um vídeo escuro constante aprova (18,42:1 em todo quadro); desde 25.11.2026, também a letra em degradê sobre o vídeo fica fora da medida, e a letra branca com `difference` sobre o vídeo que alterna aprova pela cor desenhada; oito verificações (seis em 10.11.2026, ~7 s). Os dois vídeos, de 2 s, são sintéticos, feitos com o ffmpeg do Playwright a partir de quadros chapados. Na base servida, que não tem mídia: "nada a medir", a 1440 e a 390 px.
+
 **Teclado.** Na passagem 3, até 60 paradas de Tab. O teto segura o tempo da rodada, porque cada parada são duas fotos; a página com mais paradas fica com o resto sem conferir, e o relatório registra quantas houve (`teclado`, seção 8):
 - **Foco sem marca visível: falha.** Para cada elemento focado, a régua fotografa um recorte com 8 px de margem com foco e sem foco (tira o foco, fotografa, devolve). Fotos iguais, pixel a pixel, acusam o defeito. Vale qualquer marca: contorno, sombra, cor, sublinhado, a do pai.
 - **Armadilha de foco: falha.** Seis paradas seguidas em elementos já visitados: o foco parado ou andando em círculo. O campo de data recebe um Tab por parte (dia, mês, ano) sem trocar de elemento; por isso o limite é de seis, com folga.
@@ -199,8 +216,10 @@ Cada página é aberta cinco vezes, cada uma num contexto limpo do navegador. A 
 | Pedido a outro domínio | 0 | 0 | Falha |
 | Resposta com erro (≥ 400) ou pedido que falhou | — | — | Falha (`net::ERR_ABORTED` é aviso: pré-carga abortada) |
 | Erro de página ou de console | — | — | Falha |
-| Violação da política de conteúdo | — | — | Falha |
+| Violação da política de conteúdo, com a pista do bloco que falta (desde 10.11.2026) | — | — | Falha |
 | Cookie, `localStorage` ou `sessionStorage` | 0 | 0 | Falha |
+
+**A pista da violação** (desde 10.11.2026; `regua/pista-da-politica.mjs`). Cada violação sai com a diretiva efetiva, o endereço recusado e o conserto: `script-src ← wasm-eval` pede o bloco `wasm` (o Rive, o dotLottie, o Draco, o KTX2, o Meshopt); `blob:` em `worker-src` ou `script-src`, o `worker-blob`; `blob:` em `img-src` ou `connect-src`, o `imagem-blob`; `blob:` em `media-src`, o `video-fluxo`; o `eval`, nenhum bloco (nunca `'unsafe-eval'`: troque a peça); um domínio de fora, "sirva o arquivo do próprio site". Os blocos se ligam em `politica.json`, na raiz do site, e a política sai da mesma função no `next.config.ts` e no `.htaccess` (`../esteira/13-tecnologia-e-estrutura.md`, seção 5.4). A violação continua falha: a pista só diz a causa. A autoconferência (`regua/autoconferencia-politica.mjs`) prova os blocos e as pistas no Chrome, como porta (medida em 10.11.2026: 7 casos × 5 sondas, conferidos; o texto do `blockedURI` no Chrome é `wasm-eval` para o WebAssembly e `blob` para o endereço `blob:`), e no Firefox e no WebKit do Playwright, como aviso, quando instalados.
 
 **Por que estes tetos.**
 - **Script:** o piso do Next 16 com React 19 é ~131 KB; o início do Atlas mede 155,3 KB.
@@ -217,7 +236,7 @@ Cada página é aberta cinco vezes, cada uma num contexto limpo do navegador. A 
 | No celular (390 × 844), nenhuma ação termina até 60% da altura da primeira tela | Aviso |
 | Mais de 16 telas de altura no celular | Aviso |
 | Na mesa, nenhuma ação na primeira tela | Aviso |
-| **A capa sem momento de exibição:** nos sites de marca, na capa (`/`, ou `/demos/<site>` no Atlas), o h1 com menos de 4 vezes o corpo, na mesa | Aviso, desde 08.10.2026, à noite (`../esteira/05-tipografia.md`, seção 6.3; P1 de `../esteira/11-anti-ia.md`). Calibrado na mesma noite: a odontologia, com 2,33, avisa; a barbearia (8,48), a nutrição (8,03), o depósito (7,02) e a base (6,13), não |
+| **A capa sem momento de exibição:** nos sites de marca, na capa (`/`, ou `/demos/<site>` no Atlas), o h1 com menos de 4 vezes o corpo, na mesa | Aviso, desde 08.10.2026, à noite (`../esteira/05-tipografia.md`, seção 6.3; P1 de `../esteira/11-anti-ia.md`). Calibrado na mesma noite: a odontologia, com 2,33, avisa; a barbearia (8,48), a nutrição (8,03), o depósito (7,02) e a base (6,13), não. Desde 10.11.2026, o aviso só dispara na capa tipográfica ou sem o tipo declarado: a capa que declara `data-capa="objeto|foto|interacao|video|cena"` (o dominante não é o texto) fica fora, e o tipo vai ao relatório (`mesa.tipoDeCapa`) |
 | A razão entre o corpo do h1 e o corpo mais frequente dos parágrafos | Só medida, no relatório. O "mais frequente" pesa pelo texto: numa capa de muitas notas curtas, a razão sai maior que a do corpo do site (2,33 contra 1,94, no teste de 08.10.2026). Leia junto com o corpo do `identidade.md` |
 | No celular deitado, o que fica preso à tela (cabeçalho, atalho, barra) cobre mais de 35% da altura, medido no meio da página | Aviso. A sonda `presos` soma o que fica preso no alto e embaixo, sem os fundos da página inteira nem o que não recebe o ponteiro. A base de fábrica dá 17% |
 | Linha de texto corrido acima de 80 caracteres, na mesa (1440 px) | Aviso. Conta letra a letra o que o navegador desenha, em até 40 parágrafos e itens de lista com mais de 100 caracteres, fora a última linha de cada um. O `ch` não é caractere (`../esteira/05-tipografia.md`, seção 8) |
@@ -260,7 +279,7 @@ Os períodos vêm do texto acessível de `p`, `li`, `dd`, `blockquote`, `figcapt
 | Período acima de 28 palavras | Aviso (até quatro exemplos) |
 | Vocabulário vedado: barato, imbatível, menor preço, preço baixo, o/a/os/as melhor(es), número 1, líder | Aviso |
 
-**Objetivo.** Registro impessoal, frases curtas; a ata (IV.1) veda o posicionamento por preço baixo; nada de superlativo sem prova. É aviso porque o registro é julgamento (`10-conteudo-normas-e-texto.md`).
+**Objetivo.** Frases curtas, em qualquer voz; a ata (IV.1) veda o posicionamento por preço baixo; nada de superlativo sem prova. É aviso porque o registro é julgamento (`10-conteudo-normas-e-texto.md`). A régua não lê a voz: no site do Atlas, ela é o registro impessoal da casa; no de cliente, a da folha de voz, conferida na leitura humana e pelo crítico de direção de arte (REVISTO em 08.11.2026, pelo condutor).
 
 ---
 
@@ -362,7 +381,7 @@ A régua inteira nas 23 páginas passou de 278 para 356 s.
 | `semantica` | Título, descrição, h1 |
 | `registro` | Períodos, mediana |
 | `celular` | Primeira ação (fração da tela), nome da ação, telas, razão do título |
-| `mesa` | Primeira ação, razão do título |
+| `mesa` | Primeira ação, razão do título, tipo de capa declarado (`data-capa`) |
 | `contrasteCelular` e `contrasteMesa` | Medidos, sem medida, manuais (só no celular); `desenhados`, o texto misturado ao fundo, com a razão na cor desenhada e o mínimo (desde 16.10.2026) |
 | `teclado` | Paradas |
 
@@ -387,7 +406,7 @@ No site de cliente, ela acrescenta duas verificações ao bloco 9:
 Se a régua mudar e um trecho do porte deixar de existir, ela para e diz qual. Os passos abaixo continuam valendo para portar à mão e para conferir o que ela fez. **Sirva o site estático com `npm run estatico`** (`producao/base/ferramentas/servir.mjs`), nunca com o `python3 -m http.server`: a régua leria o script sem compressão e conexões recusadas como defeito do site.
 
 **Como fazer.**
-1. **Copie** a pasta `regua/` desta pasta de qualidade (`regua.mjs`, `sondas.mjs`, `contraste.mjs`, `teclado.mjs`, `png.mjs`, `quadros.mjs` e o `README.md` de porte) para `ferramentas/regua/` do repositório novo. É a cópia da régua do repositório do Atlas (`web/ferramentas/regua/`) em 08.10.2026: o repositório novo não depende do acesso ao do Atlas. Se a régua do Atlas tiver mudado depois dessa data, prefira a de lá e atualize esta cópia (`regua/README.md`).
+1. **Copie** a pasta `regua/` desta pasta de qualidade (`regua.mjs`, `sondas.mjs`, `contraste.mjs`, `teclado.mjs`, `png.mjs`, `quadros.mjs`, `conferir-passivas.mjs`, `conferir-imagem.mjs`, `conferir-cor.mjs`, `conferir-escala.mjs` e o `README.md` de porte) para `ferramentas/regua/` do repositório novo. É a cópia da régua do repositório do Atlas (`web/ferramentas/regua/`) em 08.10.2026: o repositório novo não depende do acesso ao do Atlas. Se a régua do Atlas tiver mudado depois dessa data, prefira a de lá e atualize esta cópia (`regua/README.md`). **As três réguas de 08.11.2026** (`conferir-imagem.mjs`, `conferir-cor.mjs` e `conferir-escala.mjs`, seções 13 a 15) se copiam também, com o `conferir-passivas.mjs`: o `portar-regua` as copia desde 08.11.2026 (`../ferramentas/portar-regua.mjs`), e elas rodam de `ferramentas/regua/`, da raiz do site; o relatório vai para `.regua/` da pasta corrente. Num site portado antes dessa data, rodam do próprio kit (`node producao/qualidade/regua/<ferramenta>.mjs`), ou se porta de novo.
 2. **Instale o Playwright** como dependência de desenvolvimento, sem baixar navegador (a régua usa o Chrome instalado):
 
    ```bash
@@ -447,7 +466,7 @@ Se a régua mudar e um trecho do porte deixar de existir, ela para e diz qual. O
 
 | Não faz | Onde fica |
 |---|---|
-| Julgar gosto, direção de arte, "cara de IA" | `11-design-e-anti-ia.md` |
+| Julgar a direção de arte, a riqueza e a "cara de IA": a nota do júri (o painel de direção de arte calibrado) e a ficha da troca de cada marca. A régua da imagem mede a ampliação, a da cor a estrutura e a da escala o tamanho, e nenhuma julga o gosto | `11-design-e-anti-ia.md`, seção 11 |
 | Testar as funcionalidades (montador, calculadora, Agenda) | `05-ponta-a-ponta.md` |
 | Medir LCP, TBT e INP em aparelho modesto | `08-desempenho.md` (Lighthouse) |
 | Comparar telas com a versão anterior | `07-regressao-visual.md` |
@@ -456,7 +475,7 @@ Se a régua mudar e um trecho do porte deixar de existir, ela para e diz qual. O
 | Medir a largura do alvo de toque | axe e revisão (`06`) |
 | Verificar o endereço canônico, o JSON-LD e o mapa do site | `10-conteudo-normas-e-texto.md` |
 
-**As antecessoras, a portar como verificação** (03.10.2026, no repositório do Atlas, fora do git): a régua de diretrizes (`.playwright-mcp/regua-diretrizes.js`: uma família, nenhum tamanho fora da escala, nenhuma sombra pesada, nenhum espaço fora da grade, nenhuma rolagem lateral nem erro) e a régua de cantos (`../esteira/06-cor-forma-e-superficie.md`, seção 6); ao todo, ~1.000 linhas em 12 scripts presos à porta 3100, três deles de captura repetidos. Da de diretrizes, só a rolagem lateral (bloco 1) e o erro (bloco 5) estão nesta régua; a família, a escala, a sombra e a grade são candidatas a verificação nova, pela seção 10 (nascem aviso).
+**As antecessoras, a portar como verificação** (03.10.2026, no repositório do Atlas, fora do git): a régua de diretrizes (`.playwright-mcp/regua-diretrizes.js`: uma família, nenhum tamanho fora da escala, nenhuma sombra pesada, nenhum espaço fora da grade, nenhuma rolagem lateral nem erro) e a régua de cantos (`../esteira/06-cor-forma-e-superficie.md`, seção 6); ao todo, ~1.000 linhas em 12 scripts presos à porta 3100, três deles de captura repetidos. Da de diretrizes, só a rolagem lateral (bloco 1) e o erro (bloco 5) estão nesta régua. **A escala entrou em 08.11.2026,** como porta da passagem da direção ao código: `conferir-escala.mjs` reprova o tamanho fora dos tokens `--text-<papel>`, o h1 que muda entre as páginas e o texto maior que o h1 sem `data-papel="display"`, a 1440 e a 390 px (seção 15; `../esteira/05-tipografia.md`, seção 6.0). A família, a sombra e a grade continuam candidatas, pela seção 10 (nascem aviso).
 
 ---
 
@@ -490,6 +509,8 @@ node ferramentas/regua/quadros.mjs --autoteste
 | `--perfil=celular4\|celular6\|mesa` (repita) | Os perfis; sem ela, os três |
 | `--gesto=rolagem\|menu\|navegacao\|figura` (repita) | Os gestos; sem ela, os quatro |
 | `--vezes=3` | Quantas vezes cada medida roda; vale a mediana |
+| `--figura=<seletor>` (repita; desde 10.11.2026) | A peça do site para o gesto `figura`, antes das do Atlas; o que se arrasta pelo `lib/arraste.ts` da base, marcado com `data-arraste`, entra sozinho |
+| `--aparelho=android` (desde 10.11.2026) | O perfil `android`: o Chrome de um Android pela depuração (abaixo, "O aparelho real") |
 | `--autoteste` | Confere a conta dos quadros e sai |
 
 **Os perfis e o critério.** A 60 Hz, com o vsync medido (16,7 ms). O intervalo se conta em batidas, sem tolerância de relógio.
@@ -499,6 +520,7 @@ node ferramentas/regua/quadros.mjs --autoteste
 | `celular4` | 390 × 844, toque, densidade 3 | 4× (o aparelho médio do kit) | **Falha** | ≥ 95% | 1 batida (16,7 ms) | ≤ 3 batidas (50 ms) |
 | `celular6` | 390 × 844, toque, densidade 3 | 6× (o aparelho de entrada) | Aviso | ≥ 90% | 2 batidas | ≤ 6 batidas (100 ms) |
 | `mesa` | 1440 × 900, densidade 1 | Sem estrangulamento | **Falha** | ≥ 95% | 1 batida | ≤ 3 batidas |
+| `android` (desde 10.11.2026; `--aparelho=android`) | A tela do aparelho, sem emulação, a 60 Hz fixos | A do aparelho, sem estrangulamento | Aviso, até a decisão dos sócios sobre a porta | ≥ 90% | 2 batidas | ≤ 6 batidas |
 
 - **Em dia:** a parcela das batidas com algo a mudar em que o quadro saiu inteiro.
 - **p95:** o 95º percentil do intervalo entre quadros inteiros.
@@ -507,7 +529,7 @@ node ferramentas/regua/quadros.mjs --autoteste
 - **Por que estes números:**
   - 16,7 ms é o quadro a 60 Hz;
   - 50 ms é o limiar da tarefa longa e do `long-animation-frame` (https://web.dev/articles/long-animation-frames) [FU]: três batidas perdidas seguidas são um tropeço visível;
-  - os 95% são proposta do diagnóstico de 22.10.2026, sem fonte: deixam passar um quadro perdido a cada 20, o ruído que a própria máquina produziu nas páginas leves (99 a 100% em dia nas demos) [NV];
+  - os 95% estão a calibrar com as técnicas da lista aprovada (`regua/calibracao/README.md`; a lacuna L12; a primeira rodada, de 10.11.2026, só com as técnicas nativas, em duas sessões, não separou a receita leve do erro conhecido em nenhuma das quatro células, e nenhum limite mudou); até lá, o número de 22.10.2026, sem fonte: deixam passar um quadro perdido a cada 20, o ruído que a própria máquina produziu nas páginas leves (99 a 100% em dia nas demos) [NV];
   - os 100 ms do aviso são a barreira do travamento (bloco 5).
 
 **Os gestos.** Cada um parte da página recém-carregada, com 2,5 s para os `import()`; a CPU se estrangula depois da carga, e o rastro cobre só o gesto.
@@ -533,15 +555,190 @@ O gesto que a página não tem não aparece no resultado: a régua não acusa a 
 - `extras.aoCarregar(p)`: um passo depois da carga, para retirar um efeito suspeito;
 - `extras.eventos`: recebe o rastro cru, que se grava em `.json` e abre no painel Performance.
 
-**O que ela não vê.** O estrangulamento do DevTools freia só a linha principal: a rasterização, a GPU e o compositor rodam na velocidade da máquina. O que pesa na GPU de um celular (`backdrop-filter`, máscara, `mix-blend-mode`, filtros SVG, camadas do tamanho da página) aparece aqui menor do que é, e o Safari não se mede. Isso fica com o aparelho real (`08-desempenho.md`, seção 8). E, no celular, o que muda só nos ~84 px do pé da tela não se apresenta no Chrome sem janela e conta como quadro parcial (`08-desempenho.md`, seção 11, item 8).
+**O que ela não vê, e o que passou a separar** (revisto em 10.11.2026, pelo condutor; T4 e L4):
+1. **O pé da tela, separado pela régua.** No celular, o que muda só nos ~84 px do pé da tela não se apresenta no Chrome sem janela. No perfil de celular, o quadro parcial em cuja batida o rastro traz `Swap skipped.` (categoria `viz`, gravada em toda medida) conta numa classe própria, `pe`, e sai do em dia e do p95; o pior se calcula das duas formas, e o pior com eles fica como aviso. O terminal diz "parciais do pé: N de M". O `--autoteste` tem o caso sintético (quatro parciais do pé no meio de oito inteiros: sem a classe, reprova, com 8 de 12 em dia e o pior de 5 batidas; com ela, aprova, e o pior com o pé fica no aviso). O controle à mão de `08-desempenho.md`, seção 11, item 8 (a cópia de controle), confirma a classe quando ela passa de 5% das batidas. **Não reproduzido em 10.11.2026:** numa página sintética com a barra fixa no pé que se recolhe na rolagem, e na base, o rastro não trouxe `Swap skipped.` nem quadro parcial nenhum; o nome do evento é o da leitura de 03.11.2026, e a classe se confere no primeiro site com a barra no pé.
+2. **A GPU, relatada.** O estrangulamento do DevTools freia só a linha principal: a rasterização, a GPU e o compositor rodam na velocidade da máquina, e o que pesa na GPU de um celular (`backdrop-filter`, máscara, `mix-blend-mode`, filtros SVG, camadas do tamanho da página) aparece aqui menor do que é. A régua grava as categorias `gpu` e `viz` em toda medida e relata, por célula, o tempo de GPU por quadro: a soma das tarefas de topo da linha `CrGpuMain` do processo da GPU em cada batida com algo a mudar (os nomes conferidos no rastro do Chrome do Mac em 10.11.2026: `Scheduler::RunTask`, `ImageTransportSurfaceOverlayMac::Present`, `CommitPresentedFrameToCA`, `GpuChannel::ExecuteDeferredRequest` e os do raster), com o p95 em ms; **aviso** acima de 8 ms na mesa e de 12 ms no `android` [I: ponto de partida, a calibrar na L12]. **O limite do instrumento, medido em 10.11.2026:** é o tempo do processador na linha da GPU, e não o do processador gráfico; no Mac (Apple M2), uma página com shader de tela cheia (160 iterações por pixel) deu 0,39 ms de p95 na mesa, contra 0,30 ms sem ele, e um `backdrop-filter` de 25 px em quase a tela inteira, 0,54 ms: no laboratório, a medida não discrimina o custo de GPU, que fica para o aparelho real (item 3). A régua grava também o desenhador do WebGL (`WEBGL_debug_renderer_info`; no Mac, "ANGLE Metal Renderer: Apple M2"): se for o SwiftShader, a célula com canvas sai marcada "medida em desenho por software", e o número não vale como prova.
+3. **O aparelho real, com ferramenta.** `--aparelho=android`: o mesmo `quadros.mjs`, ligado a um Android pela depuração remota, pelo suporte experimental do Playwright ("Android device or AVD Emulator", "ADB daemon running and authenticated", "Chrome 105 or newer installed on the device", "'Enable command line on non-rooted devices' enabled in `chrome://flags`"; `_android.devices()` e `device.launchBrowser()`, que devolve o contexto persistente). O que muda: a medida recebe uma fábrica de contexto (cada medida abre e fecha só uma página); o site do Mac chega ao aparelho por `adb reverse tcp:<porta> tcp:<porta>` (o aparelho abre `http://localhost:<porta>`, sem expor a máquina à rede), que a ferramenta roda; sem estrangulamento nem emulação de tela; os gestos pelo CDP, como no `celular4` [I: a conferir no aparelho, no primeiro uso]; 60 s de pausa entre as vezes (o calor); a medida recusada se o vsync medido sair de 16,7 ± 0,5 ms (a tela fixada em 60 Hz nas configurações do aparelho: a 120 Hz, 3 batidas seriam 25 ms); o modelo, o serial, o Android e o processador no relatório (o ano, à mão). O critério do perfil é o do aviso (≥ 90%, 2 batidas, 6 batidas). **A porta no aparelho real e o aparelho de referência:** pendente de decisão dos sócios (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`); até lá, o perfil `android` é aviso, e a porta continua a do `celular4` e da `mesa`. Sem o `adb` ou sem aparelho, a ferramenta para e diz por quê (conferido em 10.11.2026, nesta máquina, que não tem o `adb`: "adb reverse tcp:3202 falhou [...] spawnSync adb ENOENT"). No iPhone, a lista de conferência de `08-desempenho.md`, seção 8, continua à mão, com a gravação de tela; o Safari não se mede aqui.
 
 **No Claude Code,** como a régua dos blocos: com o sandbox desligado.
 
 **No repositório novo.** O `portar-regua.mjs` copia `quadros.mjs` com o resto (seção 9). Três pontos, à mão quando o site os pede:
 1. **As páginas,** sempre por `--pagina`.
 2. **O gatilho do menu.** A régua procura `[aria-haspopup="dialog"][aria-expanded]` ou o gatilho da base, `a[href="#indice"]` (`botaoDoMenu`). Só um gatilho próprio pede o ajuste do seletor: sem ele, o menu não se mede, e a navegação do celular não passa pelo menu (o cabeçalho da base esconde a lista de páginas abaixo de 1024 px: `hidden lg:block`). O painel aberto, o `<dialog>` nativo da base, a régua já reconhece (`dialog[open]`).
-3. **A figura.** O seletor da peça do site (o canvas da peça-assinatura, o mapa, a galeria de arrastar) entra na lista de `prepararFigura`, ao lado dos do Atlas (`.vd-terra-controle`, `.vd-carta-regiao`, `a[data-simulador]`, `canvas.bb-palco, canvas.od-palco`).
+3. **A figura.** O seletor da peça do site (o canvas da peça-assinatura, o mapa, a galeria de arrastar) vai por `--figura=<seletor>` (desde 10.11.2026), antes dos do Atlas (`.vd-terra-controle`, `.vd-carta-regiao`, `a[data-simulador]`, `canvas.bb-palco, canvas.od-palco`); o elemento que se arrasta pelo `lib/arraste.ts` da base, marcado com `data-arraste`, entra sozinho, como `arraste`, medido no celular 4× (`../esteira/09-movimento.md`, seção 16, item 6).
 
 O gatilho da base foi conferido em 02.11.2026, numa cópia compilada: o menu abre, os vínculos saem do `<dialog>`, e a navegação aprova no celular 4× em `/` e `/servicos`. Sem o seletor, `/` nem aparece no celular, e `/servicos` mede só a `<nav>` que tiver à vista. O ponto 3 não foi conferido: A CONFIRMAR no primeiro site, com o registro no README da régua.
 
 **A conferência das passivas** (`conferir-passivas.mjs`, desde 02.11.2026) não mede quadros: mede a regra de `../esteira/09-movimento.md`, seção 14. Tem autoteste (`--autoteste`, treze casos) e grava `.regua/passivas.json`.
+
+---
+
+## 13. A régua da imagem (`conferir-imagem.mjs`)
+
+**O que é.** A régua da nitidez: mede, em cada foto desenhada, a **ampliação efetiva**, isto é, quantos pixels de tela cada pixel do arquivo servido ocupa. Roda à parte, como a dos quadros, no mesmo Chrome e contra o mesmo build. Nasceu em 08.11.2026, do estudo `../estudos/2026-11-08-imagem-e-qualidade.md` (seção 5, onde o esboço se chama `ampliacao.mjs` e "o portão de imagem"), depois que as fotos do site de Andreia Meireles passaram em todas as rodadas com 2,25× de ampliação numa mesa de densidade 2. Até então, a única falha de imagem da régua era a "Imagem sem `alt`".
+
+**A conta.** `s` é a escala do arquivo para a caixa, em px CSS por pixel do arquivo, pelo `object-fit`: em `cover` e `fill`, o maior entre caixa ÷ arquivo na largura e na altura; em `contain`, o menor; em `scale-down`, o menor entre 1 e o `contain`; em `none`, `naturalWidth ÷ arquivo`. `A = s × dpr`; o alvo é `s × min(dpr, 2)`. **Os pixels do arquivo se leem abrindo o `currentSrc` numa imagem nova** (`new Image()` e `decode()`): o `naturalWidth` da `<img>` com `srcset` vem dividido pela densidade do candidato escolhido (medido no Chrome em 08.11.2026), e mentiria.
+
+| Perfil | Janela | Densidade |
+|---|---|---|
+| `mesa-1x`, `mesa-2x` | 1440 × 900 | 1 e 2 |
+| `mesa-larga-1x` | 1920 × 1080 | 1 |
+| `celular-2x`, `celular-3x` | 390 × 844, toque | 2 e 3 |
+
+Cada perfil num contexto novo: o navegador escolhe o candidato do `srcset` uma vez e reaproveita o cache.
+
+| Medida | Classe |
+|---|---|
+| O alvo acima de 1,25×, em qualquer perfil (a densidade 2, a foto aparece com menos de 80% dos pixels, em cada eixo, que a tela pede) | **Falha** |
+| O alvo entre 1,0 e 1,25× | Aviso |
+| A densidade 3, `A` acima de 1,5× (o arquivo com menos de 2× a caixa) | Aviso |
+| A `<img>` que não carregou depois da rolagem | Aviso |
+| A imagem de fundo (`background-image` com `cover` ou `contain`, sem repetição), pela mesma conta | Aviso, até a calibração (seção 10) |
+| O elemento dentro de `[data-ampliacao-livre]` (o fundo desfocado de propósito, a textura macia; o motivo no `decisoes.md`) | Fora da conta; **nunca a foto do cliente** |
+| O vetor (SVG) e a caixa de até 2 px | Fora da conta |
+
+**Por que 2, e não 3.** O arquivo de 3× tem 2,25 vezes os pixels do de 2× [NV, a conta]; que o olho quase não veja a diferença a 3× é inferência, e não medida. Por isso, a 3× a régua avisa e não reprova; o alvo pode subir para 3 sem mudar a medida. **Por que 1,25:** é o critério que o próprio site de Andreia Meireles usou ("~1,25× o tamanho nativo"), agora sobre a densidade certa: o erro não foi o número, foi medir a 1×.
+
+**O diagnóstico de cada reprovação:**
+- **"o sizes mente":** havia candidato maior no `srcset`, e o navegador não o escolheu → corrigir o `sizes`;
+- **"falta arquivo ou original":** o maior candidato já foi servido → gerar a largura que falta, se o original tem; senão, reduzir a moldura ou pedir o original (`../esteira/08-imagem-e-fotografia.md`).
+
+**Os recortes 1:1, para os críticos** (`11-design-e-anti-ia.md`, seção 11.3). Com `--recortes=<pasta>`, nos perfis `mesa-2x` e `celular-3x`, cada foto com a caixa maior que 400 px CSS num dos lados é recortada na densidade do perfil, sem redução, até 1.920 × 1.920 px (dentro do que o modelo vê sem reduzir: até 2.576 px no lado maior e até 4.784 blocos de 28 × 28 px), centrada na foto; a foto maior sai pelo miolo. Os recortes e o `recortes.json` (a ampliação de cada um) ficam na pasta, fora do git (`material/`).
+
+**Como rodar.** Com o build servido, da raiz do site. Rola a página inteira antes de medir, com o movimento reduzido (a foto em repouso, sem a escala da revelação):
+
+```bash
+node producao/qualidade/regua/conferir-imagem.mjs --base=http://localhost:3100 --pagina=/ --pagina=/<outra>
+node producao/qualidade/regua/conferir-imagem.mjs --base=http://localhost:3100 --pagina=/ --perfil=mesa-2x --recortes=material/capturas/<rodada>/recortes
+node producao/qualidade/regua/conferir-imagem.mjs --autoteste
+```
+
+O relatório vai para `.regua/imagem.json`, na pasta corrente; o código de saída é 1 se alguma foto reprovar.
+
+**Por que falha desde o primeiro dia, contra a regra da seção 10.** A medida é geométrica: a caixa, o arquivo e a densidade não dependem de julgamento, e a exceção legítima (o desfoque de propósito) tem o atributo próprio. O que não é geométrico (a imagem de fundo, que pode ser textura) nasce como aviso. A calibração nos sites de exemplo e no primeiro cliente entra na seção 6, como as outras.
+
+**A conferência de 08.11.2026** [V, medido]:
+- **o autoteste:** dez casos, numa página sintética com imagens de tamanho conhecido: a foto certa (`srcset` de 600w e 1200w num espaço de 300 px) passa nos cinco perfis; a esticada (600 × 400 numa faixa de 100% × 400 px, em `cover`) reprova nos cinco; o `sizes` que mente (10vw para uma foto de largura toda) reprova na mesa, com a causa dita; o `contain` vale o menor eixo; a foto um pouco pequena dá aviso a densidade 2 e 3; o `data-ampliacao-livre` e o SVG ficam de fora; o fundo dá aviso; a sangria de 3.000 px passa, e o recorte dela a densidade 2 sai com 1.920 × 1.800 px, pelo miolo. **Os dez conferem;**
+- **o site de Andreia Meireles**, servido na porta 3100, só lendo, nas seis páginas: **REPROVA, 9 fotos acima de 1,25× no alvo.** A capa da mesa (`capa-19-sangria-1280.webp`, 1280 × 1280 numa caixa de 1440 × 900, em `cover`) dá **2,25× a densidade 2**, o número do diagnóstico; o retrato da capa do celular, 1,98× a densidade 3 (1,32× no alvo); a foto de A consulta, 2,32× a densidade 2; Onde, 2,25×; o retrato de Quem atende, 1,80×; a estante da Biblioteca, 1,91×. Agendar não tem foto. Os dez recortes 1:1 saíram na densidade da tela.
+
+**O que ela não vê.** A nitidez do próprio original (uma foto tremida de 6.000 px passa), a compressão (a medida da qualidade fica no preparo, `../esteira/08-imagem-e-fotografia.md`), a imagem de fundo com `image-set()` e o `canvas`: conferência à mão. A conferência dos originais recebidos, antes do preparo, é outra ferramenta, da base (`../base/ferramentas/conferir-fotos.mjs`).
+
+---
+
+## 14. A conferência da cor (`conferir-cor.mjs`)
+
+**O que é.** A estrutura de cor de cada página, medida no que o navegador desenha, contra o mapa de valor do `identidade.md` (`../esteira/19-o-padrao-atlas.md`, seção 5). Nasceu em 08.11.2026, do estudo `../estudos/2026-11-08-cor-e-harmonia.md` (seção 6, que a propunha em `base/ferramentas/`; entrou nesta pasta, ao lado das outras réguas, com o leitor de PNG da régua). A régua media o contraste e nunca a harmonia.
+
+**O que mede,** por página e largura, na captura inteira (densidade 1, movimento reduzido):
+
+| Medida | Como |
+|---|---|
+| **As cenas** | `[data-cena]`; sem ele, os filhos de `<main>` e o `<footer>`, com 120 px de altura ou mais. Com `data-cena="<nome>"` nas cenas, o relatório ganha os nomes |
+| **O fundo de cada cena** | A cor mais frequente dentro da caixa, em baldes de OKLab (assim valem o pseudoelemento, o grão e o degradê); a cobertura diz quanto da cena a moda ocupa |
+| **Os fundos de cena distintos** | Dois fundos a ΔE OKLab abaixo de 0,03 são o mesmo |
+| **A área de cada fundo** | A captura inteira, amostrada a cada 6 × 12 px, com cada pixel atribuído ao fundo mais próximo (ΔE abaixo de 0,035); o resto é foto, texto e peça |
+| **O salto entre cenas vizinhas** | ΔL, ΔC e Δh; o Δh só quando as duas têm croma de 0,02 ou mais (abaixo disso, o matiz é instável) |
+| **A emenda de cada passagem** | **Corte seco:** um só salto entre linhas vizinhas (2 px) leva 60% ou mais da diferença de L de 40 px acima a 40 px abaixo. **Foto ou peça sobre a divisa:** a linha tem desvio de L acima de 0,06 (o grão fica abaixo). **Névoa:** 40% ou mais da passagem, e pelo menos 60 px, com L de 0,45 a 0,80 e croma abaixo de 0,035. Senão, **degradê** de N px |
+
+| Aviso | Quando |
+|---|---|
+| Os fundos acima do orçamento | Mais fundos de cena distintos que o `--fundos=N` (do mapa de valor; o padrão, 3) |
+| Os cortes acima do orçamento | Mais cortes secos que o `--cortes=N` (o padrão, 2) |
+| O salto duplo | Um corte seco com ΔL de 0,35 ou mais **e** Δh de 45° ou mais |
+| A névoa | Uma emenda que vira faixa cinza (a marca C15 de `../esteira/11-anti-ia.md`) |
+
+**Só avisa, até a calibração** (seção 10: roda dez vezes nas referências do kit e no primeiro cliente, e só então algum aviso pode virar falha). O contraste, que é lei, continua no bloco 4, como falha. A conferência mede a estrutura e não julga a paleta: a cor do logotipo do cliente nunca é marca (`../esteira/11-anti-ia.md`, seção 6). Depois de calibrada, entra no bloco 6 como verificação da régua, pela mesma seção 10.
+
+**Como rodar.**
+
+```bash
+node producao/qualidade/regua/conferir-cor.mjs --base=http://localhost:3100 --pagina=/ --pagina=/<outra> --fundos=3 --cortes=2
+node producao/qualidade/regua/conferir-cor.mjs --autoteste
+```
+
+O relatório vai para `.regua/cor.json`, na pasta corrente; o código de saída é 0 (só avisa), salvo erro.
+
+**A conferência de 08.11.2026** [V, medido]:
+- **o autoteste:** sete casos, a 1440 e a 390 px (14 ao todo), numa página sintética: o corte seco entre o oliva e o creme; a névoa do degradê de duas paradas entre os dois (136 px cinzentos em 192 px); o mesmo degradê com a parada de sálvia, que dá "degradê" e não névoa; o salto duplo do oliva escuro ao azul claro (ΔL 0,44, Δh 92°); a foto sobre a divisa; o mesmo fundo; e o orçamento (quatro fundos e três cortes contra três e dois, com os dois avisos). **Os 14 conferem;**
+- **o site de Andreia Meireles**, servido na porta 3100, só lendo, nas seis páginas: no Início, a 1440 px, **6 fundos de cena distintos e 5 cortes secos** (6 a 390 px), o salto médio de L entre vizinhas de 0,57 e **um salto duplo**, do oliva da capa ao azul (ΔL 0,49 e Δh 91°): os números do estudo de cor, iguais; nas outras páginas, de 2 a 4 fundos e de 1 a 3 cortes. Nove avisos, nenhuma névoa.
+
+**O limite conhecido.** A área se mede contra os fundos das cenas. Uma foto dominante numa cena faz a moda cair na foto: a cobertura sai baixa, e o relatório a mostra entre parênteses, para a leitura humana [NV].
+
+---
+
+## 15. A conferência da escala (`conferir-escala.mjs`)
+
+**O que é.** A escala tipográfica fixa da direção (`../esteira/05-tipografia.md`, seção 6.0), conferida no navegador: o `font-size` computado de todo texto que se desenha, contra os tokens `--text-<papel>` do próprio site, resolvidos em px em cada largura (o `clamp()` incluído, por uma sonda), a 1440 e a 390 px. Nasceu em 08.11.2026, do estudo `../estudos/2026-11-08-direcao-de-arte-e-tipografia.md` (seção 4.9, que testou o esboço e listou o que faltava para virar porta: o display marcado, a entrelinha, o texto decorativo e a calibração; os três primeiros entraram nesta versão). Até então, a escala era "candidata a verificação nova" (seção 11).
+
+| Classe | Quando |
+|---|---|
+| **Falha (a)** | Um texto com `font-size` fora dos tokens (tolerância de 0,5 px, o arredondamento do `clamp`). Desde 10.11.2026: dentro de `[data-papel="composicao"]`, os degraus da razão (`--degrau-<n>`, de `app/escala.css`) também valem, e só ali; o elemento `[data-papel="display-ajuste"]` confere pela conta dele: o `font-size` computado igual a `--ajuste` × a largura do contêiner (o ancestral mais próximo com `container-type`), preso entre `--text-display-ajuste-min` e `-max`, com a mesma tolerância; fora disso (ou sem a razão, sem o contêiner, sem os limites), falha (a). O texto decorativo continua contando |
+| **Falha (b)** | O h1 de interface muda de tamanho entre as páginas, na mesma largura. Desde 10.11.2026, o h1 que é a abertura própria da página (marcado `data-papel="display"` ou `"display-ajuste"`, nele ou dentro dele) fica de fora da comparação, porque o momento de cada página é diferente de propósito |
+| **Falha (c)** | Um texto maior que o h1 fora do display, do display ajustado e da composição |
+| **Falha (d)** | Mais displays que os declarados na página: `<main data-displays="N">`, copiado do roteiro de cenas do `identidade.md`; sem o atributo, vale 1 (até 10.11.2026, mais de um por página). O display ajustado conta um por contêiner |
+| **Falha (g)** | Nenhum token achado e alguma folha de estilo ilegível: a página aberta pelo `file://`, ou a folha de outra origem. A escala existe, mas a conferência não a lê; sem esta falha, ela dava o aviso (f) e aprovava sem conferir (o caderno da direção pelo `file://`, 08.11.2026, na integração 5). Sirva a página por http |
+| Aviso (e) | A entrelinha diferente da `--text-<papel>--line-height` do token em que o tamanho cai (folga de 0,03 na razão), quando o token a declara |
+| Aviso (f) | A página sem nenhum token `--text-*`, com todas as folhas legíveis: não há escala declarada, e nada se confere |
+| Aviso (h) | Desde 10.11.2026 (`../esteira/05-tipografia.md`, seção 6.4, item 3): abaixo de 1024 px de janela, a palavra mais longa de um h1, display ou display ajustado, medida na fonte dele e projetada a 320 px, passa de 320 − 2 × a margem (a margem lida pela posição do título). Hifenize à mão (`&shy;`) ou recomponha em mais linhas |
+| Aviso (i) | Desde 10.11.2026: mais de três displays na página, o cartaz em série (`../esteira/20-repeticao-dentro-do-site.md`) |
+
+**O que conta e o que não conta.** O texto decorativo (`aria-hidden`) conta: o número de cartaz decorativo não escapa da escala. Fica de fora o que não se desenha (`display: none`, `visibility: hidden`, sem caixa), o texto só para leitor de tela (a caixa de até 2 × 2 px) e o texto dentro de `<svg>`, cujo tamanho é do desenho, em unidades do `viewBox` (confere-se à mão).
+
+**Por que falha desde o primeiro dia, contra a regra da seção 10.** Ela é a porta da passagem da direção ao código (`../esteira/05-tipografia.md`, seção 6.0): a escala é decisão aprovada, e o tamanho fora dela não é ruído de medida, é a escala solta que o diagnóstico de 08.11.2026 achou (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`, fator 5). O que depende de leitura (a entrelinha) nasce como aviso. A calibração na base reescrita e nos três exemplos entra na seção 6; até ela, o falso positivo achado se corrige na ferramenta, e não no site.
+
+**Como rodar.**
+
+```bash
+node ferramentas/regua/conferir-escala.mjs --base=http://localhost:3100 --pagina=/ --pagina=/<outra> [--larguras=1440,390] [--prefixo=--text-]
+node ferramentas/regua/conferir-escala.mjs --autoteste
+```
+
+Passe todas as páginas de uma vez: o h1 se compara entre elas. O relatório vai para `.regua/escala.json`, na pasta corrente; o código de saída é 1 se houver falha. Sobre as telas-chave da direção, roda-se o mesmo comando contra o caderno servido por http (`npm run direcao -- --servir=3620`, e `--base=http://127.0.0.1:3620/direcao --pagina=/caderno.html`), antes da aprovação; pelo `file://`, ela reprova pelo caso (g). No site anterior a 08.11.2026, sem a cópia em `ferramentas/regua/`, o caminho é `producao/qualidade/regua/conferir-escala.mjs`.
+
+**A conferência de 08.11.2026** [V, medido]:
+- **o autoteste:** onze casos, a 1440 e a 390 px (22 ao todo; desde a integração 5, doze, com a folha de outra origem, que dá o caso (g): 24 ao todo), numa página sintética com a escala em tokens (o h1 e o display em `clamp`): a página certa; o tamanho à mão (21 px); o texto maior que o h1 sem o `data-papel`; dois displays; o número decorativo `aria-hidden` fora da escala e maior que o h1; o texto de SVG e o só para leitor de tela, que ficam de fora; a entrelinha fora do token; a página sem tokens; e o h1 que muda entre duas páginas, e o que não muda. **Os 22 conferem** (e os 24, com o caso (g), na integração 5);
+- **o site de Andreia Meireles**, servido na porta 3100, só lendo, nas seis páginas: **REPROVA, 110 ocorrências.** Oito tokens declarados (`rotulo`, `base`, `nota`, `corpo`, `destaque`, `titulo`, `capa`, `display`) e de 9 a 16 tamanhos em uso por página; tamanhos fora da escala em todas (17, 20, 22, 23, 24 e 44 px, entre outros); o h1 em cinco tamanhos na mesa, nas seis páginas (de 71 a 140 px), e em cinco no celular (de 44 a 70 px); um h2 maior que o h1 em Onde, a 390 px; 138 avisos de entrelinha. É a escala solta que o diagnóstico descreveu.
+
+**A conferência de 10.11.2026** [V, medido]: o autoteste ganhou onze casos por largura (o display ajustado certo e com a razão errada; o h1 de abertura, que não entra na comparação do h1 entre as páginas; dois displays declarados com dois, três com dois, quatro com quatro (o aviso i); o degrau da razão dentro da composição, o mesmo degrau fora dela e o tamanho fora da razão dentro dela; a palavra longa, que avisa a 390 e não a 1440): **os 46 casos conferem**, a 1440 e a 390 px. Na base servida (`/`, `/servicos/` e `/onde/`): aprova, com o aviso (e) da marca do cabeçalho, de antes. O display ajustado tem a irmã na base: `ferramentas/ajustar-titulo.mjs` (a razão de cada linha, medida a 100 px na fonte carregada), conferida numa página sintética, em que as duas linhas medidas encheram 599,9 px de um contêiner de 600.
+
+**O que ela não vê.** O tamanho do texto desenhado em SVG ou em imagem; a hierarquia dentro de uma tela (o crítico confere); o espaçamento entre letras por papel (a conferir na próxima versão, contra `--text-<papel>--letter-spacing`).
+
+---
+
+## 16. A conferência do zoom (`conferir-zoom.mjs`)
+
+**O que é.** A prova do WCAG 1.4.4 nos títulos, desde 10.11.2026 (a correção D5; `../esteira/05-tipografia.md`, seção 6.4): a razão de 2,5 entre o máximo e o mínimo de um `clamp()` é a forma de cumprir a lei sem medir, e uma faixa maior entra só com esta conferência sem falha.
+
+**Como mede.** Para cada `h1`, `[data-papel="display"]` e `[data-papel="display-ajuste"]`, em cada largura de janela W (320, 390, 768, 1024, 1440 e 1920 px), o tamanho computado f(W); o zoom Z se simula pela janela de W ÷ Z px CSS, nos degraus do zoom do Chrome (1,1 a 5). **Falha** quando, numa largura, nenhum Z até 5 dá Z × f(W ÷ Z) ≥ 2 × f(W). Repete com a fonte padrão do navegador a 32 px (o `rem` dobrado, pelo `Page.setFontSizes` do CDP). A simulação é inferência [I]: um caso por site se confere no zoom real do Chrome.
+
+```bash
+node ferramentas/regua/conferir-zoom.mjs --base=http://localhost:3100 --pagina=/ --pagina=/<outra> [--larguras=...] [--seletor=...]
+node ferramentas/regua/conferir-zoom.mjs --autoteste
+```
+
+O relatório vai para `.regua/zoom.json`; o código de saída é 1 se houver falha.
+
+**A conferência de 10.11.2026** [V, medido]: o autoteste, cinco casos, todos conferem: a faixa de 2× (aprova, pelo zoom de 400% a 1440 px), a de 6× (reprova a 1024 px), só em `vw` (reprova: o zoom não aumenta nada), o tamanho fixo em px (aprova) e o degrau por consulta de mídia de 3,2× (reprova: a regra dos 2,5 vale também ali). Na base servida (`/` e `/servicos/`, ~10 s): aprova, com o zoom de 200% a 320 e 390 px, 300% a 768, 400% a 1024 e 1920 e 500% a 1440 px (no limite); com a fonte padrão a 32 px, de 200% a 400%.
+
+---
+
+## 17. A conferência das camadas (`conferir-camadas.mjs`)
+
+**O que é.** A prova da quebra decidida da grade e das camadas (`../esteira/07-composicao.md`, seção 2.1; a correção LD3), desde 10.11.2026. **Só aviso, até a calibração** (seção 10), a 1440 e a 390 px, com o movimento reduzido, tela por tela:
+
+| Classe | Quando |
+|---|---|
+| Aviso (a) | O elemento que cruza a linha `conteudo-inicio` ou `conteudo-fim` de uma `.grade` (pelas trilhas resolvidas do `grid-template-columns`) sem `data-quebra` nele nem num ancestral. A sangria de borda a borda não conta |
+| Aviso (b) | O objeto `[data-quebra]` que passa à frente de um texto (pelo `elementsFromPoint` na área dele): cobrindo mais de 20% de uma palavra (os pixels da letra, com o texto e sem ele, sem o objeto; e, deles, os que o objeto muda), ou à frente de texto menor que três vezes o corpo |
+| Aviso (c) | A ordem visual contra a do documento, nos textos e nos controles do `<main>` (WCAG 1.3.2 e 2.4.3): o elemento que vem depois no HTML e está inteiro acima do anterior |
+
+```bash
+node ferramentas/regua/conferir-camadas.mjs --base=http://localhost:3100 --pagina=/ --pagina=/<outra> [--larguras=1440,390]
+node ferramentas/regua/conferir-camadas.mjs --autoteste
+```
+
+O relatório vai para `.regua/camadas.json`; o código de saída é sempre 0 (aviso).
+
+**A conferência de 10.11.2026** [V, medido]: o autoteste, sete casos a 1440 e a 390 px, os 14 conferem (a grade certa com a sangria; o elemento que cruza sem motivo e o mesmo com `data-quebra`; o objeto que cobre pouco de "Livre" e o que cobre demais; o objeto sobre o corpo; a ordem invertida por `flex-direction: column-reverse`). Na base servida (`/`, `/servicos/` e `/onde/`, ~6 s): nada a avisar.
+
+**A complexidade da primeira tela** (`conferir-complexidade.mjs`, desde 10.11.2026) não é desta seção: está em `11-design-e-anti-ia.md`, seção 12, item 3, com o autoteste (seis casos: a tela contida e a cheia, a 1440 e a 390 px, e a cheia acima da contida nos blocos, nas cores e na compressão).

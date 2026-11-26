@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-26
+descricao: "O que faz um site do Atlas parecer premiado, e como se constrói isso em todo plano: o mundo da marca, as cenas, a cor, a interface, a assinatura, a unicidade entre os sites, o que o plano restringe e o método de construção."
+---
+
 # 19 · O padrão Atlas: o acabamento de todo site
 
 > **Para que serve.** O que faz um site do Atlas parecer premiado, e como se constrói isso em todo plano: o mundo da marca, as cenas, a cor, a interface, a assinatura, a unicidade entre os sites, o que o plano restringe e o método de construção. Traz o diagnóstico medido de seis sites e os vícios que tiraram da faixa premium os dois sites de exemplo de 09.10.2026.
@@ -9,12 +16,15 @@
 >
 > Vale também a decisão de Gabriel Ribeiro Ota Yida (CEO): "o tamanho do site não importa, e sim só seu design" (`15-desempenho.md`, seção 2).
 >
+> **Atualizado em 08.11.2026,** pelo condutor, Matheus Castro Oliveira de Luna Garcia, na reforma da esteira depois do site de Andreia Meireles (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`): as referências premiadas passam a fonte da direção, com o quadro de referências do projeto como alvo e o Atlas como piso (seções 1, 4.2 e 8.6); a Apple deixa de ser modelo em qualquer lugar do kit (seção 4.2); a cor passa ao mapa de valor desenhado, e as três estratégias viram exemplos (seção 5); os críticos de fora passam a três, com a nota do júri calibrada e sem o "Não elogie" (seções 8.4 e 8.5); e o plano decide a quantidade, nunca a técnica (seção 9). O registro: `99-rastreabilidade.md`, seção 17, e `../estudos/2026-11-08-integracao-3-avaliacao.md`.
+>
 > **Leia com.**
 > - `00-principios.md`, seção 9: o piso do acabamento;
 > - `04-direcao-de-arte.md`, `05-tipografia.md`, `06-cor-forma-e-superficie.md`, `07-composicao.md`;
 > - `09-movimento.md`, seções 4, 11 e 12;
-> - `11-anti-ia.md`, seções 5.10 e 6;
-> - `../qualidade/11-design-e-anti-ia.md`, seção 9: a unicidade medida;
+> - `11-anti-ia.md`, seções 5.10, 5.11 e 6, e o passo 6 (a ficha da troca);
+> - `12-inspiracao-e-referencias.md`, seções 3.6, 3.7 e 6: o "menos é mais" premiado, o júri como gabarito e o quadro de referências;
+> - `../qualidade/11-design-e-anti-ia.md`, seção 9: a unicidade medida; seção 11: os três críticos e a régua do júri;
 > - `20-repeticao-dentro-do-site.md`: nenhum efeito nem molde em série dentro do site, com a contagem que o prova e o estudo de 14 a 16.10.2026.
 >
 > **O código para estudar:**
@@ -25,17 +35,15 @@
 
 ## 1. O que o cliente compra
 
-**Regra.** Todo site de marca, de qualquer plano e de qualquer nicho, sai no nível de acabamento das referências do Atlas:
-- o próprio site do Atlas;
-- a nutrição, no Essencial;
-- o depósito, no Profissional;
-- a barbearia, no Completo.
+**Regra.** Todo site de marca, de qualquer plano e de qualquer nicho, mira o nível das referências-alvo do quadro do projeto, os premiados do Awwwards com as notas do júri (`12-inspiracao-e-referencias.md`, seção 6.1), e nunca sai abaixo do **piso**, o do júri: a média 6,5 do painel de direção de arte, a da Menção Honrosa do Awwwards (`../qualidade/11-design-e-anti-ia.md`, seção 11.2). A comparação é só com o repertório, o Awwwards primeiro; o site do Atlas e os sites de exemplo não entram nela.
+
+REVISTO em 08.11.2026, pelo condutor: até então, as referências do Atlas eram o alvo, e o cliente nunca passava do Atlas. REVISTO em 25.11.2026, pelo condutor: "retire do kit o fator comparar com os sites de nicho, deixei direcionado 100% para os sites do repertorio de sites, em principal o awwwards"; até então, o piso era o acabamento das referências do Atlas (o próprio site do Atlas e o exemplo do plano: a nutrição, o depósito e a barbearia).
 
 O plano restringe poucas coisas (seção 9), e o "toque Atlas" é de todos.
 
-**A referência ensina o nível, nunca a forma.** Cada site tem o seu mundo, a sua cor e a sua interface. O que se repete entre os sites é o método, não o resultado (seção 7).
+**O site do Atlas e os exemplos ensinam o método; os premiados dão a direção.** Entre os sites do Atlas, nada se repete: cada site tem o seu mundo, a sua cor e a sua interface, e o que se repete entre eles é o método, não o resultado (seção 7). A direção de cada um parte do negócio do cliente e do quadro de referências premiadas, de que se toma o princípio, e nunca a expressão (`12-inspiracao-e-referencias.md`, seções 6.1 e 6.2).
 
-**Objetivo.** O Atlas vende "um produto entregue muito acima do padrão" (contexto comercial, §1). O cliente compara o site dele com o que o Atlas mostra na vitrine; se o site dele sai abaixo da vitrine, o Atlas vendeu um modelo.
+**Objetivo.** O Atlas vende "um produto entregue muito acima do padrão" (contexto comercial, §1). O cliente compara o site dele com o que vê de melhor, e quem procura um site especializado também: se o site sai abaixo dos premiados do ramo, o Atlas vendeu um modelo. Por isso o alvo é o quadro de referências premiadas do projeto, e o piso é o do júri que as premiou (seção 8.6).
 
 **Como conferir.** O teste da vitrine, na porta de cada passe da construção (seção 8.6).
 
@@ -103,7 +111,15 @@ O plano restringe poucas coisas (seção 9), e o "toque Atlas" é de todos.
 
 ## 3. O mundo da marca, não a pele
 
-**Regra.** Todo site declara o seu **conceito numa frase**, o mundo de onde tudo sai (a folha impressa, a ficha técnica, o latão e o couro, o bronze e o navy), e **traduz cada componente da página para esse mundo**. A fonte e a cor da marca aplicadas sobre os componentes genéricos são a pele, não o mundo. A tradução fica na tabela "O mundo da marca" do `identidade.md`.
+**Regra** (REVISTO em 10.11.2026, pelo condutor; antes, o mundo só como matéria: "a folha impressa, a ficha técnica, o latão e o couro, o bronze e o navy"). Todo site declara o seu **conceito numa frase** e o mundo de onde tudo sai, e **traduz cada componente da página para esse mundo**. O mundo tem quatro fontes, e o conceito diz qual ou quais usa:
+- **a matéria** (a folha impressa, a ficha técnica, o latão e o couro, o bronze e o navy);
+- **o comportamento do ofício** (o ritmo da consulta, a escuta, a respiração, o tempo do preparo);
+- **o dado do negócio** (a agenda, a lotação, o tempo a pé, a medida);
+- **a ideia** escrita no conceito (a passagem, o limiar, o campo).
+
+A linguagem que sai do comportamento, do dado ou da ideia é mundo, e não pele, quando passa em três testes: o do desconhecido (`04-direcao-de-arte.md`, passo 8) dá a palavra pretendida; o da troca de nome, em que o recurso perde o sentido no site de um concorrente do mesmo ramo; e o do pedido parecido (`11-anti-ia.md`, passo 3), que não o produz. O método da linguagem não material está na seção 3.1.
+
+A fonte e a cor da marca aplicadas sobre os componentes genéricos são a pele, não o mundo. A tradução fica na tabela "O mundo da marca" do `identidade.md`, com a coluna "A fonte" (matéria, comportamento, dado ou ideia).
 
 **As referências:**
 
@@ -126,13 +142,39 @@ O plano restringe poucas coisas (seção 9), e o "toque Atlas" é de todos.
 
 **Como conferir: o teste da troca de pele.** As capturas com a pele neutra: a fonte do sistema, o texto escuro e o fundo branco, por `node ferramentas/fotografar.mjs --sem-pele`. Se o que sobra é a página da base, o site tinha pele, e não mundo.
 
+### 3.1 · O mundo pela ideia: o comportamento, o dado e o gesto (desde 10.11.2026)
+
+**Regra.** Ao lado da matéria, o mundo da marca pode sair de três fontes não materiais, cada uma com a origem escrita numa frase no `identidade.md`:
+
+| Fonte | O que é | Exemplo | O que se escreve |
+|---|---|---|---|
+| **O comportamento do ofício** | O ritmo, o tempo ou o gesto do trabalho, traduzido em forma e tempo | A escuta de 60 minutos como o ciclo de um campo que respira | O comportamento, a medida real dele e a tradução |
+| **O dado do negócio** | Um número real que muda a forma (já no sistema "o fundo como medida", `06-cor-forma-e-superficie.md`, seção 9.2) | A lotação da semana que adensa o campo | A fonte do dado e a frequência |
+| **O gesto gráfico** | Uma linha, um feixe ou um traço que é o conceito, e não um objeto | O traço que nasce do logotipo e atravessa o título | O conceito que ele diz e onde mora |
+
+**A ficha do sistema generativo** (no `identidade.md`, "O mundo da marca", uma por peça não material):
+1. **A semente fixa por página:** a mesma imagem a cada visita, o que permite o pôster assado e o LCP estável.
+2. **Os parâmetros fechados:** a forma, o ritmo (pelos tokens de movimento, `09-movimento.md`), as cores dos tokens, a densidade.
+3. **O que o dado ou o ponteiro muda,** e o que nunca muda.
+4. **A reserva sem script** (o pôster), a versão reduzida (a pose parada) e a pausa.
+5. **O custo medido** (a régua dos quadros; o tempo de GPU).
+6. **Os trechos de shader,** só os de licença conferida no catálogo (`../componentes/README.md`).
+
+**A tipografia cinética como sistema:** uma cinética por site, só no display e no `h1`; o texto inteiro no documento e as partes com `aria-hidden` (`09-movimento.md`, seção 15.1, item 4); a variação de `font-variation-settings` só pela medida (`11-anti-ia.md`, T5).
+
+**O freio continua:** o teste do desconhecido (`04-direcao-de-arte.md`, passo 8), o da troca de nome e o do pedido parecido (`11-anti-ia.md`, passo 3), da seção 3; na saúde, nada que sugira corpo, resultado ou "prato ideal" (`nichos/<nicho>.md`). O que se move sozinho por mais de 5 s tem pausa (WCAG 2.2.2), nada pisca mais de três vezes por segundo (2.3.1), o movimento reduzido para no quadro final (`09-movimento.md`, seção 15.7), há reserva sem script e nenhum terceiro.
+
+**No roteiro:** na N3, item 2, a rota pode declarar o mundo pela ideia, com a ficha; na N5, o protótipo da peça generativa, com a medida (`../01-roteiro-da-sessao.md`, etapa 4).
+
+**Objetivo.** O gesto gráfico, o campo generativo e a tipografia cinética sustentam Sites do Dia de saúde (Maxima Therapy, 7,73, com o feixe que atravessa o título; demophorius, 7,51, mínima com WebGL; `../estudos/2026-11-10-percepcao-premium/04-percepcao-e-lacunas.md`, B0.1) e viravam marca de IA por falta de origem escrita. A ficha dá a eles um método tão exigente quanto o da matéria.
+
 ---
 
 ## 4. A página em cenas (o roteiro de cenas)
 
 **Regra.** A página inicial é uma **sequência de cenas**, e não um documento empilhado:
-1. **Uma ideia por cena,** com a tela para si: na mesa, a cena ocupa de 80 a 125% da altura da tela (a barbearia: a capa com 112 vh, as cenas com 125 vh).
-2. **A informação densa sai da página inicial.** A tabela inteira, a lista de tratamentos, o cardápio e o horário completo vão para as páginas internas, ou para uma cena-índice só, como os capítulos da barbearia. A ordem do que se informa continua a de `07-composicao.md`, seção 7 (o quê, onde, quando, quanto, contato): o que muda é que cada informação vira cena.
+1. **Uma ideia por cena,** com a tela para si: na mesa, **o que a cena mostra** ocupa de 80 a 125% da altura da tela (a barbearia: a capa com 112 vh, as cenas com 125 vh). A distância de rolagem da cena presa não conta aqui: segue `09-movimento.md`, seção 15.2 (até três alturas de curso) (REVISTO em 10.11.2026, pelo condutor).
+2. **A informação densa sai da página inicial,** salvo **a cena-índice declarada:** uma cena densa por página (o índice editorial, a lista de preços, o sumário, como os capítulos da barbearia), quando a direção a desenha e a complexidade da primeira tela fica dentro do limite (`../qualidade/11-design-e-anti-ia.md`, seção 12, item 3). No público de saúde e acima de 45 anos, a densidade fica fora da primeira tela (`00-principios.md`, seção 9, o desempate) (REVISTO em 10.11.2026, pelo condutor). A tabela inteira, a lista de tratamentos, o cardápio e o horário completo vão para as páginas internas, ou para a cena-índice. A ordem do que se informa continua a de `07-composicao.md`, seção 7 (o quê, onde, quando, quanto, contato): o que muda é que cada informação vira cena.
 3. **Duas cenas seguidas mudam pelo menos duas de quatro coisas:**
    - o valor do fundo;
    - a composição: o alinhamento, as colunas, a sangria;
@@ -142,11 +184,11 @@ O plano restringe poucas coisas (seção 9), e o "toque Atlas" é de todos.
    O Atlas alterna o tom a cada seção e muda a peça (o título sozinho, os dados, a pilha, a ferramenta, o cartão, a grade, a atmosfera). A barbearia mantém o tom e troca o metal, a forma e o lado da ficha.
 4. **Toda cena tem um evento tipográfico.** O título da seção fica em escala de exibição: na mesa, pelo menos três vezes o corpo (o Atlas, de 32 a 56 px; a barbearia, de 56 a 112 px). A escala não cai depois da capa.
 5. **Pelo menos uma cena de sangria total** além da capa: a imagem, o campo de cor ou o objeto de ponta a ponta.
-6. **De cinco a nove cenas** na página inicial; no celular, no máximo 16 telas (a régua avisa).
+6. **De cinco a nove cenas** na página inicial, como ponto de partida; no celular, a régua avisa acima de 16 telas (REVISTO em 08.11.2026, pelo condutor: era cota).
 7. **A capa mostra o objeto mais característico do negócio** (o lugar, o produto, o gesto, ou a imagem construída quando não há foto), em sangria total, e o título fica sobre ele ou o atravessa, em vez de ocupar uma coluna ao lado. A capa em duas colunas, com o texto à esquerda e o cartão à direita, é o esqueleto da base.
 8. **O preço e o serviço em lista tipográfica,** com os algarismos tabulares, como os preços da barbearia CRISP em três listas; o cartão só quando cada item tem foto própria. A grade de cartões iguais é a marca L3.
 
-**Como fazer.** O roteiro de cenas do `identidade.md`: para cada cena, a tarefa, o esboço em ASCII (na mesa e no celular), o fundo, o evento tipográfico, a imagem, o efeito da identidade e o movimento. Leia o roteiro como uma tira de quadrinhos: se dois quadros seguidos são iguais, um deles muda.
+**Como fazer.** O roteiro de cenas do `identidade.md`: para cada cena, a tarefa, a tela-chave desenhada (a da mesa na direção de arte; a do celular no começo do passe do celular: `04-direcao-de-arte.md`), o fundo, o evento tipográfico, a imagem, o efeito da identidade e o movimento. O esboço em ASCII saiu em 08.11.2026: a direção não tinha desenho, e o código preenchia o vazio com a base (`../estudos/2026-11-08-direcao-de-arte-e-tipografia.md`, seção 6). Leia o roteiro como uma tira de quadrinhos: se dois quadros seguidos são iguais, um deles muda.
 
 **Objetivo.** Os dois sites de 09.10.2026 tinham seis seções densas, com a mesma composição (o título à esquerda e o cartão à direita), o mesmo fundo e a mesma escala. A barbearia, com metade do texto na página inicial, parece maior e mais cara: uma ideia por tela, cada uma com a sua peça.
 
@@ -181,26 +223,30 @@ Nove sites premiados no Awwwards entre junho e outubro de 2026, lidos pelo CSS e
 ### 4.2 · O nível de site premiado: a régua dos sites de cliente
 
 > **DECIDIDO** em 03.11.2026, pelo usuário: o nível dos sites de cliente e de exemplo é o dos sites premiados no Awwwards; **o nível Apple fica só no site do Atlas** e saiu do kit ("No caso, seria nível os sites como o Awwwards, o Apple seria apenas para o site principal do Atlas"). Até então, valia aqui o nível Apple de 02.11.2026, com faixas medidas na Apple, na Stripe, na Linear, na Raycast e na GitHub; o texto dele está no histórico do repositório do Atlas (`99-rastreabilidade.md`, seção 14). Vale em todo plano: é composição, e não recurso.
+>
+> **DECIDIDO** em 08.11.2026, pelo condutor, Matheus Castro Oliveira de Luna Garcia: **a Apple não é modelo em lugar nenhum do kit,** nem no nível nem no estilo ("não se inspire na Apple, e sim nos melhores sites dentro do Awwwards, sempre"). REVISTO em 08.11.2026, pelo condutor, o "nível Apple fica só no site do Atlas" de 03.11.2026: para os sites de cliente e de exemplo, o modelo são os melhores do Awwwards, os Sites do Ano, os Sites do Mês e os premiados do nicho, com as notas do júri (`12-inspiracao-e-referencias.md`, seções 3.6, 3.7 e 6.1); a regra de 03.11.2026 continua só no site do Atlas. As diretrizes da Apple citadas como fonte técnica (o alvo de toque, a cor por função, o peso dos símbolos) ficam como fonte, com a WCAG à frente, e nunca como modelo de estilo.
 
-**A referência** são os premiados de negócio físico da seção 4.1, lidos pelo CSS e pelo HTML publicados, e os premiados que o arquivo do nicho estuda (`nichos/<nicho>.md`, seção 8). Eles calibram o ofício, nunca a direção (`12-inspiracao-e-referencias.md`): a identidade continua saindo do assunto do cliente.
+**A referência** são os premiados de negócio físico da seção 4.1, os premiados que o arquivo do nicho estuda (`nichos/<nicho>.md`, seção 8) e o quadro de referências do projeto (`12-inspiracao-e-referencias.md`, seção 6.1). Eles são **fonte da direção**, ao lado do negócio do cliente: a composição, a escala, a imagem, o movimento e o detalhe partem deles e se traduzem para o mundo da marca; a expressão deles nunca se copia (`12-inspiracao-e-referencias.md`, seção 7). REVISTO em 08.11.2026, pelo condutor: antes, "Eles calibram o ofício, nunca a direção".
 
 | # | Regra | De onde |
 |---|---|---|
 | 1 | **A abertura mostra o lugar ou o ofício,** na largura toda, com a foto ou o vídeo do próprio cliente; sem foto, a tipografia em escala faz o papel (`08-imagem-e-fotografia.md`) | Seis dos nove premiados da seção 4.1 |
-| 2 | **O título é imagem:** de 80 a 100 px na mesa, entrelinha de 0,9 a 1, espaçamento de −0,02 a −0,05 em; no celular, piso de 40 a 56 px, por `clamp` | Seção 4.1 |
-| 3 | **Uma ou duas famílias,** com a escala da letra mantida depois da capa | Seção 4.1; `05-tipografia.md` |
-| 4 | **O ritmo pela inversão do tema** entre as seções, dentro da estratégia de cor do `identidade.md` (seção 5) | Seção 4.1 |
+| 2 | **O título é imagem:** de 80 px para cima na mesa, na escala da direção (`05-tipografia.md`, seção 6.0), com a entrelinha de 0,9 a 1 e o espaçamento de −0,02 a −0,05 em; no celular, piso de 40 a 56 px, por `clamp`. Os premiados de 2026 medidos em 08.11.2026 abrem de 104 a 172,8 px, com a razão título/corpo de 4,5 a 18 (`12-inspiracao-e-referencias.md`, seção 3.6) | Seção 4.1; o estudo de 08.11.2026 |
+| 3 | **Duas famílias por padrão,** com a escala da letra mantida depois da capa; a terceira, com papel e motivo escritos no `identidade.md` (`05-tipografia.md`) | Seção 4.1; `05-tipografia.md` |
+| 4 | **O ritmo pelo valor, desenhado:** o mapa de valor do `identidade.md` (seção 5) diz onde o tema se inverte e por que emenda; a inversão é um evento da página, e não um intervalo fixo | Seção 4.1; `../estudos/2026-11-08-cor-e-harmonia.md` |
 | 5 | **Uma assinatura atravessa a página** (a cortina entre páginas, o cabeçalho que se inverte, o grão, a faixa da estação), em três cenas ou mais | Seção 4.1; seção 3 |
 | 6 | **Nenhuma capa em duas colunas com um cartão ao lado** (marca L1) | Seção 4.1; `11-anti-ia.md` |
-| 7 | **Nenhum trecho parece documento** (marca P4): a página seca vira tabela de ofício ou cena, e o esqueleto "rótulo e parágrafo" em série volta a ser molde | `11-anti-ia.md`; `20-repeticao-dentro-do-site.md` |
+| 7 | **Nenhum trecho parece documento por omissão** (marca P4). A página de leitura em que o texto é o assunto, declarada no roteiro de cenas, segue a contenção de `05-tipografia.md`, seção 6.3 (REVISTO em 10.11.2026, pelo condutor). Fora dela, a página seca vira tabela de ofício ou cena, e o esqueleto "rótulo e parágrafo" em série volta a ser molde | `11-anti-ia.md`; `20-repeticao-dentro-do-site.md` |
 | 8 | **O detalhe em todo controle:** a resposta de cada papel, o foco visível, a pausa do que se move | `09-movimento.md`, seção 13; `16-acessibilidade.md` |
 | 9 | **Zero terceiros e zero cookies** | `00-principios.md` |
 
-**O que não se copia dos premiados:** as omissões. Nos premiados lidos, a acessibilidade é a menor nota, o movimento reduzido quase nunca é declarado e a seleção de texto tem contraste baixo (seção 4.1); a rolagem com inércia e a seção que prende a rolagem continuam vedadas (`09-movimento.md`, seção 5).
+**O que não se copia dos premiados:** as omissões. Nos premiados lidos, a acessibilidade é a menor nota, o movimento reduzido quase nunca é declarado e a seleção de texto tem contraste baixo (seção 4.1). O sequestro da rolagem continua vedado (`11-anti-ia.md`, M8); a rolagem com inércia e a cena presa entram nas condições de `09-movimento.md`, seção 15, sempre com o caminho de movimento reduzido (REVISTO em 08.11.2026, pelo condutor: antes, "continuam vedadas").
 
-**Como conferir.** O crítico de fora (seção 8.5) responde, por página, se o conjunto aguenta o lado a lado com os premiados do nicho e qual é a peça que o sustenta; aponta o trecho que parece documento e a capa que continua o molde. A régua (bloco 6) já avisa a capa com o título abaixo de 4× o corpo.
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.**
 
-**Rosto de pessoa real não recebe filtro.** Duotônico, normalização e correção de luz mudam o tom da pele, e quase sempre mudam mais no rosto mais escuro (no site do Atlas, +33% em nível de cinza; medido e desfeito em 02.11.2026). Para unificar retratos, só o recorte, e o cinza do rosto medido antes e depois. O que une de verdade é uma foto nova, com a mesma luz e o mesmo fundo.
+**Como conferir.** O painel de direção de arte (seção 8.5; `../qualidade/11-design-e-anti-ia.md`, seção 11) dá, por página, as quatro notas que o júri do Awwwards daria, contra as âncoras reais e as referências-alvo do quadro do projeto, com o motivo de cada uma; diz qual peça sustenta o conjunto, o que falta para chegar à referência e o que acrescentar; aponta o trecho que parece documento e a capa que continua o molde. A régua (bloco 6) já avisa a capa com o título abaixo de 4× o corpo.
+
+**Rosto de pessoa real não recebe filtro.** Duotônico, normalização e correção de luz mudam o tom da pele, e quase sempre mudam mais no rosto mais escuro (no site do Atlas, +33% em nível de cinza; medido e desfeito em 02.11.2026). Para unificar retratos, só o recorte, e o cinza do rosto medido antes e depois. O que une de verdade é uma foto nova, com a mesma luz e o mesmo fundo. Também não se aplicam ao rosto, nem à pessoa inteira, o grão, o véu, a ampliação por IA nem a restauração de rosto (GFPGAN, CodeFormer e afins), que redesenham os traços (`08-imagem-e-fotografia.md`, seção 8.1). No site de Andreia Meireles, o grão e os véus sobre os rostos descumpriram esta regra (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`, fator 1).
 
 ### 4.3 · O código como tema de luxo, quando o nicho admitir
 
@@ -223,9 +269,18 @@ Nove sites premiados no Awwwards entre junho e outubro de 2026, lidos pelo CSS e
 
 ---
 
-## 5. A cor: três estratégias de valor
+## 5. A cor: o mapa de valor
 
-**Regra.** O site escolhe **uma** estratégia de cor e de valor, declarada no `identidade.md`, e a leva até o fim:
+**Regra** (REVISTO em 08.11.2026, pelo condutor; antes, "O site escolhe **uma** estratégia de cor e de valor [...] e a leva até o fim", entre as três da tabela). O site desenha o seu **mapa de valor**, no `identidade.md`, antes de distribuir a cor:
+- o valor dominante;
+- onde fica o escuro (a capa, o clímax, o rodapé) e por quê;
+- quantos fundos e quantos cortes secos cada página tem;
+- a emenda de cada passagem (`06-cor-forma-e-superficie.md`, seção 9.1);
+- o orçamento de área por papel.
+
+As três estratégias medidas em 09.10.2026 são **exemplos de mapas de valor que funcionaram**, e não um cardápio fechado. O site pode seguir uma delas, misturá-las ou desenhar outra, desde que a tira da página em cinza leia como estrutura. O que fazia esses sites funcionarem era a estrutura de valor levada até o fim, e não a etiqueta.
+
+Três mapas de valor medidos em 09.10.2026:
 
 | Estratégia | Como é | A referência, medida | O que ela exige |
 |---|---|---|---|
@@ -238,21 +293,22 @@ Nove sites premiados no Awwwards entre junho e outubro de 2026, lidos pelo CSS e
 **As regras da cor, em todo site:**
 - **A paleta sai da matéria e do lugar,** não do ramo: o latão, a cerâmica, o azulejo, a lousa, a fachada. A clínica não é azul por ser clínica (C13).
 - **Os tons em OKLCH, por função** (`06-cor-forma-e-superficie.md`): o fundo, a tinta, a ação, a luz, a superfície funda. As rampas variam a luminosidade (L) com o mesmo matiz, para a profundidade sair da mesma família.
-- **Os fundos de cenas vizinhas se distinguem:** a diferença de L entre duas cenas seguidas é de pelo menos 0,04 em OKLab. A odontologia usava três fundos a cerca de 3 pontos de L* um do outro, que se leem como um só.
+- **Os fundos de cenas vizinhas se distinguem:** a diferença de L entre duas cenas seguidas é de pelo menos 0,04 em OKLab. A odontologia usava três fundos a cerca de 3 pontos de L* um do outro, que se leem como um só. No outro extremo, o corte seco que muda o valor e o matiz ao mesmo tempo (ΔL de 0,35 ou mais e Δh de 45° ou mais, o "salto duplo") só entra desenhado, com emenda ou com motivo (`06-cor-forma-e-superficie.md`, seção 9.1). O Início de Andreia Meireles, em 08.11.2026, ia da capa escura ao azul com ΔL 0,49 e Δh 91°, medido por `../qualidade/regua/conferir-cor.mjs`.
 - **O acento é escasso e tem função:** a ação, a luz da marca, o estado ao vivo. O acento em toda parte apaga a hierarquia.
-- **A cor como luz:** o degradê com direção (de onde vem a luz da cena), o halo com queda, o reflexo no material, o grão que tira a cara de vetor. Degradê sem direção é a lavagem decorativa (C9).
+- **A cor como luz:** o degradê com direção (de onde vem a luz da cena), o halo com queda, o reflexo no material, o grão que tira a cara de vetor. O degradê sem direção nem origem, aplicado igual em todo cartão, é a lavagem do kit de cartões de SaaS (C12; antes citada na C9, a fonte corrigida em 08.11.2026).
 - **O contraste medido:** 4,5:1 no texto e 3:1 no texto grande e nos controles (`16-acessibilidade.md`); a régua mede.
 
 ### 5.1 · A cor, pelo que os premiados e os sistemas de design fazem
 
 O estudo de 09.10.2026: nove premiados, lidos pelo CSS publicado, mais os sistemas de cor do Linear, do Stripe, do Material, do Radix, do Geist e da Apple. As fontes estão no fim deste documento.
 
-1. **Duas ou três cores-mestras e um acento.**
+1. **Poucas cores dominantes, cada uma com papel e área.**
    - **As cores-mestras:** um neutro claro, a cor da marca e uma tinta escura com o matiz da marca, e não `#111`, que é a marca C7. O Burrito Madre escreve o texto em marrom, não em preto.
    - **No total,** de quatro a seis cores nomeadas, cada uma com a origem registrada no material ou na foto do negócio [V].
-   - **Nos premiados,** a paleta declarada ao Awwwards tem duas cores, um neutro e a da marca, e o CSS confirma [V].
+   - **Nos premiados,** o par registrado no Awwwards é quase sempre uma estrutura de valor: em 15 páginas lidas em 08.11.2026 (dez Sites do Dia recentes e cinco de saúde), 12 registram um claro e um escuro; nenhuma registra uma complementar, e nenhuma registra três cores [V]. A terceira cor, quando existe, é detalhe.
+   - **A conferência conta as cores:** os fundos distintos e a área de cada um, por `../qualidade/regua/conferir-cor.mjs`.
 2. **A cor da marca em campo,** com pelo menos uma área de sangria total por página: uma cena, o rodapé ou a cortina de transição. O oliva do Tengile é o fundo do rodapé, a cortina entre as páginas e o estado ativo [FU].
-3. **Os tokens por cena.** Cada cena redefine `--fundo`, `--tinta`, `--borda` e `--acento`, e o texto se inverte sozinho sobre o fundo escuro, como fazem o Studenterkilden e a Relume [V]. No campo de cor, o valor se inverte a cada duas ou três cenas.
+3. **Os tokens por cena.** Cada cena redefine `--fundo`, `--tinta`, `--borda` e `--acento`, e o texto se inverte sozinho sobre o fundo escuro, como fazem o Studenterkilden e a Relume [V]. Onde e como o valor se inverte é decisão do mapa de valor (seção 5), com a emenda de cada passagem; o escuro costuma morar no começo, num clímax e no fim. REVISTO em 08.11.2026, pelo condutor: a regra "no campo de cor, o valor se inverte a cada duas ou três cenas", somada ao corte seco, gerou os seis cortes do Início de Andreia Meireles.
 4. **O acento só no que é interativo:** a ação principal, o estado ativo, o foco e a seleção; nunca no texto corrido nem em peça inerte. No White Desert, o laranja marca só o que se toca; a Apple pede não usar a mesma cor para coisas diferentes [V].
 5. **As rampas em OKLCH,** de 10 a 12 degraus, cada degrau com um papel fixo: o fundo, o componente, a borda, o sólido e o texto, como no Radix e no Geist [V].
    - **O hover** é o mesmo tom, com o L de 0,05 a 0,10 abaixo, pela cor relativa (`oklch(from var(--acao) calc(l - 0.08) c h)`).
@@ -263,15 +319,18 @@ O estudo de 09.10.2026: nove premiados, lidos pelo CSS publicado, mais os sistem
    - **O APCA é a conferência, não a porta:** Lc 75 ou mais no corpo, 60 nos rótulos, 45 nos títulos. O algoritmo do WCAG 3 ainda não foi decidido (rascunho de 10.09.2026) [V].
    - **O meio-tom quente** (a terracota sobre creme, cerca de 3,5:1) só em texto de 24 px ou mais, ou como campo com texto claro e grande. Medido nos premiados: a terracota do Ballena sobre creme dá 3,60:1, e o marrom do Vander, 3,69:1.
 7. **A luz só com motivo.**
-   - **O degradê:** tem direção (de onde vem a luz) e é interpolado `in oklch`, o que evita a zona cinza do RGB [FU].
+   - **O degradê:** tem direção (de onde vem a luz) e é interpolado em OKLab ou OKLCH: o CSS Color 4 interpola os hexadecimais em sRGB, e as cores modernas em OKLab [V].
+     - **O espaço de cor evita a zona cinza entre matizes distantes, mas não entre duas pontas quase neutras.** Aí, o que tira a névoa é a parada de croma (`06-cor-forma-e-superficie.md`, seção 9.1) [V: medido em 08.11.2026; `conferir-cor`, autoteste].
+     - Com `in oklch`, o matiz anda pelo caminho mais curto (`shorter hue`, o padrão) e pode atravessar matizes inesperados: confira na captura.
    - **O grão:** `feTurbulence` a 5 a 10%, em `multiply` ou `soft-light` [FU].
    - **A sombra é luz:** de duas a cinco camadas, tingidas com o matiz do fundo, e nunca preto translúcido, que dessatura [V].
    - **O vidro:** de 10 a 25 px de desfoque, só sobre camada real (o cabeçalho, o menu, o diálogo) [V].
    - **O que é marca de IA:** o halo radial sem fonte de luz e o vidro sem camada por trás (C6, C10). A versão da marca passa nas cinco perguntas de `11-anti-ia.md`, seção 6.
 8. **O trio "de IA"** (o creme, a serifa de alto contraste e a terracota) só quando a origem material está declarada. O Tandjung Sari e o Ballena foram premiados com essa família de cores, e nos dois a cor vem do lugar [V]. Na dúvida, o teste do pedido parecido (`11-anti-ia.md`, passo 3).
 
-
-**Como conferir.** `node ferramentas/medir-cor.mjs material/capturas/<página>-1440.png`: a parte escura, a clara, as viradas e a área com cor. O resultado se compara com a estratégia declarada.
+**Como conferir.**
+- `node producao/qualidade/regua/conferir-cor.mjs --base=<endereço> --pagina=<cada página> --fundos=N --cortes=N`, com o site servido, a 1440 e a 390 px: os fundos distintos, a área de cada um, os saltos de L e de matiz entre as cenas e o tipo de cada emenda (corte seco, degradê, névoa, foto sobre a divisa), contra o mapa de valor (`../qualidade/02-regua.md`, seção 14). Só avisa, até a calibração;
+- `node ferramentas/medir-cor.mjs material/capturas/<página>-1440.png` continua para a leitura do escuro, do claro, das viradas e da área com cor numa captura.
 
 ---
 
@@ -293,6 +352,8 @@ O estudo de 09.10.2026: nove premiados, lidos pelo CSS publicado, mais os sistem
   - o toque sem o realce azul do sistema;
   - o esqueleto que pulsa no que carrega tarde.
 - **A profundidade:** as sombras longas (no Atlas, `0 26px 70px` a 42%; na barbearia, `0 40px 80px` a 90%), o vidro e a refração, as caixas que recuam, o 3D por trás do vidro.
+
+**O vínculo no texto corrido** (DECIDIDO em 10.11.2026, pelo condutor). No texto corrido de um site de cliente, o vínculo tem o sublinhado em repouso, desenhado pela marca (a espessura em `em`, o deslocamento de cerca de 0,3 em, a cor), e o hover o adensa: o vínculo distinguível sem a cor é o WCAG 1.4.1. O que é vício (seções 2 e 10) é o sublinhado de fábrica, e não o sublinhado.
 
 ### 6.1 · A interface, pelo que os premiados e os guias fazem
 
@@ -320,13 +381,13 @@ O estudo de 09.10.2026: nove premiados, lidos pelo CSS publicado, mais os sistem
 7. **O raio por hierarquia, e concêntrico.**
    - **O raio interno** é igual ao externo menos o recuo [V].
    - **A pílula** fica no botão, e o raio é menor no conteúdo; nunca o mesmo raio para tudo.
-   - **Nos premiados de hotelaria,** o raio vai de 0 a 12 px. A preferência da casa por cantos arredondados continua (`06-cor-forma-e-superficie.md`), dentro dessa hierarquia.
+   - **Nos premiados de hotelaria,** o raio vai de 0 a 12 px. A forma é a da direção de arte de cada marca (o canto vivo, o arredondado, o chanfro ou a mistura com hierarquia; `06-cor-forma-e-superficie.md`); a preferência por cantos arredondados de 03.10.2026 vale para o site do Atlas (REVISTO em 08.11.2026, pelo condutor; `../estudos/2026-11-08-limitadores-e-conducao.md`, M-17).
 8. **A sombra e a borda:** de duas a cinco camadas tingidas, com o deslocamento vertical maior que o horizontal; a sombra em camadas não se anima, e a borda é semitransparente. Nunca o filete fino com a sombra larga (C12) [V].
 9. **Os detalhes.**
    - **Os números:** algarismos tabulares nos preços e nos horários.
    - **A rolagem:** `scrollbar-gutter: stable`, que evita o salto quando a barra aparece.
    - **A seleção de texto:** na cor da marca, só com contraste de 4,5:1 ou mais; nos premiados, a seleção na cor do acento reprovou (2,55 e 3,69:1).
-   - **Os ícones:** com o peso do texto ao lado; na Apple, cada peso dos símbolos corresponde a um peso da fonte [V].
+   - **Os ícones:** com o peso do texto ao lado; nos símbolos da Apple, a fonte técnica, cada peso corresponde a um peso da fonte [V]. No site, o peso sai do `weight` do Phosphor ou do `strokeWidth` do Lucide, do Iconoir e do Heroicons; ele fica no `identidade.md` e entra por um componente só (`../03-da-identidade-ao-codigo.md`, seção 6.1). Os conjuntos, a licença e o pacote de cada um: `22-repertorio.md`, seção 2.
 10. **As microinterações:**
     - de 100 a 300 ms;
     - a saída mais curta que a entrada;
@@ -335,16 +396,15 @@ O estudo de 09.10.2026: nove premiados, lidos pelo CSS publicado, mais os sistem
     - a escala inicial de 0,9 ou mais, nunca 0;
     - a mola com `bounce` de 0 a 0,15;
     - nada animado na ação frequente nem na do teclado;
-    - só `transform` e `opacity`, interrompível, e o movimento reduzido sempre [V].
+    - o compositor por padrão (`09-movimento.md`, seção 5), interrompível, e o movimento reduzido sempre [V].
 
     Os tokens de `09-movimento.md`, seções 2 e 3, já cumprem isso.
-
 
 **Tudo o que se toca responde, e cada papel do seu jeito** (`09-movimento.md`, seção 13): a ação, o vínculo, o item de lista, a peça, a imagem e a navegação, com a resposta que sai da matéria da marca. No Completo, toda cena tem pelo menos uma coisa que responde à mão além das ações.
 
 **O sistema se repete; o momento, não.**
 - **O que se repete dentro do site,** porque é coerência: o botão, o vínculo, o cabeçalho, a transição.
-- **O que não se repete de uma página para outra:** o momento de cada página. Cada abertura de página interna tem o dispositivo que sai do conteúdo dela: o cardápio que se desdobra, o mapa que se desenha, a ficha que vira. Uma entrada de título comum, discreta, pode ser do sistema, como a transição. Mas quando ela e a mesma revelação são o único movimento de todas as páginas e seções, é a marca M1, e o site parece uma página só, repetida.
+- **O que não se repete de uma página para outra:** o momento de cada página. Cada abertura de página interna tem o dispositivo que sai do conteúdo dela: o cardápio que se desdobra, o mapa que se desenha, a ficha que vira. O `h1` fixo é o sistema, e o momento sai de um dos dispositivos de `05-tipografia.md`, seção 6.0, item 5a (o display da página, a composição do `h1`, o `h1` com objeto, a cinética, a imagem como título), que não mudam o tamanho do `h1`; duas páginas vizinhas na navegação não usam o mesmo, e a ficha das aberturas do `identidade.md` e a tira de `ferramentas/fotografar.mjs --aberturas` o conferem (desde 10.11.2026). Uma entrada de título comum, discreta, pode ser do sistema, como a transição. Mas quando ela e a mesma revelação são o único movimento de todas as páginas e seções, é a marca M1, e o site parece uma página só, repetida.
 - **O que não se repete dentro de uma página** (DECIDIDO em 14.10.2026, pedido do usuário: "parecendo que você está spamando os mesmos componentes"): o efeito e o molde. Nenhum efeito vai a toda seção, todo cartão, todo título ou toda ação, e nenhum molde abre e arruma todas as cenas; cada cena tem o seu momento. A regra e a contagem que a prova estão em `20-repeticao-dentro-do-site.md`.
 
 **Objetivo.** A interface é o que o visitante toca. Quando ela é a da base repintada, o site inteiro parece modelo, por mais rica que seja a capa.
@@ -363,14 +423,14 @@ O estudo de 09.10.2026: nove premiados, lidos pelo CSS publicado, mais os sistem
 - o próprio Atlas;
 - os clientes.
 
-As referências se estudam pela técnica (como a luz anda, como a ficha vira) e se refazem para o mundo do site novo.
+Os sites do Atlas se estudam pela técnica (como a luz anda, como a ficha vira) e se refazem para o mundo do site novo. As referências premiadas são outra coisa: são fonte da direção, pelo método de `12-inspiracao-e-referencias.md`, seção 6.2.
 
 **O efeito pode repetir-se entre os sites** (DECIDIDO em 14.10.2026, `20-repeticao-dentro-do-site.md`, seção 1): a mesma mecânica, traduzida para a matéria de cada um. Esta seção veda a forma copiada; dentro de um site, o que se veda é a série.
 
 **O que já se repetiu e não se repete mais:**
 - **O rodapé com o nome em escala de cartaz.** A barbearia e o depósito já o têm, cada um no seu mundo (o selo que gira; a ficha em monoespaçada depois da faixa de sinalização). Repetido nos dois sites de 09.10.2026, virou cromo de modelo: nenhum site novo o usa.
 - **A barra, o filete sob a aba, a chamada em placa e o trio "copiar, ver no mapa, como chegar"**, iguais na odontologia e no restaurante.
-- **A escala tipográfica com os mesmos valores.**
+- **A escala com os mesmos valores entre dois sites do mesmo nicho** (a razão, o corpo e o degrau do `h1` iguais): a razão do caráter pode repetir-se, o conjunto não (desde 10.11.2026; o corpo e o degrau do `h1` na faixa de `05-tipografia.md`, seção 6.0, item 1).
 - **A biblioteca de um site importada por outro** (o restaurante importava o horário da clínica).
 
 **A impressão digital do código** (`npm run unicidade`; `../qualidade/11-design-e-anti-ia.md`, seção 9). A ferramenta mede quanto do CSS e dos componentes do site é igual ao de cada outro site, sem o que é de fábrica e com o prefixo das classes normalizado. Ela avisa a partir de 15% e reprova a partir de 30%. Calibração de 09.10.2026:
@@ -440,52 +500,51 @@ O passe da mesa constrói cena por cena, pelo roteiro.
 
 ### 8.4 · As rodadas de lapidação
 
-**Regra.** Cada passe (a mesa, depois o celular) tem **no mínimo três rodadas de lapidação** depois de construído. Em cada rodada:
-1. **As capturas** com o movimento normal (`node ferramentas/fotografar.mjs --movimento`), a página inteira e a primeira tela, mais o hover da ação.
-2. **A vitrine ao lado:** a página inicial do Atlas e o exemplo do mesmo plano.
-3. **O crítico de fora** (seção 8.5).
-4. **As dez maiores distâncias,** ordenadas pelo peso, cada uma com a camada do piso e a seção deste documento.
-5. **A correção,** e o registro da rodada em `registros/lapidacao.md`: o que mudou, com as capturas de antes e de depois.
+**Regra** (revista em 08.11.2026, pelo condutor). Cada passe (a mesa, depois o celular) tem **no mínimo três rodadas de lapidação** depois de construído, e mais enquanto a distância até a direção aprovada e até as referências-alvo pedir. Em cada rodada:
+1. **As capturas** pelo protocolo de `../qualidade/11-design-e-anti-ia.md`, seção 11.3: `node ferramentas/fotografar.mjs --movimento`, a densidade 2 na mesa e 3 no celular, uma por cena, a página inteira e a primeira tela, mais o hover da ação; os recortes 1:1 das fotos (`node producao/qualidade/regua/conferir-imagem.mjs --recortes=<pasta>`); a tira de quadros do movimento.
+2. **A vitrine ao lado:** as capturas do quadro de referências premiadas do projeto (`identidade.md`, o quadro de referências), com as notas do júri; e só elas, sem os sites do Atlas.
+3. **Os três críticos de fora** (seção 8.5).
+4. **As dez maiores distâncias, cada uma com a proposta,** ordenadas pelo ganho estimado no júri: cada marca com a ficha da troca (`11-anti-ia.md`, passo 6); cada distância com duas ou três propostas e a recomendada, a camada do piso e a seção deste documento; o que acrescentar ou elevar, e não só o que corrigir; e a lista do que está no nível e fica, protegida na rodada seguinte.
+5. **A troca,** e o registro da rodada em `registros/lapidacao.md`: as fichas, a nota do painel (a média e a faixa por critério), o desvio de calibração de cada crítico, o que mudou, com as capturas de antes e de depois, e a comparação às cegas de cada troca e de cada retirada.
 
-**Objetivo.** O Atlas chegou ao nível dele em mais de dez rodadas de pedido do usuário, de 01 a 05.10.2026, entre elas a dos efeitos de identidade que tinham saído e voltaram ("coloque de volta"; as decisões do `CLAUDE.md` do repositório do Atlas). Um passe só entrega o rascunho do premium, não o premium.
+**Objetivo.** O Atlas chegou ao nível dele em mais de dez rodadas de pedido do usuário, de 01 a 05.10.2026, entre elas a dos efeitos de identidade que tinham saído e voltaram ("coloque de volta"; as decisões do `CLAUDE.md` do repositório do Atlas). Um passe só entrega o rascunho do premium, não o premium. Mas a rodada que só tira empobrece: em vinte rodadas, o site de Andreia Meireles perdeu peças a cada crítica e saiu "liso" (`11-anti-ia.md`, princípio 9).
 
-### 8.5 · O crítico de fora
+### 8.5 · Os críticos de fora
 
-**Regra.** A avaliação do acabamento é de **um agente novo, sem o histórico da construção**: um subagente do Claude Code, com contexto limpo. Quem construiu não julga o próprio site sozinho. O crítico recebe:
-- as capturas do site;
-- as capturas da vitrine;
-- este documento, `11-anti-ia.md` (seções 5 e 6) e o `identidade.md`;
-- a contagem de cada efeito e de cada molde por página (`20-repeticao-dentro-do-site.md`, seção 3).
+**Regra** (REVISTO em 08.11.2026, pelo condutor: "Veja como melhorar o crítico de IA, de qualidade e da direção de arte, para que a avaliação seja a mais justa possível"; antes, um crítico só, instruído a ser "duro" e a não elogiar). A avaliação do acabamento é de **três críticos de fora**, cada um num agente novo, sem o histórico da construção, sem as notas anteriores, sem a nota que se espera e sem o nome de quem construiu:
+- **o crítico de IA,** em duas instâncias: as marcas, cada uma com a ficha da troca;
+- **o crítico de qualidade,** em duas instâncias: os defeitos, a imagem, o movimento e o acabamento que falta;
+- **o crítico de direção de arte,** num painel de três, calibrado contra as âncoras do júri do Awwwards: a nota, com a média e a faixa.
 
-E responde, em ordem de peso:
-1. Onde este site está abaixo da referência do plano dele? Em cada uma das sete camadas, o que falta?
-2. O que é genérico: a pele em vez do mundo, a interface da base, as marcas de IA, a página chapada?
-3. O que se repete dentro deste site: o mesmo efeito em série, o mesmo molde de seção ou de cena, o mesmo objeto, o mesmo bloco em duas páginas? E o que foi copiado, na forma, de outro site do Atlas?
-4. O que um diretor de arte cortaria, e o que ele acrescentaria?
+Quem construiu não julga o próprio site sozinho. **Quem julga também não sabe de onde veio a solução** (desde 10.11.2026, pelo condutor; correção P1): o pedido não diz se a tela, a rota ou a troca veio de quem desenhou, de um crítico anterior ou do condutor; o subagente que propôs uma solução nunca a julga, e cada rodada usa agentes novos; todo parecer abre com a linha "Modelo: <nome e versão>" (`../qualidade/11-design-e-anti-ia.md`, seção 11.4, itens 1 e 6). Os críticos recebem:
+- as capturas do site pelo protocolo de `../qualidade/11-design-e-anti-ia.md`, seção 11.3;
+- as capturas das referências-alvo do quadro do projeto (de três a cinco premiadas, com o prêmio e a nota do júri de cada uma), e só elas;
+- **como referência fixa,** o caderno da direção aprovado pelo condutor (`04-direcao-de-arte.md`, passo 6.4: as telas-chave, o sistema e os doze critérios de aprovação), o `identidade.md` aprovado (o mundo da marca, o mapa de valor, a escala, a grade, as composições de cena) e a lista "Decidido" do `decisoes.md`: o crítico mede a distância até elas, e não segue o apontamento da rodada anterior;
+- este documento, `11-anti-ia.md` (seções 5, 5.11 e 6), `12-inspiracao-e-referencias.md` (seções 3.6 e 3.7) e a contagem de cada efeito e de cada molde por página (`20-repeticao-dentro-do-site.md`, seção 3).
 
-**O pedido, para copiar:**
+E respondem, cada um no seu papel (os textos prontos estão em `../qualidade/11-design-e-anti-ia.md`, seção 11.6):
+1. onde o site está abaixo da direção aprovada e das referências, cena por cena, e o que falta em cada uma das sete camadas, sempre com duas ou três propostas e a recomendada;
+2. se o site é mínimo (a redução com elevação) ou vazio, pelos seis princípios de `12-inspiracao-e-referencias.md`, seção 3.6;
+3. o que é genérico ou se repete em série, com a ficha da troca de cada marca (`11-anti-ia.md`, passo 6), e o que foi copiado, na forma, de outro site do Atlas ou de uma referência;
+4. a cor: a página em tons de cinza lê como estrutura (onde está o escuro, e por quê)? Alguma cor aparece uma vez, em área grande, sem eco nem ponte? Algum corte junta o salto de valor e o de matiz? A paleta conversa com a luz das fotos?
+5. o que acrescentar: as adições de maior ganho no júri, com a referência que as mostra;
+6. o que está no nível e fica, com a prova;
+7. a nota do júri (só o painel de direção de arte), com a média, a faixa e o desvio de calibração;
+8. a pergunta de teto (só o painel, à parte das notas e sem meta): o que separa a direção das âncoras de criatividade 8 ou mais (desde 10.11.2026; `../qualidade/11-design-e-anti-ia.md`, seção 11.6.3, item 9).
 
-```
-Você é diretor de arte de um estúdio premiado e não participou desta construção. Compare as capturas do site em
-<pasta> com as da vitrine em <pasta da vitrine> (o site do Atlas e o exemplo do plano <plano>). Leia
-producao/esteira/19-o-padrao-atlas.md, producao/esteira/11-anti-ia.md (seções 5 e 6),
-producao/esteira/20-repeticao-dentro-do-site.md (seções 2 e 3) e o identidade.md. Liste, em ordem de peso, as
-distâncias entre este site e a vitrine: o que falta em cada uma das sete camadas do acabamento, o que é genérico ou
-da base, o que se repete em série dentro do site (o mesmo efeito em toda seção, todo cartão, todo título ou toda
-ação; o mesmo molde de seção ou de cena; o mesmo objeto; o mesmo bloco em duas páginas), com a contagem por página,
-e o que foi copiado de outro site. Seja específico (a cena, o componente, o valor) e duro: o cliente paga pelo nível
-da vitrine. Não elogie.
-```
+**Nenhum apontamento sem proposta.** A proposta que muda a direção aprovada ou desfaz um item "Decidido" vai ao condutor como "proposta de direção", e não à rodada; desfazer um item decidido só entra na rodada com defeito demonstrado (o contraste abaixo da lei, por exemplo). O "Não elogie" e o "duro" do pedido antigo saíram: o crítico diz o que está no nível e fica, e é exigente na proposta, e não no tom.
 
-**Objetivo.** Os dois sites de 09.10.2026 passaram nas avaliações feitas por quem os construiu. O creme, o kit de cartões e o esqueleto da base estavam nas capturas, mas quem construiu não os via.
+**Objetivo.** Os dois sites de 09.10.2026 passaram nas avaliações feitas por quem os construiu. O creme, o kit de cartões e o esqueleto da base estavam nas capturas, mas quem construiu não os via. Em 08.11.2026, o site de Andreia Meireles mostrou o outro lado: um crítico só, sem âncora, sem a direção como referência fixa e instruído a não elogiar fez cada rodada tirar, e críticos sucessivos pediram coisas opostas, o ramo em três formas e, depois, um desenho de folha só (`../estudos/2026-11-08-anti-ia-e-criticos.md`, seção 5.1). A crítica específica e positiva é a mais útil para quem desenha (Yuan et al., CSCW 2016, https://doi.org/10.1145/2818048.2819953) [V], e a crítica de vários avaliadores, agregada, se aproxima da do especialista (Luther et al., CSCW 2015, https://doi.org/10.1145/2675133.2675283) [V].
+
+**O custo e o mínimo.** Cada rodada passa de um crítico a sete agentes (dois de IA, dois de qualidade, três de direção de arte), mais a comparação às cegas de cada troca. Onde o tempo apertar, o mínimo é o painel de três de direção de arte com a calibração: é ele que dá a nota e protege a direção.
 
 ### 8.6 · O teste da vitrine (o protocolo)
 
 **Regra.**
-1. **As capturas:** a capa e duas páginas internas, a 1440 px e depois a 390 px, com o movimento normal.
-2. **A vitrine:** lado a lado com a página inicial do Atlas e com o exemplo do mesmo plano (a nutrição, o depósito ou a barbearia).
-3. **O veredito,** com o nome e a data: "na mesma faixa" ou "abaixo", e, se abaixo, as distâncias.
-4. **Quem julga:** um sócio de desenvolvimento, e o crítico de fora antes dele.
+1. **As capturas:** a capa e duas páginas internas, a 1440 px e depois a 390 px, com o movimento normal, pelo protocolo de `../qualidade/11-design-e-anti-ia.md`, seção 11.3.
+2. **A vitrine:** lado a lado com as referências-alvo do quadro do projeto (de três a cinco premiadas, do repertório, o Awwwards primeiro), e só com elas: nem o site do Atlas nem os sites de exemplo (REVISTO em 25.11.2026, pelo condutor). O piso é a média 6,5 do painel, a da Menção Honrosa (`../qualidade/11-design-e-anti-ia.md`, seção 11.2). O veredito traz as quatro notas do júri dadas pelo painel de direção de arte, com a média e a faixa, e a distância até cada referência (`12-inspiracao-e-referencias.md`, seção 3.7).
+3. **O veredito,** com o nome e a data: "na faixa das referências", "acima do piso e abaixo das referências" ou "abaixo do piso"; e as distâncias, cada uma com a proposta.
+4. **Quem julga:** o condutor, e, antes dele, o painel de direção de arte, com a nota contra as âncoras do júri e a faixa.
 5. **"Pendente" não abre a porta.** Sem o veredito, o passe não termina.
 
 ### 8.7 · O celular
@@ -522,6 +581,7 @@ A assinatura aparece na primeira tela do celular, na versão de toque (`09-movim
 - **a imagem construída;**
 - **os efeitos da identidade;**
 - **a assinatura da capa em movimento;**
+- **a técnica de movimento e o 3D** (desde 08.11.2026): o plano muda quantas cenas são coreografadas, e não a técnica;
 - **a inclinação e o vidro;**
 - **a entrada orquestrada;**
 - **as transições;**
@@ -530,18 +590,23 @@ A assinatura aparece na primeira tela do celular, na versão de toque (`09-movim
 - **a interface no mundo da marca;**
 - **o detalhe.**
 
+**O plano decide a quantidade, nunca a técnica** (DECIDIDO em 08.11.2026, pelo condutor: a esteira não pode limitar "a direção criativa [...] dentro dos clientes"; REVISTO em 08.11.2026, pelo condutor, a tabela de 09.10.2026, que guardava a cena ligada à rolagem, o objeto em WebGL e as interações de conteúdo para os planos de cima). A técnica de movimento, o 3D, a rolagem ligada, a cena presa e o gesto são da direção de arte, em todo plano (`09-movimento.md`); o que o cliente compra ao subir continua visível: mais páginas, mais cenas coreografadas, a peça-assinatura sob medida, as funcionalidades e a fotografia.
+
 O plano restringe só:
 
 | O que o plano restringe | [E] | [P] | [C] |
 |---|---|---|---|
-| A assinatura da capa | Em SVG, CSS ou canvas 2D, em movimento | E o objeto em CSS 3D | E o objeto em WebGL |
-| A cena ligada à rolagem | — | — | ✓ |
+| As cenas com movimento sob medida na página inicial (a rolagem ligada, a cena presa, o 3D, o Rive, o Lottie, o vídeo), com qualquer técnica da lista aprovada (`13-tecnologia-e-estrutura.md`, seção 10.0) | Até duas | Até quatro | Sem limite |
+| A peça-assinatura sob medida (`14-funcionalidades/08-peca-assinatura.md`) | — | — | ✓ |
 | A galeria de deslizar | — | ✓ | ✓ |
-| O estado ao vivo e a resposta à ação | — | ✓ | ✓ |
+| O estado ao vivo e a resposta à ação útil (copiar, espera) | — | ✓ | ✓ |
 | As funcionalidades do ofício | — | Uma | Duas |
-| As interações de conteúdo (`09-movimento.md`, seção 13.2) | — | — | ✓ |
 | As páginas | Até três | Até seis | Sem limite |
-| A fotografia | A do cliente | A sessão guiada | A sessão ampliada e o vídeo |
+| A fotografia | A do cliente, pela régua da imagem (`../qualidade/02-regua.md`, seção 13) | A sessão guiada | A sessão ampliada e o vídeo |
+
+Os números de cenas são um ponto de partida comercial, sem medida, a fixar pelos sócios.
+
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, IV.2.1, "O que cada plano entrega", linha "Movimento", diz: "Revelação e transições" (Essencial); "Galeria, vidro e navegação viva" (Profissional); "Camada completa" (Completo) (RATIFICADO EM 08.10.2026). A tabela acima é a regra da esteira desde 08.11.2026, por decisão do condutor, e vai à próxima reunião dos três sócios, com a proposta de `../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2; a divergência está registrada em `13-tecnologia-e-estrutura.md`, seção 9.1. **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.**
 
 O material de cada nicho (o azulejo, a louça, o latão, a cerâmica) é de todo plano (`nichos/README.md`). A tabela do movimento está em `09-movimento.md`, seção 4.
 
@@ -564,8 +629,12 @@ O material de cada nicho (o azulejo, a louça, o latão, a cerâmica) é de todo
 | A mesma entrada e a mesma revelação em todas as páginas e seções | Os dois | Seção 6 |
 | A curva que ultrapassa o destino (a lousa que "pendura", 1,3) | O restaurante | `09-movimento.md`, seção 3 |
 | O material mais característico guardado para o Completo (o azulejo) | O restaurante | Seção 9 |
-| A vitrine "pendente", ou feita contra o exemplo errado | Os dois | Seção 8.6 |
+| A vitrine "pendente", ou feita contra um site do Atlas no lugar do repertório | Os dois | Seção 8.6 |
 | Quem construiu também julgou | Os dois | Seção 8.5 |
+| A retirada sem substituição: cada rodada tirou, e o site saiu "liso, enxuto, sem atrativo" | O site de Andreia Meireles, rodadas 1 a 20 (08.11.2026) | `11-anti-ia.md`, princípio 9 e passo 6 |
+| O crítico sem âncora, instruído a não elogiar, sem a direção como referência fixa: críticos sucessivos pediram coisas opostas, e a meta de "8 em tudo" era a do Site do Ano | O site de Andreia Meireles, rodadas 10 a 19 | Seção 8.5; `../qualidade/11-design-e-anti-ia.md`, seção 11 |
+| As capturas a 1× e em JPEG: a foto da capa ampliada 2,25× numa tela de densidade 2, sem que ninguém visse | O site de Andreia Meireles | `../qualidade/11-design-e-anti-ia.md`, seção 11.3; `../qualidade/02-regua.md`, seção 13 |
+| A inversão de tema a intervalo fixo: seis cortes secos e um salto duplo no Início | O site de Andreia Meireles | Seção 5; `../qualidade/02-regua.md`, seção 14 |
 | O mesmo efeito em série dentro do site (toda seção, todo cartão, todo título, toda ação); depois de corrigido, o mesmo molde de seção ou de cena | Os sete sites do Atlas, em 14.10.2026 | `20-repeticao-dentro-do-site.md` |
 | Muitas peças boas e pequenas, e nenhuma cena que tome a tela | O site do Atlas, em 01.11.2026 | Seção 4.2 |
 | As passivas contadas, mas fora da vista | O site do Atlas, em 01.11.2026 | `09-movimento.md`, seção 14 |
@@ -575,18 +644,45 @@ O material de cada nicho (o azulejo, a louça, o latão, a cerâmica) é de todo
 ## 11. Lista de conferência
 
 - [ ] O conceito numa frase e a tabela "O mundo da marca", com cada componente traduzido; o teste da troca de pele.
-- [ ] A estratégia de cor declarada e medida (`medir-cor`); os fundos de cenas vizinhas com ΔL de 0,04 ou mais.
+- [ ] O mapa de valor desenhado e medido (`conferir-cor`, `../qualidade/02-regua.md`, seção 14): os fundos e os cortes dentro do orçamento; nenhum salto duplo sem motivo; nenhuma névoa; os fundos de cenas vizinhas com ΔL de 0,04 ou mais.
 - [ ] O roteiro de cenas aprovado antes do código: uma ideia por cena; duas cenas seguidas mudam duas de quatro coisas; o evento tipográfico em toda cena; uma cena de sangria além da capa.
 - [ ] A assinatura em três cenas ou mais e na primeira tela do celular.
-- [ ] O nível de site premiado (seção 4.2): a abertura com o lugar ou o ofício, o título como imagem, a assinatura que atravessa a página, nenhum trecho que pareça documento, o lado a lado com os premiados do nicho. Se o nicho admitir, o código da seção 4.3.
+- [ ] O nível de site premiado (seção 4.2): a abertura com o lugar ou o ofício, o título como imagem, a assinatura que atravessa a página, nenhum trecho que pareça documento, o lado a lado com as referências-alvo do quadro do projeto; nenhuma referência da Apple como modelo. Se o nicho admitir, o código da seção 4.3.
 - [ ] As passivas onde um objeto do ofício as pede, sem cota (`09-movimento.md`, seção 14); a cobertura, lida como aviso.
 - [ ] A interface no mundo da marca, com todos os estados; o vocabulário de interação, uma resposta por papel; no Completo, algo que responde à mão em toda cena; o momento de cada página, sem a mesma entrada em todas; nenhum efeito nem molde em série, com a contagem por página (`20-repeticao-dentro-do-site.md`).
-- [ ] Três rodadas de lapidação em cada passe, com o crítico de fora e o registro.
-- [ ] O teste da vitrine com o veredito, nunca "pendente".
+- [ ] Três rodadas de lapidação em cada passe, no mínimo, com os três críticos de fora (o painel de direção de arte calibrado), a ficha da troca de cada marca, nenhuma retirada sem prova e o registro com a nota, a faixa e o que fica.
+- [ ] As capturas a densidade 2 na mesa e 3 no celular, os recortes 1:1 das fotos e a régua da imagem sem falha (`../qualidade/02-regua.md`, seção 13).
+- [ ] O teste da vitrine com o veredito, nunca "pendente": as referências-alvo do repertório como alvo, a Menção Honrosa (6,5) como piso.
 - [ ] `npm run unicidade` sem falha.
-- [ ] O plano: só as restrições da seção 9.
+- [ ] O plano: só as restrições da seção 9 (a quantidade, nunca a técnica).
 
 ---
+
+## 12. O site do Atlas desde 14.11.2026: as regras próprias revogadas
+
+**DECIDIDO em 14.11.2026, pelo condutor** ("Quero revogar as regras antigas do atlas e manter ele atualizado, mas [...] quero que a estrutura do atlas continue do jeito que está, apenas quero enriquecer e ajeitar fatores dentro dele, deixando mais identitário [...] e mantenha as fontes ditas, e as marcas atuais").
+
+**Precedência.** O site do Atlas segue o kit comum, como um site de marca do plano Completo. Onde um documento do kit disser "no site do Atlas vale, continua, mantém ou fica" uma regra mais estrita que a comum, vale esta seção; o texto antigo fica como histórico.
+
+**Revogadas no site do Atlas:**
+- a ata v3.0, V.1, na letra "uma sans só (Inter, SF ou Geist) e fundos slate" (D14 dos limitantes de design); a ratificação na ata fica com os sócios;
+- o teto de duas famílias e a fonte de sistema como alternativa;
+- os cantos arredondados e a simetria como preferência obrigatória: passam a ser escolha da direção, peça a peça;
+- a regra 3 das Diretrizes no Atlas (fundo liso, nenhum degradê decorativo novo, sombra só curta): vale a superfície comum (06, seções 2.1 e 9.2);
+- "nada ligado à rolagem" e "nada preso": valem as técnicas comuns (09, seção 15), com a versão reduzida e os 60 quadros;
+- o teto de peso (180 KB de script, 90 KB de fontes, 1,5 MB): o Atlas mede como os sites de marca, e reprova a barreira do travamento (`ferramentas/regua/regua.mjs`, `ORCAMENTOS.atlas`);
+- "celular primeiro": a mesa antes do celular, em dois passes (00, seção 5);
+- "nível Apple": o alvo são os premiados (seção 1), como em todo site; a regra de 03.11.2026 da seção 4.2 sai.
+
+**Constantes (não mudam sem novo pedido):**
+- **a estrutura:** as sete páginas, as seções de cada uma e a ordem delas; o redesenho enriquece por dentro (matéria, luz, tipografia, cor, movimento, detalhe), sem trocar a arquitetura;
+- **as fontes:** Archivo Black, Archivo e Inter (decisão de Gabriel Ribeiro Ota Yida, 05.10.2026; 05, seção 2.1);
+- **as marcas:** o logotipo, o globo, a esfera de arame e a paleta navy, creme e bronze do manual v3.1;
+- **a voz:** o registro impessoal da casa (10, seção 1.1);
+- **a página no topo** em toda chegada (13, seção 3.7, regra 9), e a rolagem com o Lenis (09, seção 15.3), com "Reduzir movimento" no rodapé (14-funcionalidades/01, seção 15);
+- **os sites de demonstração** (`/demos`) não mudam com o site do Atlas.
+
+**O que entrou no mesmo dia** (`decisoes` no 99, seção 23): o Next 16.4.5 com as versões fixas; a troca de página pela entrada por CSS (sem `<ViewTransition>`); o "Reduzir movimento"; a régua do kit em `ferramentas/regua/`.
 
 ## Fontes citadas
 
@@ -594,6 +690,8 @@ O material de cada nicho (o azulejo, a louça, o latão, a cerâmica) é de todo
 - A medição de cor e de valor das páginas iniciais (OKLab, a partir das capturas a 1440 px), 09.10.2026 [FU].
 - A régua (`../qualidade/02-regua.md`): a razão do título, 08 e 09.10.2026.
 - A ferramenta de unicidade (`../base/ferramentas/unicidade.mjs`), calibrada em 09.10.2026.
+- Os estudos de 08.11.2026: `../estudos/2026-11-08-anti-ia-e-criticos.md` (os críticos e a troca), `../estudos/2026-11-08-referencias-e-menos-e-mais.md` (as referências e o "menos é mais"), `../estudos/2026-11-08-cor-e-harmonia.md` (o mapa de valor) e `../estudos/2026-11-08-limitadores-e-conducao.md` (o plano e a técnica).
+- Yuan et al., a crítica de design com rubrica, CSCW 2016: https://doi.org/10.1145/2818048.2819953; Luther et al., a crítica agregada, CSCW 2015: https://doi.org/10.1145/2675133.2675283.
 - O estudo de cor, interface e composição de 09.10.2026, feito por um agente sobre as fontes primárias e o CSS e o HTML publicados de nove premiados, sem a página renderizada:
   - **cor:**
     - Evil Martians, "OKLCH in CSS": https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl;

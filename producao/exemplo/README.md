@@ -6,7 +6,7 @@ O site de exemplo que a base de produção (`../base/`) contém, documentado com
 |---|---|---|
 | `ordem.json` | A ordem de produção | `../02-ordem-de-producao.md` |
 | `briefing.md` | O briefing, **fictício** | `producao/esteira/modelos/briefing.md` |
-| `identidade.md` | A direção de arte: briefing visual, adjetivos, referências, paleta com contraste medido, tipos, leiaute em ASCII, forma, movimento, testes | `producao/esteira/modelos/identidade.md` |
+| `identidade.md` | A direção de arte pelo processo de 08.10.2026: briefing visual, adjetivos, referências, paleta com contraste medido, tipos, forma, movimento, testes. O leiaute em esboço ASCII e o "sistema do nicho ajustado" saíram da esteira em 08.11.2026: o gabarito da forma da direção é o modelo novo e o passo 6.4 de `producao/esteira/04-direcao-de-arte.md` (o caderno e a folha de voz do exemplo são pendência) | `producao/esteira/modelos/identidade.md` |
 | `decisoes.md` | As normas aplicadas e o registro de decisões | `producao/esteira/modelos/decisoes.md` |
 | `ROTEIRO.md` | O roteiro de conteúdo, cada fato com a fonte | `producao/esteira/modelos/conteudo.md` |
 | `relatorio-de-qa--rascunho--2026-10-08.md` | O relatório de QA da porta do rascunho, com as medidas reais | `producao/qualidade/modelos/relatorio-de-qa.md` |

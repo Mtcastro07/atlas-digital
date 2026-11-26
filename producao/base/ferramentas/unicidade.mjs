@@ -1,5 +1,5 @@
 // ferramentas/unicidade.mjs — a impressão digital do código de identidade: quanto do CSS e dos componentes deste site é
-// igual ao de outro site do Atlas, depois de tirar o que é de fábrica (a base do kit) e de normalizar o prefixo das
+// igual ao de outro site do Atlas, depois de tirar o que é de fábrica (a base, os gestos, as técnicas e os trechos de shader do catálogo, componentes/glsl/) e de normalizar o prefixo das
 // classes ("od-capa" e "rs-capa" contam como iguais). Nasceu em 09.10.2026: o restaurante de exemplo saiu com 31% do
 // CSS igual ao da odontologia, com os mesmos componentes renomeados (producao/qualidade/11-design-e-anti-ia.md, seção 9).
 //
@@ -22,7 +22,8 @@ const opcao = (nome) => args.filter((a) => a.startsWith(`--${nome}=`)).map((a) =
 const PULAR = new Set(["node_modules", ".next", "out", "producao", ".git", "registros", "material", "public", "testes", ".regua"]);
 function listar(dir) {
   if (!existsSync(dir)) return [];
-  if (statSync(dir).isFile()) return /\.(css|tsx?)$/.test(dir) ? [dir] : [];
+  // Desde 10.11.2026, também o .glsl (lib/glsl/ do site): o shader conta com os componentes, como o shader escrito num .ts.
+  if (statSync(dir).isFile()) return /\.(css|tsx?|glsl)$/.test(dir) ? [dir] : [];
   return readdirSync(dir).flatMap((n) => (PULAR.has(n) ? [] : listar(path.join(dir, n))));
 }
 
@@ -63,7 +64,12 @@ function sitesDe(raiz) {
     }));
 }
 
-const fabrica = linhas(listar("producao/base").length ? listar("producao/base") : listar(path.join(import.meta.dirname, "..")));
+// A fábrica inteira (desde 10.11.2026): a base, os gestos e as técnicas do kit. O esqueleto de uma técnica levado a dois sites
+// não conta como cópia; o desenho do site (a cena, as cores, a coreografia) continua contando. No site, o kit está em
+// producao/; na própria base do kit, duas pastas acima desta.
+const KIT = existsSync("producao/base") ? "producao" : path.join(import.meta.dirname, "../..");
+// Com os trechos de shader do catálogo (componentes/glsl/, a lacuna L8): o ruído e o grão comuns não contam; a forma do efeito, sim.
+const fabrica = linhas(["base", "gestos", "tecnicas", "componentes/glsl"].flatMap((d) => listar(path.join(KIT, d))));
 const identidade = (site) => {
   const l = linhas(site.arquivos);
   for (const f of fabrica) l.delete(f);

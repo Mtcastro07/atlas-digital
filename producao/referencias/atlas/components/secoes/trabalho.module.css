@@ -1,0 +1,93 @@
+/* /o-trabalho como itinerário (a parte AE, 25.11.2026; decisoes.md, item 28, a adição 7): as quatro etapas são estações
+   da mesma escala de carta do início (secoes/passos.module.css; app/globals.css, --escala-*). A escala corre à esquerda
+   da lista, o anel marca cada estação, e o trecho andado em bronze acompanha a rolagem como o trilho do início: um traço
+   que sobe de um ponto sticky na linha de leitura (55% da tela), recortado na caixa da escala, sem script por quadro e
+   sem nada preso (o ponto tem altura 0). Parado (a pausa, o movimento reduzido), o traço aparece inteiro. */
+.itinerario {
+  position: relative;
+  padding-left: 44px;
+}
+@media (width >= 64rem) {
+  .itinerario {
+    padding-left: 64px;
+  }
+}
+.escala {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  color: rgb(75 95 117 / 0.74); /* 3,3:1 no claro (WCAG 1.4.11), como a do início no marinho */
+  background-image: var(--escala-imagens);
+  background-size: var(--escala-tamanhos);
+  background-position-x: var(--escala-x);
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+  pointer-events: none;
+}
+/* o andado enche o miolo entre os dois filetes da escala (x = 5 a 8), como no início */
+.andado {
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+.andado > i {
+  position: sticky;
+  top: 55svh;
+  display: block;
+  height: 0;
+}
+.andado > i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  height: 100000px;
+  background: var(--accent);
+}
+:global(html.ambiente-pausado) .andado,
+:global(html.movimento-reduzido) .andado {
+  background: var(--accent);
+}
+:global(html.ambiente-pausado) .andado > i,
+:global(html.movimento-reduzido) .andado > i {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .andado {
+    background: var(--accent);
+  }
+  .andado > i {
+    display: none;
+  }
+}
+/* o anel da estação, sobre a escala, na altura do número da etapa (o centro em x = 6,5) */
+.anel {
+  position: absolute;
+  left: calc(6.5px - 7.5px - 44px);
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -7.5px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--background);
+  pointer-events: none;
+}
+.anel::after {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (width >= 64rem) {
+  .anel {
+    left: calc(6.5px - 7.5px - 64px);
+  }
+}

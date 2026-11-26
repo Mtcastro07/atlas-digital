@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Dizer com que se constrói um site do Atlas, como o repositório se organiza, que convenções de código valem (cada uma com o defeito que a fez nascer), como os cabeçalhos, os metadados e o layout raiz se montam, qual é a base de produção…"
+---
+
 # 13 · Tecnologia e estrutura
 
 > **Para que serve.** Dizer com que se constrói um site do Atlas, como o repositório se organiza, que convenções de código valem (cada uma com o defeito que a fez nascer), como os cabeçalhos, os metadados e o layout raiz se montam, qual é a base de produção proposta e como uma tecnologia entra ou sai.
@@ -8,7 +15,7 @@
 >
 > **Estado.** A pilha é RATIFICADO em 08.10.2026 (ata v3.0, V; VI, item 11). As convenções de código são DECIDIDO no repositório do Atlas (`web/CLAUDE.md`), nascidas de defeitos medidos entre 30.09 e 08.10.2026. A base de produção em monorepo (seção 8) é RATIFICADO como direção, para quando for construída; hoje, a produção usa o kit (`../README.md`).
 >
-> **Atualizado em:** 16.10.2026: a busca e as respostas de IA em todo site (seções 2, 5, 6, 9.3 e 11; `21-busca-e-ias.md`). Antes, 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira ordenada pelo condutor, Matheus Castro Oliveira de Luna Garcia ("instalar programas e acrescentar dependências à lista aprovada está liberado"): a lista aprovada num lugar só, com os pacotes de movimento, de 3D, de imagem, de cor e de ícones e os programas da máquina (seção 10.0); a divergência com a ata registrada (seção 9.1); o 3D e a rolagem com inércia fora da lista do que fica de fora (seções 1 e 9). No mesmo dia, o `sharp` entrou na base e as ferramentas da direção, na seção 4 (`../estudos/2026-11-08-integracao-5-codigo.md`). Antes, 16.10.2026: a busca e as respostas de IA em todo site (seções 2, 5, 6, 9.3 e 11; `21-busca-e-ias.md`).
 
 ---
 
@@ -18,18 +25,18 @@ Versões instaladas em 08.10.2026 no repositório do Atlas (`web/package.json`; 
 
 | Camada | Tecnologia | Versão | Papel | Por que esta |
 |---|---|---|---|---|
-| Aplicação | **Next.js**, App Router, compilação com Turbopack | 16.3.8 | Páginas pré-renderizadas na compilação; Server Components por padrão; metadados, mapa do site e cabeçalhos no próprio projeto | Decisão da ata v3.0 (V). O HTML chega completo do servidor: a página existe sem script, que é o princípio de degradação (`00-principios.md`) |
+| Aplicação | **Next.js**, App Router, compilação com Turbopack no desenvolvimento e com o webpack no build (desde 14.11.2026, pela falha do Turbopack no hPanel da Hostinger: `18-publicacao-e-manutencao.md`, seção 2.2, passo 4) | 16.4.5 | Páginas pré-renderizadas na compilação; Server Components por padrão; metadados, mapa do site e cabeçalhos no próprio projeto | Decisão da ata v3.0 (V). O HTML chega completo do servidor: a página existe sem script, que é o princípio de degradação (`00-principios.md`). **Subiu da 16.3.8 em 10.11.2026** pelas duas falhas críticas de execução remota (GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr) e pela alta (GHSA-p3m5-59mp-jv5r), corrigidas na 16.4.1, e pelas sete moderadas corrigidas na 16.4.5 (notas das versões no GitHub do Next); a 16.4.5 saiu em 03.11.2026 e cumpre a quarentena de 7 dias, e a 16.4.6 (09.11.2026) ainda não. Na base: `npm audit` sem nenhuma falha, `npm test` 25 de 25, o build estático e o de servidor sem erro, a régua APROVA (0 falha, 2 avisos), o `server.js` do `standalone` responde 200 [V] |
 | Interface | **React** | 19.2.8 | Componentes | Vem com o Next. O `<ViewTransition>` dele saiu da troca de página em 28.10.2026: reprova os 60 quadros no celular (seção 3.7, regra 4) |
 | Linguagem | **TypeScript**, estrito | 5.9 | O build não passa com erro de tipo | Pega no build o que seria defeito em produção: um campo de conteúdo que falta, um caminho errado |
 | Estilo | **Tailwind CSS** | 4.3 | Utilitários no componente; tokens de função; a escala de espaço de 4 px; a escala tipográfica do site | Nenhuma folha cresce sem dono; o CSS sai só com o que se usa |
 | Componentes | **shadcn/ui**, estilo `base-nova`, sobre **Base UI** | Base UI 1.8 | A base dos controles (o painel lateral, `Sheet`); o resto reescrito sobre elementos nativos | O shadcn entrega código, não pacote: o projeto é dono do componente. O `Button` do Base UI custava 17 KB de script inicial sem ganho; `Button`, `Toggle` e `ToggleGroup` juntos, ~36 KB — os três foram reescritos sobre `<button>` nativo |
-| Movimento | **Motion**: `motion/react-mini` (o `useAnimate`) e, do pacote principal, só o `stagger`; CSS e Web Animations API | 13.4 | Coreografias curtas (`useAnimate`, `stagger`) sobre a Web Animations API | A versão "mini" é a menor; a contagem de números fica fora dele (`lib/contar.ts`), porque a versão híbrida custaria 23 KB. O `stagger` não existe nas entradas mini (o `motion/mini` exporta só `animate` e `animateSequence`, conferido em 08.10.2026): vem de `"motion"`, e o `"sideEffects": false` do pacote deixa no script só a função usada (`components/ilhas/escada-demo.tsx`, no repositório do Atlas) |
+| Movimento | **Motion**, em duas camadas (desde 10.11.2026; `15-desempenho.md`, seção 5.5): `motion/react-mini` na interface (o `useAnimate`) e, do pacote principal, o `stagger`; `m` com `LazyMotion` e `domMax` sob demanda, só na ilha do gesto (o arraste, o `layout`, o `layoutId`, a mola ligada ao ponteiro); CSS e Web Animations API. Quando o roteiro de movimento pede, os pacotes da lista aprovada (o GSAP, o Lenis, o Rive, o Lottie; seção 10.0) | 13.4 | Coreografias curtas (`useAnimate`, `stagger`) sobre a Web Animations API | A versão "mini" é a menor; a contagem de números fica fora dele (`lib/contar.ts`), porque a versão híbrida custaria 23 KB. O `stagger` não existe nas entradas mini (o `motion/mini` exporta só `animate` e `animateSequence`, conferido em 08.10.2026): vem de `"motion"`, e o `"sideEffects": false` do pacote deixa no script só a função usada (`components/ilhas/escada-demo.tsx`, no repositório do Atlas) |
 | Variantes e classes | **class-variance-authority** (`cva`) e **cn** | 0.7.1 · 0.4.0 | As variantes do botão (`buttonVariants`); a fusão de classes, só no servidor (seção 3.4) | O que o shadcn usa; o `cn` aceita a escala tipográfica do site |
 | CLI do shadcn | **shadcn**, dependência de desenvolvimento | 4.21 | Trazer e conferir componentes (`add --dry-run`, `add --diff`); dele vem o `@import "shadcn/tailwind.css"` | Fora da árvore de produção desde 03.10 (seção 10) |
 | Gestos de marca | **Spell UI**, pelo registro `@spell` do shadcn, copiado e adaptado | — | Um gesto por marca (seção 3.6; `09-movimento.md`) | Componentes de movimento já resolvidos, que se adaptam à marca em vez de inventar do zero |
 | Peças de terceiros | **O catálogo do kit** (`../componentes/`): registros do shadcn, coleções, pacotes, técnicas nativas e demos, com a licença conferida para site vendido | — | A mecânica de objetos, galerias, transições, fundos e 3D, traduzida para a marca (`09-movimento.md`, seção 6.4) | Não refazer do zero o que já está resolvido, sem arriscar a licença. A peça que usa só a pilha entra sem pedido; o pacote fora dela segue a seção 9 |
-| Ícones | **lucide-react** em três ícones, e SVG próprio | 1.49 | No Atlas, o de copiar e o de confirmado (o botão de copiar) e o de fechar (o painel do menu); o resto é SVG do projeto | O glifo do WhatsApp é o oficial (Simple Icons, CC0); ícone desenhado à mão para cada marca quando a identidade pede |
-| 3D | **WebGL próprio**, sem biblioteca | ~16 KB | Só no Completo, nas condições da seção 9.2 | O three.js pesa ~178 KB comprimido [FU]; o motor da barbearia de exemplo faz o necessário com ~16 KB |
+| Ícones | **Um conjunto por site**, escolhido na direção de arte: o SVG próprio (`components/simbolos.tsx`, o padrão quando a página roda sem script) ou um destes pacotes: `@phosphor-icons/react` (MIT), `@heroicons/react` (MIT), `iconoir-react` (MIT) e `lucide-react` (ISC). No Atlas, o `lucide-react` 1.49 em três ícones | 2.1.10 · 2.2.0 · 7.12.2 · 1.70.0, conferidas no npm em 08.11.2026; entra a mais nova com sete dias ou mais (seção 10, regra 3) | Os ícones da interface, num traço e num peso, acertados ao texto (`../03-da-identidade-ao-codigo.md`; `../componentes/catalogo.md`, seção 13) | O glifo do WhatsApp é o oficial (Simple Icons, CC0). O `lucide-react` e o `iconoir-react` marcam os módulos com `"use client"`; o Heroicons não; o Phosphor tem a entrada `@phosphor-icons/react/ssr` para o servidor. Sem script, copia-se o desenho para o SVG próprio, com a licença ao lado (`../componentes/README.md`, seção 3.2) |
+| 3D | **three.js**, com o React Three Fiber e o drei quando a cena vive em React; ou o WebGL próprio, quando basta | 0.187 · 9.8 · 10.7 (seção 10.0) | Em todo plano, quando a direção o desenha (`09-movimento.md`, seção 7) | Opcional: entra no site pela lista aprovada. O three.js pesa 185,7 KB com gzip, o módulo inteiro (bundlephobia, 08.11.2026); o peso se mede e não reprova. O motor da barbearia de exemplo faz o dela com ~16 KB |
 | Fontes | Arquivos `.woff2` hospedados junto ao site (`next/font/local`) | — | `05-tipografia.md` | Fonte de servidor externo manda o endereço IP do visitante para fora do país e custa uma conexão a mais |
 | Verificação | **Playwright** (dependência de desenvolvimento), no Chrome instalado na máquina | 1.64 | A régua (`ferramentas/regua/`; `../qualidade/02-regua.md`) | Mede o que o navegador desenha, não o que o código promete |
 | Ambiente | **Node.js** 22 (LTS) | 22.x; **22.19 ou mais** para o Lighthouse 13 | Compilação, régua, ferramentas | A Hostinger aceita de 18 a 24. O Lighthouse 13.5 declara `"node": ">=22.19"`; a máquina do Atlas tinha o Node 22.17.1 em 08.10, e o npm só avisa (`EBADENGINE`). Atualize antes de medir |
@@ -47,8 +54,7 @@ Versões instaladas em 08.10.2026 no repositório do Atlas (`web/package.json`; 
 |---|---|
 | Google Fonts, CDN de fonte, qualquer pedido a outro domínio | Privacidade (IP do visitante) e desempenho (conexão a mais); a política de conteúdo do site bloqueia |
 | Analítica de terceiros (Google Analytics e afins), cookie de rastreio | O site não grava nada no aparelho; o relatório de acessos usa os dados da Hostinger (`14-funcionalidades/`) |
-| Rolagem com inércia (Lenis e afins) | **Vedada** pela ata v3.0 (V: "descartada em definitivo"). A pesquisa de setembro mostrou que ela segue o segmento: 8 de 11 sites de imobiliária e arquitetura de alto padrão e 5 de 6 de construção a usam; 0 de 5 barbearias e 0 de 6 escritórios de advocacia, que são serviço de bairro como os clientes do Atlas |
-| three.js, Spline, Unicorn Studio | Peso; o 3D do Completo é próprio (seção 9.2) |
+| O runtime do Spline, o Unicorn Studio | A licença: o runtime do Spline não tem licença escrita, e o Unicorn só é comercial no plano pago (seção 9.4). O three.js e o Lenis saíram desta tabela em 08.11.2026: estão na lista aprovada (seção 10.0) |
 | `tw-animate-css` | Saiu do Atlas em 03.10 sem uso; as animações ficam em CSS próprio, com prefixo |
 | Base UI além do `Sheet` | Custo de script sem ganho (acima) |
 | CMS | Nenhum por padrão (seção 8.3, item 6) |
@@ -148,7 +154,7 @@ Cada convenção abaixo nasceu de um defeito medido. Num repositório novo, vale
 2. **Regra:** o que não aparece na primeira tela carrega sob demanda, e começa a baixar no **primeiro sinal de intenção** (ponteiro, toque, foco), não com o navegador ocioso.
    - **Objetivo:** pré-carregar o painel do menu com o navegador ocioso executava o módulo inteiro (160 ms com CPU 20×) para quem nunca abre o menu.
    - **Como fazer:** `next/dynamic` com `ssr: false`; o gatilho dispara o `import()` no `pointerenter`, `touchstart` ou `focus`, e monta no clique. Enquanto baixa, o gatilho mostra a espera (as barras do Spell UI), sem mudar de tamanho.
-3. **Regra:** carga ociosa (`lib/ocioso.ts`) só para o que é **certo** de ser usado e pesado de preparar (as fichas do 3D da barbearia, uma por vez).
+3. **Regra:** carga ociosa (`lib/ocioso.ts`) só para o que é **certo** de ser usado e pesado de preparar (as fichas do 3D da barbearia, uma por vez). **A cena 3D e o WebGL** seguem os quatro casos de `09-movimento.md`, seção 7, condição 2 (desde 10.11.2026): a cena da primeira tela e a seguinte, no ocioso (são "certas"); as demais, pela aproximação; a peça que só abre por gesto, no primeiro sinal de intenção (regra 2).
    - **Objetivo:** o que roda no ocioso roda para todo visitante, mesmo o que nunca vai usar; no celular de entrada, o ocioso chega tarde e disputa a CPU com o primeiro toque. Só o que é certo e caro de preparar justifica a espera; o resto aguarda o sinal de intenção (regra 2).
    ```ts
    // lib/ocioso.ts — executa `tarefa` com o navegador ocioso; o Safari não tem
@@ -386,7 +392,9 @@ Os sintomas da lista acima aparecem em quase todo catálogo. Os mais comuns, med
    Num repositório novo, um só lugar decodifica a âncora: `lib/ancoras.ts`, o mesmo arquivo do `EVENTO_ANCORA` (item 1), com `decodificarAncora(hash)` e `ancoraDoEndereco()` (`14-funcionalidades/01-base-de-todo-site.md`, seção 16). A regra de lint que proíbe o `decodeURIComponent` solto isenta só esse arquivo (`../qualidade/03-estatica.md`, seção 2): uma cópia local da função, na ilha, reprovaria nela. O Atlas chegou a ter duas cópias desta função e um `decodeURIComponent` solto.
 3. **Regra:** `data-scroll-behavior="smooth"` no `<html>` quando o CSS liga `scroll-behavior: smooth`.
    - **Objetivo:** no Next 16, sem o atributo, a página nova da navegação rolava animada até o topo (corrigido em 03.10). Com ele, o Next suspende a rolagem suave na troca de página.
-4. **Regra** (desde 28.10.2026): a troca de página é a **entrada por CSS**, no `template.tsx`: a página nova sobe e acende a partir do commit, e a que sai some de uma vez. O cabeçalho fica no layout, fora da caixa animada. **Não** o `<ViewTransition>` do React na troca de página.
+4. **Regra** (revista em 10.11.2026, pelo condutor): a troca de página tem **dois caminhos**, e o roteiro de movimento do `identidade.md` diz qual o site usa: **(a)** a troca simples, por omissão, abaixo; **(b)** a troca com a assinatura, declarada como cena, no fim desta regra. Nos dois, **não** o `<ViewTransition>` do React na troca de página.
+
+   **(a) A troca simples, por omissão** (desde 28.10.2026): a **entrada por CSS**, no `template.tsx`: a página nova sobe e acende a partir do commit, e a que sai some de uma vez. O cabeçalho fica no layout, fora da caixa animada.
    - **Objetivo:** 60 quadros na navegação (`15-desempenho.md`, seção 2.4). A captura da View Transition recalcula o estilo da página inteira e segura a tela: 4 a 5 batidas no celular 4×, no site do Atlas e nas demos (`15-desempenho.md`, seção 5.15).
    ```tsx
    "use client";
@@ -440,6 +448,16 @@ Os sintomas da lista acima aparecem em quase todo catálogo. Os mais comuns, med
    As durações e as curvas estão em `09-movimento.md`, seção 8. Com movimento reduzido, a troca é imediata.
    - **Os cuidados** (`15-desempenho.md`, seção 5.15): nada com `position: fixed` dentro da caixa (o `transform` da entrada faz dela a referência do `fixed`, e a peça fixa some durante a entrada): o que fica preso à tela mora no layout ou num portal para o `<body>`; o cabeçalho fora da caixa e sem `<ViewTransition>`; a troca pelo menu conferida quadro a quadro no celular.
    - **A base traz este código desde 02.11.2026** (`producao/base/app/template.tsx`, `components/ilhas/entrada-da-pagina.tsx`, `components/ilhas/ao-topo.tsx`, `app/globals.css`), compilado e medido: a navegação aprova na mesa e no celular 4× na base do exemplo, numa sessão (a porta pede duas; `15-desempenho.md`, seção 2.4). O `<ViewTransition>` sai também de qualquer site copiado das referências (`../referencias/`), que ainda o trazem.
+
+   **(b) A troca com a assinatura, declarada como cena** (a cortina na cor da marca, a ficha que vira, a página que dobra; desde 10.11.2026): pelo `next-transition-router`, na lista aprovada (seção 10.0) com a condição da medida da receita (`09-movimento.md`, seção 15.4, a lacuna L3 do estudo de 10.11.2026). O pacote é MIT, para o App Router a partir do Next 14, com menos de 8 KB; no modo `auto`, "intercepts click events on internal links, except anchor links"; os ganchos `leave(next, from, to)` e `enter(next)` chamam `next()` quando a animação termina; o voltar e o avançar do navegador não disparam a transição, de propósito (README do pacote) [V]. As condições:
+   1. **A cortina é uma camada do layout,** fora da caixa do `template.tsx` (nada `position: fixed` dentro dela: `15-desempenho.md`, seção 5.15), animada só em `transform` e `opacity`, pela Web Animations API, com os tokens de cena (`09-movimento.md`, seção 2, "A interface e a cena").
+   2. **A saída cobre antes do commit:** o `leave` chama `next()` quando a cortina cobre a tela, e o `enter` a retira depois do commit, pelo `useTransitionState().isReady`. Enquanto cobre, a cortina fica **parada**: o commit acontece por baixo de um quadro que não muda.
+   3. **Nunca fazer esperar:** a saída até cobrir em até 300 ms na mesa e 250 ms no celular; o segundo clique durante a saída vale (a navegação nova substitui a anterior), o que a medida da receita confere; a pré-busca do `<Link>` continua.
+   4. **Com movimento reduzido, a troca imediata** (o `leave` e o `enter` chamam `next()` na hora); pelo teclado, a troca imediata (o token de 0 ms, `09-movimento.md`, seção 2); o título da página nova é anunciado como hoje (`16-acessibilidade.md`, seção 3.11, item 4).
+   5. **Um par que viaja** (a lista que vira o detalhe) entra só como momento único do site, por `document.startViewTransition` no mesmo documento, com o `view-transition-name` só nos dois elementos do par e o resto da página sem nome (o cabeçalho, sobretudo), medido à parte na régua dos quadros; nunca num ancestral de vidro (regra 5).
+   - **A peça e a receita:** `../tecnicas/components/ilhas/transicao-de-pagina.tsx` e `09-movimento.md`, seção 15.4, "A transição com saída" (desde 10.11.2026). A transição com saída, quando a direção a desenha, é esta; a entrada por CSS (a) continua a de todo site sem ela.
+   - **Como conferir:** a régua dos quadros, navegação, no celular 4× e na mesa, em duas sessões e em A/B intercalado contra a entrada por CSS (`../qualidade/08-desempenho.md`, seção 11); a gravação quadro a quadro da troca pelo menu.
+   - **Pendente de decisão dos sócios** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`): a leitura da porta da navegação com a cortina parada sobre o commit (`15-desempenho.md`, seção 2.4). Até lá, a navegação com a cortina se mede pela porta de hoje, sem regra especial (≥ 95% em dia, o p95 em 1 batida, o pior até 3 batidas).
 5. **Regra:** **nunca** um `view-transition-name` fixo num ancestral de vidro (`backdrop-filter`).
    - **Objetivo:** o elemento nomeado vira raiz de fundo, e o desfoque deixa de ver a página.
 6. **Regra:** animação dentro de diálogo modal (`<dialog>` com `showModal`) é feita pela **Web Animations API** no próprio diálogo, nunca pela View Transitions API.
@@ -450,29 +468,44 @@ Os sintomas da lista acima aparecem em quase todo catálogo. Os mais comuns, med
    - **Objetivo:** a pré-busca do `<Link>` trazia as fontes e as imagens do outro site para a página atual. A fusão de CSS do empacotador fez "Para quem" pré-carregar as fontes da nutrição até isso ser corrigido.
 8. **Regra:** peça de um site nunca importa a fonte de outro.
    - **Objetivo:** o empacotador junta as duas, e a página passa a pré-carregar a fonte alheia.
-9. **Regra** (desde 28.10.2026): toda página abre no topo, na ida, no voltar, no avançar e na recarga. A exceção é o endereço com âncora, que vai à âncora (a ilha de âncoras, regras 1 e 2).
+9. **Regra** (desde 28.10.2026; revista em 10.11.2026, pelo condutor): **a ida abre no topo; o voltar e o avançar voltam onde a pessoa estava; a recarga abre no topo.** A exceção é o endereço com âncora, que vai à âncora (a ilha de âncoras, regras 1 e 2). **O site com as seções poupadas** (`15-desempenho.md`, seção 5.17) abre no topo também no voltar, porque a altura reservada das seções devolveria a pessoa fora do lugar: ele passa `<AoTopo restaurar={false} />`. O site do Atlas mantém o topo em tudo, pelo pedido do usuário de 17 e 27.10.2026.
    - **Objetivo:**
-     - É o pedido do usuário para o site do Atlas: em 17.10.2026, "sempre que o usuário entre em uma página, ele é levado para o topo dela, tanto no celular quanto no computador"; em 27.10.2026, "sempre que for mudar de uma página, ela começa no topo". Em todo site, a navegação já pedia "a rolagem começa no topo" (`../qualidade/05-ponta-a-ponta.md`, seção 4).
-     - O Next não garante: no Atlas, a página nova abria no y de onde se veio (de 1.200 px, em 1.200), e a recarga voltava ao lugar.
-     - Com as seções poupadas, a restauração do navegador devolve a pessoa fora do lugar (`15-desempenho.md`, seção 5.17).
+     - O voltar restaura a lista, que é o comportamento que o navegador ensinou à pessoa, e abre a volta do par lista e detalhe. Até 10.11.2026, a regra levava ao topo também no voltar, e a pessoa perdia o lugar na lista.
+     - É o pedido do usuário para o site do Atlas, que fica: em 17.10.2026, "sempre que o usuário entre em uma página, ele é levado para o topo dela, tanto no celular quanto no computador"; em 27.10.2026, "sempre que for mudar de uma página, ela começa no topo".
+     - O Next não garante a ida no topo: no Atlas, a página nova abria no y de onde se veio (de 1.200 px, em 1.200), e a recarga voltava ao lugar.
+     - Com as seções poupadas, a restauração devolve a pessoa fora do lugar (`15-desempenho.md`, seção 5.17, condição 2): daí a exceção.
+   - **Como fazer:** a ilha `AoTopo` (a da base) anota, na memória da página (um `Map`, nunca no aparelho: seção 3.8, regra 1), o y do caminho em que a pessoa está a cada rolagem; no `popstate`, depois do commit e de dois quadros (`requestAnimationFrame` duas vezes, com as fotos acima do ponto já dimensionadas pelo `width` e pelo `height`), rola até o y anotado, com `behavior: "instant"`. Sem y anotado (a primeira visita, a recarga, o endereço colado), o topo. A anotação por rolagem, e não na limpeza do efeito, porque a limpeza roda depois de o DOM da página nova entrar, quando o `scrollY` já pode ser o da página nova.
    ```tsx
    "use client";
-   // components/ilhas/ao-topo.tsx — no layout (não no template), ao lado das outras ilhas. Não desenha nada.
-   import { usePathname } from "next/navigation";
-   import { useLayoutEffect } from "react";
+   // components/ilhas/ao-topo.tsx (trecho) — no layout (não no template), ao lado das outras ilhas. Não desenha nada.
+   const posicoes = new Map<string, number>(); // o y de cada caminho, só na memória da visita
+   let atual: string | null = null;
+   let voltou = false;
+   if (typeof window !== "undefined") {
+     window.addEventListener("popstate", () => (voltou = true));
+     window.addEventListener("scroll", () => atual !== null && posicoes.set(atual, scrollY), { passive: true });
+   }
 
-   export function AoTopo() {
+   export function AoTopo({ restaurar = true }: { restaurar?: boolean }) {
      const caminho = usePathname();
      useLayoutEffect(() => {
        // Antes da pintura. A restauração do navegador fica manual; o "instant" vence o scroll-behavior: smooth do html.
        history.scrollRestoration = "manual";
-       if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-     }, [caminho]);
+       const y = restaurar && voltou ? posicoes.get(caminho) : undefined;
+       voltou = false;
+       atual = caminho;
+       if (location.hash) return;
+       if (y == null) return void window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+       let quadro = requestAnimationFrame(() => {
+         quadro = requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "instant" }));
+       });
+       return () => cancelAnimationFrame(quadro);
+     }, [caminho, restaurar]);
      return null;
    }
    ```
-   - **O cabeçalho que se recolhe ao rolar** volta à vista quando a página nova abre no topo. Sem isso, ele ficava recolhido no topo da página nova, onde nenhum gesto para cima o traz de volta.
-   - **Como conferir:** cada chegada lida quadro a quadro (`requestAnimationFrame`), de uma página rolada até o meio: pelo cabeçalho, pelo menu, pelo conteúdo e pelo rodapé, e também no voltar, no avançar e na recarga. O primeiro quadro e o maior y até 1,5 s depois ficam em 0; com âncora, o destino fica à vista. No Atlas, 112 chegadas em y 0, a 390 e a 1440 px (28.10.2026).
+   - **O cabeçalho que se recolhe ao rolar** volta à vista em toda chegada, no topo e no voltar. Sem isso, ele ficava recolhido no topo da página nova, onde nenhum gesto para cima o traz de volta.
+   - **Como conferir:** cada chegada lida quadro a quadro (`requestAnimationFrame`), de uma página rolada até o meio: pelo cabeçalho, pelo menu, pelo conteúdo e pelo rodapé, e também no voltar, no avançar e na recarga. Na ida e na recarga, o primeiro quadro e o maior y até 1,5 s depois ficam em 0; no voltar e no avançar, o y de chegada a menos de 8 px do de saída, a 390 e a 1440 px, e nenhum salto visível depois do segundo quadro; com âncora, o destino fica à vista. No Atlas, 112 chegadas em y 0, a 390 e a 1440 px (28.10.2026), pela regra de antes.
 
 ### 3.8 · Privacidade no código
 
@@ -482,14 +515,15 @@ Os sintomas da lista acima aparecem em quase todo catálogo. Os mais comuns, med
    - **Como conferir:** a régua, bloco 5.
 2. **Regra:** nenhum pedido a outro domínio.
    - **Objetivo:** privacidade, desempenho e política de conteúdo (seção 5). O WhatsApp é **navegação** (um vínculo `wa.me`), não pedido.
+   - **O equivalente do próprio domínio** de cada serviço de fora que o premiado usa (o vídeo, a fonte por assinatura, a cena do Spline, o mapa, a CDN de imagem, o WASM no CDN): a tabela de `15-desempenho.md`, seção 5.12 (desde 10.11.2026).
    - **Como conferir:** a régua, bloco 5; o evento `securitypolicyviolation`.
-3. **Regra:** recurso externo novo (fonte, script, imagem, conexão, quadro) exige mudar a política de conteúdo **e** registrar a razão. Caso contrário, o navegador o bloqueia **em silêncio**.
+3. **Regra:** recurso externo novo (fonte, script, imagem, conexão, quadro) exige mudar a política de conteúdo **e** registrar a razão. Caso contrário, o navegador o bloqueia **em silêncio**. O recurso do próprio domínio que a política recusa (o WASM, o *worker* de `blob:`, a textura do `.glb`, o vídeo por MediaSource) não é recurso externo: liga-se o bloco da seção 5.4, em `politica.json` (desde 10.11.2026).
 
 ### 3.9 · Movimento no código
 
 As regras de desenho estão em `09-movimento.md`; aqui ficam as de implementação.
 
-1. **Regra:** só `transform` e `opacity` em movimento contínuo ou de entrada.
+1. **Regra:** o compositor por padrão em movimento contínuo ou de entrada (`09-movimento.md`, seção 5, itens 1 e 2); o resto, medido na régua dos quadros. O que reprova é o quadro perdido, e não a propriedade: o script que escreve a cada quadro entra pela medida, e o que refaz o leiaute continua vedado (`15-desempenho.md`, seção 5.7, desde 10.11.2026).
    - **Exceções medidas:** o desfoque leve do ícone de copiar; `clip-path` quando suave.
    - **Variável de CSS animada:** registrar com `@property` e `inherits: false`; sem isso, ela força repintura [V: Motion, lista de desempenho de 2025].
 2. **Regra:** o script do `<head>` marca `.js`, e só com `.js` o movimento contínuo roda.
@@ -499,9 +533,14 @@ As regras de desenho estão em `09-movimento.md`; aqui ficam as de implementaç�
    - **Objetivo:** correr desde a carga quase triplicava os recálculos de estilo (119 contra 42 no Atlas).
 4. **Regra:** `prefers-reduced-motion` em todo movimento: entrada, ambiente, transição, contagem, giro. No CSS, uma regra com `!important` reduz as transições de interação a cor, opacidade e sombra.
    - **Objetivo:** as transições de interação estão espalhadas nos utilitários de cada componente, com especificidade variada. Só o `!important`, num lugar só, garante que a preferência do visitante vença todas, inclusive as de um componente que ainda vai entrar.
-5. **Regra:** números que contam não usam o Motion. Use `lib/contar.ts`, que escreve o texto do elemento diretamente.
+5. **Regra:** números que contam não usam o Motion. Use `lib/contar.ts` (na base desde 10.11.2026, com `testes/contar.test.ts`), que escreve o texto do elemento diretamente: `contar(el, ate, { de, duracao, casas })`, ou `contarAoEntrar`, que dispara uma vez ao entrar na tela.
    - **Objetivo:** a versão híbrida do Motion custaria 23 KB.
    - **Cuidado:** o elemento que conta não pode ser um nó que o React também desenha. No montador do Atlas, a escrita direta num `<span>` gerido pelo React foi apontada na auditoria (pendente).
+6. **Regra** (desde 10.11.2026): o tempo, a curva e a escala da interface vêm dos tokens da base, `app/movimento.css` (as utilidades `ease-mov-*` e `duration-(--mov-dur-*)` do Tailwind, sem colchetes) e `lib/movimento.ts` nas ilhas (as curvas, as molas no formato do Motion, `passo()`, `duracaoPorDistancia()`, `escalaDePressao()`). Nenhuma `cubic-bezier(` à mão fora do `movimento.css`: o `testes/movimento.test.ts` falha nos CSS de `app/` (`09-movimento.md`, seção 16).
+7. **Os três recursos de CSS que tiram script e ajuste à mão** (o estudo `../estudos/2026-11-10-percepcao-premium/01-conceitos.md`; o suporte dado como disponível em agosto e setembro de 2026, a conferir no navegador mais antigo da régua antes do primeiro uso, sempre com a reserva):
+   - **`text-box-trim`** (com `text-box-edge`): centra o texto pela massa da letra, e não pela caixa da fonte, no botão, na pílula e no título dentro de uma caixa; substitui o ajuste manual do centro óptico. Sem suporte, o texto fica como hoje.
+   - **`sibling-index()`**: o escalonamento de uma lista sem script e sem atraso escrito em cada item (`transition-delay: calc(min(sibling-index() - 1, 5) * var(--mov-passo))`, só os seis primeiros). Sem suporte, a lista entra junta, que é o estado reduzido.
+   - **`position-anchor`** (o posicionamento por âncora): prende o menu e a dica ao botão que os abre, sem calcular a posição por script; a origem da animação fica no gatilho (`09-movimento.md`, seção 3). Sem suporte, a posição do componente (Base UI, Radix) continua por script.
 
 ### 3.10 · Nomes, idioma e comentários
 
@@ -530,7 +569,7 @@ As regras de desenho estão em `09-movimento.md`; aqui ficam as de implementaç�
 {
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "postbuild": "node ferramentas/preparar-standalone.mjs && node ferramentas/gerar-htaccess.mjs",
     "start": "next start",
     "regua": "node ferramentas/regua/regua.mjs"
@@ -548,10 +587,11 @@ As regras de desenho estão em `09-movimento.md`; aqui ficam as de implementaç�
 
 **As ferramentas** (`ferramentas/`). No Atlas, as de captura e a de fotos abrem o Chrome instalado e falam com ele pelo DevTools Protocol, sem dependência; a régua usa o Playwright; a `preparar-standalone.mjs` só copia arquivos.
 
-**Num site de cliente, as ferramentas vêm prontas na base** (`producao/base/ferramentas/`, desde 08.10.2026). Todas usam o Playwright da régua, sem dependência nova:
+**Num site de cliente, as ferramentas vêm prontas na base** (`producao/base/ferramentas/`, desde 08.10.2026). Usam o Playwright da régua; o `preparar-fotos.mjs`, desde 08.11.2026, usa o `sharp` da lista aprovada (seção 10.0), que a base traz em `devDependencies`:
 - `servir.mjs`, `gerar-htaccess.mjs` e `preparar-standalone.mjs`;
-- `baixar-fonte.mjs`, `preparar-fotos.mjs` (várias larguras, sem metadados), `gerar-icones.mjs` (`apple-icon.png` e `favicon.ico`) e `capturar-compartilhamento.mjs`;
-- `fotografar.mjs`, `conferir-paleta.mjs` e `conferir-pronto.mjs`.
+- `baixar-fonte.mjs`, `conferir-fotos.mjs` (o recebimento, pelo `sips` e o `mdls` do macOS e pelo `exiftool`, sem dependência), `preparar-fotos.mjs` (pelo `sharp`: os pixels de tela, AVIF e WebP, sem metadados), `gerar-icones.mjs` (`apple-icon.png` e `favicon.ico`) e `capturar-compartilhamento.mjs`;
+- `fotografar.mjs` (desde 08.11.2026, em PNG a densidade 2 na mesa e 3 no celular, com as cenas, a tira de quadros e o vídeo), `conferir-paleta.mjs`, `medir-cor.mjs` e `conferir-pronto.mjs`;
+- desde 08.11.2026, `gerar-escala.mjs` (a escala da direção, de `app/escala.ts` para `app/escala.css`: `05-tipografia.md`, seção 6.0) e `exportar-direcao.mjs` (o caderno da direção em PNG e PDF: `../03-da-identidade-ao-codigo.md`, seção 0).
 
 A tabela abaixo é a do Atlas; a do cliente está em `producao/base/ferramentas/README.md`.
 
@@ -677,6 +717,9 @@ export default nextConfig;
 | `Permissions-Policy` | O site não usa localização, microfone nem câmera; declara isso |
 | `poweredByHeader: false` | Não dá pista de versão a quem procura falha conhecida |
 | Nenhum `X-Robots-Tag` no `/llms.txt` | O arquivo fica legível e indexável como as páginas, como no site do Atlas (decisão do coordenador, 16.10.2026); quem obedece ao `noindex` são justamente os robôs de busca das IAs a que ele se dirige (`21-busca-e-ias.md`, seção 7) |
+| Nenhum `worker-src` nem `media-src`, e nenhum `'wasm-unsafe-eval'`, na referência | O site sem a técnica não os pede: o vídeo do próprio domínio (o MP4 de ambiente) cai no `default-src 'self'`. O site com o Rive, o dotLottie, o 3D comprimido ou o vídeo em fluxo liga só o bloco da técnica (seção 5.4) |
+
+**Na base, a política se monta num lugar só** (desde 10.11.2026): `ferramentas/politica.mjs` (`montarPolitica({ dominio, desenvolvimento, tecnicas })`), que o `next.config.ts` chama no lugar da constante acima e que o `gerar-htaccess.mjs` usa para preencher a marca `__POLITICA__` do `htaccess.modelo`. A política de referência que ela devolve é, letra por letra, a do código acima (o teste `testes/politica.test.ts` o confere); o "mude as duas juntas" deixou de existir.
 
 **O `X-Robots-Tag` do site de exemplo [ex] e do rascunho.** O `noindex` por cabeçalho alcança o que a meta da página não alcança: as imagens, o cartão de compartilhamento, os arquivos (Google, block-indexing) [V]. No estático, o `gerar-htaccess` da base o grava em toda resposta quando `exemplo: true` ou `RASCUNHO=1`; no web app, `SITE_HOMOLOGACAO=1` (`18-publicacao-e-manutencao.md`, seção 2.2). O site de exemplo sai sempre no estático (o `novo-site` não o põe em servidor). Nunca por `Disallow` no `robots.txt` para os buscadores: o robô bloqueado não leria o `noindex` (`14-funcionalidades/01-base-de-todo-site.md`, seção 12).
 
@@ -735,6 +778,42 @@ O pacote `rascunhos/site-2026-08-29/` (no repositório do Atlas) tem o `.htacces
 **O defeito:** em 03.10, o "A" da nota sobre o nome, em O Atlas, sumia para quem já tinha o `/marca.svg` guardado (cache de uma semana): o código passou a apontar `#letra` dentro do SVG, e a cópia guardada não tinha esse fragmento. O traçado voltou para o componente.
 
 **Como fazer:** desenho que muda vai no componente, ou num arquivo com nome novo.
+
+### 5.4 · Os blocos da política por técnica (desde 10.11.2026, pelo condutor)
+
+**Regra.** A política de referência (seção 5) não muda. O site que usa uma técnica da tabela abaixo liga **só o bloco dela**, em `politica.json`, na raiz do site (`{ "tecnicas": ["wasm", "worker-blob"], "razao": "o Rive da capa; decisoes.md, <data>" }`), com a razão também no `decisoes.md`. Nenhum bloco acrescenta domínio: tudo continua `'self'` ou criado pela própria página (`blob:`). Nunca `'unsafe-eval'` no site publicado (ele abre o `eval` do JavaScript, e o `'wasm-unsafe-eval'` existe para não precisar dele), nem `data:` em `script-src` ou `worker-src`.
+
+| Bloco | O que acrescenta | Quem pede | A fonte |
+|---|---|---|---|
+| `wasm` | `'wasm-unsafe-eval'` no `script-src` | O Rive (`@rive-app/*`), o dotLottie (`@lottiefiles/dotlottie-*`), o decodificador Draco em WASM, o transcodificador Basis (KTX2), o Meshopt | MDN, `script-src`: "If a page has a CSP header and `'wasm-unsafe-eval'` isn't specified in the `script-src` directive, WebAssembly is blocked from loading and executing on the page"; ele é mais específico que o `'unsafe-eval'` [V]. O Rive recomenda o `'wasm-unsafe-eval'` no lugar do `'unsafe-eval'` (FAQ do runtime web) [V] |
+| `worker-blob` | `worker-src 'self' blob:` (diretiva própria: sem ela, o *worker* cai no `script-src`, e o `blob:` lá abriria script) | O `DRACOLoader`, o `KTX2Loader` e o `3DMLoader` do three.js, que criam o *worker* de um `Blob` (`URL.createObjectURL(new Blob([corpo]))`, three.js r170) [V]; o `DotLottieWorker` [V]; o Meshopt com `useWorkers` [I] | MDN, `worker-src`: sem a diretiva, o navegador usa "the `child-src` directive, then the `script-src` directive, then finally [...] the `default-src`" [V] |
+| `imagem-blob` | `blob:` no `img-src` e no `connect-src` | A textura embutida no `.glb`, que o `GLTFLoader` abre por `URL.createObjectURL(blob)` e lê por `fetch` (o `ImageBitmapLoader`, regido pelo `connect-src`) ou por `<img>` (o `TextureLoader`, regido pelo `img-src`), conforme o navegador; o piso do kit (Safari 16.4) cai no segundo caso, e os dois acréscimos são necessários | `GLTFLoader.js`, three.js r170 [V, o código; o carregador por navegador, I] |
+| `video-fluxo` | `media-src 'self' blob:` | O vídeo longo em fluxo adaptativo por MediaSource (o HLS fora do Safari, que toca o HLS nativo, sem `blob:`) | O vídeo do MediaSource toca de um endereço `blob:` (Video.js, a documentação de CSP: "`media-src blob:` is required when your engine uses Media Source Extensions") [V] |
+
+**Duas regras do navegador que mudam o desenho:**
+- **O *worker* de origem `blob:` herda a política do documento** (MDN, `worker-src`) [V]: o Draco em WASM dentro do *worker* pede os dois blocos, `wasm` e `worker-blob`. Medido na autoconferência em 10.11.2026, no Chrome: com só o `worker-blob`, o *worker* sobe e a compilação do WASM dentro dele é recusada.
+- **O vídeo progressivo do próprio domínio** (o MP4 de ambiente) **não pede bloco:** o `media-src` ausente cai no `default-src 'self'`.
+
+**O piso de navegadores cobre os quatro blocos** (MDN, browser-compat-data) [V]: `'wasm-unsafe-eval'` no Chrome 97, no Firefox 102 e no Safari 16; `worker-src` no Chrome 59, no Firefox 58 e no Safari 15.5; `media-src` desde o Chrome 25, o Firefox 23 e o Safari 7. O piso do kit é o Safari 16.4, o Chrome 111 e o Firefox 128 (seção 1).
+
+**O ativo vem do domínio, sempre** (o bloco não dispensa isso; `09-movimento.md`, seção 7, condição 6):
+- o Rive: `RuntimeLoader.setWasmUrl("/rive/rive-<versão>.wasm")`, na entrada de cada página com a animação, com a versão do arquivo igual à do pacote (a peça `../tecnicas/components/ilhas/animacao-rive.tsx`) [V, a documentação do Rive];
+- o dotLottie: `setWasmUrl("/lottie/dotlottie-player.wasm")`, exportada por `@lottiefiles/dotlottie-react`, antes de qualquer animação, e o `DotLottieWorker.setWasmUrl` para o *worker* [V];
+- o Draco e o KTX2: `useGLTF(caminho, "/draco/")` e `KTX2Loader.setTranscoderPath("/basis/")`, com os arquivos copiados de `three/examples/jsm/libs/` para `public/` [I: os nomes conferidos no protocolo de risco, na versão instalada];
+- o `@google/model-viewer`: os locais do Draco, do KTX2 e do Meshopt apontados para o domínio [NV];
+- o HLS: o `hls.js` na versão ESM, com `workerPath: "/hls/hls.worker.js"` (o *worker* é `'self'`, sem `blob:`), e o vídeo nativo (`<video src="….m3u8">`) no Safari. O `hls.js` não está na lista aprovada (seção 10.0): entra pela seção 9, com o pedido;
+- o `lottie-web` não tem WASM: se o arquivo usa expressões e o reprodutor pedir `'unsafe-eval'`, o bloco não existe, e usa-se o arquivo sem expressões [NV].
+
+**Os tipos no estático:** o `htaccess.modelo` da base traz `AddType application/wasm .wasm` (o Rive pede o tipo certo para a compilação em fluxo [V, a documentação do Rive]), `AddType application/vnd.apple.mpegurl .m3u8` e `AddType video/mp4 .m4s`; o `servir.mjs` serve os mesmos. No modo servidor, o tipo do `.wasm` servido de `public/` se confere no protocolo de risco [I].
+
+**Uma fonte só.** `ferramentas/politica.mjs` monta a política para o `next.config.ts` (o servidor) e para o `gerar-htaccess.mjs` (o estático), com os blocos de `politica.json` (`lerTecnicas()`, que recusa o bloco desconhecido e o bloco ligado sem a razão). A política de referência que ela devolve é a da seção 5, letra por letra.
+
+**A régua diz a causa.** A violação acusada no bloco 5 (`../qualidade/02-regua.md`) sai com a diretiva efetiva, o endereço recusado e o bloco que falta, pela `pista-da-politica.mjs` da régua ("o `script-src` recusou a compilação do WebAssembly [...]: ligue o bloco `wasm` em `politica.json`"). A autoconferência (`../qualidade/regua/autoconferencia-politica.mjs`) prova os quatro blocos, cada um sozinho e todos juntos, e as pistas, no Chrome como porta e no Firefox e no WebKit do Playwright como aviso.
+
+**Como conferir:**
+- `npm test` (`testes/politica.test.ts`): a referência igual à de sempre; cada bloco só com a sua diretiva; nenhuma montagem com `http` fora da `frame-ancestors`, com `'unsafe-eval'` no build ou com `data:` em script ou *worker*;
+- o `.htaccess` gerado e o cabeçalho do modo servidor (`curl -sI`) com a mesma política;
+- a régua, bloco 5, sem violação no site com a técnica, no Chrome, no Safari e no Firefox do piso; o comportamento de cada carregador na versão instalada, no protocolo de risco (`09-movimento.md`, seção 7).
 
 ---
 
@@ -947,13 +1026,17 @@ A pilha muda quando a medição justifica, sem reescrever esta esteira. Uma tecn
 5. **A licença permite uso comercial,** e quem mantém a tecnologia está ativo.
 6. **Fica registrado** em `decisoes.md` e no registro de decisões do Atlas, com a razão. Mudança na pilha de todos os sites passa pelos sócios (ata v3.0, V).
 
-**Num site de cliente,** a tecnologia nova entra primeiro num site de exemplo, onde se mede sem risco.
+**O que está na lista aprovada (seção 10.0) já cumpriu esta regra:** entra sem novo pedido, quando o roteiro de movimento ou a funcionalidade o pede. **Num site de cliente,** a tecnologia fora da lista entra pelo protótipo de risco do próprio projeto (`../01-roteiro-da-sessao.md`, etapa 4, N5), onde se mede antes do resto do site. Até 08.11.2026, ela entrava primeiro num site de exemplo, o que atrasava o cliente. **REVISTO em 08.11.2026, pelo condutor.**
+
+**Divergência registrada com a ata v3.0 (08.11.2026).** A ata, V, diz "Rolagem com inércia | Descartada em definitivo" (DECIDIDO, desde a v2.0 de 28.08.2026, quando o site era um HTML de arquivo único), e IV.2.1 descreve o movimento por plano ("Revelação e transições", "Galeria, vidro e navegação viva", "Camada completa"). Desde 08.11.2026, por decisão do condutor, Matheus Castro Oliveira de Luna Garcia, a esteira trata a rolagem com inércia como opção da direção de arte (`09-movimento.md`, seções 5, item 8, e 15.3) e o plano como quantidade de cenas, não como técnica (`09-movimento.md`, seção 4). A lista aprovada (seção 10.0) é opcional por site e não muda a pilha de todos os sites; por isso não pede ata nova (ata v3.0, V, o acréscimo de 07.10.2026: a pilha "pode mudar ou receber tecnologia nova pela regra de `producao/esteira/13-tecnologia-e-estrutura.md`, seção 9 [...] sem nova ata, salvo quando mudar a pilha de todos os sites"). A forma é a da tipografia do site do Atlas (`05-tipografia.md`, seção 2).
+
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). A ata v3.0, IV.2.1, linha "Movimento": "Revelação e transições" | "Galeria, vidro e navegação viva" | "Camada completa" (RATIFICADO em 08.10.2026). Vão à próxima reunião dos três sócios, com as opções do estudo `../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7: a linha da inércia (V), a linha do movimento (IV.2.1), o esclarecimento da regra 2 das Diretrizes (V.1) e o rascunho de 24 horas (IV.4). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.** O rascunho de 24 horas (IV.4) e a regra 2 (V.1) os sócios decidiram em 11.11.2026 (`01-processo.md`, seção 3; o `CLAUDE.md` do kit).
 
 ### 9.2 · O 3D, como exemplo da regra aplicada
 
 **Até 01.10, vedado por medição:** o script de um showroom em WebGL pesava 639 KB (doze vezes um demo inteiro), e sem script a página não existia.
 
-**A barbearia de exemplo tratou as duas razões.** Desde então, o 3D entra **só no Completo** e **só se** cumprir as cinco condições:
+**A barbearia de exemplo tratou as duas razões.** De 01.10 a 08.11.2026, o 3D entrou só no Completo, nas cinco condições abaixo, que ficam como registro e como exemplo de como cumpri-las. Desde 08.11.2026, ele entra em todo plano, nas seis condições de `09-movimento.md`, seção 7, com o three.js e o React Three Fiber na lista aprovada (seção 10.0):
 
 1. **Motor próprio ou leve, medido.** O da barbearia tem ~16 KB; o three.js, ~178 KB; o OGL, ~29–33 KB [FU].
 2. **Carrega sem travar a página:**
@@ -980,10 +1063,8 @@ O detalhe está em `14-funcionalidades/08-peca-assinatura.md`.
 | Banco de dados (o MySQL do plano Hostinger) | A Agenda e o formulário com histórico | Decidir a arquitetura da Agenda (`14-funcionalidades/`) |
 | CMS (Pages CMS, Keystatic, Payload) | O cliente editar o próprio conteúdo sem desenvolvedor | Medir o custo na manutenção mensal e no peso (seção 8.2) |
 | Transição entre documentos do navegador (`@view-transition`) | A troca de página sem script | Firefox sem suporte (Chrome 126+, Safari 18.2+) [V]; a do React saiu da base em 02.11.2026 (seção 3.7, regra 4) |
-| GSAP, gratuito desde 2025 (inclusive SplitText e ScrollTrigger) | Coreografias que o CSS e o Motion não fazem bem | Um caso concreto; hoje, nenhum. A licença é proprietária e gratuita, e veda o uso em ferramentas que concorram com o construtor visual do Webflow, dono do GSAP [FU]: ler antes de adotar |
 | A opção experimental `sri` do Next | Tirar o `'unsafe-inline'` do script na política de conteúdo | Experimentar e medir (`../qualidade/`) |
 | WebGPU | 3D mais leve | Suporte amplo no celular; nenhum caso que o WebGL próprio não resolva |
-| Rolagem com inércia (Lenis) | — | **Vedada** pela ata v3.0 (V) |
 | `llms.txt` (na base desde 16.10.2026, como aposta de custo baixo) | Dar aos leitores de IA o resumo do site | O Google não o usa ("Google Search itself doesn't use them", nota de 15.06.2026) [V]; sem correlação com citações (SE Ranking, 15.10.2026) [FU]; o Lighthouse experimental (Agentic Browsing, 05.05.2026) só confere a presença. Falta medir, nos registros de acesso da Hostinger, quantos pedidos o `/llms.txt` do site do Atlas recebe, antes de afirmar qualquer efeito a um cliente (`21-busca-e-ias.md`, seção 7) |
 
 ### 9.4 · Recursos de movimento e 3D: custo e licença
@@ -992,18 +1073,18 @@ Levantados no estudo do Awwwards de 07.10.2026 e revistos em 13.10.2026, no text
 
 | Recurso | Custo e licença | Situação no Atlas |
 |---|---|---|
-| GSAP | "100% free", inclusive SplitText, MorphSVG e ScrollSmoother. A licença é "Proprietary Free": veda construtores visuais concorrentes e permite o site pago uma vez pelo cliente ("If your client pays you a one-time fee to create the site/product, that's perfectly fine", conferido em 13.10.2026) [V]. O SplitText foi refeito 50% menor e legível por leitor de tela | Em observação (seção 9.3). No catálogo, é CONDICIONAL: entra no repositório do cliente, nunca no kit (`../componentes/README.md`, seção 3.3) |
-| Lenis | Alguns KB | Vedada (ata v3.0, V) |
-| three.js | ~178 KB comprimido | Fora (seção 1). As peças do catálogo sobre three (R3F, drei, model-viewer) são dependência nova e seguem esta seção 9 e as cinco condições do 3D (`09-movimento.md`, seção 7) |
+| GSAP | Gratuito, com todos os plugins: "All of GSAP including the plugins that were formerly 'members-only' like SplitText and MorphSVG can be used in commercial projects at no charge". A licença em vigor ("Standard 'no charge' license", de 30.05.2025, da Webflow, lida em 08.11.2026, https://gsap.com/community/standard-license/) permite o uso "on any website, web application, or digital interface" e proíbe o uso em ferramentas de animação visual sem código que concorram com a Webflow e a retirada dos avisos de licença [V]. A frase "If your client pays you a one-time fee [...]", citada em 13.10.2026, está hoje num comentário da página, fora do texto em vigor. O SplitText põe o `aria-label` no elemento partido | Na lista aprovada (seção 10.0). A cópia de código de terceiros feito com GSAP continua CONDICIONAL no catálogo (`../componentes/README.md`, seção 3.3) |
+| Lenis | MIT; 5,5 KB com gzip (1.3.27) | Na lista aprovada (seção 10.0), nas condições de `09-movimento.md`, seção 15.3, e com o quadro "DEPENDE DOS SÓCIOS" da seção 9.1 |
+| three.js | MIT; 185,7 KB com gzip, o módulo inteiro | Na lista aprovada (seção 10.0), com o React Three Fiber e o drei; as peças do catálogo sobre three entram sem novo pedido, nas condições de `09-movimento.md`, seção 7 |
 | OGL | ~29 a 33 KB | Alternativa leve, se o motor próprio não bastar (`09-movimento.md`, seção 7) |
 | Motion+ | US$ 399, uma vez. Os pacotes `motion-plus*` estão no npm sob MIT, mas o fabricante os vende como exclusivos de membros [V] | Sem caso. Fora sem a compra |
-| Rive | O runtime (`@rive-app/*`) é MIT. No plano gratuito, a exportação toca a tela de abertura do Rive; Cadet US$ 9 e Voyager US$ 32 por usuário/mês. Os arquivos da comunidade são CC BY, com crédito obrigatório [V]. Arquivos de 10 a 15× menores que o JSON do Lottie sem compressão, pelos testes do próprio Rive | Sem caso. Os arquivos da comunidade ficam fora (o crédito) |
-| Lottie e dotLottie | Os runtimes (`lottie-web`, `@lottiefiles/dotlottie-*`) são MIT, com o WASM hospedado junto. Os arquivos gratuitos do LottieFiles saem pela Lottie Simple License: uso comercial sem crédito, conferido arquivo a arquivo [V] | Sem caso |
-| Spline | O runtime (`@splinetool/runtime`) não tem licença. O plano Free exporta com marca d'água; Hobby US$ 12–15/mês (sem marca d'água); Pro US$ 25–30 (exporta código). A cena vem do servidor deles, num pedido externo [V] | Fora (seção 1) |
+| Rive | O runtime (`@rive-app/*`) é MIT. No plano gratuito, a exportação toca a tela de abertura do Rive; Cadet US$ 9 e Voyager US$ 32 por usuário/mês. Os arquivos da comunidade são CC BY, com crédito obrigatório [V]. Arquivos de 10 a 15× menores que o JSON do Lottie sem compressão, pelos testes do próprio Rive | Na lista aprovada (seção 10.0). Os arquivos da comunidade entram com o crédito na página de créditos; a assinatura do editor é custo do condutor |
+| Lottie e dotLottie | Os runtimes (`lottie-web`, `@lottiefiles/dotlottie-*`) são MIT, com o WASM hospedado junto. Os arquivos gratuitos do LottieFiles saem pela Lottie Simple License: uso comercial sem crédito, conferido arquivo a arquivo [V] | Na lista aprovada (seção 10.0) |
+| Spline | O runtime (`@splinetool/runtime`) não tem licença (2.0.151, 08.11.2026; os termos: "No rights or title to any of the Software used in connection with any Service is provided"). O plano Free exporta com marca d'água; Hobby US$ 12–15/mês (sem marca d'água); Pro US$ 25–30 (exporta código). A cena vem do servidor deles, num pedido externo; a exportação própria só existe no Enterprise [V] | Fora da produção, pela licença do runtime; no repertório, para o estudo e os quadros da direção de arte (`22-repertorio.md`). A cena 3D do site sai do Blender (`../componentes/README.md`, seção 4, item 1.1). O uso do `.glb` exportado como modelo: pendente de decisão de Matheus Azevedo Abreu (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`); até lá, não entra |
 | Unicorn Studio | O gratuito é só para uso não comercial; o uso comercial, só no plano Legend: US$ 20/mês ou US$ 168/ano. O SDK é proprietário [V] | Fora (seção 1) |
 | Theatre.js | O núcleo (`@theatre/core`) é Apache-2.0. O estúdio é AGPL-3.0 e nunca vai ao pacote final. O repositório público está parado desde 08.2024 [V] | Sem caso |
-| `shaders` (shaders.com) | MIT, com mais de 200 efeitos em WebGPU e reserva em WebGL; o editor é gratuito. Os presets "Pro" são pagos [V] | No catálogo, "Fundo vivo" [C] |
-| Blender | Grátis | Modelagem da peça-assinatura (`14-funcionalidades/08-peca-assinatura.md`) |
+| `shaders` (shaders.com) | MIT, com mais de 200 efeitos em WebGPU e reserva em WebGL; o editor é gratuito. Os presets "Pro" são pagos [V] | No catálogo, "Fundo vivo" [todos] (desde 10.11.2026; a técnica não tem plano: `09-movimento.md`, seção 4) |
+| Blender | Grátis (GPL; o arquivo exportado é do autor) | Modelagem, render e exportação do `.glb` de qualquer 3D; na lista de programas (seção 10.0) |
 | Poly Haven | Recursos CC0, livres para uso comercial | Texturas e ambientes da peça-assinatura |
 | WebGPU | Ligado por padrão no Chrome para Android 121+ (Android 12+, GPUs Qualcomm e ARM) e no Safari 26 | Em observação (seção 9.3) |
 
@@ -1011,7 +1092,44 @@ Levantados no estudo do Awwwards de 07.10.2026 e revistos em 13.10.2026, no text
 
 ## 10. Dependências
 
-1. **Regra:** dependência nova no repositório só com **pedido explícito** do usuário, e com a razão em `decisoes.md`.
+### 10.0 · A lista aprovada (DECIDIDO em 08.11.2026, pelo condutor)
+
+> **A lista única.** Esta seção é o único lugar da lista de dependências aprovadas do kit (os pacotes do npm; os programas da máquina têm a lista própria, em `../claude/ferramental.md`, seção 1.1). Os outros documentos (o `CLAUDE.md` do kit e o do cliente, o `claude/novo-site.md`, o `04-construcao.md`, o `modulos/README.md`, o catálogo de componentes) apontam para ela, e não repetem a lista.
+
+**Regra.** Os pacotes abaixo entram no site **sem novo pedido**, quando o roteiro de movimento, a direção de arte ou a funcionalidade os pede, na versão mais nova publicada há mais de 7 dias (regra 3), fixada no `package-lock.json`, com a razão no `decisoes.md`. Nenhum pacote entra na base, salvo o `sharp`, que as ferramentas da própria base usam (o `preparar-fotos`, o `conferir-fotos` e, desde 10.11.2026, o `assar-poster`; desde 08.11.2026): cada site leva só o que usa. As peças que os usam ficam em `../tecnicas/` (desde 10.11.2026: a cena 3D, a inércia, a cena presa, o Rive, o vídeo de ambiente e a cortina da troca de página), copiadas pelo site que as usa, com a parte pura testada no kit; o que não pede pacote (a ilha de pausa, o pôster assado, o som) está na base. A licença se relê no ato da instalação; se mudou, o pacote volta à regra da seção 9.
+
+**Objetivo.** O condutor liberou, em 08.11.2026, "instalar programas e acrescentar dependências à lista aprovada". Até então, a lista não existia num lugar só: cada documento repetia um recorte, e as técnicas que os premiados mais usam (o GSAP, o Lenis, o three.js) pediam autorização caso a caso ou estavam vetadas (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 4.5). **REVISTO em 08.11.2026, pelo condutor.**
+
+**Os pacotes** (as versões e as licenças conferidas no npm em 08.11.2026; a coluna "Com 7 dias" é a que a regra 3 mandava instalar nessa data; os pesos, pela bundlephobia, minificados e com gzip, sem poda) [V]:
+
+| Para quê | Pacote | Versão (08.11.2026) | Com 7 dias | Licença | O cuidado |
+|---|---|---|---|---|---|
+| A base, os testes e os módulos | A pilha da seção 1; `playwright`, `@playwright/test` 1.64.0 e `@axe-core/playwright` 4.13.0; com o formulário ou a Agenda, `nodemailer` 10.3.1 e `mysql2` 3.24.5 | — | — | — | Aprovados em 08.10.2026 |
+| O movimento de interface | `motion` | 14.10.1 | 14.9.0 | MIT | Não está na base; entra no site que o usa (o `package.json` da base não o tem, conferido em 10.11.2026); `MotionConfig reducedMotion="user"`. A mola `peca` de `lib/movimento.ts` (o `bounce` negativo, superamortecida) pede a 14.7.0 ou mais: antes dela, a mola superamortecida chegava ao fim de um salto; no site que o instala, a curva gerada por `spring({ visualDuration: 0.5, bounce: -0.2 })`, amostrada, não ultrapassa o destino (`testes/movimento.test.ts` confere o ζ de 1,25). Subir de 13 para 14 é versão maior: só com a régua inteira (regra 5) |
+| A coreografia e a rolagem ligada | `gsap` (com ScrollTrigger, SplitText, Flip, MorphSVG) e `@gsap/react` | 3.15.1 · 2.1.2 | 3.15.0 · 2.1.2 | "Standard 'no charge' license", da Webflow (proprietária, gratuita) | Nunca num editor visual de animação entregue ao cliente; o aviso de licença fica no código (o minificador não o apaga) e na página de créditos; núcleo 27,4 KB, ScrollTrigger 18,0 KB, SplitText 3,6 KB |
+| A rolagem com inércia | `lenis`, 1.3.26 ou mais | 1.3.27 | 1.3.27 | MIT | `09-movimento.md`, seção 15.3; o quadro "DEPENDE DOS SÓCIOS" da seção 9.1. O `@studio-freight/lenis` está obsoleto |
+| O 3D | `three`, `@react-three/fiber`, `@react-three/drei` | 0.187.0 · 9.8.2 · 10.7.9 | idem | MIT | `09-movimento.md`, seção 7; o Draco do próprio domínio; o React Three Fiber pede `react >=19 <19.4` (a base tem a 19.2.8): trava na chegada do React 19.4; fixar o `three` na 0.187.x enquanto o `postprocessing` não aceitar a 0.188 |
+| O pós-processamento do 3D | `postprocessing`, `@react-three/postprocessing` | 6.39.6 · 3.2.2 | idem | Zlib · MIT | O `postprocessing` aceita `three >=0.168 <0.188`; só quando a direção pede o efeito |
+| O modelo 3D pronto, com órbita, luz e AR | `@google/model-viewer` (traz o three embutido) | 4.4.0 | conferir no ato | Apache-2.0 | O decodificador Draco, o transcodificador KTX2 e o ambiente apontados para o próprio domínio (o componente os busca fora por padrão: conferir as propriedades de local na versão instalada) [I]; a reserva no mesmo lugar (o `poster`) |
+| O 3D leve, sem React | `ogl` | 1.0.11 | 1.0.11 | Unlicense | Quando o three for demais e o motor próprio não bastar |
+| A animação interativa | `@rive-app/react-webgl2`, `@rive-app/react-canvas` ou `@rive-app/react-canvas-lite` ("the smallest Rive web package", sem texto e áudio) | 4.38.1 | 4.38.0 | MIT | O WASM do próprio domínio; 91,1 KB de JS mais o WASM; o arquivo sem a tela de abertura pede o editor pago |
+| A animação vetorial | `@lottiefiles/dotlottie-react` ou `lottie-web` | 0.21.1 · 5.13.0 | 0.21.0 · 5.13.0 | MIT | O WASM do dotLottie do próprio domínio (o `lottie-web` não tem WASM); o arquivo pela Lottie Simple License |
+| A troca de página com a assinatura (desde 10.11.2026, pelo condutor) | `next-transition-router` | 0.2.11 (02.06.2025; conferida no npm em 10.11.2026, com a dependência `delegate-it` e o par `next >=14`) | 0.2.11 | MIT | Entra no site **depois da medida da receita** (`09-movimento.md`, seção 15.4; a lacuna L3 do estudo de 10.11.2026), pelo caminho (b) da seção 3.7, regra 4; beta e parado desde 06.2025: a compatibilidade com o Next 16.4 e o React 19.2 se confere no protocolo de risco (`../01-roteiro-da-sessao.md`, etapa 4, N5; compilou e rodou com o Next 16.4.5 e o React 19.2.8 numa cópia da base em 10.11.2026, `../tecnicas/README.md`); a régua dos quadros na navegação; a peça `../tecnicas/components/ilhas/transicao-de-pagina.tsx` |
+| A otimização dos modelos 3D | `@gltf-transform/cli`, só em `devDependencies` | 4.5.1 | 4.5.1 | MIT | Fora do pacote final; depende do `sharp` |
+| O preparo das fotos | `sharp`, só em `devDependencies` | 0.35.5 (27.09.2026) | 0.35.5 | Apache-2.0 (o libvips que ele traz é LGPL) | A ferramenta `preparar-fotos.mjs` (`08-imagem-e-fotografia.md`, seção 8); não vai ao site publicado pela linha de `devDependencies`. No modo servidor, o `standalone` já o levava antes dela, como dependência opcional do Next 16.3.8 (`.next/standalone/node_modules/sharp`, conferido em 08.11.2026 no site de Andreia Meireles, sem a linha, e num cliente de teste, com ela: `../estudos/2026-11-08-integracao-5-codigo.md`) [V] |
+| A cor, nas ferramentas | `@material/material-color-utilities` e `@adobe/leonardo-contrast-colors`, só em `devDependencies` | 0.4.0 · 1.1.0 (as lidas no estudo) | conferir no ato | Apache-2.0 · Apache-2.0 | A harmonização, a temperatura, a cor tirada da foto e as rampas por contraste-alvo (`06-cor-forma-e-superficie.md`, seção 2.1); tudo local |
+| Os ícones da interface | `@phosphor-icons/react`, `@heroicons/react`, `iconoir-react`, `lucide-react` | 2.1.10 · 2.2.0 · 7.12.2 · 1.70.0 | 2.1.10 · 2.2.0 · 7.12.1 (até 11.11.2026) · 1.66.0 | MIT · MIT · MIT · ISC | Um conjunto por site (seção 1, "Ícones"); o Lucide e o Iconoir levam `"use client"`; o Phosphor tem a entrada `/ssr` |
+| Os ícones de preenchimento | `@remixicon/react` | 4.9.0 (29.01.2026) | 4.9.0 | Remix Icon License 1.0 (própria, de 01.2026): site de cliente sem crédito | CONDICIONAL: só no repositório do cliente, nunca no kit; **nunca** como logotipo, símbolo da marca nem ícone de aplicativo (`app/icon.svg`, `apple-icon.png`, `favicon.ico`). O pacote `remixicon` ainda declara Apache-2.0 no `package.json`: vale o `License` do repositório |
+
+**Fora da lista, pela licença ou pela manutenção** (08.11.2026): o runtime do Spline (sem licença escrita), o Unicorn Studio (comercial só no plano pago), o Motion+ (pago), o `split-type` (parado desde 2023; o SplitText do GSAP o substitui), o `react-feather` (parado; o Lucide é o derivado mantido) e o `humaaans` do npm (sem licença declarada, e não é do autor).
+
+**Os programas da máquina** (a instalação liberada pelo condutor em 08.11.2026) não estão nesta lista: a lista de instalação deles é uma só, em `../claude/ferramental.md`, seção 1.1 (o exiftool, o libvips, o libavif e o libwebp da imagem; o SSIMULACRA 2, a medida da qualidade do preparo, pelo `brew install jpeg-xl`; o Real-ESRGAN pela linha de comando, a ampliação padrão do repertório, pelo zip oficial em `~/Ferramentas/realesrgan`; o ffmpeg do Playwright, para os vídeos das capturas; o ffmpeg completo, para o preparo do vídeo do site (`08-imagem-e-fotografia.md`, seção 9; desde 10.11.2026); o Blender; o Upscayl; e, pelo usuário, o Rive, o Spline, o Principle, a Creative Cloud e o Keyshape). O Claude Code os instala com o comando mostrado antes e registrado no "Estado"; o que pede conta, compra ou senha, o usuário instala. O Real-ESRGAN e o SSIMULACRA 2, que esta seção citava como faltantes, entraram na lista em 08.11.2026, com o comando conferido na fonte e instalados na máquina do Atlas (o SSIMULACRA 2 vem nas ferramentas do libjxl, e não de compilação própria: `../estudos/2026-11-08-integracao-5-codigo.md`, seção 1.8).
+
+**A lista cresce** pela regra da seção 9: o pacote ou o programa novo, com o problema declarado, a medida, a licença e o registro, entra aqui por decisão do condutor, com a data.
+
+**Como conferir.** Todo pacote do `package.json` do site está na tabela acima ou tem o pedido registrado no `decisoes.md`; todo programa instalado pelo Claude Code está na lista de instalação e tem a linha no "Estado".
+
+1. **Regra:** dependência fora da lista aprovada (seção 10.0) só com **pedido explícito** do usuário; toda dependência, da lista ou não, com a razão em `decisoes.md`.
    - **Objetivo:** cada pacote é peso, superfície de ataque e manutenção.
    - **Exemplo:** o Playwright entrou no Atlas em 07.10 com a autorização do usuário, só como dependência de desenvolvimento, para a régua.
 2. **Regra:** a árvore de produção sem vulnerabilidade conhecida (`npm audit --omit=dev`). Ferramenta de desenvolvimento fica em `devDependencies`.

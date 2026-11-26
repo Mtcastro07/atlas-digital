@@ -60,7 +60,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
   return (
     <main id="conteudo" tabIndex={-1} className="envelope mx-auto max-w-pagina pt-14 pb-10 outline-none md:pt-20">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-titulo font-semibold">{t.titulo}</h1>
+        <h1 className="font-semibold">{t.titulo}</h1>
         <form action={sair}>
           <button type="submit" className={BOTAO_DISCRETO}>
             {t.sair}
@@ -74,7 +74,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
       )}
 
       <section aria-labelledby="reservas" className="mt-12">
-        <h2 id="reservas" className="text-numero font-semibold">
+        <h2 id="reservas" className="font-semibold">
           {t.reservas.titulo}
         </h2>
         {dias.length === 0 ? (
@@ -83,7 +83,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
           <div className="mt-6 grid gap-8">
             {dias.map((dia) => (
               <div key={dia.data}>
-                <h3 className="text-destaque font-semibold first-letter:uppercase">{diaPorExtenso(dia.reservas[0].inicio)}</h3>
+                <h3 className="font-semibold first-letter:uppercase">{diaPorExtenso(dia.reservas[0].inicio)}</h3>
                 <ul className="mt-3 grid gap-3">
                   {dia.reservas.map((r) => (
                     <li key={r.id} className="grid gap-3 rounded-cartao border border-border bg-card p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-start">
@@ -92,14 +92,14 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
                           {horaDeParede(r.inicio)} · {r.servicoNome} · {r.profissionalNome}
                         </p>
                         <p>{r.nome}</p>
-                        <p className="text-nota text-muted-foreground">
+                        <p className="text-legenda text-muted-foreground">
                           {r.email}
                           {r.telefone ? ` · ${telefoneVisivel(`55${r.telefone}`)}` : ""}
                         </p>
                       </div>
                       <form action={cancelarNoPainel} className="grid gap-2">
                         <input type="hidden" name="reserva" value={r.id} />
-                        <label htmlFor={`motivo-${r.id}`} className="text-nota font-semibold">
+                        <label htmlFor={`motivo-${r.id}`} className="text-legenda font-semibold">
                           {t.reservas.motivo}
                         </label>
                         <input id={`motivo-${r.id}`} name="motivo" type="text" required minLength={2} maxLength={200} className="min-h-11 rounded-marcacao border border-border bg-background px-3 text-corpo" />
@@ -117,7 +117,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
       </section>
 
       <section aria-labelledby="bloqueio" className="mt-16">
-        <h2 id="bloqueio" className="text-numero font-semibold">
+        <h2 id="bloqueio" className="font-semibold">
           {t.bloqueio.titulo}
         </h2>
         <form action={bloquearHorario} className="mt-6 grid max-w-xl gap-6">
@@ -160,7 +160,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
               <input id="b-ate" name="ate" type="time" step={900} className={CAMPO} />
             </div>
           </div>
-          <p className="-mt-3 text-nota text-muted-foreground">{t.bloqueio.dicaDoHorario}</p>
+          <p className="-mt-3 text-legenda text-muted-foreground">{t.bloqueio.dicaDoHorario}</p>
           <div>
             <label htmlFor="b-motivo" className="block font-semibold">
               {t.bloqueio.motivo}
@@ -172,7 +172,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
           </button>
         </form>
 
-        <h3 className="mt-10 text-destaque font-semibold">{t.bloqueio.lista}</h3>
+        <h3 className="mt-10 font-semibold">{t.bloqueio.lista}</h3>
         {folgas.length === 0 ? (
           <p className="mt-3 text-muted-foreground">{t.bloqueio.nenhum}</p>
         ) : (
@@ -195,7 +195,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
       </section>
 
       <section aria-labelledby="pessoa" className="mt-16">
-        <h2 id="pessoa" className="text-numero font-semibold">
+        <h2 id="pessoa" className="font-semibold">
           {t.pessoa.titulo}
         </h2>
         <p className="mt-3 max-w-[60ch] text-muted-foreground">{t.pessoa.lide}</p>
@@ -216,7 +216,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<B
               <>
                 <ul className="mt-3 grid gap-2">
                   {achadas.map((r) => (
-                    <li key={r.id} className="rounded-marcacao border border-border bg-card px-4 py-3 text-nota">
+                    <li key={r.id} className="rounded-marcacao border border-border bg-card px-4 py-3 text-legenda">
                       <span className="tabular">{quandoPorExtenso(r.inicio)}</span> · {r.servicoNome} · {r.profissionalNome} · {r.nome} · {r.situacao}
                     </li>
                   ))}
@@ -246,7 +246,7 @@ function Entrada({ erro }: { erro: string }) {
   const mensagem = erro === "limite" ? t.entrar.limite : erro === "recusada" ? t.entrar.recusada : "";
   return (
     <main id="conteudo" tabIndex={-1} className="envelope mx-auto max-w-pagina pt-14 pb-10 outline-none md:pt-20">
-      <h1 className="text-titulo font-semibold">{t.entrar.titulo}</h1>
+      <h1 className="font-semibold">{t.entrar.titulo}</h1>
       <form action={entrarNoPainel} className="mt-8 grid max-w-md gap-6">
         {mensagem && (
           <p role="alert" className="rounded-marcacao border-l-4 border-accent bg-muted px-4 py-3 font-semibold">

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "A estratégia de testes do Atlas: o que testar primeiro, em que camada, como transformar uma verificação em porta sem criar alarme falso, como explorar, como saber que algo está errado, como classificar um defeito e o que fazer com ele do…"
+---
+
 # 01 · Metodologia
 
 > **Para que serve.** A estratégia de testes do Atlas: o que testar primeiro, em que camada, como transformar uma verificação em porta sem criar alarme falso, como explorar, como saber que algo está errado, como classificar um defeito e o que fazer com ele do achado ao registro.

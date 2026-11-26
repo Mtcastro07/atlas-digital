@@ -18,14 +18,19 @@ export default function Servicos() {
   return (
     <main id="conteudo" tabIndex={-1} className="outline-none">
       <section className="envelope mx-auto max-w-pagina pt-14 pb-10 md:pt-20">
-        <h1 className="max-w-[18ch] text-display font-semibold">{pagina.titulo}</h1>
-        <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">{servicosPagina.lide}</p>
+        <h1 className="max-w-[18ch] font-semibold">{pagina.titulo}</h1>
+        <p className="mt-6 max-w-[52ch] text-lide text-muted-foreground">{servicosPagina.lide}</p>
         <div className="mt-8">
           <AcaoWhatsApp />
         </div>
       </section>
 
-      <section aria-label={servicosPagina.tabela} className="mx-auto max-w-pagina envelope">
+      {/* O título da tabela, à vista: os serviços são h3 (o título de item, producao/esteira/05-tipografia.md, seção 6.0),
+          sob um h2, sem salto de nível (a régua não conta o título só para o leitor de tela). */}
+      <section aria-labelledby="tabela-de-servicos" className="mx-auto max-w-pagina envelope">
+        <h2 id="tabela-de-servicos" className="mb-8 font-semibold">
+          {servicosPagina.tabela}
+        </h2>
         <div className="rounded-cartao border border-border bg-card">
           <div aria-hidden="true" className={`hidden border-b border-border px-8 py-4 ${COLUNAS}`}>
             <span />
@@ -33,7 +38,7 @@ export default function Servicos() {
               {portes.map((p) => (
                 <span key={p.id}>
                   <span className="block font-semibold">{p.nome}</span>{" "}
-                  <span className="block text-nota text-muted-foreground">{p.peso}</span>
+                  <span className="block text-legenda text-muted-foreground">{p.peso}</span>
                 </span>
               ))}
             </span>
@@ -41,18 +46,18 @@ export default function Servicos() {
           {servicos.map((s) => (
             <article key={s.nome} className={`border-b border-border p-6 last:border-b-0 md:px-8 ${COLUNAS}`}>
               <div>
-                <h2 className="font-display text-titulo font-semibold md:text-destaque">{s.nome}</h2>
-                <p className="mt-2 max-w-[44ch] text-nota text-muted-foreground">{s.compreende}</p>
+                <h3 className="font-semibold">{s.nome}</h3>
+                <p className="mt-2 max-w-[44ch] text-legenda text-muted-foreground">{s.compreende}</p>
               </div>
               <dl className="mt-4 divide-y divide-border md:mt-0 md:grid md:grid-cols-3 md:gap-8 md:divide-y-0">
                 {portes.map((p) => (
                   <div key={p.id} className="flex items-baseline justify-between gap-4 py-3 md:block md:py-0">
                     <dt className="md:sr-only">
-                      <span className="font-semibold">{p.nome}</span> <span className="text-nota text-muted-foreground">{p.peso}</span>
+                      <span className="font-semibold">{p.nome}</span> <span className="text-legenda text-muted-foreground">{p.peso}</span>
                     </dt>
                     <dd className="text-right md:text-left">
-                      <span className="text-numero font-semibold tabular">{reais(s.valores[p.id].valor)}</span>{" "}
-                      <span className="block text-nota text-muted-foreground tabular">{duracao(s.valores[p.id].minutos)}</span>
+                      <span className="text-h3 font-semibold tabular">{reais(s.valores[p.id].valor)}</span>{" "}
+                      <span className="block text-legenda text-muted-foreground tabular">{duracao(s.valores[p.id].minutos)}</span>
                     </dd>
                   </div>
                 ))}
@@ -64,7 +69,7 @@ export default function Servicos() {
 
       <section data-revela className="envelope mx-auto grid max-w-pagina gap-10 py-14 md:grid-cols-2">
         <div>
-          <h2 className="text-titulo font-semibold">{servicosPagina.acrescimos}</h2>
+          <h2 className="font-semibold">{servicosPagina.acrescimos}</h2>
           <dl className="mt-6 grid gap-4">
             {acrescimos.map((a) => (
               <div key={a.nome}>
@@ -78,7 +83,7 @@ export default function Servicos() {
           </dl>
         </div>
         <div>
-          <h2 className="text-titulo font-semibold">{servicosPagina.condicoes}</h2>
+          <h2 className="font-semibold">{servicosPagina.condicoes}</h2>
           <ul className="mt-6 grid list-disc gap-3 pl-5 marker:text-muted-foreground">
             {condicoes.map((c) => (
               <li key={c}>{c}</li>

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Como conferir que um site do Atlas é seguro e cumpre a promessa de privacidade: nada gravado no aparelho, nada enviado para fora, cabeçalhos certos, formulário e Agenda protegidos sem terceiros, segredos fora do código, dependências sob…"
+---
+
 # 09 · Segurança e privacidade
 
 > **Para que serve.** Como conferir que um site do Atlas é seguro e cumpre a promessa de privacidade: nada gravado no aparelho, nada enviado para fora, cabeçalhos certos, formulário e Agenda protegidos sem terceiros, segredos fora do código, dependências sob controle, e o que fazer num incidente. O **que** a lei exige está em `../esteira/17-conformidade-e-normas.md`; **como construir** o formulário e a Agenda, em `../esteira/14-funcionalidades/02-formulario.md` e `../esteira/14-funcionalidades/05-agenda.md`. Aqui está a verificação.
@@ -55,7 +62,7 @@ Os do repositório do Atlas (`next.config.ts`, desde 03.10.2026), o modelo para 
 
 | Cabeçalho | Valor | Para quê |
 |---|---|---|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://<domínio> https://*.<domínio>` | Nada de fora carrega; o site só pode ser embutido pelo próprio domínio |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://<domínio> https://*.<domínio>` | Nada de fora carrega; o site só pode ser embutido pelo próprio domínio. Desde 10.11.2026, o site com uma técnica que a pede liga só o bloco dela em `politica.json` (`wasm`, `worker-blob`, `imagem-blob`, `video-fluxo`), sem domínio novo nem `'unsafe-eval'` (`../esteira/13-tecnologia-e-estrutura.md`, seção 5.4); confira o cabeçalho publicado contra o que `ferramentas/politica.mjs` monta |
 | `Strict-Transport-Security` | `max-age=31536000` (sem `includeSubDomains`: nem todo subdomínio está garantido em HTTPS) | O navegador nunca mais tenta o HTTP |
 | `X-Content-Type-Options` | `nosniff` | O navegador não adivinha o tipo do arquivo |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | O endereço completo não vaza para outros sites |

@@ -12,7 +12,8 @@
 |---|---|---|
 | `relatorio-de-defeito.md` | Todo defeito achado, de S1 a S4, do achado ao registro da regra (`../01-metodologia.md`, seções 8 e 9) | `registros/defeito--<assunto>--<aaaa-mm-dd>.md` |
 | `carta-de-exploracao.md` | Cada sessão de exploração, de 45 a 90 minutos (`../01-metodologia.md`, seção 6; `../12-ataque-a-falhas.md`, seção 3) | `registros/exploracao--<assunto>--<aaaa-mm-dd>.md` |
-| `matriz-de-risco.md` | No começo do projeto e a cada mudança de escopo (`../00-entender-o-projeto.md`, seção 8) | Dentro de `producao/qualidade/mapa-do-projeto.md` |
+| `matriz-de-risco.md` | No começo do projeto e a cada mudança de escopo (`../00-entender-o-projeto.md`, seção 8) | Dentro de `registros/mapa-do-projeto.md`, na seção "Matriz de risco" (`../00-entender-o-projeto.md`, seção 9; `producao/` não se edita por cliente) |
+| `teste-da-tarefa.md` | Antes da publicação, no rascunho: a ação principal do plano por três a cinco pessoas de fora (`../14-ciclo-de-qa.md`, seção 4, item 9; desde 10.11.2026) | `registros/teste-da-tarefa--<aaaa-mm-dd>.md` |
 | `checklist-de-publicacao.md` | Antes de cada publicação (`../14-ciclo-de-qa.md`, seção 5) | `registros/publicacao--<aaaa-mm-dd>.md` |
 | `relatorio-de-qa.md` | Em cada porta: o rascunho, a publicação, a manutenção mensal (`../14-ciclo-de-qa.md`) | `registros/relatorio-de-qa--<porta>--<aaaa-mm-dd>.md` |
 

@@ -1,10 +1,17 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-19
+descricao: "Os doze ramos de comércio e serviço local de Niterói que o Atlas atende."
+---
+
 # Nichos · o quadro comum
 
 > **Para que serve.** Os doze ramos de comércio e serviço local de Niterói que o Atlas atende. Num repositório novo de cliente, o Claude Code lê **este arquivo** e **o arquivo do nicho do cliente**: os dois juntos dizem a norma que vale, o plano de referência, as páginas, a funcionalidade do ofício, a direção de arte de partida, o texto e o que conferir antes de entregar.
 >
 > **Estado.** A ordem comercial e o plano de cada nicho são RATIFICADO em 08.10.2026 (pedido do usuário em 07.10.2026; ata v3.0, V e VI, item 16). A troca de posição entre oficina e pet shop, que os dados sustentavam, não entrou: vale a ordem decidida. A direção de arte de cada nicho é RATIFICADO como ponto de partida, nunca resultado. As leituras normativas aguardam advogado, salvo onde o arquivo diz o contrário.
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira: a seção 3.0 (o que o nicho limita), o banco como repertório (seção 3.3), a rolagem com inércia como opção da direção (seção 3.5). Antes, 08.10.2026.
 
 ---
 
@@ -79,9 +86,20 @@ Todos os doze seguem a mesma ordem, para que se encontre a mesma coisa no mesmo 
 - **Como fazer:** o briefing declara o modelo de negócio (`../02-briefing.md`): bairro ou alto padrão; carteira curada ou volume.
 - **Varia por:** imobiliária (preço publicado na carteira de bairro), barbearia (4 de 5 referências não publicam preço; o Atlas publica, porque o único par que publica, o Porem, vence em todas as medidas objetivas), restaurante.
 
+### 3.0 · O que o nicho limita: o conteúdo, e não a técnica (desde 08.11.2026)
+
+- **Regra:** o arquivo de cada nicho limita o que a **norma do conselho**, a lei e a verdade sobre o cliente limitam: o que se mostra, o que se diz, o que se promete (o corpo, o paciente, o resultado, o preço, o depoimento, o sensacionalismo). Ele **não** veta técnica: o 3D, a rolagem ligada, a cena presa, a inércia, o movimento contínuo, a ilustração de biblioteca, o vídeo de ambiente e o banco como repertório são da direção de arte, em todo nicho e em todo plano (`../09-movimento.md`, seções 0 e 4; `../08-imagem-e-fotografia.md`, seção 2.2).
+- **Como ler os arquivos dos nichos** até a próxima revisão de cada um:
+  - **"Cantos arredondados (preferência do usuário)"** é o ponto de partida; a forma é a da direção de arte (`../06-cor-forma-e-superficie.md`, seção 6);
+  - **"Evitar"** uma fonte, uma cor ou um agrupamento quer dizer **por omissão**: com o motivo da marca escrito (a cor e a fonte do cliente, a direção que as pede), entram (`../11-anti-ia.md`, seção 6);
+  - **"Movimento do Essencial / do Profissional / do Completo"** e **"nada contínuo"** são o ponto de partida do tom; a técnica é a do roteiro de movimento, e o plano muda a quantidade de cenas coreografadas (`../09-movimento.md`, seção 4);
+  - **"nunca banco de imagens"** se lê **"nunca o banco como prova"** (o lugar, a equipe, o paciente, o prato servido, o trabalho): o banco de textura, objeto, luz e ambiente sem pessoa entra como repertório, com a licença registrada (`../08-imagem-e-fotografia.md`, seção 2.2);
+  - **as vedações do conselho ficam, todas,** em qualquer técnica: o corpo em 3D na nutrição e na medicina, o antes e depois, o paciente, o resultado.
+- **Objetivo:** os vetos de nicho ao 3D e ao movimento contínuo eram leitura de tom ou de peso, e não de norma (`../../estudos/2026-11-08-limitadores-e-conducao.md`, M-12). A sobriedade é escolha da direção, e o 3D pode ser sóbrio; o celular médio se protege pela barreira do travamento e pela reserva.
+
 ### 3.3 · A distância para as referências é fotográfica
 
-- **Regra:** o briefing exige o material visual do cliente, por nicho (cada arquivo, seção 7). Banco de imagens e imagem gerada por IA são **vedados** (DECIDIDO, 12.09.2026).
+- **Regra:** o briefing exige o material visual do cliente, por nicho (cada arquivo, seção 7). A imagem gerada por IA entra só como criação da direção de arte, marcada, e nunca no lugar da foto do cliente nem como prova (REVISTO em 19.11.2026, pelo condutor; antes, vedada desde 12.09.2026; `../08-imagem-e-fotografia.md`, seção 2.1); o banco de imagens entra só como repertório, nunca no lugar da foto do cliente (REVISTO em 08.11.2026, pelo condutor; `../08-imagem-e-fotografia.md`, seção 2.2).
 - **Objetivo:** em setembro de 2026, os doze demos tinham **zero imagens**; as referências, **de 8 a 397** [V, medido]. Foi a única distância consistente das onze rodadas. Imagem de IA faz o site mentir sobre a entrega (o interior sintético afirma que aquele é o estabelecimento do cliente), e o visitante desconfia do que parece gerado (`../11-anti-ia.md`).
 - **Como fazer:** o protocolo de fotos de `../08-imagem-e-fotografia.md`, com as restrições do nicho.
 
@@ -95,10 +113,12 @@ Todos os doze seguem a mesma ordem, para que se encontre a mesma coisa no mesmo 
   - **Exibição serena** (até 08.10.2026, à noite, contenção): nutrição, medicina, odontologia, psicologia.
 - **Como conferir:** a régua informa a razão título/corpo (`razaoDoTitulo`); a avaliação anti-IA julga.
 
-### 3.5 · Rolagem com inércia segue o segmento, e o Atlas não a usa
+### 3.5 · Rolagem com inércia: o que o segmento usa
 
-- **Regra:** **sem rolagem com inércia** (Lenis e afins) em nenhum dos doze — DECIDIDO (ata v3.0, V: "descartada em definitivo").
-- **Objetivo:** medido em setembro de 2026 [V]: inércia é assinatura de alto padrão e hospitalidade, não de negócio de bairro.
+- **Regra:** a rolagem com inércia é opção da direção em qualquer nicho, nas condições de `../09-movimento.md`, seção 15.3 (desde 08.11.2026, pelo condutor). A medida de setembro (abaixo) diz onde ela é esperada; não a veda. Até 08.11.2026: "sem rolagem com inércia em nenhum dos doze" (ata v3.0, V).
+
+  > **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso** (`../09-movimento.md`, seção 5, item 8; `../13-tecnologia-e-estrutura.md`, seção 9.1).
+- **Objetivo:** medido em setembro de 2026 [V]: inércia é assinatura de alto padrão e hospitalidade, e quase não aparece no negócio de bairro. Entra quando a marca pede o peso da rolagem, e não por omissão.
 
 | Segmento | Uso de inércia nas referências |
 |---|---|
@@ -148,10 +168,10 @@ Medido em 07.10.2026 nos seis premiados citados acima, no navegador, a 1440 × 9
 - **Cuidado:** a busca por palavra-chave acusa quem **declara** a ausência tanto quanto quem comete o ato ("não publicamos antes e depois" contém "antes e depois"). A régua trata isso como aviso, não como falha.
 - **Cuidado de anti-IA:** nos doze demos de setembro, a mesma fórmula de título se repetia ("Quatro práticas ausentes, por decisão da casa."). Variar a forma por site.
 
-### 3.10 · O calor vem da especificidade, nunca da informalidade
+### 3.10 · O calor vem da especificidade
 
-- **Regra:** registro impessoal e moderadamente formal; serviços nomeados ("O Clássico", "A Navalha", não "Corte 1"); números do ofício no lugar de adjetivos ("seis alunos por turma, no máximo"; "quarenta minutos cada").
-- **Objetivo:** "três combinações equivalentes, conforme o que houver em casa" é afetuoso e formal ao mesmo tempo; "corte de gente grande" é apenas informal. A informalidade afetuosa ("turminha", "rabinhos felizes", vista em sites de pet shop no TikTok) é o oposto do padrão da casa.
+- **Regra** (REVISTO em 08.11.2026, pelo condutor; antes, "registro impessoal e moderadamente formal" em todo site, e o título dizia "nunca da informalidade"): a voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2). Em qualquer voz: serviços nomeados ("O Clássico", "A Navalha", não "Corte 1"); números do ofício no lugar de adjetivos ("seis alunos por turma, no máximo"; "quarenta minutos cada").
+- **Objetivo:** "três combinações equivalentes, conforme o que houver em casa" é afetuoso e dá o fato; "corte de gente grande" é só informal, sem fato. A informalidade afetuosa ("turminha", "rabinhos felizes", vista em sites de pet shop no TikTok) é o oposto do registro do site do Atlas; no site de cliente, entra só se for a voz do dono, com as frases dele na folha, e sempre ao lado do fato.
 
 ---
 

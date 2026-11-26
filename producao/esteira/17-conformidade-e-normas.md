@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "O que a lei e os conselhos exigem de um site do Atlas, o que o Atlas exige além deles, e a porta de publicação que impede um site sem conformidade de ir ao ar."
+---
+
 # 17 · Conformidade e normas
 
 > **Para que serve.** O que a lei e os conselhos exigem de um site do Atlas, o que o Atlas exige além deles, e a porta de publicação que impede um site sem conformidade de ir ao ar. As normas de cada conselho estão em `nichos/<nicho>.md`; aqui ficam a lei que vale para todo site, o pacote que todo site leva e a lista do que precisa de advogado.
@@ -16,6 +23,7 @@
 >   - Resolução CD/ANPD 2/2022, arts. 2º a 4º, 11 e 14;
 >   - Resolução CD/ANPD 15/2024, arts. 6º e 9º.
 > - O resto é RATIFICADO em 08.10.2026 ou A CONFIRMAR, como indicado.
+> - **08.11.2026, na reforma da esteira** (o condutor: "ficam as questões legais, para evitar qualquer problema jurídico"): o material de terceiros como repertório, com a licença registrada (seção 3.6); a página de créditos (seção 4); a foto do cliente sem alteração no rosto (seção 3.6); a NBR 17225:2025 lida no texto (`16-acessibilidade.md`, seção 1). O movimento livre, com a pausa, o limite de flash e a versão reduzida, que ficam (`09-movimento.md`, seção 0).
 
 ---
 
@@ -131,6 +139,8 @@
 | **Imagem de pessoa** | A publicação ou o uso da imagem de alguém pode ser proibido, a pedido dele e sem prejuízo da indenização, se lhe atingir a honra, a boa fama ou a respeitabilidade, ou se se destinar a fins comerciais: **autorização escrita** de cada pessoa que aparece, guardada pelo cliente e anotada em `decisoes.md` | Código Civil, art. 20 [V]; o artigo foi interpretado pelo STF na ADI 4815 (biografias) [FU]; o alcance da decisão para o uso comercial fica A CONFIRMAR com advogado |
 | **Aluno, paciente, criança** | Não aparecem identificáveis: academia (peso e medida são dado sensível), saúde (paciente), nutrição (corpo, vedado pelo conselho) | `nichos/<nicho>.md`; LGPD, art. 5º, II [V] |
 | **Fotos feitas pelo sócio do Atlas** | O autor da foto é quem a tira. O contrato precisa licenciar o uso ao cliente, e o site do Atlas só usa a foto de cliente com autorização (estudo de caso) | Lei 9.610/1998 [NV]; **A CONFIRMAR com advogado** |
+| **Imagem, vídeo, ilustração, ícone e modelo 3D de terceiros** (banco, mockup, biblioteca de ilustração, modelo de IA de ampliação; desde 08.11.2026) | A licença lida no dia do download, com a página guardada em PDF em `material/licencas/` (fora do git); uma linha por arquivo em `registros/licencas-de-imagem.md` (o arquivo, o banco ou a biblioteca, o autor, a URL do item e da licença, a data, se há pessoa reconhecível e termo, se há marca visível, se foi ampliado por IA, o tratamento). Nenhum banco garante a autorização de quem aparece: pessoa reconhecível só com o termo do modelo conferido, e nunca na saúde. Marca de terceiro visível sai. O arquivo é hospedado no próprio domínio. O banco nunca se apresenta como o lugar, a equipe, o paciente, o trabalho ou o resultado do cliente (CDC, art. 37; princípio 1). O crédito exigido pela licença vai à página de créditos (`14-funcionalidades/01-base-de-todo-site.md`, seção 20) | Lei 9.610/1998; Código Civil, art. 20; CDC, art. 37; a licença de cada banco (`08-imagem-e-fotografia.md`, seção 2.2; `../estudos/2026-11-08-imagem-e-qualidade.md`, seção 6.3) [NV, a leitura jurídica: A CONFIRMAR com advogado] |
+| **A foto do cliente** | Quase não se altera, e o rosto nunca: nenhum filtro, véu, grão, ampliação por IA nem restauração de rosto (`08-imagem-e-fotografia.md`, seções 5.1 e 8.1), em repouso nem em movimento (o que a técnica pode fazer em volta da pessoa: `09-movimento.md`, seção 15.8). O original é dado pessoal (localização, aparelho, data): fora do git, nunca a serviço externo, publicado sem metadados | Código Civil, art. 20; LGPD, art. 5º, I [V] |
 | **Fontes** | Licença conferida antes do uso; o arquivo da licença ao lado do `.woff2` (os sites de exemplo guardam `OFL-<familia>.txt`); **San Francisco nunca hospedada** (licença da Apple) | `05-tipografia.md` |
 | **Mapa** | O mapa do bairro em vetor é desenhado pelo Atlas ou derivado de dados abertos com a atribuição exigida (o OpenStreetMap pede "© colaboradores do OpenStreetMap"); **nunca decalcado do Google Maps**. O mapa externo é só um vínculo, sem incorporação | Termos de cada fonte [NV] |
 | **Marcas de terceiros** | Montadoras, fabricantes, bandeiras de cartão: o nome em texto basta; logotipo só com autorização | Cautela do Atlas [NV] |
@@ -150,9 +160,10 @@
 | **Nenhum pedido externo** | Política de conteúdo `default-src 'self'`; nada de terceiros: fonte, mapa incorporado, vídeo incorporado, analítica, feed | `next.config.ts` (`13-tecnologia-e-estrutura.md`) | [todos] |
 | **HTTPS e cabeçalhos** | SSL ativo, HSTS, COOP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` | Hospedagem e `next.config.ts` | [todos] |
 | **Crédito** | "Site por Atlas Digital", em texto, no rodapé | Rodapé | [todos] |
+| **Página de créditos** | O crédito de terceiros que a licença exige (CC BY e afins): o autor, a obra, a licença e a origem, item por item (`14-funcionalidades/01-base-de-todo-site.md`, seção 20; `../componentes/README.md`, seção 3.1) | Vínculo no rodapé | [todos], quando há ativo com crédito exigido |
 | **Coleta** | O pacote da seção 5 | Formulário, Agenda | [P][C] e módulo |
 
-**As páginas legais não contam no limite de páginas do plano** (RATIFICADO): o aviso de privacidade e a declaração de acessibilidade são obrigação, não conteúdo.
+**As páginas legais não contam no limite de páginas do plano** (RATIFICADO): o aviso de privacidade e a declaração de acessibilidade são obrigação, não conteúdo. A página de créditos (desde 08.11.2026) também não conta: ela cumpre a licença.
 
 ---
 
@@ -268,6 +279,8 @@ Nenhum site de cliente vai ao ar sem todos os itens marcados (etapa 10 de `01-pr
 - [ ] Nenhum pedido externo; política de conteúdo sem violação (régua, bloco 5).
 - [ ] HTTPS ativo; cabeçalhos conferidos no endereço publicado.
 - [ ] Autorizações de imagem de cada pessoa que aparece.
+- [ ] Registro das licenças de cada imagem, vídeo, ilustração, ícone e modelo de terceiros, com a página da licença guardada (`registros/licencas-de-imagem.md`); nenhum arquivo de terceiro servido de outro domínio; nenhuma foto do cliente ampliada por IA nem com filtro no rosto.
+- [ ] Página de créditos publicada, quando há ativo com crédito exigido, com uma linha por ativo.
 - [ ] Normas do nicho conferidas no texto final (`nichos/<nicho>.md`; `../qualidade/10-conteudo-normas-e-texto.md`).
 - [ ] Preços com o mês de referência e as despesas adicionais (quando há preço).
 - [ ] Régua integral aprovada.

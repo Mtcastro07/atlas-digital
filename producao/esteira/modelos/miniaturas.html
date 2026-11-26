@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  MODELO. As miniaturas em cinza da divergência (N3), antes dos style tiles (producao/esteira/04-direcao-de-arte.md,
+  passo 4, "As miniaturas antes dos style tiles"; desde 10.11.2026, a lacuna G2 de
+  producao/estudos/2026-11-10-limitantes-de-design/correcoes/06-F-G-ferramentas-e-lacunas.md). O novo-site o copia para
+  direcao/miniaturas.html; num site anterior, copie à mão.
+
+  O que é: folhas de contato de 1440 × 900, uma <section class="tela" data-tela="miniaturas-<n>"> por folha, cada uma
+  com uma grade de doze miniaturas (quatro colunas por três linhas). Cada miniatura é uma tela inteira desenhada na
+  medida real (1440 × 900, no .quadro) e reduzida a 320 × 200 px (a mesma proporção de 16:10): desenha-se com as
+  coordenadas da tela de verdade. A correção G2 pedia 440 × 275 px em 3 × 4, que não cabe numa folha de 1440 × 900;
+  ficou a mesma proporção, a 320 × 200.
+
+  As regras da miniatura:
+  - só três cinzas (--mini-claro, --mini-medio, --mini-escuro), a fonte do sistema, blocos e o título real numa linha;
+    nenhuma cor da marca, nenhuma foto, nenhum nome, rosto nem lugar do cliente (a foto é um bloco escuro: valor e massa);
+  - cada <figure class="mini"> leva data-conceito="<A|B|C>" e data-tipo-de-capa="<tipográfica|objeto|foto|interação|
+    vídeo|cena>", e a legenda diz o conceito, o tipo e, numa linha, a intenção ("o título é a imagem");
+  - de 20 a 30 miniaturas de capa e de cena, pelo menos seis por conceito e pelo menos três tipos de capa por conceito;
+    as descartadas ficam, com o motivo na legenda (class="mini descartada");
+  - fora da grade, se a ideia pede: a sangria, a sobreposição e o recorte entram aqui primeiro.
+
+  Exporta-se sem ferramenta nova, com o direcao/caderno.css já criado na N1 (a ferramenta o exige, mesmo sem usá-lo
+  aqui): npm run direcao -- --caderno=miniaturas.html → material/direcao/miniaturas-<n>@2x.png e miniaturas.pdf.
+  Apague este comentário e as três miniaturas de exemplo quando desenhar as suas.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>As miniaturas da divergência</title>
+<style>
+  :root { --mini-claro: #e6e6e6; --mini-medio: #a6a6a6; --mini-escuro: #4d4d4d; --papel: #f7f7f7; --tinta: #1a1a1a; }
+  @page { size: 1440px 900px; margin: 0; }
+  html, body { margin: 0; background: var(--papel); color: var(--tinta); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .tela { width: 1440px; height: 900px; break-after: page; overflow: hidden; position: relative; box-sizing: border-box; padding: 32px 48px; }
+  .tela > header { display: flex; justify-content: space-between; align-items: baseline; height: 48px; font-size: 14px; }
+  .tela > header strong { font-size: 20px; }
+  .grade { display: grid; grid-template-columns: repeat(4, 320px); column-gap: 24px; row-gap: 16px; }
+  .mini { margin: 0; width: 320px; }
+  .mini .janela { width: 320px; height: 200px; overflow: hidden; position: relative; background: var(--mini-claro); outline: 1px solid var(--mini-medio); }
+  /* A tela inteira, na medida real, reduzida a 320/1440: desenha-se com as coordenadas de 1440 × 900. */
+  .mini .quadro { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform: scale(0.2222222); transform-origin: 0 0; }
+  .mini figcaption { font-size: 12px; line-height: 16px; height: 32px; overflow: hidden; margin-top: 4px; }
+  .mini.descartada .janela { opacity: 0.45; }
+  .mini.vazia .janela { background: transparent; outline: 1px dashed var(--mini-medio); }
+  /* Os blocos: só valor e massa. */
+  .b { position: absolute; }
+  .claro { background: var(--mini-claro); } .medio { background: var(--mini-medio); } .escuro { background: var(--mini-escuro); }
+  .titulo { position: absolute; white-space: nowrap; font-weight: 700; line-height: 1; color: var(--tinta); }
+  .titulo.no-escuro { color: var(--mini-claro); }
+  .linhas { position: absolute; background: repeating-linear-gradient(var(--mini-medio) 0 12px, transparent 12px 32px); }
+</style>
+</head>
+<body>
+
+<section class="tela" data-tela="miniaturas-1">
+  <header><strong>As miniaturas · folha 1</strong><span>Os conceitos A, B e C · só valor e massa · 1440 × 900 reduzido a 320 × 200</span></header>
+  <div class="grade">
+
+    <!-- Exemplo (apagar): a capa tipográfica, o título é a imagem. -->
+    <figure class="mini" data-conceito="A" data-tipo-de-capa="tipográfica">
+      <div class="janela"><div class="quadro">
+        <div class="titulo" style="left:96px; top:280px; font-size:220px">O título real</div>
+        <div class="linhas" style="left:96px; top:620px; width:520px; height:96px"></div>
+        <div class="b escuro" style="left:96px; top:760px; width:240px; height:64px"></div>
+      </div></div>
+      <figcaption>A · tipográfica · o título atravessa a tela e é a imagem</figcaption>
+    </figure>
+
+    <!-- Exemplo (apagar): a capa de foto de borda a borda; a foto é o bloco escuro. -->
+    <figure class="mini" data-conceito="B" data-tipo-de-capa="foto">
+      <div class="janela"><div class="quadro">
+        <div class="b escuro" style="left:0; top:0; width:1440px; height:900px"></div>
+        <div class="titulo no-escuro" style="left:96px; top:640px; font-size:120px">O título real</div>
+        <div class="b claro" style="left:1104px; top:760px; width:240px; height:64px"></div>
+      </div></div>
+      <figcaption>B · foto de borda a borda · o título sobre a imagem, embaixo</figcaption>
+    </figure>
+
+    <!-- Exemplo (apagar): a capa de objeto, a peça do ofício grande e isolada, sangrando à direita. -->
+    <figure class="mini" data-conceito="C" data-tipo-de-capa="objeto">
+      <div class="janela"><div class="quadro">
+        <div class="b medio" style="left:760px; top:-120px; width:900px; height:1100px; border-radius:50%"></div>
+        <div class="titulo" style="left:96px; top:200px; font-size:96px">O título real</div>
+        <div class="linhas" style="left:96px; top:360px; width:440px; height:96px"></div>
+        <div class="b escuro" style="left:96px; top:520px; width:240px; height:64px"></div>
+      </div></div>
+      <figcaption>C · objeto · a peça do ofício sangra à direita, fora da grade</figcaption>
+    </figure>
+
+    <!-- As vazias: troque cada uma por uma miniatura (class="mini", com data-conceito e data-tipo-de-capa). -->
+    <figure class="mini vazia"><div class="janela"></div><figcaption>4</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>5</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>6</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>7</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>8</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>9</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>10</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>11</figcaption></figure>
+    <figure class="mini vazia"><div class="janela"></div><figcaption>12</figcaption></figure>
+  </div>
+</section>
+
+<!-- A folha 2 em diante: copie a <section> acima, com data-tela="miniaturas-2", "miniaturas-3"... -->
+
+</body>
+</html>

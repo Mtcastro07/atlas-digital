@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Diz como fazer o relatório mensal de acessos do Profissional e do Completo com os dados da Hostinger, sem cookie e sem rastreador no site: o que o painel dá, o que ele não dá, como somar o mês e como escrever o relatório sem prometer o…"
+---
+
 # O relatório mensal de acessos [P][C]
 
 > **Para que serve.** Diz como fazer o relatório mensal de acessos do Profissional e do Completo com os dados da Hostinger, sem cookie e sem rastreador no site: o que o painel dá, o que ele não dá, como somar o mês e como escrever o relatório sem prometer o que os números não dizem. Traz também a alternativa ainda não decidida, a contagem no próprio servidor.

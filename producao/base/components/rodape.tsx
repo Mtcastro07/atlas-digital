@@ -16,11 +16,16 @@ export function Rodape() {
     <footer className="mt-24 border-t border-border bg-muted">
       <div className="envelope mx-auto grid max-w-pagina gap-10 py-14 md:grid-cols-3">
         <nav aria-label="Índice do site" id="indice">
+          {/* Os títulos das colunas são h2 para o leitor de tela (WCAG 1.3.1) e têm o papel do rótulo: a única classe de
+              tamanho num título da base, porque o h2 da folha global é o título de cena (producao/esteira/05-tipografia.md,
+              seção 6.0, item 4; a exceção está em producao/estudos/2026-11-08-integracao-5-codigo.md). */}
           <h2 className="text-rotulo font-semibold text-muted-foreground">{rodape.paginas}</h2>
           <ul className="mt-3 grid gap-1">
             {paginasDoMenu.map((p) => (
               <li key={p.id}>
-                <Link href={p.caminho} className="inline-flex min-h-11 items-center no-underline hover:underline">
+                {/* min-w-11: o alvo de 44 × 44 px também na largura, no rótulo curto ("Início", "Onde"), que a régua mede
+                    desde 10.11.2026 (producao/esteira/16-acessibilidade.md, seção 3.6). */}
+                <Link href={p.caminho} className="inline-flex min-h-11 min-w-11 items-center no-underline hover:underline">
                   {p.rotulo}
                 </Link>
               </li>
@@ -46,12 +51,12 @@ export function Rodape() {
               <Endereco />
               <VinculoDoMapa />
             </li>
-            <li className="text-nota">{horarioResumido(expediente)}</li>
-            <li className="text-nota text-muted-foreground">{negocio.prazoDeResposta}</li>
+            <li className="text-legenda">{horarioResumido(expediente)}</li>
+            <li className="text-legenda text-muted-foreground">{negocio.prazoDeResposta}</li>
           </ul>
         </div>
 
-        <div className="text-nota">
+        <div className="text-legenda">
           <h2 className="text-rotulo font-semibold text-muted-foreground">{rodape.site}</h2>
           {/* Quem fornece: o selo (exemplo); a razão social e o CNPJ (empresa); o nome completo, com o
               registro abaixo (profissional pessoa física, sem CPF). */}

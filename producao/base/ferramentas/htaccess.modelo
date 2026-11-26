@@ -10,6 +10,12 @@ ErrorDocument 404 /404.html
 # O texto sem charset (o llms.txt, com acento) sai em UTF-8 [NV: conferir no ar com curl -sI https://__DOMINIO__/llms.txt].
 AddDefaultCharset UTF-8
 
+# Os tipos que os blocos da política pedem (producao/esteira/13-tecnologia-e-estrutura.md, seção 5.4): o WASM com o tipo
+# certo, para a compilação em fluxo (o Rive e o dotLottie), e o HLS do próprio domínio. Inofensivos sem os arquivos.
+AddType application/wasm .wasm
+AddType application/vnd.apple.mpegurl .m3u8
+AddType video/mp4 .m4s
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -35,7 +41,9 @@ AddDefaultCharset UTF-8
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://__DOMINIO__ https://*.__DOMINIO__"
+  # A política de conteúdo sai de ferramentas/politica.mjs, a mesma do next.config.ts, com os blocos de politica.json
+  # (producao/esteira/13-tecnologia-e-estrutura.md, seção 5.4).
+  Header always set Content-Security-Policy "__POLITICA__"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   # O navegador ignora o HSTS recebido em http. Sem includeSubDomains: nem todo subdomínio tem HTTPS garantido.

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de um consultório médico precisa, do briefing à entrega: a resolução de publicidade do CFM, os dados obrigatórios, a primeira consulta em três passos, o preparo, a direção de arte de partida (contida), o texto e a…"
+---
+
 # Medicina · Completo
 
 > **Para que serve.** Tudo o que o site de um consultório médico precisa, do briefing à entrega: a resolução de publicidade do CFM, os dados obrigatórios, a primeira consulta em três passos, o preparo, a direção de arte de partida (contida), o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Consultório do Vital Brazil") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-medicina--2026-09-05.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -155,11 +162,11 @@ O médico (autorizado), o consultório, a recepção, a fachada e o acesso. **Se
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário), sem nenhum elemento que pareça alerta.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6), sem nenhum elemento que pareça alerta.
 
 ### 6.6 · O gesto e o movimento
 
-- **Movimento sereno, com a camada do plano inteira** (`../03-planos.md`, seção 5.6; desde 08.10.2026, à noite, no lugar do "contido mesmo no Completo"): as curvas lentas, nada de quique nem de brilho em promessa. O ambiente, a cena e o 3D do Completo entram com o objeto do ofício e sem sensacionalismo, que é o que a CFM 2.336/2023 veda no conteúdo.
+- **Movimento sereno, com a técnica que a direção escolher** (`../03-planos.md`, seção 5.6; desde 08.10.2026, à noite, no lugar do "contido mesmo no Completo"): as curvas lentas, nada de quique nem de brilho em promessa. O ambiente, a cena e o 3D entram, em todo plano, com o objeto do ofício e sem sensacionalismo, que é o que a CFM 2.336/2023 veda no conteúdo.
 - **Os efeitos da identidade** (`../09-movimento.md`, seção 12): a matéria do consultório (o branco quente, o aço escovado, o vidro fosco) e a luz difusa da janela, que responde à mão.
 - **Do Spell UI:** **um** gesto, o mais quieto — por exemplo, o brilho do texto uma vez no passo em que o paciente está.
 
@@ -176,13 +183,13 @@ O mapa do bairro desenhado a partir de dados abertos, com o acesso ao consultór
 | Antes e depois, depoimento | Política do Atlas |
 | "Trata ansiedade, coluna e coração" sem RQE | Art. 11, I |
 | Valor de procedimento | Art. 9º, VII |
-| Rolagem com inércia; brilho em promessa; movimento que dramatiza sintoma ou cura | Vedada pela ata (inércia); sensacionalismo (CFM 2.336/2023) |
+| Brilho em promessa; movimento que dramatiza sintoma ou cura; o corpo ou o órgão em 3D | Sensacionalismo (CFM 2.336/2023). A rolagem com inércia saiu desta linha em 08.11.2026: é opção da direção (`README.md`, seção 3.5) |
 
 ---
 
 ## 7. Texto
 
-**Registro.** Sóbrio, impessoal e verídico — o tom que a própria resolução pede aos boletins médicos (art. 12, II).
+**Registro.** A voz é a do médico, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "sóbrio, impessoal e verídico"). Em qualquer voz, sóbria e verídica — o tom que a própria resolução pede aos boletins médicos (art. 12, II).
 
 **O que dizer:** os dados obrigatórios; os tipos de consulta, a duração e o valor; os convênios; o preparo; a política de urgência; a acessibilidade.
 
@@ -203,7 +210,7 @@ O mapa do bairro desenhado a partir de dados abertos, com o acesso ao consultór
 | Referência | Endereço | Sob que norma opera | O que aprender | O que não copiar |
 |---|---|---|---|---|
 | Klearmind Clinics (menção honrosa, 30.08.2025; estúdio Pixeto) | Listagem: https://www.awwwards.com/inspiration_search/clinic/ | Estrangeira | Clínica premiada | — |
-| Institute of Health (menção honrosa, 05.02.2026) | https://www.awwwards.com/sites/institute-of-health | Estrangeira; educação em saúde | Branco e quase-preto, sobriedade | WebGL, rolagem como motor |
+| Institute of Health (menção honrosa, 05.02.2026) | https://www.awwwards.com/sites/institute-of-health | Estrangeira; educação em saúde | Branco e quase-preto, sobriedade; a página guiada pela rolagem | A forma da página dela (a técnica se aproveita: o WebGL e a rolagem ligada estão na lista aprovada) |
 
 ---
 

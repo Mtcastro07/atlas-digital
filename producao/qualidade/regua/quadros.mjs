@@ -29,10 +29,24 @@
 // Porta no celular 4× e na mesa; no celular 6×, aviso, com a régua de 90%, 2 batidas e 6 batidas (100 ms, a barreira
 // de hoje). A ocupação da linha principal durante o gesto se relata (a folga do aparelho), sem reprovar.
 //
+// Desde 10.11.2026 (T4 e L4 de producao/estudos/2026-11-10-limitantes-de-design/correcoes/):
+//   o pé da tela  no perfil de celular, o quadro parcial cujo intervalo traz `Swap skipped.` (categoria viz: o que muda
+//                 só nos ~84 px de baixo não se apresenta no Chrome sem janela) conta na classe "pe" e sai do em dia e do
+//                 p95; o pior se calcula sem e com eles, e o com eles é aviso;
+//   a GPU         as categorias viz e gpu em toda medida; o tempo de GPU por quadro (a soma das tarefas de topo da linha
+//                 CrGpuMain do processo da GPU em cada batida com algo a mudar), com o p95 em ms: aviso acima de 8 ms
+//                 na mesa e de 12 ms no Android [I: a calibrar, L12]; o desenhador do WebGL (WEBGL_debug_renderer_info):
+//                 com o SwiftShader, a célula com canvas sai marcada "medida em desenho por software";
+//   o aparelho    --aparelho=android: o Chrome de um Android pela depuração (o _android do Playwright, experimental),
+//                 com `adb reverse` da porta da base, sem estrangulamento nem emulação de tela; recusa a medida se o
+//                 vsync sair de 16,7 ± 0,5 ms (a tela a 60 Hz fixos). Aviso, até a decisão dos sócios sobre a porta
+//                 (producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md).
+//
 // Uso, da raiz, com o build servido (npm run build && npm start):
 //   node ferramentas/regua/quadros.mjs --base=http://localhost:3300
 // Opções: --pagina=/planos (repita), --perfil=celular4|celular6|mesa (repita), --gesto=rolagem|menu|navegacao|figura
-// (repita), --vezes=3 (a mediana de cada medida), --autoteste (só confere a conta dos quadros).
+// (repita), --vezes=3 (a mediana de cada medida), --figura=<seletor> (a peça do site, antes das do Atlas; repita),
+// --aparelho=android (só o perfil android), --autoteste (só confere a conta dos quadros).
 // Saída: o resumo no terminal e o relatório em .regua/quadros.json, com o que pesou em cada medida (o tempo próprio por
 // evento da linha principal, as funções, a rasterização, as tarefas mais longas). Sai com 1 se alguma porta reprovar.
 
@@ -55,14 +69,18 @@ const CELULAR = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, i
 export const PERFIS = {
   celular4: { contexto: CELULAR, cpu: 4, porta: true },
   celular6: { contexto: CELULAR, cpu: 6, porta: false },
-  mesa: { contexto: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, cpu: 1, porta: true },
+  mesa: { contexto: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, cpu: 1, porta: true, gpuMs: 8 },
+  // O aparelho real: a CPU e a tela são as dele (sem estrangulamento, sem emulação). Aviso até a decisão dos sócios.
+  android: { contexto: { hasTouch: true }, cpu: 1, porta: false, gpuMs: 12, aparelho: "android" },
 };
+// Os 95% (a porta) são o número de 22.10.2026, sem fonte, até a calibração das técnicas (calibracao/README.md; L12).
 const CRITERIO = { porta: { emDia: 0.95, p95: 1, pior: 3 }, aviso: { emDia: 0.9, p95: 2, pior: 6 } };
+const VSYNC_DO_APARELHO = { alvo: 1000 / 60, folga: 0.5 }; // a tela fixada em 60 Hz
 const GESTOS = ["rolagem", "menu", "navegacao", "figura"];
 // O painel aberto: o <dialog> nativo (o simulador) ou o div com role="dialog" (o menu do Atlas).
 const RAIZES_DO_DIALOGO = ["dialog[open]", '[role="dialog"]'];
 const DIALOGO = RAIZES_DO_DIALOGO.join(", ");
-export const CATEGORIAS = "devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.frame";
+export const CATEGORIAS = "devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.frame,viz,gpu";
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const mediana = (v) => {
@@ -76,7 +94,8 @@ const percentil = (v, q) => {
 
 // ——— A conta dos quadros, a partir dos eventos do rastro ———
 
-export function analisar(eventos) {
+// `separarPe`: no perfil de celular, o parcial com `Swap skipped.` no intervalo dele vai para a classe "pe".
+export function analisar(eventos, { separarPe = false } = {}) {
   const inicio = eventos.find((e) => e.name === "TracingStartedInBrowser");
   const quadro = (n) => eventos.filter((e) => e.name === n);
   let pid = inicio?.args?.data?.frames?.find((f) => f.isOutermostMainFrame)?.processId;
@@ -100,6 +119,21 @@ export function analisar(eventos) {
   const passos = seqs.slice(1).map((s, i) => (tempo.get(s) - tempo.get(seqs[i])) / 1000 / (s - seqs[i]));
   const vsync = mediana(passos) ?? 1000 / 60;
 
+  // O pé da tela: o parcial em cuja batida (do BeginFrame dele ao seguinte) o viz registrou `Swap skipped.`.
+  if (separarPe) {
+    const saltos = eventos
+      .filter((e) => /viz/.test(e.cat ?? "") && (/Swap skipped/.test(e.name) || /Swap skipped/.test(JSON.stringify(e.args ?? {}))))
+      .map((e) => e.ts)
+      .sort((a, b) => a - b);
+    if (saltos.length)
+      seqs.forEach((s, i) => {
+        if (estado.get(s) !== "parcial") return;
+        const de = tempo.get(s);
+        const ate = i + 1 < seqs.length ? tempo.get(seqs[i + 1]) : de + vsync * 1000;
+        if (saltos.some((t) => t >= de && t < ate)) estado.set(s, "pe");
+      });
+  }
+
   // O intervalo entre quadros inteiros, em batidas: as batidas perdidas ou parciais desde o último quadro inteiro, mais
   // a dele. Uma batida ociosa fecha a conta (nada esperava ser desenhado). "Tela": o mesmo, contando o parcial como
   // desenhado (o que o dedo sente na rolagem, mesmo com o canvas atrasado).
@@ -118,20 +152,49 @@ export function analisar(eventos) {
     if (atraso) intervalos.push(atraso + 1);
     return intervalos;
   };
-  const n = { inteiro: 0, parcial: 0, perdido: 0, ocioso: 0 };
+  const n = { inteiro: 0, parcial: 0, perdido: 0, ocioso: 0, pe: 0 };
   for (const s of estado.values()) n[s]++;
-  const ativos = n.inteiro + n.parcial + n.perdido;
-  const intervalos = contar((s) => s === "inteiro");
+  const ativos = n.inteiro + n.parcial + n.perdido; // o "pe" sai do em dia
+  // Sem o pé: a batida "pe" não atrasa nem conta (como se tivesse desenhado); com ele, conta como parcial.
+  const intervalos = contar((s) => s === "inteiro" || s === "pe");
+  const comPe = contar((s) => s === "inteiro");
   const daTela = contar((s) => s !== "perdido");
   return {
     vsync,
     quadros: n,
     emDia: ativos ? n.inteiro / ativos : null,
+    emDiaComPe: ativos + n.pe ? n.inteiro / (ativos + n.pe) : null,
     p95: percentil(intervalos, 0.95),
     pior: intervalos.length ? Math.max(...intervalos) : null,
+    piorComPe: comPe.length ? Math.max(...comPe) : null,
     piorDaTela: daTela.length ? Math.max(...daTela) : null,
+    gpu: tempoDeGpu(eventos, seqs.filter((s) => estado.get(s) !== "ocioso").map((s) => tempo.get(s)), vsync),
     pesos: pesar(eventos, pid, seqs.length ? [tempo.get(seqs[0]), tempo.get(seqs.at(-1))] : null),
   };
+}
+
+// O tempo de GPU por quadro: as tarefas de topo (não aninhadas) da linha CrGpuMain do processo da GPU, somadas em cada
+// batida com algo a mudar (do BeginFrame dela a um vsync depois). Os nomes conferidos no rastro do Chrome 142 do Mac,
+// em 10.11.2026: Scheduler::RunTask, ImageTransportSurfaceOverlayMac::Present, CommitPresentedFrameToCA,
+// GpuChannel::ExecuteDeferredRequest e as do raster (RasterDecoderImpl::*), todas de fase "X". Sem a linha, null.
+export function tempoDeGpu(eventos, inicios, vsync = 1000 / 60) {
+  const processo = eventos.find((e) => e.ph === "M" && e.name === "process_name" && e.args?.name === "GPU Process")?.pid;
+  const linha = eventos.find((e) => e.ph === "M" && e.name === "thread_name" && e.pid === processo && e.args?.name === "CrGpuMain")?.tid;
+  if (processo == null || linha == null || !inicios.length) return null;
+  const tarefas = [];
+  let fim = -Infinity;
+  for (const e of eventos.filter((e) => e.pid === processo && e.tid === linha && e.ph === "X" && e.dur != null).sort((a, b) => a.ts - b.ts)) {
+    if (e.ts >= fim) tarefas.push([e.ts, e.ts + e.dur]), (fim = e.ts + e.dur);
+    else if (e.ts + e.dur > fim) tarefas.at(-1)[1] = fim = e.ts + e.dur; // sobreposta, sem ser filha: estende
+  }
+  const janela = vsync * 1000;
+  const porQuadro = inicios.map((de) => {
+    let soma = 0;
+    for (const [a, b] of tarefas) if (b > de && a < de + janela) soma += Math.min(b, de + janela) - Math.max(a, de);
+    return soma / 1000;
+  });
+  const arred = (x) => (x == null ? null : Math.round(x * 100) / 100);
+  return { p95Ms: arred(percentil(porQuadro, 0.95)), piorMs: arred(Math.max(...porQuadro)), quadros: porQuadro.length };
 }
 
 // O que pesou: o tempo próprio de cada evento na linha principal, as funções (o arquivo, a linha e a coluna do
@@ -324,8 +387,11 @@ async function navegacao(p, cdp, perfil, { lista, comMenu }) {
 }
 
 // A figura principal: o que a página tem, na ordem; o simulador só na mesa (no celular, o cartão abre o site).
+// As peças do site vêm antes: --figura=<seletor> (repita) e, desde 10.11.2026, o que se arrasta pelo lib/arraste.ts da
+// base, marcado com data-arraste (a folha, a galeria; 09-movimento.md, seção 16), como "arraste".
+const FIGURAS_DO_SITE = varias("figura").map((seletor, i) => [`figura${i + 1}`, seletor]);
 async function prepararFigura(p, perfil) {
-  for (const [nome, seletor] of [["globo", ".vd-terra-controle"], ["lente", ".vd-carta-regiao"], ["simulador", "a[data-simulador]"], ["canvas", "canvas.bb-palco, canvas.od-palco"]]) {
+  for (const [nome, seletor] of [...FIGURAS_DO_SITE, ["arraste", "[data-arraste]"], ["globo", ".vd-terra-controle"], ["lente", ".vd-carta-regiao"], ["simulador", "a[data-simulador]"], ["canvas", "canvas.bb-palco, canvas.od-palco"]]) {
     const alvo = p.locator(seletor).first();
     if (!(await alvo.count())) continue;
     if (nome === "simulador" && perfil.contexto.hasTouch) return null;
@@ -360,12 +426,25 @@ async function figura(p, cdp, perfil, { nome, alvo }) {
 // ——— Uma medida: a página recém-carregada, o processador estrangulado, o rastro só durante o gesto ———
 
 // `extras`, para o diagnóstico: mais categorias no rastro, um passo depois da carga (ex.: tirar um efeito) e os eventos crus.
+// `navegador` é o Chrome (um contexto novo por medida) ou, desde 10.11.2026, uma fábrica `abrirContexto()` que devolve
+// { ctx, p, fechar }: no Android, o contexto é persistente, e cada medida abre e fecha só uma página.
 export async function medir(navegador, url, perfil, gesto, extras = {}) {
-  const ctx = await navegador.newContext(perfil.contexto);
-  const p = await ctx.newPage();
+  const abrir =
+    typeof navegador === "function"
+      ? navegador
+      : async () => {
+          const ctx = await navegador.newContext(perfil.contexto);
+          return { ctx, p: await ctx.newPage(), fechar: () => ctx.close() };
+        };
+  const { ctx, p, fechar } = await abrir();
   try {
     const cdp = await ctx.newCDPSession(p);
     await p.goto(url, { waitUntil: "load", timeout: 60_000 });
+    // No aparelho real, a janela é a da tela dele (sem emulação): lida da página.
+    if (!perfil.contexto.viewport) {
+      const viewport = await p.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+      perfil = { ...perfil, contexto: { ...perfil.contexto, viewport } };
+    }
     await esperar(2500); // os pedaços do import() depois do load
     await extras.aoCarregar?.(p);
     await p.evaluate(() => 0); // o script do Playwright entra na página antes do rastro
@@ -374,7 +453,7 @@ export async function medir(navegador, url, perfil, gesto, extras = {}) {
     if (gesto === "figura") preparo = await prepararFigura(p, perfil);
     if ((gesto === "navegacao" && !preparo.lista.length) || (gesto === "figura" && !preparo)) return null;
     if (gesto === "menu" && !(await botaoDoMenu(p))) return null;
-    await cdp.send("Emulation.setCPUThrottlingRate", { rate: perfil.cpu });
+    if (perfil.cpu !== 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: perfil.cpu });
     await esperar(800);
     const eventos = [];
     cdp.on("Tracing.dataCollected", (e) => eventos.push(...e.value));
@@ -384,22 +463,40 @@ export async function medir(navegador, url, perfil, gesto, extras = {}) {
     await esperar(500);
     await cdp.send("Tracing.end");
     await fim;
-    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    if (perfil.cpu !== 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
     if (extras.eventos) for (const e of eventos) extras.eventos.push(e);
-    return feito && { gesto: feito, ...analisar(eventos) };
+    if (!feito) return null;
+    // O desenhador do WebGL, lido depois do rastro (o contexto de teste não entra na medida).
+    const desenho = await p.evaluate(() => {
+      const temCanvas = !!document.querySelector("canvas");
+      const gl = document.createElement("canvas").getContext("webgl");
+      const info = gl?.getExtension("WEBGL_debug_renderer_info");
+      const desenhador = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl ? gl.getParameter(gl.RENDERER) : null;
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      return { temCanvas, desenhador };
+    });
+    const software = desenho.temCanvas && /swiftshader|llvmpipe|software/i.test(desenho.desenhador ?? "");
+    return { gesto: feito, ...analisar(eventos, { separarPe: !!perfil.contexto.hasTouch && !perfil.aparelho }), desenhador: desenho.desenhador, software };
   } finally {
-    await ctx.close();
+    await fechar();
   }
 }
 
-function veredito(m, perfil) {
+export function veredito(m, perfil) {
   const regua = perfil.porta ? CRITERIO.porta : CRITERIO.aviso;
   const acima = [
     m.emDia != null && m.emDia < regua.emDia && `em dia ${(m.emDia * 100).toFixed(1)}% (< ${regua.emDia * 100}%)`,
     m.p95 != null && m.p95 > regua.p95 && `p95 de ${m.p95} batidas (> ${regua.p95})`,
     m.pior != null && m.pior > regua.pior && `pior de ${m.pior} batidas (> ${regua.pior})`,
   ].filter(Boolean);
-  return { acima, resultado: acima.length ? (perfil.porta ? "reprova" : "aviso") : "aprova" };
+  // Os avisos, que não reprovam: o pior contando o pé da tela, o tempo de GPU e a medida em desenho por software.
+  const avisos = [
+    m.piorComPe != null && m.piorComPe > regua.pior && m.piorComPe !== m.pior && `com o pé da tela, pior de ${m.piorComPe} batidas`,
+    perfil.gpuMs && m.gpuP95Ms != null && m.gpuP95Ms > perfil.gpuMs && `GPU p95 de ${m.gpuP95Ms} ms por quadro (> ${perfil.gpuMs} ms)`,
+    m.software && "medida em desenho por software (o WebGL no SwiftShader): o número não vale como prova",
+  ].filter(Boolean);
+  const resultado = acima.length ? (perfil.porta ? "reprova" : "aviso") : avisos.length ? "aviso" : "aprova";
+  return { acima, avisos, resultado };
 }
 
 // ——— O autoteste da conta: uma sequência de batidas conhecida ———
@@ -422,7 +519,48 @@ function autoteste() {
   certo(r.piorDaTela, 3, "pior da tela");
   certo(Math.round(r.vsync * 10) / 10, 16.7, "vsync");
   certo(Math.round(r.emDia * 1000), 556, "em dia (5 de 9)");
-  console.log("autoteste: a conta dos quadros confere");
+
+  // O pé da tela (desde 10.11.2026): oito inteiros com quatro parciais seguidos no meio, cada um com `Swap skipped.` no
+  // viz. Sem a classe "pe", reprova (em dia 8 de 12, pior de 5 batidas); com ela, aprova (8 de 8, pior de 1), e o pior
+  // com o pé (5) fica como aviso.
+  const pe = [{ name: "TracingStartedInBrowser", args: { data: { frames: [{ isOutermostMainFrame: true, processId: 1 }] } } }];
+  ["inteiro", "inteiro", "inteiro", "inteiro", "pe", "pe", "pe", "pe", "inteiro", "inteiro", "inteiro", "inteiro"].forEach((s, i) => {
+    const base = { pid: 1, ts: i * 16_667, args: { frameSeqId: 300 + i, layerTreeId: 7 } };
+    pe.push({ ...base, name: "BeginFrame" }, { ...base, name: "DrawFrame" });
+    if (s === "pe") {
+      pe.push({ ...base, name: "DroppedFrame", args: { ...base.args, hasPartialUpdate: true } });
+      pe.push({ pid: 9, ts: base.ts + 4000, cat: "viz", name: "Swap skipped.", ph: "I", args: {} });
+    }
+  });
+  const porta = { porta: true, contexto: { hasTouch: true } };
+  const semClasse = analisar(pe);
+  certo(semClasse.quadros.parcial, 4, "pé sem a classe: parciais");
+  certo(veredito(semClasse, porta).resultado, "reprova", "pé sem a classe: reprova");
+  const comClasse = analisar(pe, { separarPe: true });
+  certo(comClasse.quadros.pe, 4, "pé: a classe");
+  certo(comClasse.emDia, 1, "pé: em dia sem eles");
+  certo(comClasse.pior, 1, "pé: o pior sem eles");
+  certo(comClasse.piorComPe, 5, "pé: o pior com eles");
+  const v = veredito(comClasse, porta);
+  certo(v.resultado, "aviso", "pé: com a classe, aviso");
+  certo(v.acima.length, 0, "pé: nada acima da porta");
+
+  // A GPU: duas tarefas de topo de 6 ms (com uma filha de 2 ms, que não soma) e uma de 10 ms, em três batidas ativas.
+  const gpu = [
+    { ph: "M", name: "process_name", pid: 5, args: { name: "GPU Process" } },
+    { ph: "M", name: "thread_name", pid: 5, tid: 1, args: { name: "CrGpuMain" } },
+    { ph: "X", pid: 5, tid: 1, ts: 1000, dur: 6000, name: "Scheduler::RunTask" },
+    { ph: "X", pid: 5, tid: 1, ts: 2000, dur: 2000, name: "RasterDecoderImpl::DoRasterCHROMIUM" },
+    { ph: "X", pid: 5, tid: 1, ts: 17_667, dur: 6000, name: "Scheduler::RunTask" },
+    { ph: "X", pid: 5, tid: 1, ts: 34_334, dur: 10_000, name: "Scheduler::RunTask" },
+  ];
+  const t = tempoDeGpu(gpu, [0, 16_667, 33_334]);
+  certo(t.piorMs, 10, "GPU: o pior quadro");
+  certo(t.quadros, 3, "GPU: as batidas");
+  certo(veredito({ emDia: 1, p95: 1, pior: 1, gpuP95Ms: 10 }, PERFIS.mesa).resultado, "aviso", "GPU: acima de 8 ms na mesa, aviso");
+  certo(veredito({ emDia: 1, p95: 1, pior: 1, gpuP95Ms: 6 }, PERFIS.mesa).resultado, "aprova", "GPU: 6 ms na mesa aprova");
+  certo(veredito({ emDia: 1, p95: 1, pior: 1, software: true }, PERFIS.mesa).resultado, "aviso", "o desenho por software, aviso");
+  console.log("autoteste: a conta dos quadros confere (com o pé da tela e o tempo de GPU)");
 }
 
 // ——— A rodada ———
@@ -433,9 +571,11 @@ if (!direto) {
 } else if (argumentos.includes("--autoteste")) {
   autoteste();
 } else {
-  const { chromium } = await import("playwright");
+  const { chromium, _android } = await import("playwright");
   const paginas = varias("pagina").length ? varias("pagina") : PAGINAS_PADRAO;
-  const perfis = varias("perfil").length ? varias("perfil") : Object.keys(PERFIS);
+  const ANDROID = opcao("aparelho") === "android";
+  if (opcao("aparelho") && !ANDROID) throw new Error(`--aparelho=${opcao("aparelho")}: só "android" (o iPhone continua à mão: 08-desempenho.md, seção 8)`);
+  const perfis = ANDROID ? ["android"] : varias("perfil").length ? varias("perfil") : ["celular4", "celular6", "mesa"];
   const gestos = varias("gesto").length ? varias("gesto") : GESTOS;
   const carga = () => os.loadavg().map((c) => Math.round(c * 100) / 100);
   const relatorio = {
@@ -446,8 +586,38 @@ if (!direto) {
     vezes: VEZES,
     medidas: [],
   };
-  const navegador = await chromium.launch({ channel: "chrome" });
-  relatorio.maquina.chrome = navegador.version();
+  // O Chrome do Mac, ou o do Android pela depuração: o aparelho ligado por USB, com a depuração autorizada, o Chrome 105
+  // ou mais e "Enable command line on non-rooted devices" em chrome://flags (a documentação do Playwright, "Android").
+  let navegador;
+  let aparelho = null;
+  if (ANDROID) {
+    const { execFileSync } = await import("node:child_process");
+    const porta = new URL(BASE).port || "80";
+    try {
+      execFileSync("adb", ["reverse", `tcp:${porta}`, `tcp:${porta}`], { stdio: "pipe" }); // o aparelho abre localhost:<porta>
+    } catch (erro) {
+      throw new Error(`adb reverse tcp:${porta} falhou (o adb instalado e o aparelho autorizado?): ${String(erro.message ?? erro).split("\n")[0]}`);
+    }
+    const [dispositivo] = await _android.devices();
+    if (!dispositivo) throw new Error("nenhum aparelho Android na depuração (adb devices)");
+    await dispositivo.shell("am force-stop com.android.chrome");
+    const ctx = await dispositivo.launchBrowser();
+    aparelho = { dispositivo, ctx };
+    relatorio.aparelho = {
+      modelo: dispositivo.model(),
+      serial: dispositivo.serial(),
+      android: String(await dispositivo.shell("getprop ro.build.version.release")).trim(),
+      processador: String(await dispositivo.shell("getprop ro.soc.model")).trim() || String(await dispositivo.shell("getprop ro.board.platform")).trim(),
+      ano: "[escreva o ano do aparelho]",
+    };
+    navegador = async () => {
+      const p = await ctx.newPage();
+      return { ctx, p, fechar: () => p.close() };
+    };
+  } else {
+    navegador = await chromium.launch({ channel: "chrome" });
+    relatorio.maquina.chrome = navegador.version();
+  }
   let reprovadas = 0;
   for (const pagina of paginas) {
     for (const nomePerfil of perfis) {
@@ -455,10 +625,14 @@ if (!direto) {
       for (const gesto of gestos) {
         const vezes = [];
         for (let v = 0; v < VEZES; v++) {
+          if (ANDROID && v > 0) await esperar(60_000); // o calor do aparelho: 60 s entre as vezes
           const cargaAntes = carga()[0];
           try {
             const m = await medir(navegador, BASE + pagina, perfil, gesto);
             if (!m) break; // o gesto não existe nesta página, neste perfil
+            // A tela do aparelho a 60 Hz fixos: fora de 16,7 ± 0,5 ms, a medida se recusa (a batida mudaria de duração).
+            if (perfil.aparelho && Math.abs(m.vsync - VSYNC_DO_APARELHO.alvo) > VSYNC_DO_APARELHO.folga)
+              throw new Error(`vsync de ${m.vsync.toFixed(1)} ms: fixe a tela em 60 Hz nas configurações do aparelho`);
             vezes.push({ ...m, cargaAntes });
           } catch (erro) {
             vezes.push({ erro: String(erro.message ?? erro).split("\n")[0], cargaAntes });
@@ -471,6 +645,13 @@ if (!direto) {
           p95: mediana(validas.map((m) => m.p95)),
           pior: mediana(validas.map((m) => m.pior)),
           piorDaTela: mediana(validas.map((m) => m.piorDaTela)),
+          piorComPe: mediana(validas.map((m) => m.piorComPe)),
+          emDiaComPe: mediana(validas.map((m) => m.emDiaComPe)),
+          parciaisDoPe: mediana(validas.map((m) => m.quadros?.pe)),
+          ativos: mediana(validas.map((m) => (m.quadros ? m.quadros.inteiro + m.quadros.parcial + m.quadros.perdido + m.quadros.pe : null))),
+          gpuP95Ms: mediana(validas.map((m) => m.gpu?.p95Ms)),
+          software: validas.some((m) => m.software),
+          desenhador: validas.find((m) => m.desenhador)?.desenhador ?? null,
           ocupacao: mediana(validas.map((m) => m.pesos?.ocupacao)),
           vsync: mediana(validas.map((m) => m.vsync)),
         };
@@ -483,12 +664,16 @@ if (!direto) {
         console.log(
           `${pagina} · ${nomePerfil} · ${gesto}: em dia ${med.emDia == null ? "—" : (med.emDia * 100).toFixed(1) + "%"}; p95 ${ms(med.p95)}; pior ${ms(med.pior)} ` +
             `(tela ${ms(med.piorDaTela)}); linha principal ${med.ocupacao == null ? "—" : Math.round(med.ocupacao * 100) + "%"} — ${v.resultado}` +
-            (v.acima.length ? `: ${v.acima.join(", ")}` : "") + (vezes.some((m) => m.erro) ? ` [erro: ${vezes.find((m) => m.erro).erro}]` : ""),
+            (v.acima.length ? `: ${v.acima.join(", ")}` : "") + (v.avisos?.length ? ` (aviso: ${v.avisos.join("; ")})` : "") +
+            (med.parciaisDoPe ? `; parciais do pé: ${med.parciaisDoPe} de ${med.ativos}` : "") +
+            (med.gpuP95Ms != null ? `; GPU p95 ${med.gpuP95Ms} ms` : "") +
+            (vezes.some((m) => m.erro) ? ` [erro: ${vezes.find((m) => m.erro).erro}]` : ""),
         );
       }
     }
   }
-  await navegador.close();
+  if (aparelho) await aparelho.ctx.close(), await aparelho.dispositivo.close();
+  else await navegador.close();
   relatorio.maquina.cargaNoFim = carga();
   await mkdir(".regua", { recursive: true });
   await writeFile(path.join(".regua", "quadros.json"), JSON.stringify(relatorio, null, 2));

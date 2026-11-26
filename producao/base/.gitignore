@@ -15,5 +15,9 @@ next-env.d.ts
 # variáveis de ambiente: os segredos ficam fora do repositório
 .env*
 !.env.exemplo
+# as permissões locais do Claude Code desta máquina e o e-mail de teste da Agenda (14.11.2026, o aprendizado do
+# site da Andreia Meireles: sem a linha, as permissões iriam ao git no primeiro commit)
+/.claude/settings.local.json
+/.teste/
 # sistema
 .DS_Store

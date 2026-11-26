@@ -1,5 +1,6 @@
 "use client";
 
+import { menosMovimento } from "@/lib/menos-movimento";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -10,6 +11,10 @@ type Aparelho = "computador" | "celular";
 
 /** Um site do simulador (conteudo/site.ts, simulador.sites). */
 type SiteDoSimulador = {
+  /** O nicho: identifica o site entre os do mesmo plano. */
+  id: string;
+  /** O nome curto do nicho, no seletor de nichos. */
+  rotulo: string;
   plano: string;
   caminho: string;
   endereco: string;
@@ -26,6 +31,7 @@ type TextosDoSimulador = {
   fechar: string;
   aparelhos: Record<Aparelho, string>;
   planos: string;
+  nichos: string;
   inclui: string;
   experimente: string;
   escolher: string;
@@ -146,6 +152,11 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
 
   const site = sites[indice];
   const plano = planos.find((p) => p.id === site.plano)!;
+  // Os planos com site, na ordem da lista, e os sites do plano em cena (até quatro, desde 08/10).
+  const planosComSite = planos.filter((p) => sites.some((s) => s.plano === p.id));
+  const doPlano = sites.map((s, i) => ({ ...s, i })).filter((s) => s.plano === site.plano);
+  // O último site visto em cada plano: voltar a um plano devolve o nicho que estava nele.
+  const ultimoDoPlano = useRef<Record<string, number>>({ [sites[inicial].plano]: inicial });
 
   // Abre ao montar; a página para de rolar enquanto o diálogo está aberto.
   useEffect(() => {
@@ -169,7 +180,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
   // depois da saída por opacidade.
   const aoFecharDialogo = () => {
     document.documentElement.classList.remove("simulador-aberto");
-    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduzir = menosMovimento();
     window.setTimeout(aoFechar, reduzir ? 0 : SAIDA);
   };
   const fechar = () => {
@@ -194,7 +205,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
   const trocarDeAparelho = (novo: Aparelho) => {
     if (novo === aparelho || troca.current || trocando) return;
     const elemento = moldura.current;
-    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduzir = menosMovimento();
     if (!elemento || !casca.current || reduzir) return setAparelho(novo);
     const de = formaDe(elemento);
     troca.current = de;
@@ -239,8 +250,9 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
     });
   }, [aparelho]);
 
-  const trocarDePlano = (i: number) => {
+  const trocarDeSite = (i: number) => {
     if (i === indice) return;
+    ultimoDoPlano.current[sites[i].plano] = i;
     setCarregado(false);
     setIndice(i);
     setCaminhoAberto(sites[i].caminho);
@@ -253,8 +265,10 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
 
   // O endereço da página aberta no quadro: a navegação dos sites é no
   // cliente (sem evento de carga a cada página), então o quadro é lido a
-  // cada 400 ms enquanto o diálogo está aberto, e também a cada travessia do
-  // histórico dele (popstate, posto a cada carga do quadro). Mesmo domínio:
+  // cada pushState e replaceState dele, a cada âncora (hashchange) e a cada
+  // travessia do histórico (popstate), tudo posto a cada carga do quadro
+  // (ouvirQuadro). Até 14.11.2026, lido a cada 400 ms com o diálogo aberto
+  // (15-desempenho: nada de script repetido sem motivo). Mesmo domínio:
   // a leitura é permitida. Cada leitura acerta o percurso: um endereço novo
   // que vem de uma travessia (ou de um voltar/avançar pedido daqui) é uma
   // entrada que já estava nele; sem travessia, é um vínculo do próprio site,
@@ -292,10 +306,19 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
     setPodeVoltar(p.posicao + p.pedido > 0);
     setPodeAvancar(p.posicao + p.pedido < p.entradas.length - 1);
   }, []);
-  useEffect(() => {
-    const intervalo = window.setInterval(lerQuadro, 400);
-    return () => window.clearInterval(intervalo);
-  }, [lerQuadro]);
+  // O Next do site envolve o pushState na hidratação e o chama pelo valor do momento (window.history.pushState):
+  // em qualquer ordem, este invólucro e o dele se encadeiam.
+  const ouvirQuadro = (janela: Window) => {
+    janela.addEventListener("popstate", () => lerQuadro(true));
+    janela.addEventListener("hashchange", () => lerQuadro());
+    for (const metodo of ["pushState", "replaceState"] as const) {
+      const original = janela.history[metodo].bind(janela.history);
+      janela.history[metodo] = (...argumentos: Parameters<History["pushState"]>) => {
+        original(...argumentos);
+        lerQuadro();
+      };
+    }
+  };
   const navegar = (acao: "voltar" | "avancar" | "inicio") => {
     const janelaDoSite = quadro.current?.contentWindow;
     if (!janelaDoSite) return;
@@ -371,18 +394,37 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
             lado (24 px a partir de 1024 px), para as bordas se alinharem; até
             03/10, 20 e 28 px misturados com 16 e 24. */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 md:px-6">
-          <div role="group" aria-label={textos.planos} className="vd-vidro flex rounded-full p-1">
-            {sites.map((s, i) => (
-              <button
-                key={s.plano}
-                type="button"
-                aria-pressed={i === indice}
-                onClick={() => trocarDePlano(i)}
-                className="min-h-11 cursor-pointer rounded-full px-4 text-nota font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
-              >
-                {planos.find((p) => p.id === s.plano)!.nome}
-              </button>
-            ))}
+          {/* O plano e, com mais de um site nele, os nichos do plano (desde 08/10). Trocar de plano
+              abre o último site visto nele, ou o primeiro. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div role="group" aria-label={textos.planos} className="vd-vidro flex rounded-full p-1">
+              {planosComSite.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={p.id === site.plano}
+                  onClick={() => trocarDeSite(ultimoDoPlano.current[p.id] ?? sites.findIndex((s) => s.plano === p.id))}
+                  className="min-h-11 cursor-pointer rounded-full px-4 text-nota font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                >
+                  {p.nome}
+                </button>
+              ))}
+            </div>
+            {doPlano.length > 1 && (
+              <div role="group" aria-label={textos.nichos} className="vd-vidro flex rounded-full p-1">
+                {doPlano.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-pressed={s.i === indice}
+                    onClick={() => trocarDeSite(s.i)}
+                    className="min-h-11 cursor-pointer rounded-full px-4 text-nota font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                  >
+                    {s.rotulo}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <div role="group" aria-label="Aparelho" className="vd-vidro flex rounded-full p-1">
@@ -442,7 +484,9 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
                         <span key={k} className="size-2.5 rounded-full bg-foreground/20" />
                       ))}
                     </span>
-                    <span className="flex">
+                    {/* O círculo segue com 36 px; a área de toque, 44 × 44 (o ::after, 4 px além de cada lado), e o vão de 8 px
+                        impede que a área de uma seta cubra a da vizinha (regra do Atlas, 44 px; 14.11.2026). */}
+                    <span className="flex gap-2">
                       {(
                         [
                           ["voltar", "M10 3 5 8l5 5"],
@@ -456,7 +500,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
                           // Voltar e avançar, apagados sem para onde ir no site (aria-disabled: o foco fica).
                           aria-disabled={(acao === "voltar" && !podeVoltar) || (acao === "avancar" && !podeAvancar) || undefined}
                           onClick={() => navegar(acao)}
-                          className="grid size-9 cursor-pointer place-items-center rounded-full text-muted-foreground transition-[color,background-color,opacity] duration-300 not-aria-disabled:hover:bg-foreground/10 not-aria-disabled:hover:text-foreground aria-disabled:cursor-not-allowed"
+                          className="relative grid size-9 cursor-pointer place-items-center after:absolute after:-inset-1 rounded-full text-muted-foreground transition-[color,background-color,opacity] duration-300 not-aria-disabled:hover:bg-foreground/10 not-aria-disabled:hover:text-foreground aria-disabled:cursor-not-allowed"
                         >
                           <span className="sr-only">{textos.navegacao[acao]}</span>
                           <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -487,8 +531,9 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
                     title={`${site.nome}, site de demonstração do plano ${plano.nome}`}
                     onLoad={() => {
                       setCarregado(true);
-                      // A cada documento novo no quadro, a travessia do histórico dele também é lida.
-                      quadro.current?.contentWindow?.addEventListener("popstate", () => lerQuadro(true));
+                      // A cada documento novo no quadro, as mudanças de endereço dele passam a ser lidas.
+                      const janelaDoSite = quadro.current?.contentWindow;
+                      if (janelaDoSite) ouvirQuadro(janelaDoSite);
                       lerQuadro();
                     }}
                     className="absolute top-0 left-0 origin-top-left border-0 bg-background"
@@ -538,7 +583,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
               títulos e os números do site de 28/08 (desde 05/10). */}
           <aside className="flex flex-col gap-6 overflow-y-auto border-border p-6 max-lg:border-t lg:border-l">
             <div>
-              <p className="text-rotulo font-semibold tracking-wider text-accent uppercase">{plano.nome}</p>
+              <p className="text-rotulo font-semibold tracking-wider text-accent uppercase lg:tracking-normal lg:normal-case">{plano.nome}</p>
               <h2 id="simulador-titulo" className="mt-3 text-numero">
                 {site.nome}
               </h2>
@@ -552,7 +597,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
               </p>
             </div>
             <div>
-              <p className="text-rotulo font-semibold tracking-wider text-muted-foreground uppercase">{textos.inclui}</p>
+              <p className="text-rotulo font-semibold tracking-wider text-muted-foreground uppercase lg:tracking-normal lg:normal-case">{textos.inclui}</p>
               <ul className="mt-3 grid gap-2.5 text-nota">
                 {plano.itens.map((item) => (
                   <li key={item} className="flex gap-2.5">
@@ -565,7 +610,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
               </ul>
             </div>
             <div>
-              <p className="text-rotulo font-semibold tracking-wider text-muted-foreground uppercase">{textos.experimente}</p>
+              <p className="text-rotulo font-semibold tracking-wider text-muted-foreground uppercase lg:tracking-normal lg:normal-case">{textos.experimente}</p>
               <p className="mt-2 text-nota">{site.experimente}</p>
               <p className="mt-3 flex items-baseline gap-2 text-nota text-muted-foreground">
                 <span className="font-display text-corpo text-foreground tabular-nums">{site.paginas}</span>
@@ -583,7 +628,7 @@ export default function PainelDoSimulador({ dados, inicial, aoFechar }: Props) {
               <a
                 href={caminhoAberto}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-nota font-semibold transition-colors duration-300 hover:border-foreground/40"
               >
                 {textos.novaAba}

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Especifica a Agenda: a marcação e a confirmação no próprio site, com servidor próprio."
+---
+
 # O módulo Agenda
 
 > **Para que serve.** Especifica a Agenda: a marcação e a confirmação **no próprio site, com servidor próprio**. Cobre os horários livres, a reserva sem conflito entre dois pedidos, o convite de calendário, o lembrete, o painel do dono, o cancelamento, a privacidade, o esforço e os testes.
@@ -669,7 +676,7 @@ O site de exemplo **não tem servidor**: a Agenda aparece como o **pedido de hor
 
 A infraestrutura (MySQL, tarefas agendadas, backup) já está paga no plano. A caixa de e-mail custa ~R$ 9 por mês depois do primeiro ano (A CONFIRMAR). Com o WhatsApp opcional, mais R$ 20 a 30 por mês, repassados ao cliente (seção 11).
 
-**O rascunho de 24 horas nunca tem Agenda** (`README.md`, seção 6). Ela exige banco, e-mail e o teste da corrida, e entra até a publicação.
+**O MVP nunca tem Agenda** (`README.md`, seção 6). Ela exige banco, e-mail e o teste da corrida, e entra, com a coleta desligada, na versão da segunda checagem (D+10; `../01-processo.md`, seção 3).
 
 ---
 

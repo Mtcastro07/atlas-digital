@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de um advogado ou de uma sociedade de advogados precisa, do briefing à entrega: o provimento da OAB (o nicho mais restritivo dos doze), o nome da sociedade, as três páginas, a direção de arte de partida — em que a…"
+---
+
 # Advocacia · Essencial
 
 > **Para que serve.** Tudo o que o site de um advogado ou de uma sociedade de advogados precisa, do briefing à entrega: o provimento da OAB (o nicho mais restritivo dos doze), o nome da sociedade, as três páginas, a direção de arte de partida — em que a tipografia é a única alavanca —, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Silva Advogados") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-advocacia--2026-09-05.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -147,7 +154,7 @@ Papel, tinta, a diagramação de um código (Art., §, alínea), a nota de marge
 
 ### 6.5 · Forma
 
-- **Cantos arredondados** (preferência do usuário), também nas notas laterais.
+- **Cantos arredondados** (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6), também nas notas laterais.
 - **Cuidado com o "jornal":** o índice de código atrai o agrupamento "jornal de filetes finos e raio zero" (`../04-direcao-de-arte.md`, seção 5). A diagramação é de código, não de jornal: hierarquia por versalete, recuo e número, não por filete.
 
 ### 6.6 · O gesto
@@ -173,7 +180,7 @@ Papel, tinta, a diagramação de um código (Art., §, alínea), a nota de marge
 
 ## 7. Texto
 
-**Registro.** O mais sóbrio dos doze: impessoal, informativo, sem verbo de convite.
+**Registro.** A voz é a do advogado, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, a mais sóbria dos doze: informativa, com "discrição e sobriedade" e sem verbo de convite, porque o Provimento 205/2021 veda a captação (art. 3º, caput; seção 3).
 
 **O que dizer:** as áreas; como é a consulta e o que se entrega ao fim (o parecer escrito, se for a prática); os documentos de cada área; as etapas e os intervalos observados no foro, como descrição; os dados de contato; a inscrição de cada advogado na OAB; por que o site não fala de honorários.
 

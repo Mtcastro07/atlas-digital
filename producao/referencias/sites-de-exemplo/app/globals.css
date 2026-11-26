@@ -3,6 +3,8 @@
 @import "./vidro.css";
 @import "./movimento.css";
 @import "./nichos.css";
+/* O kit de produção (producao/) mora na raiz, mas não é este site: as classes dele não entram na folha. */
+@source not "../producao";
 
 /* ============================================================
    ATLAS DIGITAL — folha global
@@ -45,6 +47,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* A rota A1 (direcao/rota-a1.css), com nomes novos (19.11.2026, o contrato da construção, seção 6.1): o fundo da
+     meia-luz (os Passos, o Fim, a pílula navy no ponteiro), a tinta na luz (os degradês dos títulos), a borda da névoa
+     (o anel dos retratos). */
+  --color-meia-luz: var(--meia-luz);
+  --color-tinta-na-luz: var(--tinta-na-luz);
+  --color-borda-claro: var(--borda-claro);
+  --color-secondary-hover: var(--secondary-hover);
+
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
@@ -55,7 +65,6 @@
 @theme {
   --container-pagina: 70rem;
   --ease-atlas: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-mola: cubic-bezier(0.34, 1.4, 0.5, 1);
 }
 
 /* A escala tipográfica do Atlas (regra 1, "escalas rigorosas"): sete
@@ -82,10 +91,50 @@
   --text-destaque--line-height: 1.45;
   --text-numero: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); /* 24 a 36 px: números e preços */
   --text-numero--line-height: 1.1;
-  --text-titulo: clamp(2rem, 1.3rem + 3vw, 3.5rem); /* 32 a 56 px: títulos de seção */
+  /* O teto em vw (16/10, Impeccable): com a letra do aparelho a 200%, o título não passa de 10vw e cabe na tela; com a
+     letra normal, nunca alcança o teto (32 px a 320 px de tela = 10vw). Idem no display, 12,5vw = 40 px a 320 px.
+     No Atlas, o teto ganha um piso em rem (G2, etapa 7): ver o fim deste arquivo. */
+  --text-titulo: min(clamp(2rem, 1.3rem + 3vw, 3.5rem), 10vw); /* 32 a 56 px: títulos de seção */
   --text-titulo--line-height: 1.05;
-  --text-display: clamp(2.5rem, 1.4rem + 5vw, 5rem); /* 40 a 80 px: a capa e as aberturas */
+  --text-display: min(clamp(2.5rem, 1.4rem + 5vw, 5rem), 12.5vw); /* 40 a 80 px: a capa e as aberturas */
   --text-display--line-height: 1;
+}
+
+/* Os degraus da mesa (19.11.2026; o contrato da construção, seção 6.1; identidade.md, ressalva 2; D10): os que as telas
+   quietas desenham, com nomes novos (os sete de cima não mudam: as demos os usam). Cada página da mesa os usa em lg:,
+   e o celular fica com os de hoje até o N7. O lide e a citação já mudam sozinhos na mesa (abaixo, no @media). "static":
+   as variáveis saem na folha mesmo antes de alguma peça usar o degrau (as partes da construção as leem desde já). */
+@theme static {
+  --text-pequeno: 0.84375rem; /* 13,5 px: rótulos e legendas */
+  --text-pequeno--line-height: 1.45;
+  --text-interface: 0.9375rem; /* 15 px: o menu, as notas e o horário */
+  --text-interface--line-height: 1.45;
+  --text-controle: 1rem; /* 16 px: as opções do montador e das portas */
+  --text-controle--line-height: 1.5;
+  --text-corpo-mesa: 1.125rem; /* 18 px: o corpo e as ações */
+  --text-corpo-mesa--line-height: 1.55;
+  --text-etapa: 1.25rem; /* 20 px: o passo atual da rota */
+  --text-lide: var(--text-destaque); /* 24 px na mesa (abaixo); fora dela, o destaque */
+  --text-lide--line-height: var(--text-destaque--line-height);
+  --tracking-lide: -0.005em;
+  --text-dado: 1.75rem; /* 28 px: o número das portas compactas */
+  --text-citacao: 1.4375rem; /* 32 px na mesa (abaixo); 23 px fora dela, provisório até o N7 */
+  --text-citacao--line-height: 1.18;
+  --text-aspas: 2.3rem; /* 36,8 px: as aspas da fala */
+  --text-exibicao-frase: 2.5rem; /* 40 px: a frase dos Destaques */
+  --text-exibicao-frase--line-height: 1.1;
+  --text-numero-grande: 2.6625rem; /* 42,6 px: as marcas dos Passos */
+  --text-exibicao: 6.25rem; /* 100 px: os números dos Destaques */
+  --text-exibicao--line-height: 1;
+
+  --radius-caixa: 0.375rem; /* 6 px: as caixas de seleção */
+
+  /* Uma sombra só por peça (a regra 2.7 da passada quieta), na luz única da rota: de cima e da esquerda. */
+  --shadow-perto: 3px 6px 14px -6px rgb(3 12 24 / 0.55);
+  --shadow-cartao: 0 20px 40px -24px rgb(15 42 71 / 0.22);
+  --shadow-cartao-escuro: 0 28px 56px -28px rgb(3 12 24 / 0.72);
+  --shadow-barra-clara: 0 14px 34px -14px rgb(15 42 71 / 0.18);
+  --shadow-quadro: 0 40px 90px -40px rgb(3 12 24 / 0.7);
 }
 
 /* Tons da cena, os mesmos em toda a página (da branchCto): a moldura e o
@@ -97,6 +146,13 @@
   --meio: #123457; /* passagem entre a moldura e o navy */
   --luz-fria: rgb(35 90 150 / 0.42);
   --luz-quente: rgb(217 167 107 / 0.16);
+  /* A rota A1 (direcao/rota-a1.css, l. 103–105), com nomes novos (19.11.2026). */
+  --meia-luz: #163a61;
+  --tinta-na-luz: #e6dcd2;
+  --borda-claro: #d6cfc6;
+  --fundo-da-capa:
+    radial-gradient(70% 62% at 44% 46%, #163a61 0%, rgb(22 58 97 / 0) 62%),
+    linear-gradient(180deg, #0f2a47 0%, #0f2a47 58%, #08203b 86%, #061729 100%);
 }
 
 /* Tom escuro: navy, o padrão da página. */
@@ -114,6 +170,7 @@
   --primary-foreground: #08203b;
   --secondary: #f3efec;
   --secondary-foreground: #0f2a47;
+  --secondary-hover: rgb(243 239 236 / 0.88); /* o creme a 88%, o ponteiro de antes */
   --muted: #183a62;
   --muted-foreground: #9fb2c6; /* 6,70:1 */
   --accent: #d9a76b; /* vínculo: 6,72:1 */
@@ -130,7 +187,10 @@
      acesa no hover e no foco e o orbe que segue o ponteiro (.vd-luz). */
   --aresta: rgb(243 239 236 / 0.1);
   --aresta-acesa: rgb(217 167 107 / 0.55);
-  --orbe: rgb(217 167 107 / 0.2);
+  /* O orbe: um cobre fundo, e não o bronze do vínculo. O bronze a 20% compunha com o navy um cinza azulado,
+     rgb(59 71 85), que lia como mancha, e não como luz (14/10); este dá ~rgb(70 66 62), quente, com o mesmo
+     brilho no centro: o lide (muted-foreground) fica em 4,55:1 sobre ele (antes, 4,63:1). */
+  --orbe: rgb(190 112 20 / 0.3);
   /* Vidro líquido (receita do plugin liquid-glass): a tinta é incolor — a
      cor vem de trás —, e o aro são três realces internos que leem como
      uma borda polida. */
@@ -151,6 +211,7 @@
   --card-foreground: #0f2a47;
   --secondary: #0f2a47;
   --secondary-foreground: #f3efec;
+  --secondary-hover: #163a61; /* a pílula navy no ponteiro sobe à meia-luz (a tela 11) */
   --muted-foreground: #4b5f75; /* 5,9:1 no claro; 6,3:1 no branco */
   --accent: #8a5a24; /* 5,3:1 no claro; 5,6:1 no branco */
   /* Divisória translúcida (regra 3), no tom quente das opacas de antes
@@ -208,6 +269,11 @@
        400, o Archivo, de 300 a 500 (app/fontes/README.md). */
     font-synthesis-weight: none;
   }
+  /* Nos sites de nicho, o fundo é o do html de cada site: o navy do Atlas no body nunca aparece ali, mas o detector do
+     Impeccable descia até ele e media o texto contra o navy (dezenas de low-contrast falsos por página, 16.10.2026). */
+  html:has([data-demo]) body {
+    background-color: transparent;
+  }
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
@@ -221,9 +287,11 @@
   [tabindex="-1"]:focus {
     outline: none;
   }
-  /* Toda âncora reserva a altura do cabeçalho (72 px) e um respiro. */
-  [id] {
-    scroll-margin-top: 5rem;
+  /* A página reserva a altura do cabeçalho (72 px) e um respiro no alto de toda rolagem do navegador: a da âncora sem
+     script e a do foco do teclado (até 14/10, scroll-margin só nos [id], e o foco que subia com Shift+Tab ficava sob o
+     cabeçalho). A rolagem das âncoras com script calcula o destino sozinha (ilhas/ancoras.tsx). */
+  html {
+    scroll-padding-top: 5rem;
   }
   /* Títulos como no site de 28/08: h1 e h2 em Archivo Black, compactos;
      subtítulos h3 em Archivo Medium. O tamanho vem da escala (text-titulo,
@@ -261,6 +329,29 @@
       scroll-behavior: auto;
     }
   }
+  /* A rolagem suave do Lenis (ilhas/rolagem-suave.tsx, 14/11): enquanto ele conduz, o navegador não suaviza por cima
+     (dois amortecimentos dariam tranco); parado (lenis-stopped), nada rola por baixo. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+}
+
+/* A página do orçamento (a única com a faixa flutuante do pé, ilhas/montador.tsx): o fundo da página e o do documento na
+   névoa, e não no marinho do site, para o que aparece sob a faixa e atrás da barra do Safari ser a continuação clara da
+   página (a parte U, 24.11.2026; decisoes.md, item 15). Só no celular e no tablet, onde a faixa existe (na mesa, o fundo
+   do documento aparecia só na calha da barra de rolagem). */
+@media (width < 64rem) {
+  html:has([data-faixa-do-pe]),
+  html:has([data-faixa-do-pe]) body {
+    background-color: #f5f3f0;
+  }
 }
 
 /* Duas seções seguidas no mesmo tom não somam dois respiros: a segunda
@@ -273,4 +364,211 @@ section[data-tom="escuro"] + section[data-tom="escuro"],
 section[data-tom="claro"] + section[data-tom="claro"],
 section[data-tom="branco"] + section[data-tom="branco"] {
   padding-top: 0;
+}
+
+/* Sem barra de rolagem à vista abaixo de 1024 px, no Atlas e em todos os sites de nicho (pedido do usuário em 14/10): no
+   celular, a rolagem é o gesto. A barra só aparecia no navegador de computador estreito e no quadro de 390 px do
+   simulador, onde comia 15 px da direita de cada site. Vale para a página e para toda área que rola (o menu, as filas);
+   fora de camada e com !important, porque as folhas dos sites (petshop.css, scrollbar-color) carregam depois desta. */
+@media (max-width: 1023.98px) {
+  *,
+  ::before,
+  ::after {
+    scrollbar-width: none !important;
+  }
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+
+/* Os títulos do Atlas (os degraus text-display e text-titulo, que os sites de nicho não usam) quebram a palavra que não
+   cabe, em vez de passar da tela: com a letra a 200% a 390 px, "empresa" e o nome da próxima página saíam pela direita,
+   escondidos pelo overflow-x: clip do body (Impeccable, 16/10). Sem hyphens: auto: no Chrome, com o text-wrap: balance,
+   ele hifenizava títulos na letra normal, em sílabas erradas ("primeir-os", "condiç-ão"). */
+.text-display,
+.text-titulo {
+  overflow-wrap: anywhere;
+}
+
+/* As superfícies do navegador no Atlas (D1, Impeccable, 16/10): a barra de rolagem da mesa na paleta (bronze sobre o navy
+   profundo) e o cursor de texto em bronze, o do tom de cada seção. Só onde não há site de nicho na página
+   (:not(:has([data-demo]))): cada site cuida das próprias. Abaixo de 1024 px, a barra continua escondida (acima). */
+@media (min-width: 1024px) {
+  html:not(:has([data-demo])) {
+    scrollbar-color: var(--primary) var(--deep);
+    /* O lugar da barra fica reservado: a página não pula quando um painel trava a rolagem (06-cor-forma-e-superficie.md,
+       seção 11; 14.11.2026). Onde a barra se sobrepõe (macOS), não reserva nada. */
+    scrollbar-gutter: stable;
+  }
+}
+html:not(:has([data-demo])) :is(input, textarea, [contenteditable]) {
+  caret-color: var(--accent);
+}
+/* O esquema declarado (14.11.2026, a mesma seção 11): claro, o que o navegador já desenhava; o "only" proíbe o
+   escurecimento automático do navegador (o do Chrome no Android), que recoloriria a página. Os tons escuros pintam as
+   próprias superfícies. */
+html:not(:has([data-demo])) {
+  color-scheme: only light;
+}
+
+/* ============================================================
+   A mesa da passada quieta (19.11.2026; o contrato da construção, seções 4.15 e 6.1): os tokens que mudam de valor e
+   as regras de elemento, só a partir de 1024 px e só no Atlas (html:not(:has([data-demo])), o padrão da casa, acima):
+   as demos usam --ring, --border e a regra dos títulos, e ficam como estão. O celular segue os valores de hoje até o N7.
+   ============================================================ */
+@media (width >= 64rem) {
+  :root {
+    --text-lide: 1.5rem; /* 24 px */
+    --text-lide--line-height: 1.4;
+    --text-citacao: 2rem; /* 32 px */
+  }
+  /* A tinta apagada, o anel do foco e o filete, por tom: no navy, #aab5c3, o creme e o creme a 9%; na névoa e no branco,
+     #56667b, o navy e o navy a 9% (rota-a1.css: --a1-tinta-apagada, --a1-foco; a regra 2.3, um filete só, a 9%). */
+  html:not(:has([data-demo])),
+  html:not(:has([data-demo])) [data-tom="escuro"] {
+    --muted-foreground: #aab5c3; /* 7,01:1 sobre o navy */
+    --ring: #f3efec;
+    --border: rgb(243 239 236 / 0.09);
+    --text-titulo--line-height: 1.06;
+  }
+  html:not(:has([data-demo])) :is([data-tom="claro"], [data-tom="branco"]) {
+    --muted-foreground: #56667b; /* 5,29:1 sobre a névoa */
+    --ring: #0f2a47;
+    --border: rgb(15 42 71 / 0.09);
+  }
+  @layer base {
+    /* Os títulos da rota (rota-a1.css, l. 134–135): o h1 aperta o espaço entre as palavras; o h2, as letras, com a
+       entrelinha de 1,06 (a do text-titulo, acima). Na camada base: o utilitário de cada peça ainda vence. */
+    html:not(:has([data-demo])) h1 {
+      word-spacing: -0.06em;
+    }
+    html:not(:has([data-demo])) h2 {
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+    }
+  }
+  /* A pausa no cabeçalho (as telas quietas): na tinta apagada no navy, na tinta forte na névoa; já é redonda, e o anel
+     do foco a acompanha. O botão de controle-do-movimento.tsx, que as demos usam, não se toca: a regra fica aqui. */
+  html:not(:has([data-demo])) .vd-barra [aria-pressed] {
+    color: var(--muted-foreground);
+  }
+  html:not(:has([data-demo])) .vd-barra [aria-pressed] svg {
+    width: 1rem; /* o ícone de 16 px das telas */
+    height: 1rem;
+  }
+  html:not(:has([data-demo])) :is(header:is([data-fundo="claro"], [data-fundo="branco"]) .vd-barra [aria-pressed], .vd-barra [aria-pressed]:hover) {
+    color: var(--foreground);
+  }
+}
+
+/* O foco do teclado no cabeçalho, na mesa (G16 e G17, etapa 7; medido com o Tab real do Playwright):
+   - com o foco num item do cabeçalho fixo, o respiro de 5rem no alto da rolagem (acima) o tomava por escondido, e cada Tab
+     rolava a página cerca de 450 px para cima, até o topo; com o foco no cabeçalho, o respiro sai;
+   - o atalho "Ir para o conteúdo" (app/layout.tsx, que não se toca) nascia 24,6 px sobre a pílula do cabeçalho: na mesa,
+     ele aparece logo abaixo dela (desde a parte G, também no celular). */
+@media (width >= 64rem) {
+  html:not(:has([data-demo])):has(header:focus-within) {
+    scroll-padding-top: 0;
+  }
+}
+/* Com a faixa do pé de /orcamento à vista (abaixo de 1024 px), o foco do teclado não para sob ela (WCAG 2.4.11; a parte
+   AA, 25.11.2026): a rolagem reserva a altura dela no pé. */
+html:has([data-faixa-do-pe]:not([inert])) {
+  scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+/* O atalho abaixo da pílula também no celular (a tela m12; a parte G, 23.11.2026). */
+html:not(:has([data-demo])) body > a[href="#conteudo"] {
+  top: 4.75rem;
+}
+/* fora do foco, ele sobe o bastante para sair da tela a partir do lugar novo (o -translate-y-24 do layout, de 96 px,
+   deixava 27 px à vista: a etapa 8) */
+html:not(:has([data-demo])) body > a[href="#conteudo"]:not(:focus) {
+  translate: 0 -10rem;
+}
+/* no celular, a ação do teclado em 0 ms (a parte E, 24.11.2026; os críticos de fora): ele aparece, sem deslizar 300 ms */
+@media (width < 64rem) {
+  html:not(:has([data-demo])) body > a[href="#conteudo"] {
+    transition: none;
+  }
+}
+
+/* O piso do teto em rem nos títulos do Atlas (G2, etapa 7; WCAG 1.4.4): só em vw, o teto não crescia com o zoom (a janela
+   em px CSS encolhe na mesma razão), e o título não chegava a 200%, nem com a letra do navegador em 32 px (a régua de
+   zoom reprovava 24 títulos). Com o piso de 2rem e 2,5rem (o valor do teto a 320 px), na letra padrão de 16 px e em
+   janela de 320 px ou mais o tamanho é o mesmo de antes. Só no Atlas: as demos guardam os tokens de antes. */
+html:not(:has([data-demo])) {
+  --text-titulo: min(clamp(2rem, 1.3rem + 3vw, 3.5rem), max(10vw, 2rem));
+  --text-display: min(clamp(2.5rem, 1.4rem + 5vw, 5rem), max(12.5vw, 2.5rem));
+}
+
+/* O mapa de Niterói (a parte N, 24.11.2026; a escolha do condutor, com a opacidade "um pouco menor" que a do esboço): no
+   início, abaixo de 1024 px, as cenas entre a capa e o Fim (e, desde a parte X, o alto do Fim) correm sobre uma carta em faixa do litoral de Niterói,
+   de Itacoatiara à entrada da baía, onde começa o relevo do Fim (o gerador: direcao/prototipos/mapa-niteroi/faixa.mjs).
+   Cada fatia é uma máscara (só o alfa) presa ao alto da sua seção, na escala fixa de 1024 px de largura, centrada: a
+   carta não muda de escala com a largura, e a fatia leva uma sobra embaixo para cobrir a seção mais alta (a 320 px). A
+   tinta é a do tom da seção: o marinho sobre a névoa, o branco sobre o marinho. Parada, sem texto, fora da leitura; as
+   fatias só se pedem com a marca data-mapa (ilhas/mapa-de-niteroi.tsx, depois da carga). */
+[data-fatia] {
+  display: none;
+}
+@media (width < 64rem) {
+  :root[data-mapa] section:has(> [data-fatia]) {
+    isolation: isolate;
+  }
+  :root[data-mapa] [data-fatia] {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #0f2a47;
+    opacity: 0.1;
+    -webkit-mask: var(--fatia) top center / 1024px auto no-repeat;
+    mask: var(--fatia) top center / 1024px auto no-repeat;
+  }
+  :root[data-mapa] section[data-tom="escuro"] > [data-fatia] {
+    background-color: #fff;
+    opacity: 0.11;
+  }
+  [data-fatia="1"] { --fatia: url("/carta/niteroi-1.webp"); }
+  [data-fatia="2"] { --fatia: url("/carta/niteroi-2.webp"); }
+  [data-fatia="3"] { --fatia: url("/carta/niteroi-3.webp"); }
+  [data-fatia="4"] { --fatia: url("/carta/niteroi-4.webp"); }
+  [data-fatia="5"] { --fatia: url("/carta/niteroi-5.webp"); }
+  [data-fatia="6"] { --fatia: url("/carta/niteroi-6.webp"); }
+  /* a sexta, no Fim (a parte X, 24.11.2026): a carta chega da Fortaleza de Santa Cruz à entrada da baía e se apaga antes
+     do relevo (a chapa do Fim, no pé da cena: fim.module.css), para os dois não se sobreporem */
+  :root[data-mapa] [data-fatia="6"] {
+    -webkit-mask: var(--fatia) top center / 1024px auto no-repeat, linear-gradient(#000 calc(100% - 470px), transparent calc(100% - 300px));
+    -webkit-mask-composite: source-in;
+    mask: var(--fatia) top center / 1024px auto no-repeat, linear-gradient(#000 calc(100% - 470px), transparent calc(100% - 300px));
+    mask-composite: intersect;
+  }
+}
+
+/* A escala gráfica da linha do início no celular (a parte Y, 24.11.2026; decisoes.md, item 19): a régua alternada das
+   cartas antigas, em pé na margem (x = 24). Um filete duplo (1 px, a 5 px um do outro), entre eles os segmentos
+   alternados de 33 px, cheios e vazados, e por fora a graduação miúda a cada 11 px (desde a parte Z, 2 px de largura, e não 3). Só imagens de fundo: a tinta é a
+   currentColor de quem usa (marinho na névoa, névoa no marinho), e o --fase (ilhas/meridiano.tsx) alinha o desenho das
+   três peças (a capa, os Destaques e O trabalho) a partir do começo do trilho. A peça tem 9 px e começa em x = 18. */
+:root {
+  --escala-imagens: linear-gradient(currentColor 0 0), linear-gradient(currentColor 0 0),
+    repeating-linear-gradient(currentColor 0 33px, transparent 33px 66px), repeating-linear-gradient(currentColor 0 1px, transparent 1px 11px);
+  --escala-tamanhos: 1px 100%, 1px 100%, 3px 6600px, 2px 6600px;
+  --escala-x: 4px, 8px, 5px, 1px;
+}
+
+/* Uma ação principal só na primeira tela da mesa (a parte AB; decisões.md, item 25; a crítica A do Impeccable, P2-4): com
+   as ações da capa à vista, "Montar orçamento" do cabeçalho fica em contorno de bronze; ao sair delas
+   (data-fora-da-capa, ilhas/cabecalho-retratil.tsx), volta ao bronze cheio. Sem script, fica em contorno na capa. O bronze
+   do vínculo sobre o vidro escuro: o texto a 6,7:1 e o contorno acima de 3:1. */
+@media (width >= 64rem) {
+  html:has([data-ancora="capa-acoes"]) header:not([data-fora-da-capa]) [data-peca="acao-do-cabecalho"] {
+    background-color: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  html:has([data-ancora="capa-acoes"]) header:not([data-fora-da-capa]) [data-peca="acao-do-cabecalho"]:hover {
+    background-color: rgb(217 167 107 / 0.12);
+  }
 }

@@ -1,3 +1,10 @@
+---
+tipo: registro
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Inventário do catálogo de componentes (`../README.md`): a frente 3 da pesquisa de 12 e 13.10.2026, guardada como veio, com as citações."
+---
+
 # Frente 3: pacotes de efeito, movimento e interação (npm)
 
 > **Inventário do catálogo de componentes** (`../README.md`): a frente 3 da pesquisa de 12 e 13.10.2026, guardada como veio, com as citações. É registro datado: a licença se reconfere no ato de usar (`../README.md`, seção 3), e «frente N» remete ao arquivo desta pasta pela tabela de `../README.md`, seção 7.

@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import { camposBloqueantesEmBranco, listaEmAberto } from "./briefing.mjs";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const EXEMPLO = process.argv.includes("--exemplo");
 const falhas = [];
@@ -136,7 +137,11 @@ for (const f of arquivos("public")) {
   const kb = statSync(f).size / 1024;
   if (/\.(md|markdown)$/i.test(f) || /(^|[/\\])(notas|rascunho)[^/\\]*\.txt$/i.test(f)) falha(`${f}: documento em public/ é publicado no endereço do site`);
   if (/\.(js|css|woff2?)$/i.test(f)) falha(`${f}: script, folha ou fonte em public/ fica sem hash no nome e sem cache longo (o .htaccess); importe pelo código`);
-  if (kb > 400) falha(`${f}: ${kb.toFixed(0)} KB (foto crua? prepare com ferramentas/preparar-fotos.mjs)`);
+  // A foto crua se reconhece pelo formato e pelos metadados (abaixo), não pelo peso: a capa de 2.880 px em AVIF de
+  // qualidade alta pode passar de 400 KB, e os sites de marca não têm teto (producao/qualidade/02-regua.md, bloco 5).
+  // Desde 08.11.2026; antes, a falha acima de 400 KB empurrava a foto para a largura menor e amolecia a tela Retina.
+  if (/\.(jpe?g|png|heic|heif|tiff?)$/i.test(f) && kb > 400 && !f.endsWith("compartilhar.jpg")) aviso(`${f}: ${kb.toFixed(0)} KB em ${path.extname(f)} (foto crua? prepare com ferramentas/preparar-fotos.mjs, em AVIF e WebP)`);
+  if (/\.(heic|heif|tiff?|dng)$/i.test(f)) falha(`${f}: formato de original em public/; o site serve AVIF e WebP (ferramentas/preparar-fotos.mjs)`);
   if (/\.(jpe?g|webp|png|avif)$/i.test(f)) {
     const b = readFileSync(f);
     const temExif = b.includes(Buffer.from("Exif\0\0")) || b.includes(Buffer.from("EXIF")) || b.includes(Buffer.from("eXIf"));
@@ -147,6 +152,19 @@ for (const f of arquivos("public")) {
 // O mapa do bairro (producao/esteira/14-funcionalidades/01-base-de-todo-site.md, seção 3): no Essencial, entra na página do lugar.
 if (!EXEMPLO && /SEM MAPA: não desenha nada/.test(ler("components/mapa-do-bairro.tsx"))) {
   aviso("sem o mapa do bairro: gere com ferramentas/gerar-mapa.mjs, ou registre no decisoes.md por que o site não o tem");
+}
+// O Início do andaime da base (producao/base/app/page.tsx) nunca vai ao ar, no cliente nem no exemplo: a página se
+// escreve do zero, a partir das telas aprovadas na direção de arte (producao/esteira/04-direcao-de-arte.md). Desde
+// 08.11.2026; só a própria base de fábrica (o banho e tosa de exemplo) o leva.
+// A marca é o comentário "// ANDAIME (…)" do alto do arquivo da base: o Início reescrito não o leva.
+if (campo(negocio, "nome") !== NOME_DE_FABRICA && /^\/\/ ANDAIME\b/m.test(ler("app/page.tsx"))) falha("app/page.tsx ainda traz a marca de andaime da base (// ANDAIME): o Início se escreve a partir das telas aprovadas na direção de arte; se já foi reescrito, tire o comentário");
+// A escala da direção (producao/esteira/05-tipografia.md, seção 6.0): app/escala.css é o que app/escala.ts gera.
+if (existsSync("app/escala.ts")) {
+  const { calcularEscala, cssDaEscala } = await import("../lib/escala.ts");
+  const { escala } = await import(pathToFileURL(path.resolve("app/escala.ts")).href);
+  const calculada = calcularEscala(escala);
+  if (calculada.erros.length) falha(`app/escala.ts fere a escala da seção 6.0: ${calculada.erros[0]}`);
+  else if (ler("app/escala.css") !== cssDaEscala(calculada)) falha("app/escala.css não confere com app/escala.ts: rode `npm run escala`");
 }
 if (!existsSync("public/compartilhar.jpg")) falha("public/compartilhar.jpg não existe (ferramentas/capturar-compartilhamento.mjs)");
 // O cartão e os ícones de fábrica, em todo site que não seja o próprio exemplo de fábrica.

@@ -1,6 +1,6 @@
 # Modelo · Relatório de QA
 
-> **Quando usar.** Em cada porta: o rascunho de 24 horas (etapa 7), a publicação (etapas 10 e 11) e a manutenção mensal (`../14-ciclo-de-qa.md`). É o documento que o sócio de desenvolvimento assina. Diz o que foi verificado, com que resultado, o que ficou de fora e o que espera decisão.
+> **Quando usar.** Em cada porta: o rascunho da segunda checagem (etapa 7), a publicação (etapas 10 e 11) e a manutenção mensal (`../14-ciclo-de-qa.md`). É o documento que o sócio de desenvolvimento assina. Diz o que foi verificado, com que resultado, o que ficou de fora e o que espera decisão.
 >
 > **Onde salvar.** `registros/relatorio-de-qa--<porta>--<aaaa-mm-dd>.md`, no repositório do cliente. O relatório da régua (`.regua/relatorio.json`) vai anexo, ou resumido aqui.
 
@@ -21,6 +21,7 @@
 
 ## 1 · Régua
 <data, páginas, falhas, avisos, segundos; as medidas da carga; cada aviso com a decisão>
+<a régua da imagem (conferir-imagem): por página e perfil, o pior alvo e cada foto acima de 1,0×, com a causa; a da escala (conferir-escala): os tamanhos fora da escala, o h1 de cada página e os displays; a da cor (conferir-cor): os fundos, os cortes, os saltos duplos e as névoas, contra o orçamento do mapa de valor, cada aviso com a decisão>
 
 ## 2 · Riscos de nota 6 e 9
 | Item | Nota | Teste | Resultado |
@@ -29,7 +30,7 @@
 <unidade, ponta a ponta, axe, regressão visual: o que rodou e o resultado>
 
 ## 4 · Conferência manual
-<aparelhos, teclado, leitor de tela, zoom, cores forçadas, exploração: o que se fez, onde e por quem>
+<aparelhos, teclado, leitor de tela, zoom, cores forçadas, exploração, o teste da tarefa (as pessoas, a conclusão, as hesitações) e o navegador do júri (o Safari e o Firefox, o que difere): o que se fez, onde e por quem>
 
 ## 5 · Desempenho
 <a barreira do travamento no aparelho médio (a maior tarefa, o bloqueio somado, os quadros lentos, o LCP); os bytes, relatados; o Lighthouse só se a barreira reprovou, com a causa>
@@ -40,7 +41,7 @@
 <auditoria, cabeçalhos, coleta, segredos>
 
 ## 7 · Conteúdo e normas
-<afirmações com fonte, normas do nicho, registro verbal, metadados>
+<afirmações com fonte, normas do nicho, registro verbal e, no site de cliente, a voz contra a folha de voz aprovada (`identidade.md`, seção 1.2), metadados>
 
 ## 8 · Design e anti-IA
 <as duas portas, nesta ordem: a mesa (as capturas a 1440 px, aprovadas por <nome> em <data>) e o celular (as capturas a 390 px e a tabela "O premium no celular" do identidade.md, aprovadas por <nome> em <data>); a tabela de achados com a decisão, na mesa e no celular; os 22 itens; a unicidade; o teste do desconhecido>
@@ -48,6 +49,22 @@
 **A contagem da série** (producao/esteira/20-repeticao-dentro-do-site.md, seção 3): cada efeito e cada molde, por página, na mesa e no celular, com o antes e o depois de cada correção.
 
 | Página | Largura | Efeito ou molde | Antes | Depois | Onde fica (o momento) ou por que é sistema |
+
+**As fichas da troca** (producao/esteira/11-anti-ia.md, passo 6): uma por marca achada. Nenhuma sem as substituições; nenhuma retirada sem a prova.
+
+| Marca e lugar | Peso | A função | Por que é omissão | As substituições (2 ou 3, com a fonte) | A escolhida e o porquê (a lei, a direção, o ganho no júri, o custo) | A prova (o par de capturas a densidade 2; a comparação às cegas nas duas ordens; na retirada, as medidas) | Quem decidiu |
+
+**A nota do painel de direção de arte** (producao/qualidade/11-design-e-anti-ia.md, seção 11): as âncoras usadas na calibração, o desvio de cada crítico e a nota.
+
+| Critério | Crítico 1 | Crítico 2 | Crítico 3 | Média | Faixa | A âncora mais próxima |
+|---|---|---|---|---|---|---|
+| Design (40%) | | | | | | |
+| Usabilidade (30%) | | | | | | |
+| Criatividade (20%) | | | | | | |
+| Conteúdo (10%) | | | | | | |
+| **Total ponderado** | | | | | | A meta da porta e do plano, o piso e a margem: `11`, seção 11.8 (o relatório nunca vai aos críticos) |
+
+<o que fica (o que os críticos disseram que está no nível, protegido na rodada seguinte); o que acrescentar (as adições de maior ganho, com a referência); as propostas de direção, que vão ao condutor>
 
 ## 9 · Defeitos
 | Defeito | Severidade | Estado | Relatório |
@@ -65,7 +82,7 @@
 - **3 · Testes:** uma linha por fluxo de cada funcionalidade do ofício, com e sem script (o pedido que fecha no WhatsApp, o plano de sessões, a calculadora), e os módulos (o formulário, a Agenda) contra o banco de teste.
 - **5 · Desempenho:** a peça-assinatura medida nas cinco condições (`../../esteira/09-movimento.md`, seção 7), com a reserva sem script e com o movimento reduzido.
 - **7 · Conteúdo e normas:** a tabela das normas do conselho com a fonte e a data da leitura; o `npm run termos` com zero falha e cada aviso lido.
-- **8 · Design e anti-IA:** no nicho de saúde, cada marca da categoria Imagem pesa alto; no exemplo sem foto possível, a I6 entra como pendência do exemplo (`../../esteira/11-anti-ia.md`, passo 6).
+- **8 · Design e anti-IA:** no nicho de saúde, cada marca da categoria Imagem pesa alto; no exemplo sem foto possível, a I6 entra como pendência do exemplo (`../../esteira/11-anti-ia.md`, passo 6). As fichas da troca e a nota do painel, como acima, em todo plano.
 - **11 · Decisões pedidas:** o que pede pessoa do ofício (o dentista, o advogado, o médico) e o que o exemplo simulou.
 
 Um relatório de Completo de saúde, preenchido, está em `../../referencias/odontologia-completo/registros/`.

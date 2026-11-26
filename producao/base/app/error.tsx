@@ -7,8 +7,8 @@ export default function ErroNaPagina({ retry }: { error: Error & { digest?: stri
   return (
     <main id="conteudo" tabIndex={-1} className="grid min-h-svh items-center text-center outline-none">
       <div className="envelope mx-auto w-full max-w-pagina py-16">
-        <h1 className="mx-auto max-w-[14ch] text-display font-semibold">Esta página não abriu.</h1>
-        <p className="mx-auto mt-6 max-w-[44ch] text-destaque text-muted-foreground">Um erro interrompeu a página. O restante do site continua no lugar.</p>
+        <h1 className="mx-auto max-w-[14ch] font-semibold">Esta página não abriu.</h1>
+        <p className="mx-auto mt-6 max-w-[44ch] text-lide text-muted-foreground">Um erro interrompeu a página. O restante do site continua no lugar.</p>
         <p className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
           <button type="button" onClick={() => retry()} className="inline-flex min-h-12 cursor-pointer items-center rounded-full bg-primary px-7 font-semibold text-primary-foreground transition-[filter] duration-200 hover:brightness-110">
             Tentar de novo

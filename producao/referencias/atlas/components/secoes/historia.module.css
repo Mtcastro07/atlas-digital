@@ -1,0 +1,56 @@
+/* A história de /o-atlas no celular (components/secoes/historia.tsx; a parte D, 24.11.2026): as estações sobre uma linha,
+   no desenho do meridiano dos Passos (passos.module.css, "o meridiano"), no tom claro e parado. O traço de 1 px a 4 px da
+   margem do texto, com a graduação a cada 22 px; cada capítulo, uma estação vazada (9 px, o anel de 1,5 px) com o traço
+   da hora (13 px), à altura da primeira linha do título (sem o número desde a parte AA: a estação é o ponto). Na
+   mesa, nada muda: os círculos e o fio em degradê. */
+.fio {
+  display: none;
+}
+@media (width < 64rem) {
+  .lista {
+    padding-left: 32px;
+  }
+  .fio {
+    position: absolute;
+    display: block;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: color-mix(in srgb, var(--foreground) 22%, transparent);
+  }
+  .fio::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 0;
+    bottom: 0;
+    width: 7px;
+    background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--foreground) 20%, transparent) 0 1px, transparent 1px 22px);
+  }
+  .capitulo {
+    display: block;
+  }
+  /* a estação e o traço da hora, no meio da primeira linha do título (pt-1 + metade da entrelinha) */
+  .capitulo::before,
+  .capitulo::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: -28px;
+  }
+  .capitulo::before {
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: var(--background);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .capitulo::after {
+    width: 13px;
+    margin-left: -6.5px;
+    border-top: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent);
+  }
+}

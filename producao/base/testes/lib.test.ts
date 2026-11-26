@@ -76,10 +76,15 @@ test("CNPJ: numérico e alfanumérico (desde 31.07.2026)", () => {
 });
 
 test("llms.txt: no exemplo, só o nome e o selo; no cliente, o contato e as páginas pelo canônico, as legais em Optional", () => {
-  // A base de fábrica é o exemplo: nada do que é noindex ou fictício (o contato, as páginas).
-  assert.match(textoDoLlms("/"), new RegExp(`^# ${NOME}\\n\\n> Estabelecimento fictício, criado pela Atlas Digital[^\\n]*\\n$`));
-  negocio.exemplo = false;
+  // No exemplo, nada do que é noindex ou fictício (o contato, as páginas). Os dois casos se testam com o valor forçado e
+  // devolvido no fim: o novo-site grava exemplo: false no cliente, e a versão anterior a 08.11.2026 supunha a base de
+  // fábrica (exemplo: true) e reprovava todo site de cliente recém-criado (o defeito achado em 04.11.2026, no site de
+  // Andreia Meireles, e de novo no teste do novo-site da integração 5).
+  const original = negocio.exemplo;
   try {
+    negocio.exemplo = true;
+    assert.match(textoDoLlms("/"), new RegExp(`^# ${NOME}\\n\\n> Estabelecimento fictício, criado pela Atlas Digital[^\\n]*\\n$`));
+    negocio.exemplo = false;
     const estatico = textoDoLlms("/");
     assert.match(estatico, new RegExp(`^# ${NOME}\\n\\n> [^\\n]+`));
     assert.doesNotMatch(estatico, /fictício/);
@@ -88,7 +93,7 @@ test("llms.txt: no exemplo, só o nome e o selo; no cliente, o contato e as pág
     assert.match(textoDoLlms(""), new RegExp(`\\(${URL_DO_SITE}/servicos\\)`));
     assert.match(estatico, /## Optional\n\n- \[Aviso de privacidade\]/);
   } finally {
-    negocio.exemplo = true;
+    negocio.exemplo = original;
   }
 });
 

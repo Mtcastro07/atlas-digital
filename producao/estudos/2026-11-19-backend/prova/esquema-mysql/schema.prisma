@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../gerado/mysql"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Produto {
+  id      Int            @id @default(autoincrement())
+  sku     String         @unique
+  estoque Int
+  versao  Int            @default(0)
+  itens   ItemDoPedido[]
+}
+
+model Pedido {
+  id       Int            @id @default(autoincrement())
+  chave    String         @unique
+  estado   String         @default("aguardando")
+  criadoEm DateTime       @default(now())
+  itens    ItemDoPedido[]
+}
+
+model ItemDoPedido {
+  id         Int     @id @default(autoincrement())
+  pedidoId   Int
+  produtoId  Int
+  quantidade Int
+  pedido     Pedido  @relation(fields: [pedidoId], references: [id])
+  produto    Produto @relation(fields: [produtoId], references: [id])
+}
+
+model EventoDePagamento {
+  id         Int      @id @default(autoincrement())
+  provedor   String
+  idExterno  String
+  pedidoId   Int
+  recebidoEm DateTime @default(now())
+
+  @@unique([provedor, idExterno])
+}
+
+model Saida {
+  id        Int       @id @default(autoincrement())
+  tipo      String
+  carga     Json
+  enviadoEm DateTime?
+
+  @@index([enviadoEm])
+}

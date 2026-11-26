@@ -24,6 +24,7 @@ Percorra a lista da seção 9 e marque cada item com a prova (arquivo, captura, 
   - no `.htaccess` gerado, no estático.
 - **Símbolo e declaração de acessibilidade:** a forma do símbolo é A CONFIRMAR com advogado.
 - **Autorização de imagem:** de cada pessoa que aparece, e a do tutor quando há animal.
+- **As licenças das imagens de terceiros:** cada imagem e cada vídeo de repertório publicados, com a linha em `registros/licencas-de-imagem.md` e o PDF da licença do dia do download (`producao/esteira/08-imagem-e-fotografia.md`, seção 2.2); nenhum deles no lugar da foto do cliente.
 - **Contrato de operador:** quando há coleta. Depende do CNPJ do Atlas: se não houver, pare e registre.
 
 **Porta:** todos os itens marcados. O que depender do advogado fica registrado como pendente, com data.

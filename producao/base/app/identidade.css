@@ -1,4 +1,4 @@
-/* app/identidade.css — a camada da marca: os tokens por função, a escala e a forma
+/* app/identidade.css — a camada da marca: os tokens por função, a forma e a grade (a escala fica em app/escala.ts)
    (producao/esteira/04-direcao-de-arte.md, seção 4.1; producao/esteira/06-cor-forma-e-superficie.md).
    É o que muda de um cliente para outro: a direção de arte (identidade.md) escreve os valores, pela
    tradução de producao/03-da-identidade-ao-codigo.md, seção 2, e o `npm run paleta` confere o contraste.
@@ -6,31 +6,21 @@
    ferramentas/conferir-paleta.mjs (npm run paleta) em 08.10.2026; a régua confere de novo na página.
 
    De fábrica: o banho e tosa de exemplo (producao/esteira/nichos/pet-shop.md, seção 6) —
-   branco quente, a tinta escura e o acento da cor das toalhas da casa; cantos macios. */
+   branco quente, a tinta escura e o acento da cor das toalhas da casa; cantos macios.
+
+   Desde 08.11.2026, este arquivo nasce na direção de arte, porque as telas-chave do caderno o usam
+   (producao/03-da-identidade-ao-codigo.md, seção 0). A escala tipográfica não fica aqui: a direção preenche o
+   caráter em app/escala.ts, e `npm run escala` grava os oito papéis (--text-rotulo, --text-legenda, --text-corpo,
+   --text-lide, --text-h3, --text-h2, --text-h1, --text-display) em app/escala.css, que o globals.css importa
+   (producao/esteira/05-tipografia.md, seção 6.0). Até 08.11.2026, a escala de fábrica tinha sete degraus sem razão fixa. */
 
 @theme {
-  /* A escala, com a entrelinha de cada degrau. Postura de exibição: o display passa de
-     5 vezes o corpo na mesa (producao/esteira/05-tipografia.md, seção 6). */
-  --text-rotulo: 0.8125rem;
-  --text-rotulo--line-height: 1.4;
-  --text-nota: 0.9375rem;
-  --text-nota--line-height: 1.5;
-  --text-corpo: 1.0625rem;
-  --text-corpo--line-height: 1.6;
-  --text-destaque: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
-  --text-destaque--line-height: 1.45;
-  --text-numero: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-  --text-numero--line-height: 1.1;
-  --text-titulo: clamp(1.875rem, 1.35rem + 2.6vw, 3.25rem);
-  --text-titulo--line-height: 1.08;
-  --text-display: clamp(2.5rem, 1.5rem + 5vw, 5.75rem);
-  --text-display--line-height: 1;
-
   /* A forma, por hierarquia: pílula na ação, raio generoso no cartão, pequeno na marcação. */
   --radius-cartao: 1.5rem;
   --radius-marcacao: 0.5rem;
 
-  /* A largura da página. */
+  /* A largura da coluna de leitura (o envelope com max-w-pagina): uma das composições possíveis, e não a caixa de
+     toda cena (producao/esteira/07-composicao.md, seção 2). */
   --container-pagina: 72rem;
 }
 
@@ -46,4 +36,15 @@
   --marcador: oklch(0.9 0.06 352); /* o marca-texto, por trás da palavra: a tinta por cima, 11,0:1 */
   --border: oklch(0.27 0.03 320 / 0.14);
   --ring: oklch(0.46 0.15 352); /* o anel de foco: 7,4:1 sobre o fundo (mínimo 3) */
+}
+
+/* A grade da direção (o utilitário grade, em app/globals.css; producao/esteira/07-composicao.md, seção 2): a distância
+   da borda da tela à primeira coluna, no celular e da faixa média para cima, e a largura máxima de cada uma das 12
+   colunas na mesa (12 × 88 px + 11 vãos de 24 px = 1.320 px). Os valores de fábrica casam com o envelope (24 e 40 px);
+   a direção os escreve pelas telas-chave. */
+:root {
+  /* Depois das cores: o npm run paleta lê o primeiro :root do arquivo. */
+  --grade-margem-celular: 1.5rem;
+  --grade-margem: 2.5rem;
+  --grade-coluna: 5.5rem;
 }

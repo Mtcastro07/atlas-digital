@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Caçar defeito de propósito, antes do visitante."
+---
+
 # 12 · Ataque a falhas
 
 > **Para que serve.** Caçar defeito de propósito, antes do visitante. O documento traz:

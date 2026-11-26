@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-08
+descricao: "Dizer como todo site do Atlas aparece nas buscas (Google, Bing) e nas respostas das IAs (AI Overviews e AI Mode do Google, Copilot, ChatGPT, Claude, Perplexity): o que cada robô faz e como tratá-lo, o que a base já entrega, o que se faz…"
+---
+
 # 21 · A busca e as respostas de IA
 
 > **Para que serve.** Dizer como todo site do Atlas aparece nas buscas (Google, Bing) e nas respostas das IAs (AI Overviews e AI Mode do Google, Copilot, ChatGPT, Claude, Perplexity): o que cada robô faz e como tratá-lo, o que a base já entrega, o que se faz na construção, na publicação e na manutenção, e o que depende do dono do negócio.
@@ -10,7 +17,7 @@
 >
 > **Fontes.** A pesquisa de 16.10.2026, com a data de cada fonte, e a auditoria e o plano do site do Atlas do mesmo dia (`99-rastreabilidade.md`, seção 8). As páginas de ajuda da OpenAI e do Bing recusaram a leitura direta: o que vem delas saiu de resultado de busca e de reportagem, e leva [FU].
 >
-> **Atualizado em:** 16.10.2026.
+> **Atualizado em:** 08.11.2026: o conteúdo das cenas e o `alt` do repertório no texto que o robô lê (seção 6), com o movimento e o 3D livres (`09-movimento.md`, seção 0). Antes, 16.10.2026.
 
 ---
 
@@ -163,6 +170,8 @@ Por isso, só o que é verdadeiro e visível, sem acréscimo "para a IA".
 - o nome fictício numa página real sempre junto do aviso de ficção;
 - a definição no início: o nome, o que o negócio faz e onde, em texto, nas primeiras linhas (Bing, diretrizes de 02.2026: o essencial no topo, os fatos afirmados direto, o nome das entidades igual em toda parte, um assunto por endereço) [FU];
 - os números concretos (o preço, o prazo, o horário) em texto: no estudo controlado de Aggarwal et al. (KDD 2024), citações, trechos citados e números aumentaram a visibilidade em 30% a 40%, e o enchimento de palavra-chave piorou [FU].
+- **o conteúdo das cenas no HTML** (desde 08.11.2026, com o movimento e o 3D livres em todo plano: `09-movimento.md`, seção 0): o texto que a cena presa revela aos poucos, o que a rolagem ligada mostra, o que o 3D, o Rive ou o Lottie dizem e o texto partido pelo SplitText estão no documento que o servidor entrega, legíveis sem o script e sem a animação. O `<canvas>` não é lido por robô nem por leitor de tela: o que ele informa tem o equivalente em HTML (`16-acessibilidade.md`, seção 3.12);
+- **o texto alternativo das fotos** é descritivo e diz o que a foto mostra (`08-imagem-e-fotografia.md`, seção 8, item 7); a foto de banco de repertório leva o `alt` do que mostra (a textura, o objeto), nunca o de uma prova do cliente.
 
 **O que não se faz:** picotar o texto "para a IA" ("no requirement to break your content into tiny pieces"; "You don't need to write in a specific way just for generative AI search", Google, 10.07.2026) [V]; encher de palavra-chave; trocar a data sem mudar o conteúdo.
 

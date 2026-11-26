@@ -10,8 +10,8 @@ export default function ErroGlobal({ retry }: { error: Error & { digest?: string
       <body className="grid min-h-svh items-center bg-background text-center text-foreground">
         <title>O site não abriu</title>
         <main className="envelope mx-auto w-full max-w-pagina py-16">
-          <h1 className="mx-auto max-w-[14ch] text-display font-semibold">O site não abriu.</h1>
-          <p className="mx-auto mt-6 max-w-[44ch] text-destaque text-muted-foreground">Um erro interrompeu o carregamento.</p>
+          <h1 className="mx-auto max-w-[14ch] font-semibold">O site não abriu.</h1>
+          <p className="mx-auto mt-6 max-w-[44ch] text-lide text-muted-foreground">Um erro interrompeu o carregamento.</p>
           <p className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <button type="button" onClick={() => retry()} className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-[filter] duration-200 hover:brightness-110">
               Tentar de novo

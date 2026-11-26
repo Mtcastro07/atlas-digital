@@ -1,3 +1,10 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Entrega, como código que roda e tem teste, os dois módulos de funcionalidade que pedem servidor: o formulário de contato do Profissional e do Completo (`producao/esteira/14-funcionalidades/02-formulario.md`) e o módulo Agenda, vendido à…"
+---
+
 # Módulos: o formulário e a Agenda
 
 > **Para que serve.** Entrega, como código que roda e tem teste, os dois módulos de funcionalidade que pedem servidor: o **formulário de contato** do Profissional e do Completo (`producao/esteira/14-funcionalidades/02-formulario.md`) e o módulo **Agenda**, vendido à parte (`05-agenda.md`). Escritos a partir das duas especificações, para serem copiados para o site feito da `../base/`.
@@ -13,7 +20,7 @@
 | Módulo | Entra em | Nunca entra em | O que faz | Exige |
 |---|---|---|---|---|
 | **Formulário** (`formulario/`) | **[P] e [C]**, incluso no plano (`../esteira/03-planos.md`, seção 4.4) | **[E]** (subir para o Profissional, ou orçar antes de fazer); **[ex]** (o exemplo não coleta nada); a advocacia (`../esteira/14-funcionalidades/02-formulario.md`, seção 2) | A página `/contato`: cinco campos, envio que funciona sem script, proteção sem terceiros (campo-armadilha, carimbo de tempo assinado, limite por IP em hash), entrega por e-mail | Servidor (Server Action); `SEGREDO_DO_FORMULARIO`; para entregar e limitar de verdade, `nodemailer` e `mysql2` |
-| **Agenda** (`agenda/`) | **[E], [P] e [C]**, como módulo: +R$ 400 e +R$ 80 por mês (ata v3.0, IV.2) | **O rascunho de 24 horas** (exige banco, e-mail e o teste da corrida: `../esteira/14-funcionalidades/README.md`, seção 6); **[ex]**; a advocacia | Os horários livres calculados no servidor, a reserva sem conflito, a confirmação e o aviso ao dono por e-mail com convite `.ics`, o lembrete da véspera, o cancelamento pelo vínculo, o painel do dono | Servidor; MySQL do plano; SMTP; tarefas agendadas do hPanel; `nodemailer` e `mysql2` |
+| **Agenda** (`agenda/`) | **[E], [P] e [C]**, como módulo: +R$ 400 e +R$ 80 por mês (ata v3.0, IV.2) | **O MVP** (exige banco, e-mail e o teste da corrida: `../esteira/14-funcionalidades/README.md`, seção 6); **[ex]**; a advocacia | Os horários livres calculados no servidor, a reserva sem conflito, a confirmação e o aviso ao dono por e-mail com convite `.ics`, o lembrete da véspera, o cancelamento pelo vínculo, o painel do dono | Servidor; MySQL do plano; SMTP; tarefas agendadas do hPanel; `nodemailer` e `mysql2` |
 
 Os dois módulos são **só para site de cliente** (`exemplo: false` em `conteudo/negocio.ts`): o selo de ficção diz que nada é coletado, e o aviso de privacidade de fábrica diz o mesmo. A Agenda reaproveita a proteção do formulário (o carimbo, o limite por IP e as regras do e-mail e do telefone): numa Agenda sem formulário, copie também os arquivos da seção 5.2.
 
@@ -43,15 +50,17 @@ Com `SMTP_TESTE=1`, as duas ligações gravam o e-mail em `.teste/emails.jsonl`,
 
 | Dependência | Versão | Para quê | Onde entra | Licença e observação |
 |---|---|---|---|---|
-| `nodemailer` | **10.0.13** | Enviar pelo SMTP da Hostinger | Só no servidor: `lib/formulario/email.ts`, `lib/agenda/email.ts` | MIT-0. **Traz os próprios tipos** desde a versão 10: o `@types/nodemailer` não entra. Exige Node ≥ 20 (a base usa o 22) |
+| `nodemailer` | **10.3.1** (desde 14.11.2026; antes, 10.0.13) | Enviar pelo SMTP da Hostinger | Só no servidor: `lib/formulario/email.ts`, `lib/agenda/email.ts` | MIT-0. **Traz os próprios tipos** desde a versão 10: o `@types/nodemailer` não entra. Exige Node ≥ 20 (a base usa o 22) |
 | `mysql2` | **3.24.5** | Falar com o MySQL do plano: o limite por IP e, na Agenda, tudo | Só no servidor: `lib/banco.ts`, `limite-mysql.ts`, `repositorio-mysql.ts` | MIT |
 
 ```bash
-npm install --save-exact nodemailer@10.0.13 mysql2@3.24.5
+npm install --save-exact nodemailer@10.3.1 mysql2@3.24.5
 npm audit --omit=dev        # limpo antes de publicar
 ```
 
-**Por que estas versões.** São as mais novas com mais de 7 dias de publicadas em 08.10.2026, pela regra de `../esteira/13-tecnologia-e-estrutura.md`, seção 10, itens 2 e 3: o `nodemailer` 10.0.13 (30.09.2026) e o `mysql2` 3.24.5 (29.09.2026). A troca de versão segue a atualização em ondas (`../esteira/18-publicacao-e-manutencao.md`), com o build, os 134 testes e a régua antes de ir ao ar.
+**A troca do `nodemailer` (14.11.2026).** O 10.0.13 tem três avisos moderados no `addressparser` (GHSA-8c8m-p3m8-cjg8, GHSA-m943-m63m-w62w, GHSA-85x2-q946-cp5h; corrigidos depois da 10.1.3), e o `npm audit --omit=dev` limpo da porta de publicação não passa com ele. O 10.3.1 (29.10.2026) é o mais novo corrigido que cumpria a quarentena de 7 dias no site da Andreia Meireles (13.11.2026), onde roda com o `npm audit --omit=dev` em 0.
+
+**Por que estas versões.** Em 08.10.2026, eram as mais novas com mais de 7 dias de publicadas, pela regra de `../esteira/13-tecnologia-e-estrutura.md`, seção 10, itens 2 e 3: o `nodemailer` 10.0.13 (30.09.2026) e o `mysql2` 3.24.5 (29.09.2026). A troca de versão segue a atualização em ondas (`../esteira/18-publicacao-e-manutencao.md`), com o build, os 134 testes e a régua antes de ir ao ar.
 
 **Nenhuma entra no script do navegador.** O Drizzle e o Prisma, que a especificação citava para o esquema, **não** são usados: o código usa SQL direto. Qualquer dependência além destas segue pedindo autorização (`../esteira/13-tecnologia-e-estrutura.md`, seção 9).
 
@@ -160,7 +169,7 @@ O `novo-site` ainda não copia estes arquivos (ele só põe o modo de saída pel
 M=producao/modulos         # o kit, na raiz do projeto
 rsync -a --exclude .env.exemplo "$M/formulario/" ./ && cat "$M/formulario/.env.exemplo" >> .env.exemplo
 rsync -a --exclude .env.exemplo "$M/agenda/" ./     && cat "$M/agenda/.env.exemplo" >> .env.exemplo    # só com a Agenda
-npm install --save-exact nodemailer@10.0.13 mysql2@3.24.5      # as dependências da seção 3
+npm install --save-exact nodemailer@10.3.1 mysql2@3.24.5      # as dependências da seção 3
 ```
 
 Sem o formulário, a Agenda leva os arquivos da seção 5.2 (último parágrafo): `mkdir -p lib/formulario esquema` e `cp` de cada um.
@@ -178,7 +187,7 @@ Reescreva títulos e descrições com a voz do cliente. As páginas `/agendar/co
 
 **3. `next.config.ts`.** Se o `novo-site` já pôs o padrão em servidor, pule o primeiro item.
 - `process.env.SAIDA ?? "estatico"` vira `process.env.SAIDA ?? "servidor"`. O `npm run pronto` acusa a combinação errada.
-- No ramo `servidor`, junto de `poweredByHeader: false`: `experimental: { serverActions: { bodySizeLimit: "64kb" } },`. Texto puro cabe com folga, e o resto é recusado antes de ler. Vale para **todas** as ações do site.
+- No ramo `servidor`, no `experimental` que a base já traz (`cpus: 1`, a compilação na Hostinger, desde 14.11.2026): `experimental: { cpus: 1, serverActions: { bodySizeLimit: "64kb" } },`. Texto puro cabe com folga, e o resto é recusado antes de ler. Vale para **todas** as ações do site.
 - Só com a Agenda, em `headers()`, depois do item `/:caminho*`: `{ source: "/painel/:caminho*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },`. O `noindex` vai por cabeçalho, sem `Disallow` no `robots`: o robô bloqueado não leria o `noindex`.
 - Se o envio falhar só no ar, com erro de origem, atrás do proxy da Hostinger: o host público entra em `serverActions.allowedOrigins` (`producao/esteira/14-funcionalidades/02-formulario.md`, seção 4).
 
@@ -276,7 +285,7 @@ O que a especificação deixou aberto, decidido no mínimo. Cada item é revers�
 | 16 | A ação do painel sem sessão não executa nada e leva à tela de entrada | "Recusada" sem inventar um 401 numa Server Action |
 | 17 | `criar-dono.mjs`, com senha de 15 caracteres ou mais | A especificação não diz como nasce o primeiro dono; o número é o da OWASP para conta sem segundo fator |
 | 18 | A ligação de desenvolvimento da Agenda tem uma semente fictícia (barbearia, dois profissionais) e se recusa a rodar em produção | Reserva só na memória some quando o web app dorme |
-| 19 | As mensagens de erro dos formulários, os textos das páginas e o corpo dos e-mails foram escritos aqui, em registro impessoal | Revisar com a voz do cliente |
+| 19 | As mensagens de erro dos formulários, os textos das páginas e o corpo dos e-mails foram escritos aqui, em registro impessoal | Revisar com a voz do cliente, pela folha de voz do `identidade.md`, seção 1.2 (`producao/esteira/10-texto-e-conteudo.md`, seção 1.2) |
 | 20 | O bloco [FORMULÁRIO] do aviso diz que os dados ficam "na caixa de e-mail" e que o site "não guarda cópia", e acrescenta o hash do IP, que se apaga no dia seguinte | O modelo diz "no servidor do site", a seção 7 do formulário diz "só no e-mail do cliente": vale a seção 7. O hash do IP é tratamento que o aviso deve dizer |
 | 21 | `apagarEvento` do Google, que a especificação manda fazer no cancelamento e não escreve | Sem ele o evento ficaria na agenda do dono |
 | 22 | **As páginas fora da busca** (a confirmação do formulário, a da reserva, o cancelamento e o painel) levam os metadados completos de `metadadosDaPagina` (título, descrição e cartão), com `noindex` e **sem** o `canonical` | A especificação cita só o `robots`; a régua reprova a página sem `meta description` e sem `og:*` (`../esteira/14-funcionalidades/01-base-de-todo-site.md`, seção 10). O `canonical` de uma página que não se indexa, e de outra que leva o código no endereço, seria afirmação falsa |
@@ -314,6 +323,8 @@ Os testes de fuso e de horário de verão dependem do ICU completo do Node (o de
 - **As tarefas do hPanel** e o `X-Forwarded-For` real da Hostinger (seção 15 da Agenda e seção 5.3 do formulário). A correção do loopback cobre o app sem proxy; um proxy que fale com o app por endereço privado sem mandar o cabeçalho ainda poria todos no mesmo balde.
 
 ---
+
+**Revisto em 08.11.2026** (a integração 5 da reforma da esteira: `../estudos/2026-11-08-integracao-5-codigo.md`). As páginas e as ilhas dos dois módulos passaram aos papéis da escala da base (`text-legenda`, `text-lide`; o h1, o h2 e o h3 sem classe de tamanho, pela folha global: `../esteira/05-tipografia.md`, seção 6.0), e o teste do aviso ao dono passou a esperar o telefone pela função da base (o `telefoneVisivel` põe um espaço sem quebra depois do DDD, e o teste esperava o espaço comum: reprovava em todo site). Conferido num site de cliente criado pelo `novo-site`, com os dois módulos pelos passos 1 a 4 da seção 6: `npm test`, **144 de 144**; `npm run build` no modo servidor, sem erro; a conferência da escala em `/`, `/servicos`, `/contato`, `/contato/enviado`, `/agendar` e `/painel`, a 1440 e a 390 px, **APROVA** (o mesmo h1, 100,98 e 47,78 px); a régua, sem falha fora da conformidade (o site de teste não tem CNPJ), com os avisos de sempre (a pré-busca abortada do `<Link>` e as páginas legais sem ação na primeira tela).
 
 ## 9. O que a especificação tinha de errado, e como ficou
 

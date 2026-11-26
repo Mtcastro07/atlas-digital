@@ -1,3 +1,10 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Diz o que cada site do Atlas faz, em que plano e em que nicho, e onde está a especificação de cada coisa."
+---
+
 # Funcionalidades · o catálogo
 
 > **Para que serve.** Diz o que cada site do Atlas faz, em que plano e em que nicho, e onde está a especificação de cada coisa. É a porta de entrada da pasta `14-funcionalidades/`: cada funcionalidade tem objetivo de negócio, regras, implementação de referência e o teste que prova que funciona.
@@ -27,7 +34,7 @@ Toda funcionalidade, da mais simples (o vínculo do WhatsApp) à mais pesada (a 
 | 9 | **É uma ilha só se tiver estado**, carrega o mínimo e mede o que custa: componente de servidor por padrão; `"use client"` só no que muda com a pessoa; painel pesado só sob demanda (no primeiro sinal de intenção) | Desempenho em aparelho modesto; o teto de script inicial, de 600 KB nos sites de marca: a folga é do design premium, não da ilha sem estado (`../15-desempenho.md`) | Régua, bloco 5 (script do HTML); medição antes e depois na nota da funcionalidade |
 | 10 | **Tem o seu teste**: a lógica pura em teste de unidade (a conta, a data, a mensagem) e o fluxo em teste de ponta a ponta | Funcionalidade sem teste quebra na primeira atualização do Next ou do conteúdo | `../../qualidade/04-unidade.md` e `../../qualidade/05-ponta-a-ponta.md` |
 
-**O texto de toda funcionalidade** segue `../10-texto-e-conteudo.md`: rótulo impessoal; o botão diz o que acontece ("Enviar pelo WhatsApp", "Copiar a lista", nunca "Enviar" ou "Saiba mais"); o erro diz o problema e a saída, sem pedir desculpa.
+**O texto de toda funcionalidade** segue `../10-texto-e-conteudo.md`: o rótulo claro, na voz do site (no de cliente, a da folha de voz: seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "rótulo impessoal"); o botão diz o que acontece ("Enviar pelo WhatsApp", "Copiar a lista", nunca "Enviar" ou "Saiba mais"); o erro diz o problema e a saída, sem pedir desculpa.
 
 ---
 
@@ -59,7 +66,8 @@ Toda funcionalidade, da mais simples (o vínculo do WhatsApp) à mais pesada (a 
 | Aviso ao IndexNow a cada publicação, e a lista do que depende do dono (Search Console, Bing, Perfil da Empresa) | [cli], em todo plano | `ferramentas/avisar-indexnow.mjs`, só das páginas que mudaram (`../21-busca-e-ias.md`, seções 8 e 9) |
 | Página 404 e telas de erro em português | [todos] | |
 | Selo de ficção e `noindex` | [ex] | Obrigatórios |
-| Pausa do movimento | [C] (o ambiente contínuo é do Completo) | WCAG 2.2.2: o que se move sozinho por mais de 5 s tem pausa |
+| Pausa do movimento | [todos] (desde 08.11.2026: o movimento não tem plano) | WCAG 2.2.2 e NBR 17225, 5.15.1: o que se move sozinho por mais de 5 s tem pausa (`01-base-de-todo-site.md`, seção 15) |
+| Página de créditos | [todos], quando há ativo com crédito exigido (CC BY e afins) | `01-base-de-todo-site.md`, seção 20; não conta no limite de páginas |
 | Âncora com decodificação segura | [todos] | O `/#%E0` que derrubou a página em 03.10 |
 | Cabeçalho, navegação e menu do celular | [todos] | Sem script, o menu leva ao índice do rodapé |
 | Vínculo "Ir para o conteúdo" | [todos] | O primeiro foco da página |
@@ -152,16 +160,16 @@ Pedido além do plano: "o que excede o escopo do plano é orçado antes de ser f
 
 ---
 
-## 6. O que entra no rascunho de 24 horas
+## 6. O que entra no MVP
 
-O rascunho é o site navegável por endereço em até 24 horas após o briefing completo (ata v3.0, IV.4), num endereço de homologação com `noindex` (`../01-processo.md`). Nele:
+O MVP é o primeiro protótipo navegável, feito no dia seguinte ao briefing completo e apresentado ao cliente no fim desse dia (ata v3.0, IV.4, revista pelos sócios em 11.11.2026), num endereço de homologação com `noindex` (`../01-processo.md`, seção 3). Nele:
 
-| Plano | Funcionalidades no rascunho |
+| Plano | Funcionalidades no MVP |
 |---|---|
 | [E] | Toda a base (seção 2.1), com o texto real |
 | [P] | A base, a galeria com as fotos tratadas e a funcionalidade sob medida em versão inicial, já funcionando (`../03-planos.md`, seção 4.7). O formulário aparece com os campos, a validação e os estados; o envio de verdade (SMTP, limite por IP, aviso de privacidade publicado) entra até a publicação (RATIFICADO) |
 | [C] | O do Profissional, mais a segunda funcionalidade em versão inicial (meta do usuário em 07.10.2026: "criar um site em sua versão inicial, com a maioria das funcionalidades trabalhadas por ti"); a peça-assinatura na versão de reserva, estática |
-| Agenda | Nunca no rascunho de 24 horas: exige banco, e-mail e o teste da corrida; entra até a publicação |
+| Agenda | Nunca no MVP: exige banco, e-mail e o teste da corrida; entra, com a coleta desligada, na versão da segunda checagem (D+10) |
 
 ---
 

@@ -1,3 +1,6 @@
+import { CartaViva } from "@/components/ilhas/carta-viva";
+import { MapaDeNiteroi } from "@/components/ilhas/mapa-de-niteroi";
+import { Meridiano } from "@/components/ilhas/meridiano";
 import { Portas } from "@/components/paginas/portas";
 import { Capa } from "@/components/secoes/capa";
 import { Destaques } from "@/components/secoes/destaques";
@@ -5,7 +8,7 @@ import { Fim } from "@/components/secoes/fim";
 import { Fundacao } from "@/components/secoes/fundacao";
 import { Orcamento } from "@/components/secoes/orcamento";
 import { Passos } from "@/components/secoes/passos";
-import { jsonLd, negocioLocal } from "@/lib/dados-estruturados";
+import { capaDoAtlas, jsonLd } from "@/lib/dados-estruturados";
 import { metadadosDaPagina } from "@/lib/metadados";
 
 export const metadata = metadadosDaPagina("inicio");
@@ -28,6 +31,7 @@ export const metadata = metadadosDaPagina("inicio");
  *    preço (Worchel, Lee e Adewole, 1975);
  * 6. as seis portas — para quem quer ler mais antes de decidir;
  * 7. a chamada final — a ação de novo, no fim.
+ * Desde 19.11.2026, as telas quietas da N6 (o contrato da construção, seção 6.2), com o motor do N5 (ilhas/carta-viva.tsx).
  * Os tons alternam a partir da capa: navy, névoa, navy, névoa, navy,
  * névoa, navy.
  */
@@ -41,8 +45,18 @@ export default function Inicio() {
       <Fundacao destino="#orcamento" />
       <Portas />
       <Fim />
-      {/* O negócio local fica aqui, e não no layout raiz: os sites de demonstração (app/demos/) não são o Atlas. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(negocioLocal)} />
+      {/* O motor do início (o protótipo N5, portado; o contrato da construção, seção 4.14): o globo que gira, a carta que se
+          desdobra na rolagem e o ponto de bronze que narra as cenas. Desenha num canvas e num ponto fixos, por portal no
+          <body>; parado, valem os pôsteres de cada cena. */}
+      <CartaViva />
+      {/* O meridiano do celular (N7.2, a parte K): o ponto que desce a régua dos Destaques e o traço dos Passos com a
+          rolagem, e o pouso do ponto do Fim. Só abaixo de 1024 px. */}
+      <Meridiano />
+      {/* O mapa de Niterói (a parte N): a carta em faixa do litoral, de Itacoatiara à entrada da baía, por trás das cenas,
+          só abaixo de 1024 px; liga as fatias depois da carga. */}
+      <MapaDeNiteroi />
+      {/* O site e o negócio local ficam aqui, e não no layout raiz: os sites de demonstração (app/demos/) não são o Atlas. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(capaDoAtlas)} />
     </>
   );
 }

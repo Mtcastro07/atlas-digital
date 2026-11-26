@@ -5,8 +5,7 @@
 // (contextos/atlas--contexto-01-produto.md, seção 2).
 // Títulos são listas de linhas: cada entrada vira uma linha no desenho.
 
-import { duvidas } from "@/conteudo/duvidas";
-import { faixaDePreco } from "@/conteudo/planos";
+import { faixaDeMensalidade, faixaDePreco, planos } from "@/conteudo/planos";
 import { reais } from "@/lib/moeda";
 
 export { contato, mensagens } from "@/conteudo/contato";
@@ -14,8 +13,10 @@ export { contato, mensagens } from "@/conteudo/contato";
 export const metadados = {
   titulo: "Atlas Digital — sites para o comércio local de Niterói",
   descricao:
-    "Sites profissionais para pequenos negócios de Niterói. Primeiro rascunho navegável em até 24 horas após o briefing completo. Preço declarado, sem surpresa.",
-  slogan: "Sua empresa online em 24h",
+    "Sites profissionais para pequenos negócios de Niterói. Primeiro rascunho navegável em até 24 horas após o briefing completo. Preço publicado em cada plano.",
+  // Desde 24.11.2026 (a parte D; o condutor aceitou a proposta dos críticos de fora): o título diz o que as 24 horas
+  // entregam, o rascunho, e não o site publicado (7 a 15 dias úteis). Até então, "Sua empresa online em 24h" (ata, IV.4).
+  slogan: "O rascunho do seu site em 24h",
 };
 
 /** Os ids das seções (o id de cada <Secao>, destino das âncoras dentro de uma página). */
@@ -27,7 +28,10 @@ export type IdDaSecao = "inicio" | "quem" | "planos" | "escada" | "vitrine" | "o
  * o rótulo no cabeçalho; `abertura`, o topo de cada página (rótulo,
  * título em linhas, a palavra do título que recebe a tarja de bronze e
  * lide); `porta`, a entrada dela no índice do início
- * (o número grande e o resumo).
+ * (o número grande e o resumo). `titulo` diz o que se vende e onde, com
+ * "· Atlas Digital" no fim (16/10, SEO e GEO: até então, "Planos e preços ·
+ * Atlas Digital" e afins, sem "sites" nem "Niterói"); só fatos que a página
+ * já mostra.
  */
 export const paginas = [
   {
@@ -41,7 +45,7 @@ export const paginas = [
     id: "para-quem",
     caminho: "/para-quem",
     menu: "Para quem",
-    titulo: "Para quem · Atlas Digital",
+    titulo: "Para quem: sites para negócios de Niterói · Atlas Digital",
     descricao: "Comércio de bairro, serviço com agenda e profissão regulamentada em Niterói: os públicos atendidos e o que cada nicho exige.",
     abertura: {
       rotulo: "Para quem",
@@ -49,13 +53,13 @@ export const paginas = [
       destaque: "Niterói",
       lide: "Atendimento presencial em qualquer bairro da cidade. O briefing ocorre no próprio estabelecimento.",
     },
-    porta: { dado: "3", unidade: "públicos", resumo: "Comércio de bairro, serviço com agenda e profissão regulamentada." },
+    porta: { resumo: "Comércio de bairro, serviço com agenda e profissão regulamentada." },
   },
   {
     id: "planos",
     caminho: "/planos",
     menu: "Planos",
-    titulo: "Planos e preços · Atlas Digital",
+    titulo: "Planos e preços de sites em Niterói · Atlas Digital",
     descricao: "Três planos com preço publicado — Essencial, Profissional e Completo —, o site de cada um e a condição dos três primeiros contratos.",
     abertura: {
       rotulo: "Planos",
@@ -64,13 +68,13 @@ export const paginas = [
       lide: "Cada degrau define o número de páginas, as funcionalidades sob medida e a camada de movimento. A mensalidade acompanha o degrau.",
     },
     // A porta em número e palavra, como as outras; o preço vai no resumo, declarado (ata v3.0, IV.1: preço por último, nunca alardeado).
-    porta: { dado: "3", unidade: "planos", resumo: `De ${reais(faixaDePreco.minimo)} a ${reais(faixaDePreco.maximo)}, com o site de cada plano para abrir e usar.` },
+    porta: { resumo: `De ${reais(faixaDePreco.minimo)} a ${reais(faixaDePreco.maximo)}, com o site de cada plano para abrir e usar.` },
   },
   {
     id: "orcamento",
     caminho: "/orcamento",
     menu: "Orçamento",
-    titulo: "Orçamento · Atlas Digital",
+    titulo: "Orçamento de site com valor na hora · Atlas Digital",
     descricao: "Plano e módulos, com o valor exato na hora, em criação e mensalidade. A mensagem segue pronta para o WhatsApp; nada é registrado.",
     abertura: {
       rotulo: "Orçamento",
@@ -78,27 +82,27 @@ export const paginas = [
       destaque: "exato",
       lide: "O plano e os módulos definem o total, em criação e mensalidade. A mensagem segue pronta para o WhatsApp.",
     },
-    porta: { dado: "2", unidade: "toques", resumo: "O valor exato na hora e a mensagem pronta para o WhatsApp." },
+    porta: { resumo: "O valor exato na hora e a mensagem pronta para o WhatsApp." },
   },
   {
     id: "trabalho",
     caminho: "/o-trabalho",
     menu: "O trabalho",
-    titulo: "O trabalho · Atlas Digital",
+    titulo: "Como o site é feito, do briefing à publicação · Atlas Digital",
     descricao: "Visita e briefing, rascunho navegável em 24 horas, duas rodadas de revisão e publicação em 7 a 15 dias úteis.",
     abertura: {
       rotulo: "O trabalho",
       titulo: ["Do balcão", "ao endereço próprio."],
       destaque: "próprio",
-      lide: "O prazo corre a partir do briefing completo. Nada é publicado sem aprovação.",
+      lide: "O prazo corre a partir do briefing completo, e a publicação depende da aprovação do cliente.",
     },
-    porta: { dado: "4", unidade: "etapas", resumo: "Da visita ao rascunho navegável, da aprovação à publicação." },
+    porta: { resumo: "Da visita ao rascunho navegável, da aprovação à publicação." },
   },
   {
     id: "atlas",
     caminho: "/o-atlas",
     menu: "O Atlas",
-    titulo: "O Atlas · Atlas Digital",
+    titulo: "O Atlas: três sócios, origem na UFF · Atlas Digital",
     descricao: "Formado por três estudantes de Ciência da Computação da Universidade Federal Fluminense, em Niterói: o método acadêmico aplicado a sites para o comércio local.",
     abertura: {
       rotulo: "O Atlas",
@@ -106,21 +110,31 @@ export const paginas = [
       destaque: "UFF",
       lide: "Formado por três estudantes de Ciência da Computação da Universidade Federal Fluminense, em Niterói. O método acadêmico aplicado ao comércio local.",
     },
-    porta: { dado: "UFF", unidade: "", resumo: "Formado por estudantes de Ciência da Computação, em Niterói." },
+    porta: { resumo: "Formado por estudantes de Ciência da Computação, em Niterói." },
   },
   {
     id: "duvidas",
     caminho: "/duvidas",
     menu: "Dúvidas",
-    titulo: "Perguntas frequentes · Atlas Digital",
-    descricao: "Prazo, preço, contrato, conteúdo, verificação de qualidade e privacidade: as perguntas que costumam vir antes do orçamento.",
+    titulo: "Perguntas frequentes sobre sites · Atlas Digital",
+    descricao: "Prazo, preço, contrato, conteúdo, verificação de qualidade e privacidade: as perguntas anteriores ao orçamento.",
     abertura: {
       rotulo: "Dúvidas",
-      titulo: ["Perguntas", "frequentes."],
+      titulo: ["Antes de pedir", "o orçamento."],
       destaque: "frequentes",
-      lide: "As respostas que costumam anteceder o orçamento. Outras questões seguem pelo WhatsApp.",
+      // Sem o "costumam" (hedge vedado, 10-texto-e-conteudo.md, seção 4; 14.11.2026).
+      lide: "As respostas anteriores ao orçamento. Outras questões seguem pelo WhatsApp.",
     },
-    porta: { dado: String(duvidas.length), unidade: "perguntas", resumo: "Prazo, preço, contrato, verificação e privacidade." },
+    porta: { resumo: "Prazo, preço, contrato, verificação e privacidade." },
+  },
+  // A declaração de acessibilidade, para onde leva o símbolo do rodapé (Lei 13.146/2015, art. 63, § 1º; 14.11.2026). Sem
+  // `abertura`: fica fora do menu e do percurso das páginas internas; entra no mapa do site e no llms.txt.
+  {
+    id: "acessibilidade",
+    caminho: "/acessibilidade",
+    menu: "Acessibilidade",
+    titulo: "Acessibilidade do site · Atlas Digital",
+    descricao: "O padrão seguido (WCAG 2.2, nível AA), a pausa das animações, o botão Reduzir movimento e o canal para relatar uma barreira.",
   },
 ] as const;
 
@@ -140,8 +154,13 @@ export const acaoOrcamento = { rotulo: "Montar orçamento", destino: "/orcamento
 /** O índice do início: cada página interna como uma porta. */
 export const portas = {
   rotulo: "O site",
-  titulo: ["O essencial,", "em seis páginas."],
+  titulo: ["O site do Atlas,", "página a página."],
   lide: "Uma página por assunto, com o dado principal à frente.",
+  /**
+   * A ordem das portas no início (a T17 do contrato da construção; a tela 10 e a rodada 2, item 5): Para quem e O Atlas,
+   * as portas grandes, à frente. A ordem de `paginas` não muda: ela dá o menu e os números 01/06 a 06/06 das aberturas.
+   */
+  ordem: ["para-quem", "atlas", "planos", "orcamento", "trabalho", "duvidas"] as const,
 };
 
 /**
@@ -153,7 +172,15 @@ export const proximaPagina = {
   rotulo: "Próxima página",
   aSeguir: "A seguir",
   fim: "Fim do percurso",
-  acao: "Continuar",
+  /** A ação nomeia o destino (16/10, Impeccable; até então, "Continuar"). */
+  acoes: {
+    "para-quem": "Ver para quem é",
+    planos: "Ver os planos",
+    orcamento: "Montar orçamento",
+    trabalho: "Ver o trabalho",
+    atlas: "Conhecer o Atlas",
+    duvidas: "Ler as dúvidas",
+  },
   inicio: "Voltar ao início",
   /** A porta do início, para o pé da última página. */
   portaDoInicio: { dado: "6", unidade: "páginas", resumo: "As seis páginas numa só vista." },
@@ -172,9 +199,10 @@ export const figuras = {
   bairros: {
     rotulo: "Bairros dos sites de exemplo",
     exemplos: [
-      { bairro: "Icaraí", nicho: "nutrição", caminho: "/demos/nutricao" },
-      { bairro: "Engenhoca", nicho: "construção", caminho: "/demos/deposito" },
-      { bairro: "Santa Rosa", nicho: "barbearia", caminho: "/demos/barbearia" },
+      // Em caixa de frase desde 19.11.2026 (a T12; a p5 e a regra 2.4 da passada quieta: sai o versalete).
+      { bairro: "Icaraí", nicho: "Nutrição", caminho: "/demos/nutricao" },
+      { bairro: "Engenhoca", nicho: "Construção", caminho: "/demos/deposito" },
+      { bairro: "Santa Rosa", nicho: "Barbearia", caminho: "/demos/barbearia" },
     ],
     nota: "Os bairros dos três sites de exemplo (estabelecimentos fictícios).",
   },
@@ -208,9 +236,11 @@ export const figuras = {
    * Dúvidas: as perguntas pelo momento em que costumam aparecer. Cada
    * palavra leva à resposta (o número é o da pergunta na lista).
    */
+  // As dúvidas 11 e 12 (a T20, escolha do contrato da construção sob a D2): o que não se faz decide se vale contratar; o
+  // horário importa no contato que leva ao contrato.
   momentos: [
-    { momento: "Antes de contratar", itens: [{ rotulo: "Instagram", duvida: 4 }, { rotulo: "Celular", duvida: 6 }, { rotulo: "Site existente", duvida: 8 }] },
-    { momento: "Na contratação", itens: [{ rotulo: "Pagamento", duvida: 7 }, { rotulo: "Fim do contrato", duvida: 3 }] },
+    { momento: "Antes de contratar", itens: [{ rotulo: "Instagram", duvida: 4 }, { rotulo: "Celular", duvida: 6 }, { rotulo: "Site existente", duvida: 8 }, { rotulo: "O que não faz", duvida: 11 }] },
+    { momento: "Na contratação", itens: [{ rotulo: "Pagamento", duvida: 7 }, { rotulo: "Fim do contrato", duvida: 3 }, { rotulo: "Horário", duvida: 12 }] },
     { momento: "Durante o trabalho", itens: [{ rotulo: "As 24 horas", duvida: 1 }, { rotulo: "Textos", duvida: 5 }, { rotulo: "Verificação", duvida: 9 }] },
     { momento: "Com o site no ar", itens: [{ rotulo: "Mensalidade", duvida: 2 }, { rotulo: "Privacidade", duvida: 10 }] },
   ],
@@ -220,11 +250,13 @@ export const capa = {
   titulo: metadados.slogan,
   // A palavra do título que recebe a onda de cor na entrada (Spell UI, Gradient Wave Text; desde 03/10).
   destaque: "24h",
-  // Uma frase: a definição vinculante do slogan (ata v3.0, IV.4). O prazo de publicação fica nos passos, logo abaixo.
-  lide: "Primeiro rascunho navegável em até 24 horas após o briefing completo.",
-  // No início, as duas ações levam às seções da própria página: o montador e os passos.
-  acaoPrincipal: { rotulo: "Montar orçamento", destino: "#orcamento" },
-  acaoSecundaria: { rotulo: "Conhecer o método", destino: "#trabalho" },
+  // O que o Atlas faz, para quem, onde e a partir de quanto (a T1; decisões.md, item 25; a crítica A do Impeccable, P1-1:
+  // a primeira tela só repetia o título). As 24 horas ficam no título e nos Passos; o prazo de publicação, nos Passos.
+  lide: "Sites com acabamento de agência para o comércio de Niterói, feitos por quem visita o seu negócio. Criação a partir de R$\u00a0900.",
+  // Desde 19.11.2026 (a T1 e a T2; a tela 01; N2, seção 4, C1): a ação leva aos sites de exemplo, na vitrine de Para
+  // quem; o vínculo, ao montador da própria página.
+  acaoPrincipal: { rotulo: "Ver os sites de exemplo", destino: "/para-quem#vitrine" },
+  acaoSecundaria: { rotulo: "Montar orçamento", destino: "#orcamento" },
   /**
    * Faixa de destaques sob a capa: valor curto e o que ele mede, na ordem
    * do argumento (ata v3.0, IV.1: padrão de execução, eficiência, preço
@@ -234,33 +266,29 @@ export const capa = {
    * 7 a 15 dias úteis ficam no lide, logo acima: cada fato aparece uma vez.
    */
   destaques: [
-    { valor: "10", rotulo: "blocos de verificação antes de cada entrega" },
-    { valor: "0", rotulo: "cookies e rastreadores neste site" },
-    { valor: "1", rotulo: "visita presencial ao estabelecimento" },
-    { valor: "2", rotulo: "rodadas de revisão incluídas" },
+    // O que os dez blocos verificam, só o que a régua mede (producao/qualidade/02-regua.md, seção 5; 16/10, Impeccable).
+    {
+      valor: "10",
+      rotulo: "blocos de verificação antes de cada entrega",
+      detalhe: "Do celular ao computador: leitura em cada tela, contraste, uso pelo teclado, velocidade, privacidade e texto.",
+    },
+    // A T8 (decisões.md, item 25; a crítica A, P2-3): em palavras de quem tem comércio, a frase do rodapé (o selo).
+    { valor: "0", rotulo: "rastreadores: nada fica gravado no aparelho de quem visita" },
+    // Saíram "1 visita presencial" e "2 rodadas de revisão" (a parte AC, 25.11.2026; decisoes.md, item 27; a crítica A, P2-3):
+    // repetiam os Passos, logo abaixo.
   ],
-};
-
-/**
- * Faixa corrida sob os destaques (a do site de 28/08): os nichos atendidos,
- * com o globo da marca como separador (components/secoes/faixa.tsx). Em
- * ordem alfabética e com as palavras principais em maiúscula — artigos e
- * preposições em minúscula (pedido do usuário, 03/10).
- */
-export const faixa = {
-  nichos: [
-    "Barbearia",
-    "Imobiliária",
-    "Material de Construção",
-    "Medicina",
-    "Nutrição",
-    "Odontologia",
-    "Oficina Mecânica",
-    "Pet Shop",
-    "Pilates e Academia",
-    "Psicologia",
-    "Restaurante",
-  ],
+  /**
+   * O demonstrativo ao lado dos destaques (16/10, decisão do aprovador: "Pôr o demonstrativo"): um site de
+   * nicho no celular, na primeira tela, aberto em nova aba. `site` é o id em `simulador.sites`; a imagem é
+   * public/simulador/<site>-inicio-{390,780}.webp. Mudou a capa do site? Refotografe, e reveja a descrição.
+   */
+  // A Barbearia Santa Rosa desde 19.11.2026 (a T4; a tela 02; N2, seção 9); até então, a Odontologia Boa Viagem.
+  demonstrativo: {
+    site: "barbearia",
+    descricao:
+      "Primeira tela do site da Barbearia Santa Rosa no celular: a moeda da casa, com as iniciais SR, acima do título, trinta anos na mesma esquina; o botão para agendar horário.",
+    aviso: "Estabelecimento fictício, criado para demonstração.",
+  },
 };
 
 export const paraQuem = {
@@ -288,7 +316,9 @@ export const paraQuem = {
 };
 
 export const planosSecao = {
-  titulo: ["O preço está publicado.", "Sem proposta, sem reunião."],
+  // O título diz os três preços (T3; decisões 28 e 29, 25.11.2026), lidos de conteudo/planos.ts. Até então: "O preço
+  // publicado, antes de qualquer conversa."
+  titulo: [`${planos.slice(0, -1).map((p) => reais(p.criacao)).join(", ")} ou ${reais(planos.at(-1)!.criacao)}:`, "o preço antes da conversa."],
   lide: "Todos os planos compreendem domínio, hospedagem, certificado de segurança e manutenção mensal. Criação paga em duas parcelas.",
   seloDestaque: "Recomendado",
   /** Rótulo da prévia do site feito em cada plano (simulador.sites). */
@@ -298,10 +328,13 @@ export const planosSecao = {
 };
 
 export const escada = {
-  titulo: ["A distância não está na lista.", "Está na tela."],
-  lide: "Um site completo por plano. Selecione um nível para comparar; no simulador, o site funciona por inteiro.",
+  // T5 (decisões 28 e 29, 25.11.2026). Até então: "A diferença entre os planos aparece na tela."
+  titulo: ["Um site pronto", "para cada plano."],
+  lide: "Sites completos, um por nicho, agrupados por plano. Selecione um nível e um nicho para comparar; no simulador, o site funciona por inteiro.",
+  /** Rótulo do seletor dos sites de um plano (os nichos), abaixo do seletor de nível. */
+  nichos: "Nicho",
   niveis: [
-    { id: "essencial", nome: "Essencial", nota: "Essencial: os elementos surgem sem hierarquia de tempo." },
+    { id: "essencial", nome: "Essencial", nota: "Essencial: tudo aparece de uma vez, sem ordem de entrada." },
     { id: "profissional", nome: "Profissional", nota: "Profissional: entrada em camadas, com ordem de leitura definida." },
     { id: "completo", nome: "Completo", nota: "Completo: o título se compõe palavra a palavra e os blocos assentam em sequência." },
   ],
@@ -313,15 +346,32 @@ export const vitrine = {
     "Na nutrição, depoimento e resultado são vedados pelo conselho da profissão. Num depósito de material de construção, o cálculo de quantidade e o horário visível são indispensáveis. O projeto parte dessas exigências, não do visual.",
   seletor: "Escolher demonstrativo",
   nota: "Estabelecimentos fictícios, criados para demonstração.",
+  /** A saída e a volta, em cada palco (a T13; a tela 07; N2, seção 6.2). */
+  saida: "Estabelecimento fictício, criado para demonstração. A vitrine continua aberta nesta aba.",
+  /**
+   * O plano do exemplo, com os valores de conteudo/planos.ts, sem ponto final: o que vem antes do nome, o nome (em negrito
+   * na tela 07) e o que vem depois. O espaço fixo (U+00A0) entre "R$" e o número: o WebKit partia "R$ / 1.500" (a etapa 8).
+   */
+  planoDoExemplo: (plano: { nome: string; criacao: number; mensal: number }) =>
+    ["O plano deste exemplo: ", plano.nome, `, ${reais(plano.criacao).replace(" ", "\u00a0")} de criação e ${reais(plano.mensal).replace(" ", "\u00a0")} por mês`] as const,
 };
 
 export const orcamento = {
   rotulo: "Orçamento",
-  titulo: ["Componha o orçamento.", "O valor é apresentado na hora."],
+  titulo: ["Plano e módulos,", "com o valor na hora."],
   lide: "Selecione o plano e os módulos. O total aparece em dois números — criação e mensalidade — e a mensagem segue pronta para o WhatsApp.",
   privacidade:
     "Nada é registrado nesta página: a mensagem parte do próprio aparelho. Página adicional é orçada em separado.",
   semScript: "O montador requer JavaScript. A conversa pode começar direto pelo WhatsApp:",
+  /** A rota do orçamento (a T14; a tela 05): as etapas, na ordem, e o rótulo da lista. */
+  rota: { rotulo: "Etapas do orçamento", etapas: ["Plano", "Módulos", "Conta", "Mensagem"] },
+  /** Só no início (a T15; a tela 05): a mensalidade em itens. Em /orcamento, fica a frase `completo.mensalidadeCompreende` (D21). */
+  mensalidadeItens: {
+    rotulo: "A mensalidade compreende",
+    itens: ["Hospedagem", "Domínio", "Certificado de segurança", "Cópias de segurança", "Alterações de texto, preço ou horário"],
+  },
+  /** As duas parcelas da criação numa linha (a T16; as telas 05 e p4). */
+  pagamentoLinha: "No briefing e na publicação",
   /**
    * A tabela completa da página Orçamento (components/ilhas/montador.tsx,
    * `completo`): o que o plano inclui, o que cada módulo faz, a conta item
@@ -339,6 +389,8 @@ export const orcamento = {
     mensalidadeCompreende:
       "A mensalidade compreende hospedagem, domínio, certificado de segurança, cópias de segurança e alterações de texto, preço ou horário.",
     paginaAdicional: "Página adicional",
+    /** Junto do nome do site do plano, que é de um estabelecimento fictício (16/10, SEO e GEO). */
+    aviso: capa.demonstrativo.aviso,
     fundacao: {
       texto: "Nos três primeiros contratos: 50% de desconto na criação e mensalidade congelada por doze meses.",
       rotulo: "Condição de fundação",
@@ -358,19 +410,30 @@ export const passosDoInicio = {
 };
 
 export const trabalho = {
-  titulo: ["Quatro etapas.", "Nenhuma delas opcional."],
+  // o "à" preso a "publicação" (a parte Z): a 390, a quebra fica "da visita / à publicação.", sem a crase solta no fim
+  titulo: ["Quatro etapas,", "da visita à\u00a0publicação."],
   // Cada fato uma vez: o número fica na marca, e o título e o texto não o repetem.
   // Os quatro textos com o mesmo fôlego (~110 caracteres), para as colunas fecharem na mesma altura.
   passos: [
     {
       titulo: "Visita e briefing",
       marca: { valor: "1", rotulo: "visita presencial" },
-      texto: "No próprio estabelecimento. O formulário é preenchido com o responsável, que fornece as fotografias do local.",
+      // A foto da visita (a parte AK, 25.11.2026; decisoes.md, item 33, a opção B da adição 34): de banco, do Pexels
+      // (AlphaTradeZone, 5833258; material/banco/LICENCAS.md), marcada como ilustrativa; public/o-trabalho/visita-*.
+      foto: {
+        arquivo: "visita",
+        alt: "Mãos sobre uma mesa clara, com uma agenda aberta, uma calculadora e uma caneta, numa reunião de trabalho.",
+        legenda: "Imagem ilustrativa",
+      },
+      // O briefing explicado uma vez (16/10, Impeccable, heurística 2): a conversa de levantamento.
+      texto: "A conversa de levantamento, no próprio estabelecimento. O formulário é preenchido com o responsável, que fornece as fotografias do local.",
     },
     {
       titulo: "Rascunho",
       marca: { valor: "24 h", rotulo: "após o briefing completo" },
-      texto: "Site navegável, entregue por link, com textos e fotografias reais — sem banco de imagens nem inteligência artificial.",
+      // A frase nova, desde a parte AC (25.11.2026; decisoes.md, itens 23 e 26): a antiga ("sem banco de imagens nem inteligência
+      // artificial") não era verdadeira.
+      texto: "Site navegável, entregue por link, com os textos e as fotografias do seu negócio.",
     },
     {
       titulo: "Revisões",
@@ -380,7 +443,7 @@ export const trabalho = {
     {
       titulo: "Publicação",
       marca: { valor: "7 a 15", rotulo: "dias úteis, em geral" },
-      texto: "Após a régua de verificação e a conferência de privacidade. Domínio, hospedagem e manutenção seguem pela mensalidade.",
+      texto: "Após a verificação técnica e a conferência de privacidade. Domínio, hospedagem e manutenção seguem pela mensalidade.",
     },
   ],
 };
@@ -403,10 +466,17 @@ export const quemFaz = {
    * node ferramentas/preparar-fotos.mjs <foto> <nome do arquivo>.
    */
   socios: [
-    { iniciais: "GY", nome: "Gabriel Yida", funcao: "Direção e vendas", foto: "gabriel-ribeiro-ota-yida" },
+    // O nome completo desde 19.11.2026 (a T9; as telas 08 e 10).
+    { iniciais: "GY", nome: "Gabriel Ribeiro Ota Yida", funcao: "Direção e vendas", foto: "gabriel-ribeiro-ota-yida" },
     { iniciais: "MA", nome: "Matheus Azevedo Abreu", funcao: "Suporte ao cliente e parte legal", foto: "matheus-azevedo-abreu" },
     { iniciais: "MC", nome: "Matheus Castro Oliveira de Luna Garcia", funcao: "Desenvolvimento dos sites", foto: "matheus-castro-oliveira-de-luna-garcia" },
   ],
+  /**
+   * A fala assinada (a T10; a tela 08; N2, seções 5.3 e 8a; D3): a assinatura sem ponto final. Só se publica com o aval
+   * escrito dos três sócios (identidade.md, ressalva 8).
+   */
+  fala: "“Queremos fazer bem feito o site de quem trabalha perto de nós, e construir com cada cliente uma relação de confiança, ao longo do tempo.”",
+  assinatura: "Matheus Castro Oliveira de Luna Garcia, Matheus Azevedo Abreu e Gabriel Ribeiro Ota Yida",
   /** A história, em capítulos: da sala de aula ao balcão. */
   historia: {
     rotulo: "Origem",
@@ -440,7 +510,8 @@ export const quemFaz = {
     ],
   },
   nome: {
-    titulo: "Atlas sustentava o mundo.",
+    // No tempo do mito (R10, D17), como o texto logo abaixo: a etapa 8 o devolveu
+    titulo: "Atlas sustenta o céu.",
     texto:
       "Na mitologia grega, Atlas sustenta o céu sobre os ombros. O nome traduz o propósito: sustentar o que o cliente já construiu, sem substituí-lo. No logotipo, o globo sobre o ombro da letra A reduz essa figura a uma letra.",
   },
@@ -448,14 +519,17 @@ export const quemFaz = {
 
 export const fundacao = {
   rotulo: "Condição de fundação",
+  /** O selo do quadro do início diz o fato, e não o nome (T9; decisões 28 e 29, 25.11.2026); /planos fica com o rótulo. */
+  selo: "50% na criação",
   titulo: ["Os três primeiros contratos", "têm condição própria."],
   // A condição da ata (IV.3: metade do valor de criação, mensalidade congelada por doze meses, três
   // contratos) em percentual: "50%" se lê mais depressa que "½" e é a forma habitual de um desconto.
-  // Em reais (R$ 450 a R$ 1.200), não: os valores constam como [A CONFIRMAR] no contexto comercial, §2.
+  // Em reais (R$ 450 a R$ 1.200), não aqui: os valores, confirmados pelo condutor em 25.11.2026 (decisão 26), aparecem na conta
+  // do montador, calculados do preço do plano (conteudo/planos.ts, criacaoNaFundacao).
   lide: "O risco de contratar uma agência sem histórico é reconhecido no preço. São três contratos, e a condição se encerra com eles. Em troca, cada um vira estudo de caso, com autorização assinada no início.",
   termos: [
     { valor: "50%", rotulo: "de desconto na criação" },
-    { valor: "12 meses", rotulo: "de mensalidade congelada" },
+    { valor: "12\u00a0meses", rotulo: "de mensalidade congelada" },
     /** selos: o número desenhado ao lado, um globo da marca por contrato. */
     { valor: "3", rotulo: "contratos com esta condição", selos: 3 },
   ],
@@ -463,11 +537,29 @@ export const fundacao = {
 
 export const fim = {
   titulo: ["Comece pelo orçamento."],
-  lide: "Dois toques para o valor exato. A conversa ocorre em seguida, sem compromisso.",
+  // T4 (decisões 28 e 29, 25.11.2026). Até então: "Dois toques para o valor exato. A conversa ocorre em seguida, sem compromisso."
+  lide: "Plano e módulos em dois toques; a mensagem segue pronta para o WhatsApp.",
+  /** O horário do atendimento, em duas partes (a T6; a tela 06; N2, seção 4, cena 7, C5). */
+  horario: { dias: "Segunda a sexta, das 9h às 18h.", resposta: "Resposta no mesmo dia útil." },
 };
 
 export const rodape = {
-  descricao: "Sites profissionais para o comércio local de Niterói.",
+  /**
+   * A definição do Atlas, em aposto (a agência nunca é sujeito), só com fatos que o site já mostra: os preços de
+   * conteudo/planos.ts, o prazo do lide da capa e o dos passos, a UFF de O Atlas. É também a `description` do
+   * negócio nos dados estruturados (lib/dados-estruturados.ts). 16/10, SEO e GEO; até então, "Sites profissionais
+   * para o comércio local de Niterói."
+   */
+  // Com a mensalidade desde 19.11.2026 (a T7; a tela 06, l. 148).
+  descricao: `Atlas Digital: sites para pequenos negócios de Niterói (RJ), feitos por três estudantes de Ciência da Computação da UFF. Criação de ${reais(faixaDePreco.minimo)} a ${reais(faixaDePreco.maximo)}, com mensalidade de ${reais(faixaDeMensalidade.minimo)} a ${reais(faixaDeMensalidade.maximo)}; primeiro rascunho em até 24 horas após o briefing completo; publicação em 7 a 15 dias úteis, em geral.`,
+  /** No celular, a definição numa linha (a parte D, 24.11.2026; o condutor): o começo da de cima, sem o nome, que o
+   *  logotipo logo acima já diz. */
+  descricaoCurta: "Sites para pequenos negócios de Niterói (RJ).",
+  /** A atribuição do relevo do Fim (a T8; a tela 06, l. 158; a licença do Copernicus DEM, relida no dia: ressalva 5). */
+  atribuicao: "© DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido no âmbito do COPERNICUS pela UE e pela ESA",
+  /** Os mapas de Niterói de /para-quem (a parte AF): o limite do IBGE e os bairros do OpenStreetMap, cuja licença (ODbL)
+   *  pede o crédito visível (decisoes.md, item 30). */
+  atribuicaoDosMapas: "Mapas de Niterói: limite do município, IBGE; bairros, © colaboradores do OpenStreetMap, sob a licença ODbL",
   selo: "Este site corresponde ao plano Completo. Essencial e Profissional seguem o mesmo padrão, com menos páginas e menos movimento. Nenhum cookie, nenhum rastreador: nada é gravado no aparelho de quem visita.",
   direitos: "© 2026 Atlas Digital",
 };
@@ -482,6 +574,7 @@ export const simulador = {
   fechar: "Fechar o simulador",
   aparelhos: { computador: "Computador", celular: "Celular" },
   planos: "Planos",
+  nichos: "Nichos do plano",
   inclui: "O plano inclui",
   experimente: "Experimente",
   escolher: "Escolher o",
@@ -496,8 +589,18 @@ export const simulador = {
     paginas: "páginas",
     dica: "navegue pelo menu do próprio site",
   },
+  /**
+   * Os sites de demonstração, até quatro por plano, cada um num nicho
+   * (desde 08/10, a pedido do usuário: o simulador mostra quatro sites por
+   * plano, um nicho em cada). `id` é o nicho e nomeia as prévias
+   * (public/simulador/<id>-*.webp, ferramentas/capturar-simulador.mjs);
+   * `rotulo` é o nome curto no seletor de nichos. O primeiro de cada plano é
+   * o exemplo dele nas outras seções (planos, para quem, orçamento).
+   */
   sites: [
     {
+      id: "nutricao",
+      rotulo: "Nutrição",
       plano: "essencial",
       /** O tom do site (app/nichos.css), para o fundo da prévia e a marca nos cartões. */
       tom: "nutricao",
@@ -510,6 +613,21 @@ export const simulador = {
       experimente: "Passe pelas três páginas do índice (I, II e III) e abra o WhatsApp pelo botão.",
     },
     {
+      id: "petshop",
+      rotulo: "Pet shop",
+      plano: "essencial",
+      tom: "petshop",
+      caminho: "/demos/petshop",
+      endereco: "agenciaatlasdigital.com/demos/petshop",
+      nome: "Banho e Tosa São Francisco",
+      nicho: "Banho e tosa",
+      paginas: 3,
+      resumo: "Três páginas impressas numa cartolina amarela, numa tinta só: o valor e a duração por porte e pelagem, o leva e traz com dia fixo por bairro e o carimbo que abre o WhatsApp.",
+      experimente: "Em Serviços e valores, passe o ponteiro pela tabela do banho; depois, peça o horário pelo carimbo, com a mensagem pronta.",
+    },
+    {
+      id: "deposito",
+      rotulo: "Depósito",
       plano: "profissional",
       tom: "deposito",
       caminho: "/demos/deposito",
@@ -521,6 +639,21 @@ export const simulador = {
       experimente: "Abra a aba 02, mude as medidas e envie a lista pronta pelo cupom.",
     },
     {
+      id: "restaurante",
+      rotulo: "Restaurante",
+      plano: "profissional",
+      tom: "restaurante",
+      caminho: "/demos/restaurante",
+      endereco: "agenciaatlasdigital.com/demos/restaurante",
+      nome: "Cozinha do Ingá",
+      nicho: "Restaurante de almoço",
+      paginas: 6,
+      resumo: "Seis páginas no papel do cardápio, com a lousa do prato do dia de hoje. O montador de pedido soma os pratos e o frete do bairro e envia o total pelo WhatsApp.",
+      experimente: "Na aba Pedido, escolha dois pratos e o bairro: o frete entra à parte, e o total aparece antes de enviar.",
+    },
+    {
+      id: "barbearia",
+      rotulo: "Barbearia",
       plano: "completo",
       tom: "barbearia",
       caminho: "/demos/barbearia",
@@ -530,6 +663,19 @@ export const simulador = {
       paginas: 7,
       resumo: "Sete páginas sobre um palco 3D em WebGL: fichas de metal em relevo viram com a rolagem e na troca de página. Duas funcionalidades sob medida: agendador e agenda de retorno.",
       experimente: "Role o início devagar: a moeda da casa vira nas fichas d’A Navalha e d’O Clássico e na placa de 1996. Depois, calcule a janela de retorno e leve o pedido ao agendador.",
+    },
+    {
+      id: "odontologia",
+      rotulo: "Odontologia",
+      plano: "completo",
+      tom: "odontologia",
+      caminho: "/demos/odontologia",
+      endereco: "agenciaatlasdigital.com/demos/odontologia",
+      nome: "Odontologia Boa Viagem",
+      nicho: "Clínica odontológica",
+      paginas: 12,
+      resumo: "Doze páginas no traço da ficha clínica, sem nenhum valor, que o conselho veda. O mapa dos dentes, peça-assinatura, abre o plano de sessões por região e leva a região ao pedido de avaliação.",
+      experimente: "Na capa, toque numa região do mapa dos dentes: o lápis a circula e os tratamentos dela aparecem. Depois, leve a região ao pedido de avaliação e veja a mensagem montada.",
     },
   ],
 } as const;

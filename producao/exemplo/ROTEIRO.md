@@ -3,7 +3,7 @@
 # Roteiro de conteúdo · Banho e Tosa Fonseca
 
 - **Plano:** Essencial: até 3 páginas, sem Página adicional
-- **Registro verbal:** impessoal, específico, sem superlativo sem prova (`producao/esteira/10-texto-e-conteudo.md`)
+- **Registro verbal:** impessoal, específico, sem superlativo sem prova (a regra de 08.10.2026; desde 08.11.2026, a voz do site de cliente e de exemplo é a da folha de voz, `producao/esteira/10-texto-e-conteudo.md`, seção 1.2, e a folha deste exemplo é pendência, como o caderno: `README.md`)
 - **Vedações aplicadas:** ver `decisoes.md` (sem veterinário: só o CDC)
 
 ## Páginas

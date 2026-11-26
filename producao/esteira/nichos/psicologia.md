@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de uma psicóloga ou psicólogo de consultório precisa, do briefing à entrega: o Código de Ética, o sigilo, as três páginas, o aviso de crise, a direção de arte de partida, o texto e a conferência."
+---
+
 # Psicologia · Essencial
 
 > **Para que serve.** Tudo o que o site de uma psicóloga ou psicólogo de consultório precisa, do briefing à entrega: o Código de Ética, o sigilo, as três páginas, o aviso de crise, a direção de arte de partida, o texto e a conferência. Vale para o atendimento presencial e a distância.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Psicologia São Domingos") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-psicologia--2026-09-07.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -159,7 +166,7 @@ Cantos arredondados, raio generoso; nada que pareça urgência (sem selo, sem fa
 ### 6.6 · O gesto
 
 - **Do Spell UI no Essencial:** o **marca-texto**, uma vez, numa palavra-chave fora do título — e só se ajudar a ler (por exemplo, "decidir"). Pode ser nenhum.
-- **Movimento:** o mínimo do Essencial; transições curtas; nada contínuo.
+- **Movimento:** sereno, no tom da escuta: transições curtas e nada que apresse; a técnica é a do roteiro de movimento (o 3D sóbrio, a cena que respira), sem urgência nem sensacionalismo (`../09-movimento.md`, seção 0). Até 08.11.2026: "o mínimo do Essencial; nada contínuo".
 
 ### 6.7 · O que não fazer
 
@@ -176,7 +183,7 @@ Cantos arredondados, raio generoso; nada que pareça urgência (sem selo, sem fa
 
 ## 7. Texto
 
-**Registro.** Impessoal, sereno, sem jargão clínico e sem tom de aconselhamento.
+**Registro.** A voz é a do psicólogo, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, serena, sem jargão clínico e sem tom de aconselhamento: a orientação e o diagnóstico pelo site são vedados (abaixo).
 
 **O que dizer:** como é a primeira entrevista; que ela não compromete a continuidade; a abordagem em linguagem comum; a duração e o valor, iguais para todos; o sigilo; a falta; o on-line; o aviso de crise; o que a casa não faz.
 
@@ -195,7 +202,7 @@ Cantos arredondados, raio generoso; nada que pareça urgência (sem selo, sem fa
 
 | Referência | Endereço | Sob que norma opera | O que aprender | O que não copiar |
 |---|---|---|---|---|
-| Twofold Therapy (menção honrosa, 02.08.2026) | https://www.awwwards.com/sites/twofold-therapy | Estrangeira | Fotografia do lugar como identidade | A paralaxe e o GSAP |
+| Twofold Therapy (menção honrosa, 02.08.2026) | https://www.awwwards.com/sites/twofold-therapy | Estrangeira | Fotografia do lugar como identidade | A forma da página dela (a paralaxe e o GSAP se aproveitam, com a versão reduzida) |
 | Q Psychology (menção honrosa, 23.01.2025) | https://www.awwwards.com/sites/q-psychology | Estrangeira | Perfis da equipe; um público declarado (LGBTQIAP+); a página 404 própria | — |
 | DR ROMEU, Barcelona (setembro) | Endereço não registrado na análise | Espanha | O único par (estrangeiro) | Formulário de coleta na entrada, registro profissional ausente, `lang="en"` com texto em espanhol, o leitor tratado por "tu" |
 

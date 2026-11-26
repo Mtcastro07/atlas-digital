@@ -1,3 +1,10 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-10
+descricao: "As peças de outras bibliotecas que um site do Atlas pode usar, com a licença conferida para o site vendido ao cliente, que fica com o repositório."
+---
+
 # componentes/ · o catálogo de componentes de terceiros
 
 > **O que é.** As peças de outras bibliotecas que um site do Atlas pode usar, com a licença conferida para o site **vendido ao cliente, que fica com o repositório**. Inclui:
@@ -14,7 +21,7 @@
 >
 > **Estado.** É um catálogo de consulta. Nenhuma peça foi copiada para o kit, aberta no navegador ou medida na barreira do travamento. Cada peça se confere, se adapta, se mede e se registra no site em que entra (seção 2).
 >
-> **Atualizado em:** 13.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira ordenada pelo condutor, Matheus Castro Oliveira de Luna Garcia: o crédito exigido pela licença aceito numa página de créditos do site (seção 3.1); a lista aprovada de pacotes (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0) no lugar da "dependência nova" caso a caso; a técnica de movimento e de 3D sem plano (seção 5); a rolagem com inércia e o unDraw fora da lista do que não entra (seção 6); as ilustrações de biblioteca e o Feather no catálogo (`catalogo.md`, seção 13). O repertório de fora do código (bancos, ilustrações, ícones, ferramentas): `../esteira/22-repertorio.md`. Antes, 13.10.2026.
 
 ---
 
@@ -38,7 +45,7 @@ A pesquisa mostrou que o risco não é a falta de licença livre. Mais de 1.100 
 
 **Onde entra no processo:**
 - **Na etapa 4 (direção de arte), depois do mundo da marca, nunca antes.** O `identidade.md` se escreve primeiro, com o mundo da marca, o acabamento, o vocabulário de interação e o roteiro de cenas. Só então, para cada tradução que pede uma mecânica, procura-se a peça no catálogo.
-  - **Objetivo:** o desenho tirado de um catálogo é o efeito moodboard (`../esteira/12-inspiracao-e-referencias.md`, seção 1), e é assim que os sites passam a se parecer.
+  - **Objetivo:** o desenho tirado de um catálogo de componentes é o efeito moodboard; o desenho sai do quadro de referências premiadas e do mundo da marca (`../esteira/12-inspiracao-e-referencias.md`, seções 1 e 6.1), e o catálogo dá a mecânica. É assim que os sites deixam de se parecer.
 - **Na etapa 6 (construção),** a peça entra pelos passos 1 a 7 abaixo.
 
 **Os passos:**
@@ -49,7 +56,7 @@ A pesquisa mostrou que o risco não é a falta de licença livre. Mais de 1.100 
    3. a peça copiada que usa só a pilha (React, Tailwind, Motion, Base UI);
    4. o pacote do npm.
 
-   Pacote fora da pilha é **dependência nova**: pede autorização do usuário e passa pela regra de `../esteira/13-tecnologia-e-estrutura.md`, seções 9 e 10. O catálogo diz, em cada entrada, se a peça puxa dependência nova.
+   Pacote fora da pilha e fora da lista aprovada (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0) é **dependência nova**: pede autorização do usuário e passa pela regra das seções 9 e 10 do mesmo documento. O pacote da lista aprovada (o GSAP, o Lenis, o three.js e o React Three Fiber, o Rive, o Lottie, o model-viewer, os ícones) entra sem novo pedido, com o registro. O catálogo diz, em cada entrada, se a peça puxa dependência nova; desde 08.11.2026, "dependência nova: sim" com um pacote da lista aprovada quer dizer só "acrescenta um pacote ao site".
 3. **Conferir antes de trazer:**
    - a licença no repositório, naquele momento, no commit que se vai copiar (seção 3.2);
    - a origem (seção 4);
@@ -69,15 +76,15 @@ A pesquisa mostrou que o risco não é a falta de licença livre. Mais de 1.100 
 5. **Adaptar.** É a mesma lista dos gestos do Spell UI (`../esteira/13-tecnologia-e-estrutura.md`, seção 3.6), mais o que a pesquisa achou nos catálogos:
    - **Texto e cor:** textos em português, vindos de `conteudo/`; cores pelos tokens da marca, sem hexadecimal; as classes no prefixo do site.
    - **Movimento:**
-     - só `transform` e `opacity`, sem script que escreve estilo a cada quadro;
+     - o compositor por padrão, nada que repinte ou refaça o leiaute a cada quadro (`../esteira/09-movimento.md`, seção 5, itens 1 e 2);
      - componente de servidor quando não precisa de script;
      - entrada uma vez (`.ja-aberto`), ambiente com `data-ambiente`;
-     - com movimento reduzido, nada se desloca (`MotionConfig reducedMotion="user"`, na peça que usa o Motion);
+     - com movimento reduzido, a versão reduzida (`MotionConfig reducedMotion="user"`, na peça que usa o Motion; `gsap.matchMedia()`, na que usa o GSAP);
      - hover só com ponteiro fino;
-     - o botão não anda nem cresce: a resposta dele é cor e luz.
+     - a resposta do botão é da direção, e o alvo nunca sai de baixo do ponteiro.
    - **O que sai:**
-     - o Lenis;
-     - as imagens de demonstração;
+     - a rolagem com inércia que a peça traz, quando a direção não a pediu (se pediu, um mecanismo só no site: `../esteira/09-movimento.md`, seção 15.3);
+     - as imagens de demonstração (entra a foto do negócio ou o repertório de banco baixado e registrado: `../esteira/08-imagem-e-fotografia.md`, seção 2.2);
      - todo pedido externo: CDN, WASM, decodificador e fonte se hospedam junto;
      - o `cn` do código que vai ao navegador.
 6. **Registrar:**
@@ -100,9 +107,19 @@ A pesquisa mostrou que o risco não é a falta de licença livre. Mais de 1.100 
 | **LIBERADO (com exclusões)** | O repositório é permissivo, mas as peças ou os arquivos nomeados na entrada têm outra licença | Sim, sem as peças excluídas | Sim, sem as peças excluídas |
 | **LIBERADO (decl.)** | A licença permissiva só aparece no npm ou no README, sem arquivo | Sim, com o texto da declaração guardado no registro. Prefira uma alternativa com arquivo | Não |
 | **CONDICIONAL** | Uma de duas: MIT com a Commons Clause, que proíbe vender o próprio componente; ou licença própria que permite o site de cliente e proíbe redistribuir como biblioteca. Exemplos: a parte gratuita da Aceternity, o Hover.dev, os demos antigos da Codrops, o GSAP | Sim, integrada ao site, nunca como biblioteca reutilizável | **Nunca** (seção 3.3) |
-| **Fora** | GPL, AGPL, LGPL, uso não comercial (NC), sem derivados (ND), Hippocratic, "uso pessoal", pago, sem licença, crédito obrigatório no site ou origem duvidosa | Não | Não |
+| **LIBERADO (com crédito)** | CC BY (3.0 e 4.0), ícones e ilustrações "free with attribution" e as licenças que só pedem o crédito ao autor, sem vedar o uso comercial nem a alteração | Sim, com o crédito na página de créditos do site (seção 3.1, abaixo) e o aviso ao lado do arquivo | Não (o arquivo mora no repositório do cliente) |
+| **Fora** | GPL, AGPL, LGPL no código que vai ao site, uso não comercial (NC), sem derivados (ND), Hippocratic, "uso pessoal", sem licença ou origem duvidosa; o pago sem a compra aprovada no orçamento do site; a licença que veda alterar e o vínculo obrigatório junto do material, quando o uso pede transformação | Não | Não |
 
-**O crédito obrigatório fica fora** por política do Atlas: o site não leva crédito de terceiros na página. Isso vale para CC BY, ícones "free with attribution" e marca d'água de plano gratuito. A exceção são os créditos que a norma exige, como o do OpenStreetMap no mapa (`../esteira/14-funcionalidades/01-base-de-todo-site.md`, seção 3).
+**O crédito exigido pela licença é aceito numa página de créditos do site** (DECIDIDO em 08.11.2026, pelo condutor, que liberou o material de terceiros como repertório, respeitadas as licenças). A página lista o autor, a obra, a licença com o vínculo para o texto dela e a origem, item por item, ligada no rodapé (`../esteira/14-funcionalidades/01-base-de-todo-site.md`, seção 20). Isso libera as versões gratuitas que exigem atribuição: a CC BY, os ícones "free with attribution", os arquivos da comunidade do Rive, os modelos 3D CC BY, o Noun Project grátis. **Continuam fora:**
+- o que veda alterar (a Icons8 e o Ouch! no plano grátis), porque a esteira transforma todo material de terceiros (`../esteira/08-imagem-e-fotografia.md`, seção 2.3);
+- o que exige o vínculo visível **junto do material**, e não numa página de créditos, quando essa exigência for lida na licença: o crédito vai onde a licença manda, ou o recurso não entra;
+- a marca d'água de plano gratuito (ela fica dentro da imagem ou da animação).
+
+Os créditos que a norma exige no próprio material (o "© colaboradores do OpenStreetMap" na legenda do mapa, `../esteira/14-funcionalidades/01-base-de-todo-site.md`, seção 3) continuam junto dele.
+
+**Objetivo.** Até 08.11.2026, a política do Atlas tirava do site todo crédito de terceiros, e com ele o plano grátis do Noun Project, do Flaticon, da Storyset e os arquivos da comunidade do Rive, que a licença permite com o crédito (`../estudos/2026-11-08-repertorio-icones-e-ilustracoes.md`, seção 1; `../estudos/2026-11-08-limitadores-e-conducao.md`, M-16). A política era do Atlas, e não da lei; a CC BY é licença comercial. **REVISTO em 08.11.2026, pelo condutor.**
+
+**A licença paga que dispensa o crédito** (o Noun Pro, de US$ 3,33 por mês no plano anual, conferido em 08.11.2026; o Flaticon Premium; o plano pago da Icons8) entra quando o custo está no orçamento do site (`../esteira/03-planos.md`, seção 7), com a prova da licença de cada arquivo guardada em `registros/` no dia da descarga; a assinatura mantida pelo Atlas para todos os sites é decisão dos sócios (o custo).
 
 ### 3.2 · Reconferir no ato, e o aviso ao lado do código
 
@@ -161,6 +178,12 @@ A pesquisa mostrou que o risco não é a falta de licença livre. Mais de 1.100 
    - **The Book of Shaders e LYGIA:** não comerciais.
 
    Antes de copiar um shader, leia o cabeçalho e ache o autor.
+
+   **1.1 · O que entra no lugar do shader vetado** (desde 10.11.2026, pelo condutor). As vedações acima ficam; o caminho que entra é este:
+   - **Os trechos GLSL de licença permissiva conferida:** os da pasta `glsl/` deste catálogo (o ruído simplex, o clássico e o celular, do `stegu/webgl-noise`, MIT; o grão de filme, do `mattdesl/glsl-film-grain`, MIT; o ruído periódico girável, do `stegu/psrdnoise`; e os da casa: o grão, as misturas, a dissolução e o OKLab), copiados para `lib/glsl/` do site com o `LICENCA-<origem>.txt` e a linha de origem no alto (`glsl/README.md`).
+   - **A cena 3D feita fora:** no Blender (na lista de programas), exportada em glTF, otimizada pelo `gltf-transform` e desenhada pelo three.js (`../esteira/09-movimento.md`, seção 15.5). O Spline serve aos quadros da direção de arte; o runtime dele nunca vai ao site.
+   - **O fundo de shader pronto** do `shaders` (shaders.com, MIT) entra pela regra do catálogo, só depois do mundo da marca, e nunca com a cor da marca por cima (`../esteira/09-movimento.md`, seção 6.4).
+   - **Pendente de decisão de Matheus Azevedo Abreu** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`): o shader escrito pelo Atlas a partir da matemática de um artigo ou de um livro (o ruído de valor, o de Perlin, a distância com sinal), sem abrir o código vetado, e o uso do `.glb` exportado do Spline como modelo. Até lá, vale o que já vale: o texto e o código do Book of Shaders, da LYGIA e do Shadertoy não se copiam nem se parafraseiam; o shader novo parte dos trechos de `glsl/` ou do código próprio escrito sem consulta a fonte vetada; o Spline só nos quadros.
 2. **O código de outra biblioteca copiado num repositório MIT.**
    - **O React Bits:** o código dele aparece no Honest UI (`light-rays`, `blinds`), no MicroKit e no xcn (o Grainient), no DevClub UI (o `dither`) e no Empire UI (parte do `Threads`). Esses arquivos seguem a licença do React Bits, com Commons Clause desde 2025: são CONDICIONAIS, e não LIBERADOS.
    - **Coleções que recriam peças de terceiros:** o MotionVault, o ObsidianUI, o Animating Buttons e o Skiper UI, cujo autor admite "recreations of the best out there".
@@ -175,7 +198,7 @@ A pesquisa mostrou que o risco não é a falta de licença livre. Mais de 1.100 
 
    Vale a leitura mais restritiva.
 4. **A imagem, a fonte e o modelo embutidos.**
-   - **As imagens dos blocos e dos demos:** vêm do Pinterest, do Freepik, do Flaticon, do Dribbble, do Unsplash, do Midjourney, de retratos fictícios. Saem todas: entra a fotografia do negócio (`../esteira/08-imagem-e-fotografia.md`).
+   - **As imagens dos blocos e dos demos:** vêm do Pinterest, do Freepik, do Flaticon, do Dribbble, do Unsplash, do Midjourney, de retratos fictícios. Saem todas do código (são pedido externo, e a licença de cada uma é incerta): entra a fotografia do negócio ou o repertório de banco baixado, hospedado no próprio domínio e com a licença registrada (`../esteira/08-imagem-e-fotografia.md`, seção 2.2).
    - **As fontes dos demos da Codrops:** são do Typekit da própria Codrops.
    - **Os modelos 3D:**
      - o `duck.glb`, da Khronos, sob a "SCEA Shared Source License";
@@ -197,11 +220,11 @@ A licença liberada é condição, não motivo. A peça também passa por estes 
 
 | O que conferir | Regra | Onde |
 |---|---|---|
-| **O plano** | Cada entrada traz o menor plano em que cabe ([todos], [P] ou [C]). Exemplos: WebGL, cena ligada à rolagem e interações de conteúdo, só no Completo; objeto em CSS 3D e galeria, a partir do Profissional | `../esteira/09-movimento.md`, seção 4; `../esteira/19-o-padrao-atlas.md`, seção 9 |
-| **Os freios** | Só `transform` e `opacity`; movimento reduzido; pausa do que se move sozinho; parado fora da tela; nada ligado à rolagem fora do Completo; sem Lenis; o botão não anda | `../esteira/09-movimento.md`, seção 5 |
-| **O gesto e o catálogo** | A peça entra traduzida para a matéria da marca. O gesto de texto de catálogo (onda, brilho, tarja, marca-texto, de qualquer biblioteca) continua um só por marca, fora do título | `../esteira/09-movimento.md`, seções 6.1 e 6.4 |
-| **A cara de IA** | Ficam fora: a faixa que corre sem fim (K4); o ponto que pulsa de enfeite (K6); a mesma subida em todo cartão (M1); efeitos de origens diferentes na mesma página (M2); o quique (M3); o texto letra a letra (M5); o brilho em todo botão e o carrossel automático (M7). Uma peça boa também vira marca quando se aplica em série dentro do site: cada uma fica onde é o momento; entre sites, repeti-la, traduzida, é permitido | `../esteira/11-anti-ia.md`, seções 5.4 e 5.5; `../esteira/20-repeticao-dentro-do-site.md` |
-| **A dependência** | O pacote fora da pilha pede autorização, com o problema declarado, a medição, a degradação, a privacidade, a licença e o registro | `../esteira/13-tecnologia-e-estrutura.md`, seções 9 e 10 |
+| **O plano** | Desde 08.11.2026, a técnica não tem plano: o WebGL, a cena ligada à rolagem, a cena presa, a inércia, o CSS 3D e as interações de conteúdo entram em todo plano, onde a direção os põe. O plano muda a quantidade (as cenas coreografadas, as páginas), a peça-assinatura sob medida [C] e as funcionalidades (a galeria [P][C]). A marca de plano das entradas do catálogo, de 12 e 13.10.2026, vale como registro; onde ela diz [C] por causa da técnica, leia [todos] | `../esteira/09-movimento.md`, seção 4; `../esteira/19-o-padrao-atlas.md`, seção 9 |
+| **Os freios** | O compositor por padrão; movimento reduzido, com a versão reduzida de cada técnica; pausa do que se move sozinho; parado fora da tela; a rolagem ligada, a cena presa e a inércia nas condições de `../esteira/09-movimento.md`, seção 15; o alvo não foge do ponteiro | `../esteira/09-movimento.md`, seções 5 e 15 |
+| **O gesto e o catálogo** | A peça entra traduzida para a matéria da marca. O gesto de texto de catálogo (onda, brilho, tarja, marca-texto, de qualquer biblioteca) segue a regra da série, e no título só com o motivo | `../esteira/09-movimento.md`, seções 6.1 e 6.4 |
+| **A cara de IA** | Por omissão, ficam fora: a faixa que corre sem fim (K4); o ponto que pulsa de enfeite (K6); a mesma subida em todo cartão (M1); efeitos de origens diferentes na mesma página (M2); o quique (M3); o texto letra a letra (M5); o brilho em todo botão e o carrossel automático (M7). Cada uma é sinal a justificar, e não veto: entra quando a direção a escolhe pela marca, traduzida, e passa nas cinco perguntas de `../esteira/11-anti-ia.md`, seção 6. Uma peça boa também vira marca quando se aplica em série dentro do site: cada uma fica onde é o momento; entre sites, repeti-la, traduzida, é permitido | `../esteira/11-anti-ia.md`, seções 5.4 a 6; `../esteira/20-repeticao-dentro-do-site.md` |
+| **A dependência** | O pacote da lista aprovada entra sem novo pedido; o de fora pede autorização, com o problema declarado, a medição, a degradação, a privacidade, a licença e o registro | `../esteira/13-tecnologia-e-estrutura.md`, seções 9, 10 e 10.0 |
 | **A privacidade** | Nenhum pedido externo. O WASM do dotLottie e do Rive, os decodificadores do model-viewer, as fontes e as imagens se hospedam junto | `../esteira/13-tecnologia-e-estrutura.md`, seção 3.8 |
 | **A unicidade** | A mesma peça, adaptada do mesmo jeito em dois sites, aumenta a impressão digital do código. Num site novo, escolha outra peça ou traduza para outro mundo; `npm run unicidade` avisa a partir de 15% e reprova a partir de 30% | `../esteira/19-o-padrao-atlas.md`, seção 7 |
 | **O desempenho** | Peça de WebGL, de cena ou pesada passa pela barreira do travamento | `../esteira/15-desempenho.md`, seção 2 |
@@ -212,30 +235,38 @@ A licença liberada é condição, não motivo. A peça também passa por estes 
 
 Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa está no inventário, nas seções VETADO de cada arquivo.
 
+**Como ler a lista desde 08.11.2026** (a reforma da esteira, pelo condutor):
+- **"(crédito obrigatório)"** deixou de ser veto: o ativo entra com o crédito na página de créditos do site (seção 3.1), desde que a licença não vede o uso comercial nem a alteração e não exija o vínculo junto do material. A marca fica na linha como registro do que pede o crédito. O que é CC BY-SA leva também o compartilhamento pela mesma licença do que se deriva do ativo: leia a cláusula no ato.
+- **"(slop)"** é marca por omissão (`../esteira/11-anti-ia.md`): a peça como veio, com a cor da marca por cima, continua fora (`../esteira/09-movimento.md`, seção 6.4); traduzida para a matéria da marca, escolhida pela direção e aprovada nas cinco perguntas, entra.
+- **"(pago)"** entra quando a compra está no orçamento do site; a assinatura para todos os sites é decisão dos sócios.
+- **Ficam vetados de fato:** o sem licença, o GPL e o AGPL no código que vai ao site, o NC, o ND, a Hippocratic, o "uso pessoal", a origem duvidosa e o pedido externo por desenho.
+
 - **21st.dev** — agregador: licença por peça, muitas «unknown»; redistribuição proibida; buscar a origem de cada peça
 - **23rd** — VETADO: sem LICENSE
 - **30-seconds-of-css** — CC BY 4.0 (crédito obrigatório)
 - **3D-art-gallery-threejs** — sem LICENSE (VETADO)
-- **`@14islands/r3f-scroll-rig`, Lenis, Locomotive Scroll** — rolagem com inércia, vedada pela ata v3.0 (regra do kit)
+- **Locomotive Scroll** — sem manutenção ativa conferida; no lugar, o Lenis da lista aprovada (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0). O `@14islands/r3f-scroll-rig` passa pela regra de tecnologia (traz o Lenis, que está liberado)
 - **`@aarsteinmedia/dotlottie-player` e `@aarsteinmedia/lottie-web`** — GPL-2.0+ (VETADO)
 - **`@theatre/studio`** — AGPL-3.0; só no desenvolvimento, nunca no pacote final (VETADO)
 - **`@webrotate360/imagerotator`** — EULA proprietária (VETADO)
-- **`border-beam`, digitação (`typed.js`, `typewriter-effect`) e cursores próprios (`mouse-follower`, que ainda exige GSAP)** — slop
+- **`border-beam` e digitação (`typed.js`, `typewriter-effect`)** — slop
+- **Cursores próprios (`mouse-follower`, que ainda exige GSAP)** — sinal a justificar (desde 10.11.2026): o acompanhante entra pela direção, traduzido para a matéria da marca, e o substituto só no palco de uma figura (`../esteira/09-movimento.md`, seção 13.1, "O cursor")
 - **`motion-number`, `@liquid-dom/core`, `@erosnicolau/animated-text`** — sem licença (VETADO)
 - **`vanta-react`, `youtube-background`** — pedido externo por desenho (regra do kit)
 - **Aceternity UI (Pro e grátis)** — Pro pago; os grátis sem LICENSE nem repositório (pago, origem duvidosa)
 - **Aceternity UI** — licença em conflito (Pro × Termos de uso pessoal); tratar como VETADO até confirmação escrita
 - **animate.css do main do GitHub** — Hippocratic 2.1 desde 13/09/2021; só a 4.1.1 do npm serve (VETADO)
 - **Animate.css** — Hippocratic License (VETADO)
-- **Arquivos da comunidade do Rive** — CC BY (crédito obrigatório); o plano gratuito exporta com tela de abertura
-- **attract-button, Magnet, TargetCursor, BlobCursor** — botão que anda e cursor substituto (slop)
+- **Arquivos da comunidade do Rive** — CC BY: entram com o crédito na página de créditos (seção 3.1); o plano gratuito do editor exporta com tela de abertura (o Cadet é do condutor)
+- **attract-button, Magnet, TargetCursor, BlobCursor** — botão que anda e cursor substituto: sinal a justificar (desde 10.11.2026): o botão que anda, com o alvo sempre sob o ponteiro (`../esteira/09-movimento.md`, seção 5, item 9); o cursor acompanhante entra pela direção, traduzido para a matéria da marca, e o substituto só no palco de uma figura (`../esteira/09-movimento.md`, seção 13.1, "O cursor")
 - **awwwardedui** — VETADO: sem LICENSE (fundos de shader)
 - **background-snippets (ibelick)** — VETADO: sem LICENSE
-- **Barba, swup, Taxi, Highway** — feitos para várias páginas; conflitam com o roteamento do Next
+- **Barba, swup, Taxi, Highway** — feitos para várias páginas; conflitam com o roteamento do Next. No App Router, a saída coreografada vem do `next-transition-router` (`../esteira/13-tecnologia-e-estrutura.md`, seção 3.7, regra 4b; desde 10.11.2026)
 - **Beste UI e PrebuiltUI** — entram, mas a licença do site diverge do MIT do repositório: nunca levar ao kit
 - **BG.IBELICK e os sites de Temani Afif** — sem licença; de Temani Afif, só os pens públicos do CodePen, que são MIT (origem duvidosa)
-- **Blobity** — GPL-3.0 ou comercial; e cursor que substitui o do sistema (VETADO, slop)
+- **Blobity** — GPL-3.0 ou comercial (VETADO pela licença; o cursor que substitui o do sistema, em si, é sinal a justificar desde 10.11.2026: `../esteira/09-movimento.md`, seção 13.1, "O cursor")
 - **Blocos gratuitos do Flowbite** — sem licença declarada, e os trechos da documentação são CC BY 3.0 (crédito obrigatório); o código MIT do Flowbite é outra coisa, sem valor premium
+- **Blush (plano grátis)** — só PNG, que não se recolore: a transformação que a ilustração de biblioteca pede não se faz (`../esteira/08-imagem-e-fotografia.md`, seção 2.3); o SVG e os filtros de cor são do Pro (pago). Humaaans, Open Peeps e Open Doodles se baixam das origens, CC0
 - **border-beam (FradSer), meteors, sparkles, confetti, particles, marquee** — slop: enfeite de catálogo
 - **Build UI (recipes)** — «All rights reserved» (VETADO)
 - **Bundui (blocos)** — o repositório só traz efeitos de catálogo; os blocos premium são pagos
@@ -250,12 +281,12 @@ Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa est
 - **Confete e partículas (`canvas-confetti`, `tsparticles`, `react-confetti`)** — slop
 - **conic.css**, **Mimic.css**, **Asset-Loading-Effects**, **Origami**, **UI-Animation**, **penflow** — sem LICENSE (VETADO)
 - **coss ui fora de apps/origin/ e apps/ui/** — AGPL-3.0 (VETADO)
-- **countUp.js, `react-countup`, `odometer`** — escrevem o texto a cada quadro, contra o freio do kit
+- **countUp.js, `react-countup`, `odometer`** — sinal a medir, e não veto (desde 10.11.2026): escrevem o texto a cada quadro; a base traz o `lib/contar.ts`, que faz o mesmo sem dependência. A peça de fora entra só se a direção pedir o que ele não faz (o tambor do odômetro), com a régua dos quadros aprovando e o valor final com movimento reduzido
 - **craftui** — VETADO: sem LICENSE
 - **Credenza e DropDrawer** — apoiados no Vaul sem manutenção; o `responsive-dialog` do Dice UI e do Blode UI faz o mesmo sobre o Base UI
 - **Cruip (modelos)** — GPL, com "don't republish, redistribute, or resell" (VETADO); os tutoriais, sem LICENSE, vedam obra derivada vendida
 - **Cursify** — cursores sem LICENSE; cursor de truque (VETADO, slop)
-- **CursorX e Cuberto mouse-follower** — cursor que substitui o do sistema (slop)
+- **CursorX e Cuberto mouse-follower** — cursor que substitui o do sistema: sinal a justificar (desde 10.11.2026): o acompanhante entra pela direção, traduzido para a matéria da marca, e o substituto só no palco de uma figura (`../esteira/09-movimento.md`, seção 13.1, "O cursor")
 - **Cópias do React Bits em outros repositórios (LightRays, Grainient, Dither, Threads, GradientBlinds em Honest UI, MicroKit, radiumcoders, DevClub UI, Empire UI)** — seguem a licença do React Bits, MIT + Commons Clause (VETADO no catálogo)
 - **Degradês "da Stripe" (`whatamesh`, `stripe-gradient`, `mesh-gradient.js`, `anim-gradient`)** — derivados do script da Stripe, sem licença do titular (origem duvidosa)
 - **Dioramas** — ativos CC BY com crédito exigido; Lenis em 21 arquivos (crédito obrigatório)
@@ -267,26 +298,28 @@ Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa est
 - **Faixas sem fim (`react-fast-marquee` e as outras)** — sinal genérico (slop)
 - **Fancybox (`@fancyapps/ui`)** — licença própria paga (VETADO, pago)
 - **Fancybox** — licença própria paga (VETADO)
+- **Flaticon (grátis)** — vínculo ao Flaticon e crédito ao autor; só PNG (crédito obrigatório). Entra com a página de créditos se a licença, lida no dia, aceitar o crédito ali (a página de licença recusou a leitura em 08.11.2026 [NV]); o Premium dispensa o crédito (pago)
 - **Flickity e Isotope (Metafizzy)** — GPL-3.0 ou licença comercial (VETADO)
 - **Flx (ui.flexnative)** — AGPL-3.0 (VETADO)
 - **FlyonUI** — embute peças do Preline e herda a Fair Use dele
 - **glass.samasante.com** — sem pacote nem licença visível (origem duvidosa)
 - **Glint UI** — VETADO: sem LICENSE (354 componentes)
 - **Grainient, Threads e Dither copiados (Honest UI, MicroKit, xcn, DevClub UI, Empire UI)** — código do React Bits: vale a Commons Clause, nunca no kit
-- **GSAP ScrollSmoother** — rolagem com inércia (VETADO)
+- **GSAP ScrollSmoother** — permitido pela licença do GSAP; a esteira prefere o Lenis para a inércia (um mecanismo só por site: `../esteira/09-movimento.md`, seção 15.3)
 - **Headless UI, Ariakit e Radix Primitives** — redundantes com o Base UI (o Ariakit tem o site proprietário e exemplos Plus pagos; o Headless UI, manutenção incerta depois da compra pela Shopify)
 - **Hero Patterns** — CC BY 4.0 (crédito obrigatório)
 - **Hover.css** — MIT só para uso pessoal e código aberto; o comercial é pago (pago)
 - **hydra-synth** — AGPL (VETADO)
 - **iconly.pro** — licença comercial só no plano vitalício (pago)
-- **Imagens embutidas dos blocos** — Pinterest, Freepik, Flaticon, Dribbble, Themefisher, randomuser, pravatar: saem todas; entra a fotografia do negócio
+- **Icons8 e Ouch! (grátis)** — vínculo visível onde o material aparece, e a conta grátis não pode alterar: fica fora mesmo com a página de créditos, porque a esteira transforma todo material de terceiros. O pago dispensa os dois (pago)
+- **Imagens embutidas dos blocos** — Pinterest, Freepik, Flaticon, Dribbble, Themefisher, randomuser, pravatar: saem todas; entra a fotografia do negócio ou o repertório de banco com a licença registrada (os retratos fictícios, nunca)
 - **JOYCO** — VETADO: sem LICENSE
 - **Kairo UI** — origem duvidosa: declara adaptar desenhos alheios; sem repositório
 - **Kam UI Milky Way** — crédito obrigatório: panorama ESA/Gaia em CC BY-SA 3.0 IGO
 - **Kevin Levron: threejs-toys e threejs-components** — sem LICENSE; o segundo é minificado, com ISC só no package.json e um fundo «shadertoy» (VETADO, origem duvidosa)
 - **keyframeui, morphiq, nexus-labs, planes, uniquel, buouui** — VETADO: sem licença publicada ou pago
 - **Kinetics (Colorion)** — o MIT só aparece no site; o repositório não tem LICENSE (origem duvidosa)
-- **Lenis e Locomotive Scroll** — rolagem com inércia, vetada pelo kit (slop)
+- **Lenis** — saiu desta lista em 08.11.2026: está na lista aprovada (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0), nas condições de `../esteira/09-movimento.md`, seção 15.3
 - **lightGallery (`lightgallery`, `lightgallery.js`)** — GPL-3.0 ou licença comercial (VETADO)
 - **lightGallery** — GPL-3.0 ou comercial (VETADO)
 - **Lightswind plasma-globe e fundos wave, smokey, satin-flow, reflect, nebula-flow, quantum-field** — origem duvidosa: Shadertoy
@@ -309,6 +342,7 @@ Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa est
 - **My Room in 3D** — Bruno Simon, sem LICENSE (VETADO)
 - **Neat (`@firecms/neat`)** — Commons Clause e marca d'água no gratuito (crédito obrigatório)
 - **Needle Engine** — EULA própria; comercial só no Pro (VETADO, pago)
+- **Noun Project (grátis)** — CC BY 3.0, com crédito ao autor: entra com a página de créditos (seção 3.1); o de domínio público, sem crédito; o Noun Pro dispensa o crédito (pago). Um autor ou um conjunto por site, no traço da marca
 - **Nur UI**, **Sync UI**, **btns**, **Animating Buttons** — origem de cada peça não declarada (origem duvidosa)
 - **ObsidianUI** — pasta `block/` é do Aceternity; resto sem origem declarada (origem duvidosa)
 - **Odyssey UI** — VETADO: sem LICENSE e package.json PROPRIETARY; parece derivar do Animate UI
@@ -350,8 +384,10 @@ Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa est
 - **Solar Icons** — CC BY 4.0 (crédito obrigatório)
 - **Sonner, input-otp e cmdk** — livres, mas dependência nova redundante: o `toast`, o `otp-field` e o `combobox` do Base UI dispensam
 - **Spline (`@splinetool/runtime`, `react-spline`, `r3f-spline`)** — runtime sem licença, marca d'água no plano gratuito e cena buscada no servidor do Spline (VETADO)
+- **Storyset** — crédito "as stated by the Company from time to time"; sem crédito só com a assinatura do Flaticon. Entra com a página de créditos se a forma do crédito exigida, lida no dia, couber nela [NV]; como veio, é a I1
 - **Streamline grátis** — crédito com link e limite de 100 ícones (crédito obrigatório)
 - **sunlit** — luz do sol pela janela em CSS, sem LICENSE (VETADO)
+- **SVG Repo (arquivos CC BY e os de licença incerta)** — o CC BY entra com a página de créditos; o de licença incerta é origem duvidosa: a licença se confere e se registra na coleção de origem, e não no agregador
 - **Tailwind Plus (ex-Tailwind UI)** — pago e fechado a clientes novos desde 09/09/2026; não há parte gratuita
 - **The Book of Shaders** — veda o uso em qualquer produto, site ou projeto (VETADO)
 - **theme-toggle-effect** — sem LICENSE (VETADO)
@@ -365,8 +401,7 @@ Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa est
 - **Typed.js 3.0** — GPL-3.0 no npm (VETADO)
 - **TypeIt** — GPL-3.0; uso comercial pago (VETADO)
 - **ui.lukacho** — só a frase «open source» no site, sem LICENSE nem repositório (origem duvidosa)
-- **uiable** — traz o Lenis (rolagem com inércia, vetada) e three
-- **unDraw** — proíbe uso em IA; ilustração genérica (slop)
+- **uiable** — traz o Lenis e o three, ambos da lista aprovada; a licença da coleção se confere no ato
 - **Unicorn Studio (`unicornstudio-react`)** — SDK proprietário; gratuito só não comercial, comercial no plano Legend (VETADO, pago)
 - **Untitled UI PRO** — pago, e a licença só vale se a fonte não for exposta; o cliente recebe o repositório
 - **UVCanvas (Novatrix, Velustro)** — VETADO: ports do Shadertoy (CC BY-NC-SA) e sem LICENSE
@@ -387,6 +422,7 @@ Os casos que um desenvolvedor pensaria em usar e não pode. A lista completa est
 |---|---|
 | `catalogo.md` | O catálogo por função: as peças escolhidas, com o plano, a licença, o comando de instalação, as peças de destaque, o porquê e os cuidados |
 | `inventario/` | A pesquisa inteira, como veio, com as citações: cada item com a licença lida, o veredito e a fonte. É onde se procura um nome que o catálogo não traz |
+| `glsl/` | Os trechos de shader com a licença conferida (o ruído simplex, clássico, celular e periódico; o grão de filme e o da casa; as misturas do W3C; a dissolução; o OKLab), com o `LICENCA-<origem>.txt` ao lado e a conferência em `../ferramentas/conferir-glsl.mjs` (desde 10.11.2026; seção 4, item 1.1) |
 
 **O inventário** (registro de 12 e 13.10.2026; "frente N", nos textos, remete a estes arquivos):
 

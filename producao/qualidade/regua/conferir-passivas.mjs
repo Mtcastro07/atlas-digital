@@ -22,7 +22,8 @@
 // Numa parada, "movimento visível" é uma animação infinita rodando numa peça à vista com o maior lado acima de 28 px; sem
 // nenhuma, duas fotos com 1,2 s de intervalo e 0,05% dos pixels mudando (o canvas e o laço por script, que o
 // getAnimations() não vê). A contagem de (c) passou num site com a maioria das telas parada: daí (g) e (h).
-// O mecanismo que ela lê é a ilha de pausa de producao/gestos/ (controle-do-movimento.tsx) e as classes da seção 14.
+// O mecanismo que ela lê é a ilha de pausa da base (producao/base/components/ilhas/controle-do-movimento.tsx; até 10.11.2026,
+// em producao/gestos/) e as classes da seção 14.
 // Relata, sem reprovar, quantas passivas estão na primeira tela a 1440 × 900.
 //
 // Uso, da raiz do site, com o build servido:

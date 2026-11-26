@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "O que todo site do Atlas tem, em qualquer plano e em qualquer nicho, com a implementação de referência."
+---
+
 # Base de todo site
 
 > **Para que serve.** O que **todo** site do Atlas tem, em qualquer plano e em qualquer nicho, com a implementação de referência. É o piso: um site sem um destes itens não está pronto, por menor que seja o plano.
@@ -47,7 +54,7 @@ export function vinculoDoWhatsapp(numero: string, mensagem?: string) {
 ```
 
 **A mensagem:**
-- **Registro:** é a voz de quem envia, curta, cortês e sem gíria. Nos sites de exemplo: "Olá. Gostaria de agendar uma consulta." (nutrição), "Olá. Gostaria de um orçamento de material." (depósito). O site do próprio Atlas usa o impessoal ("Contato solicitado pelo site."). Cada site escolhe um registro e o mantém em todas as mensagens.
+- **Registro:** é a voz de quem envia, curta, cortês e sem gíria. Nos sites de exemplo: "Olá. Gostaria de agendar uma consulta." (nutrição), "Olá. Gostaria de um orçamento de material." (depósito). O site do próprio Atlas usa o impessoal ("Contato solicitado pelo site."). Cada site escolhe um registro e o mantém em todas as mensagens; no de cliente, a folha de voz o fixa (`../10-texto-e-conteudo.md`, seção 1.2).
 - **O que leva:** o que a funcionalidade já sabe — o serviço, o profissional, o dia, a medida, a lista —, para o balcão responder sem perguntar de novo. Exemplo do pedido de horário da barbearia de exemplo: "Olá. Gostaria de agendar: O Clássico, com Téo da Silva, sexta de manhã."
 - **O que nunca leva:** dado pessoal pré-preenchido pelo site (nome, telefone). A pessoa escreve o que quiser na conversa.
 - **Sem quebras de linha** quando a mensagem é curta. Lista longa (a da calculadora) usa `\n`, que o `encodeURIComponent` codifica.
@@ -116,7 +123,7 @@ export function vinculoDoMapa(endereco: string) {
 - **Referências** (no repositório do Atlas, com bairros reais e desenho estilizado): o entorno de Santa Rosa, com o monograma como alfinete (`MapaDeSantaRosa`, barbearia); o bairro em papel de projeto, com o raio da entrega (`MapaDaEntrega`, depósito); o mapa gravado, com a baía em hachura (`MapaGravado`, nutrição). O traço segue a identidade de cada marca.
 - **Recorte:** só o necessário — as ruas em volta, o ponto do estabelecimento, uma referência conhecida (a praça, a estação das barcas). Simplificado num editor vetorial e salvo como SVG estático, servido do próprio domínio.
 - **Acessibilidade:** o SVG leva `role="img"` e um `aria-label` que diz o lugar em palavras ("Mapa: Rua Gavião Peixoto, entre a praia e a Rua Moreira César, em Icaraí"); o endereço em texto está ao lado. Sem os rótulos das ruas, o mapa é decorativo (`aria-hidden="true"`) e o texto basta.
-- **Movimento** [P][C]: o traço das ruas pode se desenhar **uma vez**, na entrada (`stroke-dasharray` e `stroke-dashoffset`, CSS puro). Com movimento reduzido, o mapa já está desenhado (`../09-movimento.md`).
+- **Movimento** [todos, desde 08.11.2026: o movimento não tem plano, `../09-movimento.md`, seção 4]: o traço das ruas pode se desenhar **uma vez**, na entrada (`stroke-dasharray` e `stroke-dashoffset`, CSS puro). Com movimento reduzido, o mapa já está desenhado (`../09-movimento.md`).
 - **No Essencial** [E], o mapa desenhado entra na página do lugar, estático e sem movimento (`../03-planos.md`, seção 3.3; `README.md`, seção 2.1), com o vínculo para o mapa externo ao lado.
 
 **Como conferir.**
@@ -656,9 +663,9 @@ O botão e o vínculo das duas telas têm `hover` e `focus-visible` próprios (D
 
 ---
 
-## 15. A pausa do movimento [C]
+## 15. A pausa do movimento [todos]
 
-**Regra.** Se algo na página se move sozinho por mais de 5 segundos, há um botão que pausa tudo, no cabeçalho, com:
+**Regra.** Se algo na página se move sozinho por mais de 5 segundos (o ambiente, a passiva, o laço do 3D, o Rive, o Lottie, o vídeo), há um botão que pausa tudo, no cabeçalho, com:
 - o rótulo para leitor de tela "Pausar animações";
 - `aria-pressed`;
 - o mesmo alvo de 44 px.
@@ -667,11 +674,12 @@ Além disso:
 - **Fora da tela,** cada elemento de ambiente para.
 - **Abaixo da dobra,** o que nasce lá só começa ao entrar na tela.
 - **Com movimento reduzido,** não há ambiente, e o botão não aparece.
-- **A escolha não é gravada:** nada no aparelho.
+- **Com a rolagem com inércia ou a cena presa no site** (`../09-movimento.md`, seção 15.3, item 7), o mesmo controle oferece também "Reduzir movimento": desliga a inércia, solta as cenas presas e põe cada técnica na sua versão reduzida, para quem não ajustou o sistema.
+- **A escolha não é gravada:** nada no aparelho; vale para a visita.
 
-**Objetivo.** WCAG 2.2.2 (nível A): movimento automático que dura mais de 5 s precisa de pausa [V]. Animar fora da tela também custa CPU: em 01.10, o estilo recalculado a cada quadro de elementos invisíveis atrasava a página no aparelho modesto.
+**Objetivo.** WCAG 2.2.2 (nível A; NBR 17225:2025, 5.15.1, requisito): movimento automático que dura mais de 5 s precisa de pausa [V]. Até 08.11.2026, a seção era marcada [C], porque o ambiente contínuo era do Completo; desde 09.10.2026 ele é de todo plano, e desde 08.11.2026 a técnica de movimento não tem plano: a pausa, que é lei, vale em todo site. Animar fora da tela também custa CPU: em 01.10, o estilo recalculado a cada quadro de elementos invisíveis atrasava a página no aparelho modesto.
 
-**Varia por.** O Essencial e o Profissional não têm ambiente contínuo (`../09-movimento.md`, seção 4), e portanto não têm o botão. Se um site [P] ganhar algo que se move sozinho por mais de 5 s, ganha a pausa junto.
+**Varia por.** Nada pelo plano: o botão existe em todo site em que algo se move sozinho por mais de 5 s, e só nele (sem nada que se mova sozinho, não há o que pausar).
 
 **Como fazer.** Os elementos de ambiente levam `data-ambiente`. Uma ilha no layout cuida das três coisas:
 - marca `data-fora` e `data-visivel` pelo `IntersectionObserver`. O `data-fora` vai e vem com a tela; o `data-visivel` só se acrescenta, na primeira entrada, e nunca se tira: é ele que declara a animação, e tirá-lo a removeria (ao voltar, ela recomeçaria do zero), em vez de deixá-la pausada pelo `data-fora`. A referência do Atlas (`web/components/ilhas/controle-do-movimento.tsx`) ainda alterna os dois;
@@ -852,3 +860,20 @@ O layout raiz completo, com a fonte, o script de `.js` e o vínculo, está em `.
 **Objetivo.** A maioria dos robôs de IA não executa script nem monta a página: lê o HTML (Vercel, 17.12.2024) [FU]. O que a tela separa com o CSS chega a eles colado, e uma palavra colada no título é a que a resposta da IA cita errado. A auditoria do site do Atlas (16.10.2026) achou seis títulos colados e o h1 da capa repetido.
 
 **Como conferir.** `node ferramentas/texto-do-robo.mjs <endereço>` (`../../base/ferramentas/`), depois do build, servido como no ar (`npm run estatico`), e de novo contra o domínio. Ele mostra os títulos como saem do HTML, aponta cada palavra colada (letra ou algarismo, marcação inline sem espaço, letra ou algarismo) e sai com 1 se houver alguma. `--texto` imprime o texto inteiro: número colado em número ("R$ 501h") só a leitura acha. A régua confere o h1 lido contra o desenhado (bloco 3).
+
+---
+
+## 20. A página de créditos [todos, quando há crédito exigido]
+
+**Regra** (desde 08.11.2026). Quando o site usa ativo cuja licença exige crédito (CC BY: a ilustração, o modelo 3D, o arquivo da comunidade do Rive, o ícone do Noun Project grátis, o modelo de ampliação; o aviso do GSAP; a fonte que o pede), o crédito vai a uma **página de créditos** do site, e não ao lado do ativo:
+- o autor, a obra, a licença (com o vínculo para o texto dela) e o vínculo para a origem, um por item, como a licença pede;
+- o texto em `conteudo/legal.ts`, com o resto das páginas legais;
+- ligada no rodapé, ao lado da declaração de acessibilidade e do aviso de privacidade;
+- não conta no limite de páginas do plano, como as páginas legais (`../16-acessibilidade.md`, seção 1).
+
+O crédito que a licença manda pôr **junto do material** (o "© colaboradores do OpenStreetMap" na legenda do mapa, seção 3; a licença que pede o vínculo visível onde o material aparece) continua no lugar que ela manda: a página de créditos não o substitui.
+
+**Objetivo.** O condutor liberou o material de terceiros como repertório, respeitadas as licenças (08.11.2026). A CC BY permite o uso comercial com o crédito; pô-lo numa página de créditos cumpre a licença sem pesar a página nem disputar com a identidade. Até então, o kit tirava todo ativo de crédito obrigatório (`../../componentes/README.md`, seção 3).
+
+**Como conferir.** Cada linha do registro de licenças (`registros/licencas-de-imagem.md`) e do `decisoes.md` com "crédito: sim" tem a sua linha na página de créditos; o vínculo do rodapé abre; a régua passa a página como qualquer outra.
+

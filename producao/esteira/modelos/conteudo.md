@@ -1,6 +1,8 @@
 <!--
-  MODELO. O roteiro do conteúdo, página por página, escrito na etapa 5
-  (producao/esteira/01-processo.md) ANTES de passar os textos para conteudo/*.ts.
+  MODELO. O roteiro do conteúdo, página por página. Nasce em rascunho na direção de arte
+  (a estratégia e a narrativa, producao/01-roteiro-da-sessao.md, etapa 4, N2), entra com o
+  texto real nas telas-chave (N4) e se fecha na etapa 5 (producao/esteira/01-processo.md),
+  ANTES de passar os textos para conteudo/*.ts.
   Serve para provar que cada fato tem origem (producao/esteira/00-principios.md,
   princípio 1) e que as vedações do conselho foram aplicadas. Salve como
   conteudo/ROTEIRO.md no repositório do cliente; o formato dos dados tipados
@@ -10,7 +12,7 @@
 # Roteiro de conteúdo · [Nome de fachada]
 
 - **Plano:** [E: até 3 páginas · P: até 6 · C: sem limite] + Páginas adicionais: [n]
-- **Registro verbal:** impessoal, específico, sem superlativo sem prova (`producao/esteira/10-texto-e-conteudo.md`)
+- **A voz:** a da folha de voz aprovada (`identidade.md`, seção 1.2: o tom, os eixos, as frases do cliente, o que nunca se diz); específica, sem superlativo sem prova, em linguagem clara para o público dele (`producao/esteira/10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "registro verbal: impessoal")
 - **Vedações do conselho aplicadas:** ver `decisoes.md`, "Normas do conselho aplicadas"
 
 ## Páginas
@@ -30,7 +32,7 @@
 - `description` (até ~155 caracteres, o que é, onde, a ação): [ ]
 - Cartão de compartilhamento: [qual imagem, 1200 × 630]
 
-**Seções, na ordem**
+**Seções, na ordem das cenas da direção** (as telas-chave aprovadas, em `material/direcao/`)
 
 | Seção | Texto (rascunho) | Fato e **fonte** (campo do briefing ou documento) |
 |---|---|---|

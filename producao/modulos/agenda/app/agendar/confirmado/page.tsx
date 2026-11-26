@@ -24,15 +24,15 @@ export default async function Confirmado({ searchParams }: { searchParams: Promi
   const semEmail = um(busca.email) === "falhou" && inicio !== null;
   return (
     <main id="conteudo" tabIndex={-1} className="envelope mx-auto max-w-pagina pt-14 pb-10 outline-none md:pt-20">
-      <h1 className="max-w-[16ch] text-display font-semibold">{confirmacao.titulo}</h1>
+      <h1 className="max-w-[16ch] font-semibold">{confirmacao.titulo}</h1>
       {semEmail ? (
-        <div className="mt-6 max-w-[52ch] text-destaque">
+        <div className="mt-6 max-w-[52ch] text-lide">
           <p className="text-muted-foreground">{confirmacao.semEmail}</p>
           <p className="mt-2 font-semibold">{quandoPorExtenso(inicio)}</p>
           <p className="mt-4 text-muted-foreground">{confirmacao.semEmailComplemento}</p>
         </div>
       ) : (
-        <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">{confirmacao.comEmail}</p>
+        <p className="mt-6 max-w-[52ch] text-lide text-muted-foreground">{confirmacao.comEmail}</p>
       )}
       <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <AcaoWhatsApp discreta />

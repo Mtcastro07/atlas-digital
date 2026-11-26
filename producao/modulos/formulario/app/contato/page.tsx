@@ -20,8 +20,8 @@ export default async function Contato() {
   return (
     <main id="conteudo" tabIndex={-1} className="outline-none">
       <section className="envelope mx-auto max-w-pagina pt-14 pb-10 md:pt-20">
-        <h1 className="max-w-[16ch] text-display font-semibold">{pagina.titulo}</h1>
-        <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">{paginaDeContato.lide}</p>
+        <h1 className="max-w-[16ch] font-semibold">{pagina.titulo}</h1>
+        <p className="mt-6 max-w-[52ch] text-lide text-muted-foreground">{paginaDeContato.lide}</p>
       </section>
 
       <section className="envelope mx-auto grid max-w-pagina gap-12 pb-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -29,7 +29,7 @@ export default async function Contato() {
 
         <aside aria-labelledby="outros-canais" className="grid content-start gap-10">
           <div>
-            <h2 id="outros-canais" className="text-titulo font-semibold">
+            <h2 id="outros-canais" className="font-semibold">
               {paginaDeContato.canais}
             </h2>
             <div className="mt-6 flex flex-col items-start gap-4">
@@ -41,7 +41,7 @@ export default async function Contato() {
             </div>
           </div>
           <div>
-            <h2 className="text-titulo font-semibold">{paginaDeContato.horario}</h2>
+            <h2 className="font-semibold">{paginaDeContato.horario}</h2>
             <Horario className="mt-6" />
           </div>
         </aside>

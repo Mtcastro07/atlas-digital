@@ -12,49 +12,52 @@ const PONTOS = Array.from({ length: 13 }, (_, i) => 0.04 + (i * 0.92) / 12);
 /** Intervalo mínimo entre duas leituras, em ms (a leitura vai a getComputedStyle). */
 const INTERVALO = 80;
 
-type Fundo = "claro" | "escuro" | "misto";
+type Fundo = "escuro" | "claro" | "branco" | "misto";
+
+/** Os tons do Atlas (components/estrutura.tsx, Tom). */
+const TONS = ["escuro", "claro", "branco"];
+
+/** A transição de página em curso, onde o navegador a expõe (o Chrome; os outros, ainda não). */
+const transicaoAtiva = () => (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition;
 
 /**
- * Se o fundo de um elemento é claro: sobe pelos ancestrais até achar uma
- * cor de fundo opaca e mede a luminância dela. Sem nada até a raiz, é o
- * navy da página.
+ * O tom do que está sob um ponto: o [data-tom] mais próximo que tenha um tom do Atlas. O valor que não é tom do Atlas (o
+ * nome de um nicho, nos palcos: vitrine.tsx, planos.tsx) cai no [data-tom] de fora; sem nenhum, vale "claro" (o contrato
+ * da construção, seção 4.13). Sem [data-tom] nenhum, null: é o fundo da própria página. Desde 19.11.2026; até então, a
+ * luminância da cor de fundo, que o canvas da carta (as cenas transparentes do início) enganaria.
  */
-function eClaro(elemento: Element | undefined): boolean {
-  for (let atual = elemento ?? null; atual && atual !== document.documentElement; atual = atual.parentElement) {
-    const cor = getComputedStyle(atual).backgroundColor;
-    const n = cor.match(/-?[\d.]+/g)?.map(Number);
-    if (!n || n.length < 3) continue;
-    if (cor.startsWith("rgb")) {
-      if (n.length > 3 && n[3] < 0.5) continue;
-      const [r, g, b] = n.map((c) => c / 255);
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45;
-    }
-    // oklab()/oklch() (as cores com opacidade do Tailwind): o primeiro número é a luminosidade.
-    if (cor.startsWith("ok")) {
-      if (/\/\s*0?\.[0-4]/.test(cor)) continue;
-      return (n[0] > 1 ? n[0] / 100 : n[0]) > 0.7;
-    }
+function tomDe(elemento: Element | null | undefined): string | null {
+  let nicho = false;
+  for (let atual = elemento?.closest("[data-tom]") ?? null; atual; atual = atual.parentElement?.closest("[data-tom]") ?? null) {
+    const tom = atual.getAttribute("data-tom");
+    if (tom && TONS.includes(tom)) return tom;
+    nicho = true;
   }
-  return false;
+  return nicho ? "claro" : null;
 }
 
 /**
- * O que passa por trás da barra, lido nos elementos sob 13 pontos da sua
- * linha média. Todos claros: "claro"; todos escuros: "escuro"; mistura:
- * "misto".
+ * O que passa por trás da barra, lido nos elementos sob 13 pontos da sua linha média. Um tom só: ele; o claro com o
+ * branco: "claro"; o escuro com um claro: "misto", que segue o escuro.
  */
 function fundoSob(cabecalho: HTMLElement, barra: HTMLElement): Fundo {
   const caixa = barra.getBoundingClientRect();
   const y = caixa.top + caixa.height / 2;
   if (y < 0) return "escuro";
-  let claros = 0;
-  for (const fracao of PONTOS) {
-    const sob = document.elementsFromPoint(caixa.left + caixa.width * fracao, y).find((el) => !cabecalho.contains(el));
-    if (eClaro(sob)) claros++;
-  }
-  if (claros === PONTOS.length) return "claro";
-  if (claros === 0) return "escuro";
-  return "misto";
+  // Sob o ponto, de cima para baixo, o primeiro com tom: a camada solta (fora de toda seção) não decide. Sem nenhum, o
+  // fundo da página, que é o tom escuro (o :root de app/globals.css; no início, a capa começa abaixo do cabeçalho).
+  const tons = new Set(
+    PONTOS.map(
+      (fracao) =>
+        document
+          .elementsFromPoint(caixa.left + caixa.width * fracao, y)
+          .filter((el) => !cabecalho.contains(el))
+          .map(tomDe)
+          .find(Boolean) ?? "escuro",
+    ),
+  );
+  if (tons.size === 1) return [...tons][0] as Fundo;
+  return tons.has("escuro") ? "misto" : "claro";
 }
 
 /**
@@ -69,8 +72,9 @@ function fundoSob(cabecalho: HTMLElement, barra: HTMLElement): Fundo {
  * vidro da Apple (data-fundo, app/vidro.css): sobre o escuro, vidro escuro
  * e quase transparente, com texto creme; sobre o claro, vidro claro, com
  * texto navy; sobre os dois ao mesmo tempo, vidro navy denso, que mantém o
- * contraste em qualquer ponto. Lido durante a rolagem (no máximo a cada
- * 80 ms, pela cor de fundo real do que está sob a barra); não grava nada.
+ * contraste em qualquer ponto; o tom troca por opacidade (app/vidro.css). Lido durante a
+ * rolagem (no máximo a cada 80 ms, pelo data-tom do que está sob a barra:
+ * escuro, claro, branco ou misto); não grava nada.
  * Fica no layout: a cada troca de página, a leitura recomeça.
  */
 export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
@@ -91,9 +95,15 @@ export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
       lida = performance.now();
       const fundo = fundoSob(elemento, barra);
       if (elemento.dataset.fundo !== fundo) elemento.dataset.fundo = fundo;
+      // Uma ação principal só (a parte AB; decisões.md, item 25): com as ações da capa à vista, a do cabeçalho fica em
+      // contorno (app/globals.css); fora delas, volta ao bronze cheio.
+      const acoes = document.querySelector("[data-ancora='capa-acoes']")?.getBoundingClientRect();
+      elemento.toggleAttribute("data-fora-da-capa", !acoes || acoes.bottom <= 0 || acoes.top >= innerHeight);
     };
-    // No máximo uma leitura a cada INTERVALO ms; a última posição é sempre lida.
+    // No máximo uma leitura a cada INTERVALO ms; a última posição é sempre lida. Durante a transição de página, nenhuma
+    // (a rolagem ao topo da página nova cai nela): o fim da transição lê (abaixo).
     const agendarLeitura = () => {
+      if (transicaoAtiva()) return;
       const espera = INTERVALO - (performance.now() - lida);
       window.clearTimeout(pendente);
       if (espera <= 0) lerFundo();
@@ -113,10 +123,22 @@ export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
       });
     };
 
-    lerFundo();
+    // Na troca de página, o que está sob a barra é a camada da transição, não a página (lia-se "escuro" sobre a página
+    // clara, até a primeira rolagem; o crítico de fora, 14/10). Enquanto ela dura, vale o tom da abertura da página nova,
+    // que fica sob o cabeçalho no topo; quando acaba, a leitura de verdade. Sem activeViewTransition, relê aos 900 ms.
+    const transicao = transicaoAtiva();
+    let viva = true;
+    if (transicao && elemento) {
+      elemento.dataset.fundo = tomDe(document.querySelector("main [data-tom]")) ?? "escuro";
+      transicao.finished.finally(() => viva && lerFundo());
+    } else {
+      lerFundo();
+      if (!("activeViewTransition" in document)) pendente = window.setTimeout(lerFundo, 900);
+    }
     window.addEventListener("scroll", aoRolar, { passive: true });
     window.addEventListener("resize", aoRolar, { passive: true });
     return () => {
+      viva = false;
       window.removeEventListener("scroll", aoRolar);
       window.removeEventListener("resize", aoRolar);
       cancelAnimationFrame(quadro);
@@ -126,12 +148,14 @@ export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
 
   return (
     // A faixa do <header> é transparente e não recebe o ponteiro: o que se
-    // vê é a pílula de vidro dentro dela (secoes/cabecalho.tsx).
+    // vê é a pílula de vidro dentro dela (secoes/cabecalho.tsx). Recolhido,
+    // sobe a própria altura e mais 2 rem: a sombra da pílula desce até 30 px
+    // abaixo da faixa e ficava no topo da tela (14/10). Com movimento reduzido, recolhe sem deslizar (14/10).
     <header
       ref={cabecalho}
       data-fundo="escuro"
       data-recolhido={recolhido || undefined}
-      className="pointer-events-none sticky top-0 z-40 transition-transform duration-300 ease-atlas max-lg:data-recolhido:[&:not(:has(:focus-visible))]:-translate-y-full"
+      className="pointer-events-none sticky top-0 z-40 transition-transform duration-300 ease-atlas motion-reduce:transition-none max-lg:data-recolhido:[&:not(:has(:focus-visible))]:-translate-y-[calc(100%+2rem)]"
     >
       {children}
     </header>

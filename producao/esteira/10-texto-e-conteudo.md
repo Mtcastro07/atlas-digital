@@ -1,38 +1,78 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Escrever o texto do site — títulos, parágrafos, botões, erros, metadados, texto alternativo — na voz do site (no do Atlas, o registro impessoal da casa; no de cliente, a voz do cliente, fixada na folha de voz da direção de arte), dentro…"
+---
+
 # 10 · Texto e conteúdo
 
-> **Para que serve.** Escrever o texto do site — títulos, parágrafos, botões, erros, metadados, texto alternativo — no registro do Atlas, dentro do que a ata e os conselhos permitem, e guardá-lo como dado tipado, separado do código de tela.
+> **Para que serve.** Escrever o texto do site — títulos, parágrafos, botões, erros, metadados, texto alternativo — na voz do site (no do Atlas, o registro impessoal da casa; no de cliente, a voz do cliente, fixada na folha de voz da direção de arte), dentro do que a lei, a ata e os conselhos permitem, e guardá-lo como dado tipado, separado do código de tela.
 >
-> **Quando ler.** Ao escrever o conteúdo (etapa de conteúdo, `01-processo.md`), ao revisar e sempre que um texto novo entrar.
+> **Quando ler.** Na direção de arte, desde a estratégia: o texto nasce na estratégia e na narrativa, em rascunho, com a origem no briefing (`../01-roteiro-da-sessao.md`, etapa 4, N2; `04-direcao-de-arte.md`, passo 1.1), e entra real nas telas-chave (N4; `04-direcao-de-arte.md`, passo 6.1), nunca o texto de preencher. Depois, ao escrever o conteúdo em `conteudo/` (etapa 5, `01-processo.md`), ao revisar e sempre que um texto novo entrar.
 >
 > **Depende de.** `02-briefing.md` (os fatos do cliente), `nichos/<nicho>.md` (o que o conselho veda no texto), `17-conformidade-e-normas.md`, `11-anti-ia.md` (o texto que soa a modelo).
 >
-> **Atualizado em:** 03.11.2026: o texto para o cliente, sem bastidores, e a palavra do que se mede (seção 1). Antes, 16.10.2026: o título que diz o que se vende e onde, a definição no início e a cópia decorativa fora do HTML (seções 9 e 10; `21-busca-e-ias.md`). Antes, 08.10.2026.
+> **Atualizado em:** 08.11.2026, pelo condutor, na integração 6 (`../estudos/2026-11-08-integracao-6-voz-e-fidelidade.md`): no site de cliente, a voz é a do cliente, e não o registro impessoal da casa, fixada na folha de voz (seção 1; o vocabulário da casa, seção 4; a lista, seção 13). Antes, no mesmo dia (a reforma da esteira): o texto nasce na estratégia e entra real nas telas da direção (o "Quando ler"); a Apple deixa de ser modelo do registro (seção 1). Antes, 03.11.2026: o texto para o cliente, sem bastidores, e a palavra do que se mede (seção 1). Antes, 16.10.2026: o título que diz o que se vende e onde, a definição no início e a cópia decorativa fora do HTML (seções 9 e 10; `21-busca-e-ias.md`). Antes, 08.10.2026.
 
 ---
 
-## 1. O registro
+## 1. O registro e a voz
+
+**REVISTO em 08.11.2026, pelo condutor.** Antes, o registro impessoal da casa valia "do mesmo modo" nos sites de cliente e de exemplo, e nenhuma regra tirava a voz do site da voz do dono. Agora, o registro impessoal é o do site do Atlas; o site de cliente fala com a voz do cliente.
+
+### 1.1 · No site do Atlas: o registro impessoal da casa
 
 **Regra.** Texto **impessoal, simples e moderadamente formal**, sem gíria nem intimidade:
-- **no site do Atlas, a agência nunca é sujeito** ("O rascunho chega em 24 horas", não "Nós entregamos em 24 horas");
-- **nos sites de cliente e de exemplo,** o registro impessoal vale do mesmo modo: sem coloquialismo e sem superlativo sem prova (`contextos/atlas--contexto-02-nichos.md`, seção 2, no repositório do Atlas);
-- **a mensagem de WhatsApp que o site compõe** também é impessoal, e as dúvidas frequentes ficam em terceira pessoa, nunca na voz do cliente (`contextos/atlas--contexto-01-produto.md`, seção 2, no repositório do Atlas); no site do Atlas, revisto em 03.11.2026 (abaixo);
+- **a agência nunca é sujeito** ("O primeiro protótipo chega no dia seguinte", não "Nós entregamos no dia seguinte");
+- **a mensagem de WhatsApp que o site compõe** era impessoal, e as dúvidas frequentes ficavam em terceira pessoa (`contextos/atlas--contexto-01-produto.md`, seção 2, no repositório do Atlas); revisto em 03.11.2026 (abaixo);
 - **no atendimento presencial,** "o senhor" e "a senhora".
 - **o público presumido** é de donos de comércio de 35 a 60 anos, que chegam pelo cartão ou por busca fria [NV: presunção, sem pesquisa]. É para ele que o texto é simples e específico, e não informal.
+
+**No site do Atlas, desde 03.11.2026,** as respostas das dúvidas falam com o cliente ("você"), e a mensagem do WhatsApp vai na voz de quem a envia ("Olá! Vi o site do Atlas Digital e quero conversar sobre um site."), pelo pedido do usuário ("textos mais direcionados ao cliente com linguagem simples"; `conteudo/duvidas.ts`, `conteudo/contato.ts`). É decisão do Atlas, para o site dele.
+
+**Objetivo.** O registro é parte do posicionamento: padrão de execução antes de preço, sóbrio e verificável, como nos premiados de saúde, que dizem o que fazem e onde, sem superlativo (Q Psychology, Menção Honrosa do Awwwards em 23.01.2025: "Psychologists in Melbourne & Geelong Providing Evidence-Based Therapy."; `../estudos/2026-11-08-referencias-e-menos-e-mais.md`, M27). A Apple deixou de ser referência em 08.11.2026, pelo condutor. **O calor vem da especificidade, nunca da informalidade:** "Corte na tesoura, 40 minutos, R$ 45" aquece mais que "Vem cortar com a gente!".
+
+**Divergência registrada.** As seções verbais do manual de marca v1 (de 15.08.2026) usam "a gente" e "você" e dizem "barato de manter" e "sem fidelidade". Estão revogadas na prática pelo registro atual e pela ata.
+
+### 1.2 · No site de cliente: a voz do cliente, na folha de voz
+
+**Regra** (REVISTO em 08.11.2026, pelo condutor). **A voz do site é a do cliente.** O registro da casa não se impõe a ele: o site é a peça de publicidade do dono e fala por ele.
+
+1. **De onde a voz sai:**
+   - do briefing: o negócio e o ponto de vista nas palavras do dono, e as perguntas que ele mais recebe (`02-briefing.md`, Bloco 6);
+   - das publicações dele: o perfil, as legendas, as respostas aos clientes, o material que já usa (`04-direcao-de-arte.md`, passo 3.1, item 2). O texto de exemplo de um modelo comprado (o kit do Canva) não é a voz dele;
+   - das frases dele, ditas na conversa com o sócio de vendas ou escritas na mensagem.
+2. **Onde se fixa: a folha de voz**, uma página do caderno da direção, feita na estratégia (`04-direcao-de-arte.md`, passo 1.1) e aprovada pelo condutor com o caderno (passo 6.4, critério 1). O texto das telas-chave já sai nela. A forma, em `modelos/identidade.md`, seção 1.2:
+   - **o tom,** numa frase ("a nutricionista que explica sem pressa, como na consulta");
+   - **de três a quatro eixos,** cada um entre dois polos — formal ou próximo; sóbrio ou caloroso; técnico ou leigo; contido ou entusiasmado —, com o ponto do cliente e a frase dele que o mostra;
+   - **de três a cinco frases de exemplo do próprio cliente,** com a origem de cada uma (a publicação e a data, a mensagem, a conversa) e o que ela ensina;
+   - **a pessoa e o tratamento:** quem fala (o "eu" do dono, o "nós" da equipe, a terceira pessoa) e como se trata quem lê ("você", "o senhor"); o que vale para as dúvidas frequentes e para os botões;
+   - **o que nunca se diz:** o que a norma do conselho veda e o que o cliente recusa, com a frase de cada um.
+3. **O que fica, em qualquer voz:**
+   - **a norma do conselho do nicho:** sem promessa de resultado, sem antes e depois, sem depoimento onde ele é vedado, com o que ela obriga a exibir (`nichos/<nicho>.md`; seção 5);
+   - **nenhum superlativo sem prova** (seção 4);
+   - **a linguagem clara e simples para o público dele:** o período curto (seção 3), o termo técnico pelo que faz, cada fato uma vez (seção 2);
+   - **a LGPD** (Lei 13.709/2018): o texto que pede, guarda ou promete algo sobre dados diz a verdade, com a finalidade (`17-conformidade-e-normas.md`);
+   - **o Código de Defesa do Consumidor** (Lei 8.078/1990): a informação clara sobre o serviço e o preço (arts. 6º, III, e 31), a oferta que obriga quem a faz (art. 30) e nenhuma publicidade enganosa ou abusiva (art. 37).
+4. **A mensagem de WhatsApp que o site compõe** vai na voz de quem a envia, curta e cortês (`14-funcionalidades/01-base-de-todo-site.md`, seção 1). **As dúvidas frequentes** seguem a folha: na voz do dono, se ela fala em primeira pessoa; em terceira pessoa, se é assim que ele fala.
+5. **A folha tira o tom das publicações, e não a forma da rede:** a hashtag, o "link na bio" e a contagem de curtidas não são voz.
+6. **Sem material para tirar a voz** (o dono não publica, o briefing é curto): a folha diz o que faltou e o que se pediu, pelo sócio de vendas, e a voz se compõe com o condutor a partir do que houver. O registro impessoal da casa entra só como escolha escrita, com o motivo, e nunca por omissão.
+7. **No site de exemplo,** que mostra ao visitante um site de cliente, a voz se fixa do mesmo modo, numa folha de voz composta a partir do briefing fictício; a folha diz que foi composta.
+
+**Objetivo.** Um site na voz da agência soa como qualquer outro do nicho, e o júri premia "a voz e a prova que só esta marca tem" (o conteúdo, `../qualidade/11-design-e-anti-ia.md`, seção 11.2). **O calor vem da especificidade, em qualquer voz:** o fato do ofício (a duração, o preço, o nome do serviço) fica, e a informalidade entra quando é a do dono, escrita na folha, ao lado do fato e nunca no lugar dele.
+
+### 1.3 · Em qualquer site
 
 **Para o cliente, o que ele ganha, e não como se fez** (03.11.2026, pedido do usuário no site do Atlas: "textos mais direcionados ao cliente com linguagem simples"):
 - **sem processo nem bastidores:** o texto diz o que muda para quem lê, e não a regra técnica, a ferramenta ou a fonte do desenho. No Atlas, a frase sobre a regra de segurança do site virou "O seu site sai igual: sem rastreador e sem aviso de cookies para o seu cliente aceitar." (`conteudo/paginas/inicio.ts`); a explicação do OpenStreetMap saiu da carta, e fica só o crédito que a licença exige (`conteudo/paginas/para-quem.ts`);
 - **o termo técnico pelo que faz ao cliente:** "aviso de cookies", e não "banner de consentimento"; "extra", e não "módulo"; "dez testes", e não "dez blocos de verificação" (`conteudo/duvidas.ts`). O termo que fica vem depois do que ele faz: "o endereço próprio (o domínio)";
 - **nenhum número que o site não mede:** a palavra é a do que o relatório conta. Se ele conta acessos, a frase diz "acessos", e não "visitas", que é outra conta. No Atlas, até 03.11.2026, o relatório mensal dizia "pedidos", que o leigo lê como encomendas (`conteudo/paginas/planos.ts`).
 
-**No site do Atlas, desde 03.11.2026,** as respostas das dúvidas falam com o cliente ("você"), e a mensagem do WhatsApp vai na voz de quem a envia ("Olá! Vi o site do Atlas Digital e quero conversar sobre um site."), pelo mesmo pedido (`conteudo/duvidas.ts`, `conteudo/contato.ts`). É decisão do Atlas: nos sites de cliente, o registro acima continua.
-
-**Objetivo.** O registro é parte do posicionamento: padrão de execução antes de preço, à maneira da Apple, sóbrio e verificável. **O calor vem da especificidade, nunca da informalidade:** "Corte na tesoura, 40 minutos, R$ 45" aquece mais que "Vem cortar com a gente!".
-
 **Como conferir.**
-- Ler em voz alta: nada soa como anúncio, nem como conversa de rede social.
-- A régua lista o vocabulário vedado (bloco 10, aviso; `../qualidade/02-regua.md`).
-
-**Divergência registrada.** As seções verbais do manual de marca v1 (de 15.08.2026) usam "a gente" e "você" e dizem "barato de manter" e "sem fidelidade". Estão revogadas na prática pelo registro atual e pela ata.
+- Ler em voz alta: nada soa como anúncio, nem como conversa de rede social que o dono não teria.
+- **No site de cliente,** o texto ao lado da folha de voz: cada página soa como as frases de exemplo, nos eixos dela, e nada do que "nunca se diz" aparece. O crítico de direção de arte confere a voz contra a folha aprovada, na nota do conteúdo (`../qualidade/11-design-e-anti-ia.md`, seção 11.6.3).
+- A régua lista o vocabulário vedado (bloco 10, aviso; `../qualidade/02-regua.md`); ela não lê a voz.
 
 ---
 
@@ -80,13 +120,13 @@
 | **Narrativa de dor e remate de contraste** | "Cansado de…?", "Chega de…" | A régua verbal de setembro vedava (ESTEIRA v2.0 e v2.1, de 12.09 e 30.09.2026, bloco 10, no repositório do Atlas). Manipula em vez de informar |
 | **Intensificador** | "muito", "extremamente", "super", "realmente" | Também vedado pela régua verbal de setembro: pede ênfase em vez de dar o fato. O calor vem da especificidade (seção 1) |
 | **Conector de ligação** | [NV] A fonte lista o termo sem exemplos; os usuais são "além disso", "dessa forma", "ademais" | Também vedado pela régua verbal de setembro (ESTEIRA v2.0 e v2.1, bloco 10, no repositório do Atlas). A definição e os exemplos são A CONFIRMAR com os sócios; até lá, a leitura humana procura o conectivo que só costura um período ao outro |
-| **Segunda pessoa no site do Atlas** | "você", "seu negócio" | O registro é impessoal; o slogan ("Sua empresa online em 24h") era a única exceção decidida. Desde 03.11.2026, também as respostas das dúvidas e a frase para o leigo (seção 1) |
+| **Segunda pessoa no site do Atlas** | "você", "seu negócio" | O registro é impessoal; o slogan ("Sua empresa online em 24h") era a única exceção decidida. Desde 03.11.2026, também as respostas das dúvidas e a frase para o leigo (seção 1.1). No site de cliente, a pessoa e o tratamento são os da folha de voz (seção 1.2) |
 | **Palavras-moldura de IA** | "eleve", "transforme", "potencialize", "solução completa", "de ponta", "nível empresarial", "próxima geração" | Marca de texto gerado (Impeccable, `marketing-buzzword`) [FU] |
 | **Aforismo em dois tempos** | "Não é um site. É uma vitrine.", "X. Sem Y." repetido em várias seções | A cadência de contraste fabricado é marca de texto gerado (Impeccable, `aphoristic-cadence`) [FU]. No site do Atlas, "Quatro etapas. Nenhuma delas opcional." e "A distância não está na lista. Está na tela." seguem essa cadência (linha de base, `11-anti-ia.md`) |
 | **Travessão em excesso** | Vários travessões por parágrafo | Cadência de texto gerado, quando satura (Impeccable, `em-dash-overuse`) [FU]. Humano usa travessão; o problema é a saturação |
 | **"Teatro"** | "não é teatro", "sem teatro" | Tique de texto gerado (Impeccable, `theater-slop-phrase`) [FU]. Diga o que a coisa faz ou não faz |
-| **Urgência falsa** | "Últimas vagas!", contagem regressiva | "Urgência artificial" é vedada pelo registro da casa (contexto de produto, seção 2, no repositório do Atlas). A única escassez real é a da Condição de Fundação: três contratos (ata v3.0, IV.3) |
-| **Emoji como ícone ou ênfase** | — | Vedado pelo registro da casa (contexto de produto, seção 2). O sistema de ícones é desenhado, num traço só (piso de ofício do Impeccable) [FU] |
+| **Urgência falsa** | "Últimas vagas!", contagem regressiva | Em qualquer site, a escassez que não existe é publicidade enganosa (CDC, art. 37, § 1º). No site do Atlas, "urgência artificial" é vedada também pelo registro da casa (contexto de produto, seção 2, no repositório do Atlas), e a única escassez real é a da Condição de Fundação: três contratos (ata v3.0, IV.3). A escassez real do cliente (a agenda cheia até tal dia) se diz como fato, com a data |
+| **Emoji como ícone ou ênfase** | — | No site do Atlas, vedado pelo registro da casa (contexto de produto, seção 2). Em qualquer site, o emoji não faz o papel de ícone: o sistema de ícones é desenhado, num traço só (piso de ofício do Impeccable) [FU], e o leitor de tela lê o nome do emoji. No site de cliente, o emoji de ênfase entra só se a folha de voz o tiver, tirado das publicações dele, e nunca no lugar da palavra (REVISTO em 08.11.2026, pelo condutor) |
 
 **A ressalva da busca por palavra.** A busca acusa quem **declara a ausência** tanto quanto quem comete o ato: um site que diz "não publicamos antes e depois" é acusado pelo termo. Por isso, na régua, o vocabulário é aviso para ler, não falha automática.
 
@@ -143,7 +183,7 @@
 
 ```ts
 // conteudo/site.ts — os textos do site, seção por seção.
-// Registro: impessoal, moderadamente formal. Títulos são listas de linhas.
+// A voz: a da folha de voz (identidade.md, seção 1.2); neste exemplo, a barbearia de exemplo. Títulos são listas de linhas.
 
 /** As páginas, na ordem do menu: o menu, o sitemap e a "próxima página" seguem esta lista.
  *  `titulo` sem a marca, salvo no início: o metadadosDaPagina (01-base-de-todo-site.md, seção 10) acrescenta
@@ -199,7 +239,15 @@ export const paginaDe = (id: IdDaPagina) => paginas.find((p) => p.id === id)!;
 | **Campo de formulário** | Rótulo visível; obrigatório e opcional marcados (Baymard) | "Nome (obrigatório)", "Bairro (opcional)" | Placeholder no lugar do rótulo |
 | **Confirmação de envio** | Diz o que acontece e o prazo de resposta | "Pedido enviado. A resposta chega em até 1 dia útil, pelo WhatsApp." | "Obrigado!" |
 
-**A confirmação só diz o que aconteceu.** Até 03.10.2026, o montador do Atlas dizia "Copiado" mesmo quando o navegador recusava a área de transferência. O estado diz a verdade (`09-movimento.md`, os gestos).
+**A confirmação só diz o que aconteceu.** Até 03.10.2026, o montador do Atlas dizia "Copiado" mesmo quando o navegador recusava a área de transferência. O estado diz a verdade (`09-movimento.md`, os gestos). Pela mesma razão, a reserva, o pagamento e o envio nunca dizem "feito" antes da resposta do servidor; a atualização otimista fica para o que se desfaz sem dano (`09-movimento.md`, seção 16).
+
+### 8.1 · As perguntas práticas e o teste da troca de nome (desde 10.11.2026)
+
+> **DECIDIDO em 10.11.2026,** pelo condutor (Matheus Castro Oliveira de Luna Garcia), sobre o estudo `../estudos/2026-11-10-percepcao-premium/00-relatorio.md`, recomendação 9.
+
+**As perguntas práticas.** As que o cliente mais ouve antes de marcar ou de comprar (`02-briefing.md`, bloco 6) viram texto: as respostas de fato, na página em que a dúvida aparece (a duração e o preparo em "A consulta"; o caminho e o estacionamento em "Onde"), cada uma com a origem no briefing. Na saúde, o design decide a rejeição do site, e o conteúdo com fonte, as respostas às dúvidas práticas e a identidade de quem atende decidem a escolha (Sillence et al., CHI 2004 [V]). O limite é a norma do nicho: nenhuma promessa de resultado, nenhum depoimento (seção 5).
+
+**O teste da troca de nome.** No título da capa e em cada título de seção, troque o nome do cliente pelo de um concorrente do mesmo bairro: se a frase continua verdadeira, ela não diz nada e se reescreve com o fato que só este negócio tem (o método, o lugar, o número com fonte, a frase do dono). É o mesmo princípio da seção 2 de `11-anti-ia.md`, aplicado ao texto.
 
 ---
 
@@ -262,10 +310,12 @@ A implementação (o `metadadosDaPagina`, o cartão de compartilhamento capturad
 |---|---|
 | **Ordem do argumento:** padrão de execução → eficiência → preço declarado; nunca alardeado | Ata v3.0, IV.1 |
 | **Nada de CNPJ, nota fiscal ou registro que não existe.** O Atlas não tem CNPJ; um cliente sem registro também não declara | Ata v3.0, III.2, item 2 |
-| **O slogan "Sua empresa online em 24h"** quer dizer "primeiro rascunho navegável em até 24 horas após o briefing completo". Nunca site publicado em 24 horas. A publicação ocorre entre sete e quinze dias úteis | Ata v3.0, IV.4 |
+| **O slogan "Sua empresa online em 24h"** quer dizer "o primeiro protótipo navegável, feito no dia seguinte ao briefing completo e apresentado no fim desse dia". Nunca site publicado em 24 horas. A entrega final ocorre em 15 dias corridos, depois de duas checagens com o cliente | Ata v3.0, IV.4, revista pelos três sócios em 11.11.2026 (`01-processo.md`, seção 3) |
 | **A formulação de apoio do slogan**, do manual de identidade visual v3.1 (seção 4): "Primeiro rascunho navegável em 24 horas após o briefing — publicação após sua aprovação." | Contexto comercial, §3 |
 | **Fora do texto enquanto não houver decisão:** "sem fidelidade" e garantia (regras de vigência indefinida); titularidade do domínio e entrega dos arquivos (em consulta ao contador); "mais escolhido"; número de mercado sem fonte | `web/CLAUDE.md`, no repositório do Atlas |
 | **A Condição de Fundação** em "50%" na criação; em reais, não, porque os valores estão "a confirmar" | Contexto comercial, §2 |
+
+> **DECIDIDO pelos três sócios em 11.11.2026** (revê a ata v3.0, IV.4; fixado em 15.11.2026): o relógio conta do briefing completo, e o dia seguinte é inteiro do primeiro protótipo navegável, o MVP, apresentado ao cliente no fim dele (`01-processo.md`, seção 3). As "24h" do slogan ficam: são um dia de trabalho, e não a hora exata no relógio. A formulação de apoio do manual de identidade ("Primeiro rascunho navegável em 24 horas após o briefing — publicação após sua aprovação") continua certa; o texto do site do Atlas que fale em "sete a quinze dias úteis" passa a "15 dias", no repositório do Atlas.
 
 **Nos sites de cliente:** nada que o cliente não tenha confirmado no briefing — nem número, nem prêmio, nem ano de fundação, nem depoimento. **Depoimento inventado é vedado** sempre, e depoimento real é vedado em vários conselhos.
 
@@ -295,7 +345,7 @@ A conclusão prática não depende deles: sem cliente não há prova, e prova in
 
 ## 13. Lista de conferência
 
-1. Registro impessoal e moderadamente formal; nenhuma intimidade; o calor está nos fatos específicos. O texto diz o que o cliente ganha, sem bastidores; o termo técnico, pelo que faz; o número, pela palavra do que se mede.
+1. No site do Atlas, o registro impessoal e moderadamente formal, sem intimidade. No site de cliente, a voz da folha de voz aprovada, dentro da norma do conselho, sem superlativo sem prova, em linguagem clara para o público dele, com a LGPD e o CDC (REVISTO em 08.11.2026, pelo condutor). Em qualquer site, o calor está nos fatos específicos; o texto diz o que o cliente ganha, sem bastidores; o termo técnico, pelo que faz; o número, pela palavra do que se mede.
 2. Cada fato uma vez por página; nenhuma repetição fora da ação.
 3. Mediana de até 14 palavras por período; nenhum acima de 28.
 4. Nenhum termo da tabela da seção 4; nenhum aforismo em dois tempos repetido; nenhum excesso de travessões.

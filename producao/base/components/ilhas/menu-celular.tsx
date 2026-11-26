@@ -47,7 +47,7 @@ export function MenuCelular({ itens, atual, acao }: { itens: readonly Item[]; at
                     href={i.caminho}
                     aria-current={marca(i.caminho, atual)}
                     onClick={() => dialogo.current?.close()}
-                    className="flex min-h-12 items-center rounded-marcacao px-3 font-display text-titulo no-underline hover:bg-muted aria-[current]:text-accent"
+                    className="flex min-h-12 items-center rounded-marcacao px-3 font-display text-h2 no-underline hover:bg-muted aria-[current]:text-accent"
                   >
                     {i.rotulo}
                   </Link>

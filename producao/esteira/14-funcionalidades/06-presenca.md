@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Especifica o módulo Presença: o perfil da empresa no Google e a gestão das avaliações, com as regras do Google, as restrições dos conselhos e o que o site faz (e não faz) com o perfil."
+---
+
 # O módulo Presença
 
 > **Para que serve.** Especifica o módulo Presença: o perfil da empresa no Google e a gestão das avaliações, com as regras do Google, as restrições dos conselhos e o que o site faz (e não faz) com o perfil.
@@ -110,7 +117,7 @@ Exemplo: "Obrigado pelo retorno. Para qualquer assunto, o contato do consultóri
 
 | Tarefa | Prazo |
 |---|---|
-| Responder às avaliações novas, todas, boas e ruins, no registro da casa | Em até 3 dias úteis (RATIFICADO) |
+| Responder às avaliações novas, todas, boas e ruins, na voz do cliente, pela folha de voz do `identidade.md` (seção 1.2; REVISTO em 08.11.2026, pelo condutor), dentro da norma do conselho | Em até 3 dias úteis (RATIFICADO) |
 | Conferir e recusar as sugestões de edição erradas que usuários fizeram | Toda semana, na mesma leitura do relatório de acessos (`04-relatorio-de-acessos.md`) |
 | Horários especiais dos feriados do mês seguinte | Até o dia 20 |
 | Fotos novas | Pelo menos uma por mês, do trabalho real (RATIFICADO) |

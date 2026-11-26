@@ -2,6 +2,8 @@
 // destaques da capa e dados estruturados leem daqui.
 // Fonte: ata de decisões, bloco 07 (desconto só na criação, nunca na mensalidade).
 
+import { reais } from "@/lib/moeda";
+
 export type Plano = {
   id: string;
   nome: string;
@@ -22,6 +24,14 @@ export type Modulo = {
   porPagina?: boolean;
 };
 
+/**
+ * A condição de fundação na conta e na mensagem do montador (a parte AC, 25.11.2026; decisoes.md, item 26): metade da
+ * criação do plano, nunca dos módulos nem da mensalidade (a ata, IV.3). Os valores (R$ 450, R$ 750 e R$ 1.200) foram
+ * confirmados pelo condutor em 25.11.2026 e saem daqui, do preço do plano, sem número gravado à parte.
+ */
+export const fundacaoNaConta = { rotulo: "Condição de fundação", texto: "criação do plano por", vaga: "se ainda houver vaga" };
+export const criacaoNaFundacao = (plano: Pick<Plano, "criacao">) => plano.criacao / 2;
+
 export const planos: Plano[] = [
   {
     id: "essencial",
@@ -32,8 +42,10 @@ export const planos: Plano[] = [
       "Até três páginas",
       "Redação dos textos incluída",
       "Botão de WhatsApp e mapa",
-      "Otimização para a busca local",
-      "Movimento: revelação e transições",
+      // Desde 19.11.2026, no lugar de "Otimização para a busca local" (a T5 do contrato da construção; N2, seção 9).
+      "Pronto para o Google e para as respostas de IA.",
+      // Até 16/10, "Movimento: revelação e transições" (o jargão da agência; Impeccable, heurística 2). O mesmo fato.
+      "Conteúdo que aparece ao rolar e troca suave de página",
     ],
   },
   {
@@ -47,7 +59,10 @@ export const planos: Plano[] = [
       "Galeria e formulário",
       "Uma funcionalidade sob medida",
       "Relatório mensal de acessos",
-      "Movimento: galeria, vidro e navegação viva",
+      // Até 16/10, "Movimento: galeria, vidro e navegação viva". A navegação viva é o menu que marca a página aberta.
+      "Galeria de fotos que se passa com o dedo, cabeçalho de vidro e menu que marca a página aberta",
+      // Nos três planos, desde 19.11.2026 (a T5; N2, seção 9): aqui e no Completo, como último item.
+      "Pronto para o Google e para as respostas de IA.",
     ],
   },
   {
@@ -60,7 +75,9 @@ export const planos: Plano[] = [
       "Duas funcionalidades sob medida",
       "Revisões trimestrais de conteúdo",
       "Atendimento prioritário",
-      "Movimento: camada completa",
+      // Até 16/10, "Movimento: camada completa".
+      "Todos os efeitos de movimento",
+      "Pronto para o Google e para as respostas de IA.",
     ],
   },
 ];
@@ -90,10 +107,25 @@ export const modulos: Modulo[] = [
   },
 ];
 
+/**
+ * O preço do módulo, em criação e mensalidade (a página adicional é cobrada por página, sem recorrência). Aqui, e
+ * não na seção Planos, desde 16/10: o llms.txt (app/llms.txt/route.ts) repete o preço com as mesmas palavras.
+ */
+export function precoDoModulo(m: Modulo) {
+  if (m.porPagina) return { criacao: `${reais(m.criacao)} por página`, mensal: "sem recorrência" };
+  return { criacao: reais(m.criacao), mensal: `${reais(m.mensal ?? 0)} por mês` };
+}
+
 /** Módulos que entram no montador: os de cobrança recorrente. */
 export const modulosDoMontador = modulos.filter((m) => !m.porPagina);
 
 export const faixaDePreco = {
   minimo: Math.min(...planos.map((p) => p.criacao)),
   maximo: Math.max(...planos.map((p) => p.criacao)),
+};
+
+/** A mensalidade, do menor ao maior plano (o rodapé e a descrição do negócio; a T7 do contrato da construção). */
+export const faixaDeMensalidade = {
+  minimo: Math.min(...planos.map((p) => p.mensal)),
+  maximo: Math.max(...planos.map((p) => p.mensal)),
 };

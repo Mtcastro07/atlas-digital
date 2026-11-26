@@ -5,6 +5,12 @@
    geravam classes que o site não usa — 39 KB de CSS contra 24 KB, no exemplo (medido em 08.10.2026). */
 @source not "../producao";
 @import "./identidade.css";
+/* A escala tipográfica da direção: os oito papéis, gerados de app/escala.ts por `npm run escala`
+   (producao/esteira/05-tipografia.md, seção 6.0). Depois da identidade, para ser a única fonte dos --text-*. */
+@import "./escala.css";
+/* Os tokens de movimento: as curvas, as durações, as escalas e o reduzido, num lugar só (producao/esteira/09-movimento.md,
+   seção 16; desde 10.11.2026). Nenhuma curva se escreve à mão fora dele (testes/movimento.test.ts). */
+@import "./movimento.css";
 
 /* As famílias (app/fontes.ts: --font-texto e --font-titulo) e as cores por função.
    A reserva dentro do var() vale onde a variável não existe (a global-error, por exemplo):
@@ -44,6 +50,32 @@
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+  /* O mesmo h1 em todas as páginas, o mesmo h2 e o mesmo h3 (producao/esteira/05-tipografia.md, seção 6.0, item 4):
+     o tamanho, a entrelinha e o espaçamento vêm do papel, aqui, e nenhuma página põe classe de tamanho num título.
+     Se a capa pede mais escala, ela ganha o display, e não um h1 maior. */
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing, normal);
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing, normal);
+  }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing, normal);
+  }
+  /* O display: o evento de cartaz da direção (a palavra, o nome ou o número que é o conceito), no máximo um por
+     página, só onde a tela aprovada o mostra, nunca dado operacional (item 5). A conferência da escala o reconhece
+     pelo atributo. */
+  [data-papel="display"] {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--text-display--letter-spacing, normal);
   }
   p,
   li,
@@ -85,6 +117,87 @@
   }
 }
 
+/* A grade da direção (producao/esteira/07-composicao.md, seção 2), de borda a borda, com as linhas de sangria nomeadas:
+   4 colunas no celular, 8 da faixa média (768 px) e 12 na mesa (1024 px), com a margem e a coluna dos tokens da
+   identidade (--grade-margem-celular, --grade-margem, --grade-coluna) e a área segura do celular com recorte.
+   - .grade: a cena inteira. As linhas: sangria-inicio, conteudo-inicio, conteudo-fim, sangria-fim.
+   - .sangria: o filho que atravessa até a borda (a foto, o campo de cor).
+   - .conteudo: o filho que ocupa as colunas; com .subgrade, os netos contam as colunas de 1 a 12 (col-span-6,
+     col-start-3), com o mesmo vão. Dentro de .grade, sem subgrade, a coluna 1 do conteúdo começa na linha 2.
+   O vão entre a margem e a primeira coluna conta na margem: a distância da borda ao texto é a do token.
+   Desde 08.11.2026 (antes, a receita de producao/03-da-identidade-ao-codigo.md, seção 3, que o projeto criava). */
+@utility grade {
+  --grade-vao: --spacing(4);
+  display: grid;
+  column-gap: var(--grade-vao);
+  /* No celular e na faixa média, as colunas dividem a largura (1fr) e a margem é fixa; na mesa, as colunas têm teto
+     (--grade-coluna), e as margens crescem (1fr), centrando a grade. */
+  grid-template-columns:
+    [sangria-inicio] max(0px, max(var(--grade-margem-celular), env(safe-area-inset-left)) - var(--grade-vao))
+    [conteudo-inicio] repeat(4, minmax(0, 1fr))
+    [conteudo-fim] max(0px, max(var(--grade-margem-celular), env(safe-area-inset-right)) - var(--grade-vao))
+    [sangria-fim];
+  @media (width >= 48rem) {
+    --grade-vao: --spacing(6);
+    grid-template-columns:
+      [sangria-inicio] max(0px, max(var(--grade-margem), env(safe-area-inset-left)) - var(--grade-vao))
+      [conteudo-inicio] repeat(8, minmax(0, 1fr))
+      [conteudo-fim] max(0px, max(var(--grade-margem), env(safe-area-inset-right)) - var(--grade-vao))
+      [sangria-fim];
+  }
+  @media (width >= 64rem) {
+    grid-template-columns:
+      [sangria-inicio] minmax(max(0px, max(var(--grade-margem), env(safe-area-inset-left)) - var(--grade-vao)), 1fr)
+      [conteudo-inicio] repeat(12, minmax(0, var(--grade-coluna)))
+      [conteudo-fim] minmax(max(0px, max(var(--grade-margem), env(safe-area-inset-right)) - var(--grade-vao)), 1fr)
+      [sangria-fim];
+  }
+}
+@utility sangria {
+  grid-column: sangria-inicio / sangria-fim;
+}
+@utility conteudo {
+  grid-column: conteudo-inicio / conteudo-fim;
+}
+@utility subgrade {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+/* A quebra decidida e as camadas (producao/esteira/07-composicao.md, seção 2.1; desde 10.11.2026). O elemento que sai das
+   colunas leva data-quebra="<o motivo, numa frase>"; a régua o confere (qualidade/regua/conferir-camadas.mjs).
+   - .camadas: a célula comum, com o contexto próprio de empilhamento (isolation); .camada: o filho que ocupa a mesma
+     área (grid-area: 1 / 1), para sobrepor sem position: absolute. Abaixo de 64 rem (e, por isso, também com o zoom de
+     200% na mesa), a composição cede à pilha (WCAG 1.4.4 e 1.4.10); a tela do celular aprovada que desenhe a
+     sobreposição usa .camada-sempre.
+   - .quebra-esq e .quebra-dir: da linha sangria-inicio à conteudo-fim, e da conteudo-inicio à sangria-fim.
+   - A ordem, por tokens: --z-fundo, --z-objeto, --z-texto, --z-objeto-frente (z-(--z-texto)). O texto vem antes do
+     objeto no HTML (a ordem do documento é a da leitura); a cópia decorativa leva aria-hidden. */
+:root {
+  --z-fundo: 0;
+  --z-objeto: 10;
+  --z-texto: 20;
+  --z-objeto-frente: 30;
+}
+@utility camadas {
+  display: grid;
+  isolation: isolate;
+}
+@utility camada {
+  @media (width >= 64rem) {
+    grid-area: 1 / 1;
+  }
+}
+@utility camada-sempre {
+  grid-area: 1 / 1;
+}
+@utility quebra-esq {
+  grid-column: sangria-inicio / conteudo-fim;
+}
+@utility quebra-dir {
+  grid-column: conteudo-inicio / sangria-fim;
+}
+
 /* Algarismos tabulares em preço, horário e telefone. */
 .tabular {
   font-variant-numeric: tabular-nums;
@@ -98,8 +211,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .js [data-revela] {
     transition:
-      opacity 500ms cubic-bezier(0.05, 0.7, 0.1, 1),
-      transform 500ms cubic-bezier(0.05, 0.7, 0.1, 1);
+      opacity var(--mov-dur-revela) var(--mov-curva-entrada),
+      transform var(--mov-dur-revela) var(--mov-curva-entrada);
   }
   .js [data-revela]:not([data-visivel]) {
     opacity: 0;
@@ -134,7 +247,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html.js:not(.ja-aberto) .marca-texto::before {
-    animation: marca-texto 600ms cubic-bezier(0.05, 0.7, 0.1, 1) 300ms both;
+    animation: marca-texto var(--mov-dur-marca) var(--mov-curva-entrada) var(--mov-atraso-marca) both;
   }
 }
 @keyframes marca-texto {
@@ -144,12 +257,13 @@
 }
 
 /* 3. A troca de página (producao/esteira/13-tecnologia-e-estrutura.md, seção 3.7, regra 4): a entrada por CSS, 400 ms em
-      60 px, sem atraso e sem preenchimento (forwards ou both): acabada a entrada, a caixa fica sem transform.
+      60 px na mesa e 300 ms no celular (--mov-dur-pagina; 09-movimento.md, seção 11), sem atraso e sem preenchimento
+      (forwards ou both): acabada a entrada, a caixa fica sem transform.
       O rodapé fica fora da caixa, com margem maior que o deslocamento (mt-24, 96 px, contra 60 px): em página curta,
       a página que entra não passa sobre ele (03.11.2026). Quem diminuir essa margem, ou aumentar o deslocamento,
       mantém a margem acima do deslocamento. */
 .pagina-entra {
-  animation: 400ms cubic-bezier(0.05, 0.7, 0.1, 1) vt-pagina-entra;
+  animation: var(--mov-dur-pagina) var(--mov-curva-entrada) vt-pagina-entra;
 }
 @keyframes vt-pagina-entra {
   from {

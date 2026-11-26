@@ -5,8 +5,9 @@
 // as funcionalidades do ofício, a camada de movimento e o acabamento (a esfera, o vidro líquido, as caixas empilhadas,
 // a chamada final com o grão, o palco 3D). Desde 09.10.2026, as duas cópias levam também o app/globals.css e o que ele
 // importa (vidro.css, movimento.css): antes, o TSX das técnicas vinha sem o CSS delas.
-// Só roda no repositório do Atlas, onde existe o web/. A pasta de destino é gerada: apagada e refeita a cada execução,
-// com o ORIGEM.md (a data e o commit do web/). Nunca se edita à mão; muda-se o web/ e roda-se de novo.
+// Só roda no repositório do Atlas: o site dele em web/ ou, desde que o site passou à raiz do repositório, na raiz
+// (14.11.2026; a pasta do site é a que tem app/demos/). A pasta de destino é gerada: apagada e refeita a cada execução,
+// com o ORIGEM.md (a data e o commit do site). Nunca se edita à mão; muda-se o site e roda-se de novo.
 //
 // Uso: node producao/ferramentas/atualizar-referencias.mjs
 //
@@ -18,10 +19,11 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statS
 import path from "node:path";
 
 const ATLAS = path.resolve(import.meta.dirname, "../..");
-const WEB = path.join(ATLAS, "web");
+// O site do Atlas: em web/ (até a mudança de lugar) ou na raiz do repositório
+const WEB = existsSync(path.join(ATLAS, "web/app/demos")) ? path.join(ATLAS, "web") : ATLAS;
 const REFERENCIAS = path.join(ATLAS, "producao/referencias");
 if (!existsSync(path.join(WEB, "app/demos"))) {
-  console.error("atualizar-referencias: só roda no repositório do Atlas (não achei web/app/demos/).");
+  console.error("atualizar-referencias: só roda no repositório do Atlas (não achei app/demos/ nem web/app/demos/).");
   process.exit(2);
 }
 
@@ -73,7 +75,9 @@ for (const { destino, nome, pastas } of COPIAS) {
   }
   let commit = "(sem git)";
   try {
-    commit = execFileSync("git", ["log", "-1", "--format=%h, %cs", "--", "web"], { cwd: ATLAS, encoding: "utf8" }).trim();
+    // o último commit das pastas copiadas (com o site na raiz, "--" web mediria também o kit)
+    const noSite = (p) => path.relative(ATLAS, path.join(WEB, p)) || ".";
+    commit = execFileSync("git", ["log", "-1", "--format=%h, %cs", "--", ...[...pastas, ...COMUNS].map(noSite)], { cwd: ATLAS, encoding: "utf8" }).trim();
   } catch {}
   const hoje = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }).replace(/\//g, ".");
   const listaDeFora = [...arquivos].filter((f) => !pastas.some((p) => f.startsWith(p + "/")));

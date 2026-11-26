@@ -17,8 +17,8 @@ export default function Onde() {
   return (
     <main id="conteudo" tabIndex={-1} className="outline-none">
       <section className="envelope mx-auto max-w-pagina pt-14 pb-10 md:pt-20">
-        <h1 className="max-w-[16ch] text-display font-semibold">{pagina.titulo}</h1>
-        <Endereco className="mt-6 text-destaque" />
+        <h1 className="max-w-[16ch] font-semibold">{pagina.titulo}</h1>
+        <Endereco className="mt-6 text-lide" />
         <p className="mt-4">
           <VinculoDoMapa />
         </p>
@@ -29,11 +29,11 @@ export default function Onde() {
 
       <section data-revela className="envelope mx-auto grid max-w-pagina gap-12 py-14 md:grid-cols-2">
         <div>
-          <h2 className="text-titulo font-semibold">{ondePagina.horario}</h2>
+          <h2 className="font-semibold">{ondePagina.horario}</h2>
           <Horario className="mt-6" />
         </div>
         <div>
-          <h2 className="text-titulo font-semibold">{ondePagina.contato}</h2>
+          <h2 className="font-semibold">{ondePagina.contato}</h2>
           <div className="mt-6 flex flex-col items-start gap-4">
             <AcaoWhatsApp />
             <a href={`tel:+${negocio.telefone}`} className="inline-flex min-h-11 items-center text-accent">

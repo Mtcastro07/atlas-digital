@@ -27,9 +27,13 @@
 
 **O que sempre se registra:**
 - a leitura da norma;
-- as exceções a uma regra da esteira (por exemplo, canto vivo na identidade);
+- a aprovação do caderno da direção de arte (a data, quem aprovou, o caminho do PDF em `material/direcao/`) e a escolha da rota (`producao/esteira/04-direcao-de-arte.md`, passos 5 e 6.4);
+- todo desvio das telas-chave aprovadas (uma cor, um recorte de foto, uma cena), decidido pelo condutor antes de ficar;
+- as exceções a uma regra da esteira (por exemplo, uma terceira família de fonte, com a função mostrada na tela aprovada: `producao/esteira/05-tipografia.md`, seção 2.2);
+- as dependências que entraram, da lista aprovada ou não, com a razão (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 10.0), e os programas instalados na máquina, com o comando;
 - os pedidos do cliente nas rodadas, e o que excedeu o plano e foi orçado;
 - as fontes e as licenças;
+- as imagens, os vídeos e o material de repertório de terceiros, com a licença em `registros/licencas-de-imagem.md` (`producao/esteira/08-imagem-e-fotografia.md`, seção 2.2);
 - as autorizações de imagem;
 - o logotipo provisório;
 - as escolhas que a avaliação anti-IA questionou e ficaram, com o motivo.

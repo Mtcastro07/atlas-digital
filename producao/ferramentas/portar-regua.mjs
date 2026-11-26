@@ -27,7 +27,14 @@ if (!destino || !existsSync(path.join(destino, "package.json"))) {
 const ORIGEM = path.resolve(import.meta.dirname, "../qualidade/regua");
 const PASTA = path.join(destino, "ferramentas", "regua");
 mkdirSync(PASTA, { recursive: true });
-for (const arquivo of ["regua.mjs", "sondas.mjs", "contraste.mjs", "teclado.mjs", "png.mjs", "quadros.mjs", "conferir-passivas.mjs", "README.md"]) {
+// Desde 08.11.2026, também as três réguas à parte da reforma da esteira, cada uma com o seu autoteste: a da imagem, a da
+// cor e a da escala (producao/qualidade/02-regua.md, seções 13 a 15). No site, rodam de ferramentas/regua/.
+// Desde 10.11.2026, a pista da violação da política (pista-da-politica.mjs, que o regua.mjs importa) e a autoconferência
+// dos blocos da política (producao/esteira/13-tecnologia-e-estrutura.md, seção 5.4), que acha ferramentas/politica.mjs.
+// Desde 10.11.2026, também as conferências do zoom, das camadas e da complexidade (producao/qualidade/02-regua.md,
+// seções 16 e 17; 11-design-e-anti-ia.md, seção 12, item 3). As autoconferências dos alvos e da mídia e a calibração
+// dos quadros (calibracao/) ficam no kit: não vão ao cliente.
+for (const arquivo of ["regua.mjs", "sondas.mjs", "contraste.mjs", "teclado.mjs", "png.mjs", "quadros.mjs", "conferir-passivas.mjs", "conferir-imagem.mjs", "conferir-cor.mjs", "conferir-escala.mjs", "pista-da-politica.mjs", "autoconferencia-politica.mjs", "autoconferencia-politica.html", "conferir-zoom.mjs", "conferir-camadas.mjs", "conferir-complexidade.mjs", "README.md"]) {
   copyFileSync(path.join(ORIGEM, arquivo), path.join(PASTA, arquivo));
 }
 
@@ -78,8 +85,14 @@ const RODAPE_OBRIGATORIO = SITE_DE_EXEMPLO
       if (!c.ficcao) falha("conformidade", "site de exemplo sem o selo de ficção");
       for (const t of c.mencoes) aviso("conformidade", \`confira (ata, III.2): "\${t}"\`);
     } else {
-      // Porte: no site de cliente, o noindex tiraria o site da busca, e o rodapé identifica o fornecedor.
-      if (/noindex/.test(s.robots)) falha("conformidade", "site de cliente com noindex: fica fora da busca");
+      // Porte: no site de cliente, o noindex tiraria o site da busca, e o rodapé identifica o fornecedor. As páginas que os
+      // módulos marcam com noindex de propósito (o painel do dono, o cancelamento, as duas confirmações:
+      // producao/modulos/README.md) são o contrário: nelas, falta o noindex é que falha (14.11.2026; antes, a régua
+      // seguia o vínculo do rodapé para /painel e reprovava o noindex que o módulo pede).
+      const DOS_MODULOS = /^\\/(painel|cancelar\\/[^/]+|agendar\\/confirmado|contato\\/enviado)\\/?$/;
+      if (DOS_MODULOS.test(caminho)) {
+        if (!/noindex/.test(s.robots)) falha("conformidade", "página restrita do módulo sem noindex (producao/modulos/README.md)");
+      } else if (/noindex/.test(s.robots)) falha("conformidade", "site de cliente com noindex: fica fora da busca");
       const rodape = await pagina.evaluate(() => document.querySelector("footer")?.innerText ?? "");
       for (const texto of RODAPE_OBRIGATORIO) {
         if (!texto) falha("conformidade", "conteudo/negocio.ts sem a razão social e o CNPJ (ou o nome e o registro do conselho)");

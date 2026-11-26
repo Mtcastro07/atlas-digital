@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "As regras de acessibilidade de todo site do Atlas."
+---
+
 # 16 · Acessibilidade
 
 > **Para que serve.** As regras de acessibilidade de todo site do Atlas. Cobre a obrigação legal e o padrão adotado (WCAG 2.2, nível AA), como cumprir cada critério no código, como conferir, e os casos reais e as pendências do repositório do Atlas.
@@ -11,7 +18,7 @@
 > - O alvo de toque de 44 px e o foco de 2 px com mudança de 3:1 são regras do Atlas acima do AA, em vigor na régua e no padrão de design.
 > - O símbolo e a declaração de acessibilidade são RATIFICADO em 08.10.2026 (`17-conformidade-e-normas.md`, seção 3.3).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira: a NBR 17225:2025 lida no texto (seção 1), com o foco e os estados a 3:1 como requisito; a lei e a regra da casa separadas no movimento (seções 2 e 3.7), com a rolagem ligada, a cena presa, a inércia e o 3D livres e a versão reduzida de cada um; a peça-assinatura e todo 3D de qualquer plano (seção 3.12). Antes, 08.10.2026.
 
 ---
 
@@ -26,13 +33,14 @@
 
 **O padrão internacional** que a lei chama é o **WCAG 2.2**, do W3C. O Atlas adota o nível **AA** em todo site, com as regras acima dele da seção 2.
 
-**A norma brasileira.** A ABNT publicou em 11.03.2025 a **NBR 17225**, "Acessibilidade em conteúdo e aplicações web" [FU: notícias e a apresentação do Ceweb.br, que coordenou o texto]:
-- foi feita pelo comitê ABNT/CB-040 e se baseia no WCAG 2.2;
-- prevê duas conformidades: a regular, com todos os requisitos, e a plena, com os requisitos e as recomendações;
-- quem cumpre todos os requisitos alcança os níveis A e AA do WCAG 2.2;
-- destaca uma lista de itens críticos, entre eles o captcha e o reconhecimento facial.
+**A norma brasileira.** A ABNT publicou em 11.03.2025 a **NBR 17225:2025**, "Acessibilidade em conteúdo e aplicações web — Requisitos", primeira edição, lida no texto em 08.11.2026, na cópia hospedada pela Câmara dos Deputados (https://www2.camara.leg.br/a-camara/estruturaadm/gestao-na-camara-dos-deputados/responsabilidade-social-e-ambiental/acessibilidade/pdfs/ABNTNBR17225AcessibilidadeDigitalparaWeb.pdf) [V]:
+- feita pelo comitê ABNT/CB-040, com base no WCAG 2.2; declara que "a conformidade com esta norma visa atender à legislação vigente";
+- prevê duas conformidades: a regular, com todos os requisitos, "alinhada com o Nível de conformidade AA do WCAG 2.2", e a plena, com os requisitos e as recomendações;
+- destaca uma lista de itens críticos, entre eles o captcha e o reconhecimento facial;
+- **onde ela pede mais que o WCAG 2.2 AA, o Atlas cumpre a norma:** o indicador de foco com 3:1 contra o fundo e entre o estado com foco e sem foco é **requisito** (5.11.6; no WCAG, o 2.4.13 é AAA), e o componente de interface tem 3:1 também **entre os seus estados** (5.11.4) (`06-cor-forma-e-superficie.md`, seção 4);
+- **o movimento, na seção 5.15:** a pausa do que se move, pisca ou rola sozinho por mais de 5 s é requisito (5.15.1, o 2.2.2); o limite de flash é requisito (5.15.4, o 2.3.1); a animação por interação que se pode desligar é recomendação (5.15.2, o 2.3.3), que a casa adota em todo site por ordem do condutor.
 
-**O texto da norma não foi lido:** é vendido pela ABNT. Até a leitura (A CONFIRMAR), vale o WCAG 2.2 AA, que é a base da norma.
+A leitura completa das outras seções da norma, item a item contra esta esteira, fica como tarefa (A CONFIRMAR); até lá, vale o WCAG 2.2 AA mais os itens acima. Em 10.06.2026, o MPF ajuizou ação civil pública para que a União regulamente o art. 63 e cite a NBR 17225 como parâmetro (https://www.mpf.mp.br/o-mpf/unidades/pr-sp/noticias/mpf-exige-que-a-uniao-defina-regras-para-garantir-acessibilidade-em-sites-publicos-e-privados) [V]; um decreto posterior não foi achado [NV].
 
 **Em observação:** o Projeto de Lei 981/2022, no Senado, muda os arts. 63 e 64. Ele estende a obrigação aos aplicativos e cria sanções graduais, da advertência à retirada do ar. Estava em tramitação em 17.03.2026 [FU].
 
@@ -47,8 +55,8 @@
 | Tema | O que o WCAG 2.2 AA pede | O que o Atlas exige | Por quê |
 |---|---|---|---|
 | **Alvo de toque** | 24 × 24 px, com exceções, entre elas o vínculo no meio do texto (2.5.8) | **44 × 44 px de 320 a 1024 px** de largura (o 2.5.5, nível AAA); o vínculo no meio do texto continua dispensado | O dedo na rua, no ônibus, com uma mão. As diretrizes da Apple pedem 44 pt [FU] |
-| **Foco** | Visível (2.4.7) e não encoberto por inteiro (2.4.11) | **Contorno de 2 px ou mais, com mudança de 3:1 ou mais** (o alvo do 2.4.13, nível AAA) | Foco discreto é foco perdido; na mesa, o teclado é como muita gente navega |
-| **Movimento** | Pausa para o que se move sozinho por mais de 5 s (2.2.2); nada pisca mais de 3 vezes por segundo (2.3.1) | **Movimento reduzido respeitado em todo movimento** (o 2.3.3, nível AAA); nada ligado à rolagem além da assinatura decidida | Enjoo vestibular; a regra da casa: nenhuma animação acompanha a rolagem |
+| **Foco** | Visível (2.4.7) e não encoberto por inteiro (2.4.11) | **Contorno de 2 px ou mais, com mudança de 3:1 ou mais** (o alvo do 2.4.13, nível AAA, que a NBR 17225, 5.11.6, torna requisito) | Foco discreto é foco perdido; na mesa, o teclado é como muita gente navega |
+| **Movimento** | Pausa para o que se move sozinho por mais de 5 s (2.2.2); nada pisca mais de 3 vezes por segundo (2.3.1) | **Movimento reduzido respeitado em todo movimento** (o 2.3.3, nível AAA; a recomendação 5.15.2 da NBR 17225), inclusive na rolagem ligada, na cena presa, na inércia e no 3D, cada um com a sua versão reduzida (`09-movimento.md`, seção 15) | Enjoo vestibular; a cena e a rolagem continuam inteiras para quem não pediu a redução. Até 08.11.2026, a coluna punha "nada ligado à rolagem" como acessibilidade: era regra da casa, nascida no site do Atlas, e não da lei. **REVISTO em 08.11.2026, pelo condutor** |
 | **Contraste** | 4,5:1 no texto e 3:1 no texto grande (1.4.3); 3:1 nos componentes (1.4.11) | O mesmo, **medido nos pixels desenhados**, sem arredondar | Texto sobre degradê, vidro, foto e 3D não se calcula pelo hexadecimal |
 | **Sem script** | Não pede | **A página inteira existe sem JavaScript** | Aparelho velho, rede ruim, bloqueador, falha de carga |
 
@@ -66,7 +74,7 @@ Cada regra cita o critério do WCAG 2.2 entre parênteses. As regras valem para 
    - **Objetivo:** o leitor de tela escolhe a voz e a pronúncia pelo `lang`; sem ele, lê o português com regras do inglês.
    - **Como conferir:** régua, bloco 3.
 2. **Regra:** um `<title>` próprio e distinto em cada página (2.4.2).
-   - **Objetivo:** é a primeira coisa que o leitor de tela anuncia. Na navegação interna, o Next anuncia a página nova lendo o `document.title` (ou o `h1`, se não houver título), e só se ele **mudou** (código do anunciador de rotas do Next 16.3.8) [V]. Duas páginas com o mesmo título fazem a troca passar em silêncio.
+   - **Objetivo:** é a primeira coisa que o leitor de tela anuncia. Na navegação interna, o Next anuncia a página nova lendo o `document.title` (ou o `h1`, se não houver título), e só se ele **mudou** (código do anunciador de rotas do Next 16.3.8, igual na 16.4.5, conferido em 10.11.2026 em `next/dist/client/components/app-router-announcer.js`) [V]. Duas páginas com o mesmo título fazem a troca passar em silêncio.
    - **Como conferir:** régua, bloco 3 (título repetido reprova).
 3. **Regra:** um só `h1` por página, que diz o que a página é; os níveis seguem sem saltar (1.3.1, 2.4.6).
    - **Objetivo:** quem usa leitor de tela navega pelos títulos, como quem enxerga passa os olhos.
@@ -256,8 +264,9 @@ export default function Pagina() {
 1. **Regra:** todo alvo interativo tem 44 × 44 px ou mais, de 320 a 1024 px de largura. O vínculo no meio do texto corrido é dispensado (a exceção do 2.5.8).
    - **Como fazer:**
      - `min-h-11` e `min-w-11` (44 px = 11 × 4);
-     - no vínculo de uma lista em linha (os bairros de "Para quem", no Atlas), `-my-2.5 py-2.5`: a caixa cresce para 44 px, e a margem negativa devolve a altura da linha (corrigido assim em 07.10.2026);
-     - no botão de ícone, o **próprio botão** tem 44 px, e o ícone fica pequeno no centro. Não aumente a área de toque por pseudoelemento: a régua mede a caixa do elemento e reprovaria o botão de 20 px.
+     - no vínculo de uma lista em linha (os bairros de "Para quem", no Atlas), a margem negativa de hoje (`-my-2.5 py-2.5`: a caixa cresce para 44 px, e a margem negativa devolve a altura da linha; corrigido assim em 07.10.2026) ou o pseudoelemento, pela regra do botão de ícone, abaixo;
+     - no botão de ícone, a **área de acerto** tem 44 × 44 px; o desenho pode ficar menor (desde 10.11.2026). Duas formas: a caixa de 44 px com o ícone no centro (`size-11`, o exemplo abaixo), ou a caixa do desenho com a área ampliada por pseudoelemento (`relative` no alvo; `::after` com `content: ""; position: absolute; inset: -12px`). A área ampliada não invade a de outro alvo (a régua mede), e o foco visível contorna o desenho ou a área, à escolha da direção, sempre com 2 px e 3:1.
+   - **Como a régua mede** (desde 10.11.2026; `../qualidade/02-regua.md`, bloco 1): a área de acerto, e não a caixa, nos dois lados: o ponto conta quando `document.elementFromPoint` devolve o alvo ou um descendente dele, o que inclui o pseudoelemento. Reprova o alvo cuja área não cobre 44 × 44 px e a área que invade a de outro alvo.
    ```tsx
    // Ícone de 20 px num botão de 44 px: o desenho continua pequeno, o alvo não.
    <button type="button" aria-label="Fechar" className="grid size-11 place-items-center rounded-full">
@@ -304,14 +313,17 @@ export default function Pagina() {
    - **Como conferir:** régua, bloco 2. Com movimento reduzido, texto invisível ou animação sem fim rodando reprovam. A régua espera as entradas terminarem, até 5 s.
 2. **Regra:** o que se move sozinho por mais de 5 s tem **pausa** (2.2.2): o botão do cabeçalho pausa tudo o que leva `data-ambiente`. Além disso, para fora da tela.
 3. **Regra:**
-   - nada pisca mais de 3 vezes por segundo (2.3.1);
-   - nenhum carrossel avança sozinho;
-   - nenhuma animação acompanha a posição da rolagem, salvo a assinatura de marca decidida (`CLAUDE.md` do repositório do Atlas; `09-movimento.md`).
-4. **Regra:** vídeo:
+   - nada pisca mais de 3 vezes por segundo (2.3.1; NBR 17225, 5.15.4);
+   - por omissão, nenhum carrossel avança sozinho; o que avança tem pausa visível e para no foco e sob o ponteiro (2.2.2);
+   - a animação que acompanha a rolagem tem a versão reduzida (o estado final, sem deslocamento), e o conteúdo dela está no documento, legível sem ela (`09-movimento.md`, seção 15);
+   - **a cena presa** se solta com movimento reduzido, em tela baixa e com o zoom de 200% (1.4.10), e o foco que entra nela não fica encoberto (2.4.11) (`09-movimento.md`, seção 15.2);
+   - **a rolagem com inércia** desliga a suavização com movimento reduzido, deixa o teclado, a barra, a âncora e a busca na página funcionarem durante a inércia e não captura as áreas de rolagem interna (`09-movimento.md`, seção 15.3); onde ela existe, o controle de pausa oferece também "Reduzir movimento" (`14-funcionalidades/01-base-de-todo-site.md`, seção 15).
+4. **Regra:** vídeo (os três tipos: `08-imagem-e-fotografia.md`, seções 9.1 a 9.3):
    - não toca com som sozinho (1.4.2);
    - o vídeo de ambiente é mudo, tem pausa e não toca com movimento reduzido;
-   - vídeo com fala tem legenda (1.2.2).
-   - **Varia por:** **[C]** o vídeo curto do restaurante (`03-planos.md`).
+   - vídeo com fala tem legenda (1.2.2);
+   - o que só se vê e não se diz tem a audiodescrição ou o equivalente (1.2.5): um roteiro em que a fala diga o que importa, e a transcrição em HTML ao lado.
+   - **Varia por:** nada pelo plano; a filmagem é da coluna da fotografia (`03-planos.md`, seção 2). Até 10.11.2026: "[C] o vídeo curto do restaurante".
 
 ### 3.8 · Texto, zoom e reflow
 
@@ -468,7 +480,7 @@ O `--destructive` da marca precisa de 4,5:1 sobre o fundo, como todo texto. O er
    - **O endereço:** sempre em texto ao lado, com vínculo para abrir no aplicativo de mapas (navegação, não pedido externo).
    - **O desenho:** decorativo (`aria-hidden="true"`), ou com um `aria-label` que resume o que mostra (no molde "Mapa: [o negócio] fica na esquina de [rua] com [rua], [a referência do bairro]").
 2. **Regra:** o ícone que significa algo tem nome (`role="img"` com `aria-label`, ou texto ao lado); o decorativo, `aria-hidden="true"`. O ícone acompanha a cor do texto (`currentColor`): com cores forçadas, ele segue a cor do sistema.
-3. **Regra [C]:** a peça-assinatura (3D, ilustração, som):
+3. **Regra:** todo 3D, ilustração animada e som, de qualquer plano (a peça-assinatura do Completo incluída):
    - nunca é a única portadora de informação;
    - para com movimento reduzido;
    - tem reserva sem WebGL e sem script;
@@ -508,7 +520,7 @@ O `--destructive` da marca precisa de 4,5:1 sobre o fundo, como todo texto. O er
 | Dúvidas | Abrem em `<details>` |
 | Montador | Oferece o WhatsApp direto |
 | Formulário | Envia por POST comum |
-| 3D | O selo em traço |
+| 3D | O pôster assado da cena; o conteúdo dela em HTML, na mesma página (`09-movimento.md`, seção 7, condição 4; desde 10.11.2026). Na barbearia, o selo em traço |
 
 - **Objetivo:** aparelho velho, rede que derruba o script, bloqueador e leitor de tela antigo chegam ao mesmo conteúdo.
 - **Como conferir:** régua, bloco 2. Sem script: o `h1` aparece, nenhum texto fica invisível e há vínculo para as outras páginas.
@@ -567,9 +579,10 @@ Corrigir no Atlas e **não repetir** num site novo.
 | Plano | O que muda |
 |---|---|
 | **[todos]** | O padrão inteiro: WCAG 2.2 AA e as regras da seção 2. O plano nunca decide a acessibilidade |
-| **[E]** | Sem formulário e sem movimento contínuo: as seções 3.10 e 3.7 (item 2) quase não se aplicam |
+| **[E]** | Sem formulário: a seção 3.10 quase não se aplica |
 | **[P]** | Formulário e galeria: as seções 3.10 e 3.5 (item 4) |
-| **[C]** | Ambiente contínuo com pausa, peça-assinatura com reserva, vídeo com legenda: as seções 3.7 e 3.12 |
+| **[C]** | A peça-assinatura com reserva: a seção 3.12 |
+| **O movimento, em todo plano** (desde 08.11.2026) | A técnica não tem plano: o ambiente com pausa, a rolagem ligada, a cena presa, a inércia, o 3D e o vídeo com as suas regras (seções 3.7 e 3.12) onde a direção os puser |
 | **Agenda** (módulo) | O painel do dono e o tempo de reserva: a seção 3.10, itens 7 a 9 |
 | **[ex]** | O mesmo padrão: o site de exemplo é a prova do que se vende |
 
@@ -583,7 +596,7 @@ Corrigir no Atlas e **não repetir** num site novo.
 - [ ] Foco por contorno de 2 px; nenhum `outline-none` sem substituto; nada encoberto pelo cabeçalho.
 - [ ] Tudo pelo teclado; diálogos que prendem e devolvem o foco; escolha única com setas.
 - [ ] Alvos de 44 px de 320 a 1024 px, **também nos estados abertos**.
-- [ ] Movimento reduzido: nada se desloca, nada some; pausa para o ambiente; nada ligado à rolagem.
+- [ ] Movimento reduzido: nada se desloca, nada some; cada técnica na sua versão reduzida (a rolagem ligada no estado final, a cena presa solta, a inércia desligada, o 3D parado); pausa para o que se move sozinho; nada pisca mais de 3 vezes por segundo.
 - [ ] 320 px sem rolagem lateral; espaçamento do 1.4.12 sem corte; zoom livre.
 - [ ] A cor nunca sozinha; vínculo no texto sublinhado.
 - [ ] **[P][C]** Formulário com rótulo visível, `autocomplete`, erro em texto ligado ao campo, confirmação anunciada, sem captcha.

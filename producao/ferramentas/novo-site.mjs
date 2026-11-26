@@ -11,11 +11,15 @@
 // Entram no site:
 // - a base (producao/base/), copiada para a raiz, e a régua portada (portar-regua.mjs);
 // - os documentos do projeto, a partir de producao/esteira/modelos/: CLAUDE.md, briefing.md, identidade.md,
-//   decisoes.md e conteudo/ROTEIRO.md, além do AGENTS.md vazio;
+//   decisoes.md e conteudo/ROTEIRO.md, além do AGENTS.md vazio; e, em registros/, o registro das licenças de imagem
+//   (licencas-de-imagem.md, desde 08.11.2026), que se preenche no dia em que entra o primeiro material de terceiros;
 // - os comandos e as habilidades do Claude Code (.claude/commands/, .claude/skills/) e a pasta registros/, dos relatórios de QA.
 // A pasta producao/ fica como veio: é a biblioteca do projeto, e uma versão nova do kit entra trocando a pasta.
 // Nada do cliente vai para dentro dela.
 // Preenche o que a ordem já sabe: domínio, WhatsApp, telefone, nome, plano, modo de saída e se é exemplo.
+// O calendário (desde 15.11.2026; a decisão dos três sócios de 11.11.2026; producao/esteira/01-processo.md, seção 3): em
+// dias corridos a partir do briefing completo (D0), o MVP no D+1, a primeira checagem no D+5, a segunda no D+10 e
+// a entrega final no D+15, em todo plano. O CLAUDE.md recebe as cinco datas.
 // Marca com [EXEMPLO] cada arquivo que ainda tem o conteúdo de fábrica (o banho e tosa de exemplo): o
 // `npm run pronto` não aprova enquanto sobrar um.
 // Não instala dependência, não inicia git, não faz commit e não publica.
@@ -52,6 +56,7 @@ const ordem = JSON.parse(readFileSync(arquivoDaOrdem, "utf8"));
 const erros = [];
 const avisos = [];
 const NICHOS = readdirSync(path.join(KIT, "esteira/nichos")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => f.slice(0, -3));
+// Os planos (o calendário é o mesmo em todos: producao/esteira/01-processo.md, seção 3).
 const PLANOS = {
   essencial: { nome: "Essencial", paginas: 3, servidor: false },
   profissional: { nome: "Profissional", paginas: 6, servidor: true }, // o formulário (producao/esteira/03-planos.md, seção 4.4)
@@ -104,7 +109,7 @@ else {
 // lida no fuso da máquina, sairia errada num computador em outro fuso.
 const textoDaHora = String(ordem.briefingCompletoEm ?? "");
 const briefingEm = textoDaHora ? new Date(/(Z|[+-]\d\d:\d\d)$/i.test(textoDaHora) ? textoDaHora : `${textoDaHora}-03:00`) : null;
-if (!exemplo && (!briefingEm || Number.isNaN(briefingEm.getTime()))) erros.push('briefingCompletoEm: "AAAA-MM-DDTHH:MM", o horário em que o material completo chegou ao grupo (o relógio das 24 horas)');
+if (!exemplo && (!briefingEm || Number.isNaN(briefingEm.getTime()))) erros.push('briefingCompletoEm: "AAAA-MM-DDTHH:MM", o horário em que o material completo chegou ao grupo (o D0 do calendário do cliente)');
 // O briefing: obrigatório no cliente, conferido antes de criar.
 const arquivoDoBriefing = opcao("briefing") ?? ordem.briefing;
 let briefing = null;
@@ -148,7 +153,9 @@ const servidor = !exemplo && (plano.servidor || modulos.includes("agenda"));
 const hoje = new Date();
 const dataBR = (d) => d.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }).replace(/\//g, ".");
 const dataHoraBR = (d) => `${dataBR(d)}, ${d.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" })}`;
-const rascunhoAte = briefingEm ? new Date(briefingEm.getTime() + 24 * 3600 * 1000) : null;
+// Os marcos do calendário, em dias corridos do D0 (a hora de Niterói é a da ordem: briefingCompletoEm, sem fuso)
+const depoisDe = (horas) => (briefingEm ? new Date(briefingEm.getTime() + horas * 3600 * 1000) : null);
+const [mvpAte, primeiraChecagem, segundaChecagem, entregaFinal] = [24, 5 * 24, 10 * 24, 15 * 24].map(depoisDe);
 const textoDosModulos = modulos.length ? modulos.map((m) => (m === "pagina-adicional" ? `Página adicional ×${paginasAdicionais}` : { agenda: "Agenda", presenca: "Presença" }[m])).join(" · ") : "nenhum";
 const linhaDoNicho = nichoNovo ? `${slugDoNicho} (nicho novo: \`producao/esteira/nichos/${slugDoNicho}.md\` a escrever na etapa 3; \`producao/00-do-pedido-ao-site.md\`, seção 3)` : `${ordem.nicho} (\`producao/esteira/nichos/${ordem.nicho}.md\`)`;
 const limite = plano.paginas === Infinity ? "sem limite" : `até ${plano.paginas} + ${paginasAdicionais} adicional(is); as legais e as do módulo não contam`;
@@ -173,7 +180,7 @@ try {
   mkdirSync(path.join(raiz, "registros"), { recursive: true });
   writeFileSync(
     path.join(raiz, "registros/README.md"),
-    "# Registros\n\nOs relatórios de QA deste site, um por rodada: o modelo é `producao/qualidade/modelos/relatorio-de-qa.md`, e o nome segue `producao/qualidade/14-ciclo-de-qa.md`. Ficam aqui, fora de `producao/`, para o kit poder ser trocado por uma versão nova sem levar nada do projeto.\n",
+    "# Registros\n\nOs relatórios de QA deste site, um por rodada: o modelo é `producao/qualidade/modelos/relatorio-de-qa.md`, e o nome segue `producao/qualidade/14-ciclo-de-qa.md`. Aqui fica também `licencas-de-imagem.md`, o registro de cada imagem, vídeo, ícone, ilustração, textura ou modelo de terceiros, preenchido no dia do download (`producao/esteira/modelos/licencas-de-imagem.md`). Ficam aqui, fora de `producao/`, para o kit poder ser trocado por uma versão nova sem levar nada do projeto.\n",
   );
 
   // ---------- 3. O que a ordem já sabe, escrito no código ----------
@@ -193,7 +200,8 @@ try {
 
   // O conteúdo de fábrica, marcado: o `npm run pronto` acusa a marca até o arquivo ser reescrito.
   const MARCA = "[EXEMPLO] conteúdo de fábrica (o banho e tosa de exemplo): reescreva pelo briefing.md e pela identidade.md, e apague esta linha.";
-  for (const relativo of ["conteudo/site.ts", "conteudo/negocio.ts", "conteudo/legal.ts", "app/fontes.ts", "app/page.tsx", "app/servicos/page.tsx", "app/onde/page.tsx", "components/mapa-do-bairro.tsx"]) {
+  // A escala de fábrica (app/escala.ts, o caráter Editorial) também: a direção escolhe o caráter (esteira/05, seção 6.0).
+  for (const relativo of ["conteudo/site.ts", "conteudo/negocio.ts", "conteudo/legal.ts", "app/fontes.ts", "app/escala.ts", "app/page.tsx", "app/servicos/page.tsx", "app/onde/page.tsx", "components/mapa-do-bairro.tsx"]) {
     const arquivo = path.join(raiz, relativo);
     writeFileSync(arquivo, `// ${MARCA}\n${readFileSync(arquivo, "utf8")}`);
   }
@@ -212,12 +220,16 @@ try {
     "Onde roda": servidor
       ? "web app Node.js na Hostinger (`SAIDA` padrão `servidor`, em `standalone`; `producao/esteira/18-publicacao-e-manutencao.md`, seção 2)"
       : "site estático na hospedagem comum (`out/` e `.htaccess`; `producao/esteira/18-publicacao-e-manutencao.md`, seção 3)",
-    "Briefing completo no grupo": briefingEm ? `${dataHoraBR(briefingEm)} — o relógio das 24 horas começa aqui` : "— (site de exemplo)",
-    "Rascunho prometido": rascunhoAte ? `${dataHoraBR(rascunhoAte)} (o relógio padrão; se o briefing, seção 11, diz outra hora, vale a do briefing), por [canal]` : "— (site de exemplo)",
-    ...(exemplo ? { "Publicação prometida até": "— (site de exemplo)" } : {}),
+    "Briefing completo no grupo": briefingEm
+      ? `${dataHoraBR(briefingEm)} — o D0: o relógio começa aqui (\`producao/esteira/01-processo.md\`, seção 3)`
+      : "— (site de exemplo)",
+    "O MVP (o primeiro protótipo)": mvpAte ? `${dataBR(mvpAte)} (D+1, o dia inteiro do MVP): apresentado ao cliente no fim do dia, às [hora], por [chamada ou visita]` : "— (site de exemplo)",
+    "A primeira checagem": primeiraChecagem ? `${dataBR(primeiraChecagem)} (D+5): a direção completa e a mesa; a primeira rodada` : "— (site de exemplo)",
+    "A segunda checagem": segundaChecagem ? `${dataBR(segundaChecagem)} (D+10): o site completo no endereço temporário; a segunda rodada` : "— (site de exemplo)",
+    "A entrega final": entregaFinal ? `${dataBR(entregaFinal)} (D+15): o site publicado no domínio. Se o briefing, Bloco 11, diz outra data, vale a do briefing` : "— (site de exemplo)",
   };
   for (const [campo, valor] of Object.entries(linhas)) {
-    const re = new RegExp(`^\\| ${campo} \\|.*$`, "m");
+    const re = new RegExp(`^\\| ${campo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\|.*$`, "m"); // o nome escapado: "(o primeiro protótipo)"
     if (!re.test(claude)) throw new Error(`novo-site: a linha "${campo}" não existe em producao/esteira/modelos/claude-do-projeto.md (o modelo mudou: atualize este script)`);
     claude = claude.replace(re, () => `| ${campo} | ${valor} |`);
   }
@@ -242,7 +254,7 @@ ${nomeDoc(semComentarioDeModelo(modelo("briefing.md")))}`,
   writeFileSync(path.join(raiz, "identidade.md"), nomeDoc(semComentarioDeModelo(modelo("identidade.md"))));
   let decisoes = nomeDoc(semComentarioDeModelo(modelo("decisoes.md")));
   const registros = [
-    `| ${dataBR(hoje)} | Repositório criado a partir de \`producao/base/\` (versão de 08.10.2026): ${plano.nome}, ${linhaDoNicho}, módulos: ${textoDosModulos}, ${servidor ? "web app Node.js" : "site estático"} | A ordem de produção (\`ordem.json\`) | — | novo-site | vigente |`,
+    `| ${dataBR(hoje)} | Repositório criado a partir de \`producao/base/\` (versão de 08.11.2026): ${plano.nome}, ${linhaDoNicho}, módulos: ${textoDosModulos}, ${servidor ? "web app Node.js" : "site estático"} | A ordem de produção (\`ordem.json\`) | — | novo-site | vigente |`,
     ...(modulos.includes("presenca") ? [`| ${dataBR(hoje)} | A Presença contratada | A ordem | — | novo-site | a confirmar: a função não tem titular desde 30.09.2026 (\`producao/esteira/14-funcionalidades/06-presenca.md\`) |`] : []),
   ];
   const cabecalhoDoRegistro = /(\| Data \| Decisão \| Razão \| Revoga \| Quem decidiu \| Estado \|\n\|[-|]+\|\n)/;
@@ -250,6 +262,13 @@ ${nomeDoc(semComentarioDeModelo(modelo("briefing.md")))}`,
   decisoes = decisoes.replace(cabecalhoDoRegistro, (m) => m + registros.join("\n") + "\n");
   writeFileSync(path.join(raiz, "decisoes.md"), decisoes);
   writeFileSync(path.join(raiz, "conteudo/ROTEIRO.md"), nomeDoc(semComentarioDeModelo(modelo("conteudo.md"))));
+  // O registro das licenças do material de terceiros (producao/esteira/08-imagem-e-fotografia.md, seção 2.2;
+  // producao/esteira/22-repertorio.md): fica em registros/, ao lado dos relatórios de QA, e se preenche no dia do download.
+  writeFileSync(path.join(raiz, "registros/licencas-de-imagem.md"), nomeDoc(semComentarioDeModelo(modelo("licencas-de-imagem.md"))));
+  // As miniaturas em cinza da divergência (N3; producao/esteira/04-direcao-de-arte.md, passo 4; desde 10.11.2026, G2):
+  // o modelo vai com o comentário, que diz as regras; apaga-se quando se desenha.
+  mkdirSync(path.join(raiz, "direcao"), { recursive: true });
+  if (!existsSync(path.join(raiz, "direcao/miniaturas.html"))) writeFileSync(path.join(raiz, "direcao/miniaturas.html"), modelo("miniaturas.html"));
   writeFileSync(path.join(raiz, "ordem.json"), JSON.stringify({ ...ordem, whatsapp, telefone, dominio, criadoEm: hoje.toISOString() }, null, 2) + "\n");
 
   // O README do projeto (o da base fica em producao/base/README.md).

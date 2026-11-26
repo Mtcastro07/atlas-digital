@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- autoconferencia-politica.html — as cinco sondas dos blocos da política de conteúdo (producao/esteira/
+     13-tecnologia-e-estrutura.md, seção 5.4), servidas por autoconferencia-politica.mjs com o cabeçalho de cada caso.
+     Cada sonda responde "passa" ou "recusada"; as violações vão para window.__violacoes. Desde 10.11.2026. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Autoconferência da política</title>
+  </head>
+  <body>
+    <video id="video" muted playsinline></video>
+    <img id="imagem" alt="" width="1" height="1" />
+    <script>
+      window.__violacoes = [];
+      document.addEventListener("securitypolicyviolation", (e) => window.__violacoes.push([e.effectiveDirective || e.violatedDirective, e.blockedURI || "inline"]));
+
+      // O menor módulo WebAssembly válido: o "\0asm" e a versão 1.
+      const WASM = new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+      // Um PNG de 1 × 1 px.
+      const PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+      const prazo = (ms, promessa) => Promise.race([promessa, new Promise((r) => setTimeout(() => r("recusada (sem resposta)"), ms))]);
+
+      function sondaWasm() {
+        return WebAssembly.compile(WASM).then(() => "passa", (e) => `recusada (${e.name})`);
+      }
+
+      function sondaWorker(codigo) {
+        return prazo(2000, new Promise((resolver) => {
+          try {
+            const w = new Worker(URL.createObjectURL(new Blob([codigo], { type: "text/javascript" })));
+            w.onmessage = (m) => resolver(m.data === "ok" ? "passa" : `recusada (${m.data})`);
+            w.onerror = (e) => { e.preventDefault?.(); resolver("recusada (erro do worker)"); };
+          } catch (e) {
+            resolver(`recusada (${e.name})`);
+          }
+        }));
+      }
+
+      async function sondaImagem() {
+        const endereco = URL.createObjectURL(new Blob([PNG], { type: "image/png" }));
+        let porFetch;
+        try {
+          porFetch = (await fetch(endereco)).ok ? "passa" : "recusada";
+        } catch (e) {
+          porFetch = `recusada (${e.name})`;
+        }
+        const img = document.getElementById("imagem");
+        const porImg = await prazo(2000, new Promise((r) => {
+          img.onload = () => r("passa");
+          img.onerror = () => r("recusada");
+          img.src = endereco;
+        }));
+        return porFetch === "passa" && porImg === "passa" ? "passa" : `recusada (fetch: ${porFetch}; img: ${porImg})`;
+      }
+
+      function sondaMediaSource() {
+        const Fonte = window.MediaSource || window.ManagedMediaSource;
+        if (!Fonte) return Promise.resolve("sem MediaSource neste navegador");
+        return prazo(2000, new Promise((r) => {
+          const fonte = new Fonte();
+          const video = document.getElementById("video");
+          video.disableRemotePlayback = true;
+          fonte.addEventListener("sourceopen", () => r("passa"), { once: true });
+          video.addEventListener("error", () => r("recusada (erro do vídeo)"), { once: true });
+          video.src = URL.createObjectURL(fonte);
+        }));
+      }
+
+      window.__sondas = (async () => ({
+        wasm: await sondaWasm(),
+        worker: await sondaWorker("postMessage('ok')"),
+        "worker-wasm": await sondaWorker(
+          `WebAssembly.compile(new Uint8Array([${WASM.join(",")}])).then(() => postMessage("ok"), (e) => postMessage("wasm " + e.name))`,
+        ),
+        imagem: await sondaImagem(),
+        video: await sondaMediaSource(),
+      }))();
+    </script>
+  </body>
+</html>

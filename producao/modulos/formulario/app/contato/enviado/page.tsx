@@ -18,8 +18,8 @@ export const metadata = {
 export default function Enviado() {
   return (
     <main id="conteudo" tabIndex={-1} className="envelope mx-auto max-w-pagina pt-14 pb-10 outline-none md:pt-20">
-      <h1 className="max-w-[16ch] text-display font-semibold">{confirmacao.titulo}</h1>
-      <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">
+      <h1 className="max-w-[16ch] font-semibold">{confirmacao.titulo}</h1>
+      <p className="mt-6 max-w-[52ch] text-lide text-muted-foreground">
         {negocio.prazoDeResposta} {confirmacao.complemento}
       </p>
       <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

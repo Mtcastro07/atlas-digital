@@ -1,22 +1,39 @@
+---
+tipo: referencia
+estado: vigente
+atualizado: 2026-11-10
+descricao: "As peças de outras bibliotecas que um site do Atlas pode usar, escolhidas na pesquisa de 12 e 13.10.2026 pelo valor para o acabamento premium e pela licença, conferida para o site vendido ao cliente, que fica com o repositório."
+---
+
 # Catálogo de componentes de terceiros
 
 > **O que é.** As peças de outras bibliotecas que um site do Atlas pode usar, escolhidas na pesquisa de 12 e 13.10.2026 pelo valor para o acabamento premium e pela licença, conferida para o site **vendido ao cliente, que fica com o repositório**. As regras de uso, de licença, de origem e de encaixe estão no `README.md` desta pasta. **Leia-o antes da primeira peça.**
 >
-> **Em números:** 452 entradas, em 17 funções; 61 em destaque.
+> **Em números:** 461 entradas, em 17 funções; 63 em destaque (452 e 61 em 13.10.2026; as oito novas, de 08.11.2026, estão na seção 13; a de 10.11.2026, os trechos GLSL do kit, na seção 11).
 >
 > **Os vereditos:**
-> - LIBERADO: 398;
+> - LIBERADO: 403;
 > - LIBERADO com exclusões: 24;
 > - LIBERADO só com a licença declarada: 5;
-> - CONDICIONAL, só no repositório do cliente: 25.
+> - CONDICIONAL, só no repositório do cliente: 28;
+> - não entra, registrado para quem o procurar: 1 (o Feather).
 >
-> **313 entradas puxam dependência nova,** que pede autorização. O resto usa só a pilha aprovada, CSS ou nada. O que ficou de fora do catálogo, mesmo liberado, está no inventário (`inventario/`), com a licença de cada item.
+> **313 entradas puxam dependência nova** (a contagem de 13.10.2026): a que traz só pacotes da lista aprovada (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0) entra sem novo pedido; a outra pede autorização. O resto usa só a pilha aprovada, CSS ou nada. O que ficou de fora do catálogo, mesmo liberado, está no inventário (`inventario/`), com a licença de cada item.
 >
-> **Atualizado em:** 13.10.2026. A licença de cada entrada é a de 12 e 13.10.2026: ela se relê no repositório no dia em que a peça entra (`README.md`, seção 3.2).
+> **Atualizado em:** 08.11.2026 (a reforma da esteira; a nota abaixo, as seções 12 e 13 e as frases dos cuidados que vetavam técnica). A licença de cada entrada é a de 12 e 13.10.2026: ela se relê no repositório no dia em que a peça entra (`README.md`, seção 3.2); as das entradas novas da seção 13 são de 08.11.2026.
+>
+> **Como ler o catálogo desde 08.11.2026** (decisão do condutor, Matheus Castro Oliveira de Luna Garcia: "movimento, rolagem e 3D livres, com critério e ligados à direção de arte"; `../esteira/09-movimento.md`, seções 0, 4, 7 e 15):
+> - **A marca de plano dada pela técnica** (o WebGL, o three.js, a cena ligada à rolagem, a cena presa, as interações de conteúdo, o objeto em CSS 3D) se lê **[todos]**: a técnica não tem plano. Continuam com plano a peça-assinatura sob medida [C], a galeria [P][C] e as funcionalidades.
+> - **"Em todo plano, nas condições do kit"**, nos cuidados, quer dizer: nas condições de `../esteira/09-movimento.md` (seção 7 para o 3D, seção 15 para a rolagem ligada, a cena presa e a inércia), com a reserva, a versão reduzida e a régua dos quadros.
+> - **O Lenis** está na lista aprovada (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0): a peça que o traz pode mantê-lo quando a direção pede a inércia, com um mecanismo só por site. Vale o quadro "DEPENDE DOS SÓCIOS" de `../esteira/09-movimento.md`, seção 5, item 8.
+> - **"Dependência nova: sim"** com pacotes da lista aprovada (o GSAP, o Lenis, o three e o React Three Fiber, o Rive, o Lottie, o model-viewer, os ícones) entra sem novo pedido, com o registro; o resto pede autorização.
+> - **"É catálogo"**, **"slop"** e **"truque"** marcam o efeito por omissão: como veio, fica fora; traduzido para a matéria da marca e aprovado nas cinco perguntas de `../esteira/11-anti-ia.md`, seção 6, entra.
+> - **O crédito obrigatório** deixou de tirar a peça: ele vai à página de créditos do site (`README.md`, seção 3.1).
+> - **O botão que anda** (o magnético, o que atrai) entra quando a direção o pede, com o alvo sempre sob o ponteiro (`../esteira/09-movimento.md`, seção 5, item 9).
 
 ## Como ler uma entrada
 
-- **O plano:** o menor em que a peça cabe pela regra do kit (`../esteira/09-movimento.md`, seção 4).
+- **O plano:** o menor em que a peça cabe pela regra do kit (`../esteira/09-movimento.md`, seção 4). Desde 08.11.2026, a marca dada pela técnica se lê [todos] (a nota acima).
   - **[todos]:** os três planos.
   - **[P][C]:** a partir do Profissional.
   - **[C]:** só o Completo.
@@ -29,7 +46,7 @@
   - **CONDICIONAL** entra só no repositório do cliente, nunca no kit.
 - **Trazer:** o comando ou o caminho.
   - Para os registros do shadcn, o comando vem com `--dry-run`: depois de ver o que viria, roda-se sem ele.
-  - **Dependência nova** é pacote fora da pilha: pede autorização (`../esteira/13-tecnologia-e-estrutura.md`, seções 9 e 10).
+  - **Dependência nova** é pacote fora da pilha: o da lista aprovada entra sem novo pedido; o de fora pede autorização (`../esteira/13-tecnologia-e-estrutura.md`, seções 9, 10 e 10.0).
 - **O aviso:** a linha de copyright que vai, com o texto da licença, no `LICENCA-<origem>.txt` ao lado do código (`README.md`, seção 3.2).
 - **O inventário:** o arquivo da pesquisa em que a entrada está, com a licença citada e o endereço do arquivo de licença.
 
@@ -47,9 +64,9 @@
 | 8 | Carrosséis e trilhos | 21 | CrafterUI |
 | 9 | Navegação, abas, menu e transição de página | 15 | Transition Kit (shadcn-labs), View Transitions demos (Bramus), View Transitions |
 | 10 | Gaveta, diálogo, aviso, formulário e espera | 29 | tw-shimmer, Base UI 1.9 |
-| 11 | Fundo vivo e campo de cor | 18 | shaderscn, hazeglow, shaders, @mesh-gradient/core, Paper Shaders |
+| 11 | Fundo vivo e campo de cor | 19 | Trechos GLSL do kit, shaderscn, hazeglow, shaders, @mesh-gradient/core, Paper Shaders |
 | 12 | 3D, cena e vídeo interativo | 51 | model-viewer, ThreeUI Community (Meng To), @photo-sphere-viewer/core, 3dsvg, AVAL |
-| 13 | Ícones e ilustração | 22 | morphicons, dotLottie (runtime), Hairline |
+| 13 | Ícones e ilustração | 30 | morphicons, dotLottie (runtime), Hairline, Open Peeps |
 | 14 | Blocos e seções | 22 | Tailark, Shadcn Space |
 | 15 | Coleções amplas | 50 | Parable, BeUI, Motion Primitives, uselayouts, Dice UI, Cult UI |
 | 16 | Motores e utilitários de movimento | 22 | anime.js, Motion |
@@ -153,7 +170,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `img-fx`: efeitos de imagem
   - `liquid-gooey`: forma líquida
 - **Por quê:** Metal líquido de verdade para o selo e o texto da marca, a matéria mais nobre do catálogo.
-- **Cuidados:** O metal-fx embute o shader liquidMetal do Paper Shaders (Apache-2.0): manter o NOTICE. WebGL só no Completo, com reserva estática; o border-beam do pacote é catálogo. A nota não dá a versão npm: fixá-la ao instalar.
+- **Cuidados:** O metal-fx embute o shader liquidMetal do Paper Shaders (Apache-2.0): manter o NOTICE. WebGL em todo plano, nas condições do kit, com reserva estática; o border-beam do pacote é catálogo. A nota não dá a versão npm: fixá-la ao instalar.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/Jakubantalik/Libraries.dev) · [site](https://libraries.dev) · último commit em 09.10.2026 · aviso: «Copyright (c) 2026 Jakub Antalik» · inventário: `inventario/registros-shadcn.md`
 
@@ -186,7 +203,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
 - **Peças:**
   - `liquid-glass-js`: vidro SVG sobre o DOM com reserva em WebGL
 - **Por quê:** Vidro com movimento reduzido e reserva.
-- **Cuidados:** Pacote grande; WebGL só no Completo.
+- **Cuidados:** Pacote grande; WebGL em todo plano, nas condições do kit.
 - **Trazer:** `npm install @liquidglassjs/core@0.6.0`
 - **Origem:** [repositório](https://github.com/Amir-Abushanab/liquid-glass-js) · último commit em 28.09.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -247,7 +264,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `morphing-modal`: modal que se transforma
   - `image-trail`: rastro de imagens [C]
 - **Por quê:** Cromo, iridescência e grão sem dependência.
-- **Cuidados:** magnet-lines e text-repel vetados; dot-matrix-glow, glitch-text e particle-text são catálogo; rolagem só no Completo.
+- **Cuidados:** magnet-lines e text-repel vetados; dot-matrix-glow, glitch-text e particle-text são catálogo; rolagem em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add https://baby-ui.nexonauts.com/r/liquid-chrome.json --dry-run`
 - **Origem:** [repositório](https://github.com/kanakkholwal/baby-ui) · [site](https://baby-ui.nexonauts.com) · último commit em 13.10.2026 · inventário: `inventario/registros-shadcn.md`
 
@@ -317,7 +334,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `shader-lens-blur`: lente com desfoque [C]
   - `three-d-carousel`: carrossel 3D [P]
 - **Por quê:** Texturas e metal prontos para a superfície da marca.
-- **Cuidados:** WebGL (Paper Shaders e three) só no Completo.
+- **Cuidados:** WebGL (Paper Shaders e three) em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @cult-ui/texture-card --dry-run`
 - **Origem:** [repositório](https://github.com/nolly-studio/cult-ui) · [site](https://www.cult-ui.com) · último commit em 12.10.2026 · aviso: «Copyright (c) 2023 Jordan-Gilliam» · inventário: `inventario/registros-shadcn.md`
 
@@ -420,7 +437,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `glass-checkbox`: caixa de vidro
   - `highlight-text`: texto destacado
 - **Por quê:** Controles de formulário em vidro.
-- **Cuidados:** WebGL só no Completo.
+- **Cuidados:** WebGL em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @glasscn/glass-select --dry-run`
 - **Origem:** [repositório](https://github.com/kostyniuk/glasscn-components) · [site](https://glasscn-components.vercel.app) · último commit em 18.09.2026 · aviso: «Copyright (c) 2026 Alex Kostyniuk» · inventário: `inventario/registros-shadcn.md`
 
@@ -530,7 +547,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `open-glass-ui`: 40 componentes acessíveis de vidro
   - `recipes`: matérias em CSS
   - `renderers`: vidro em WebGL [C]
-- **Por quê:** Vidro líquido acessível, com caminho de WebGL só no Completo.
+- **Por quê:** Vidro líquido acessível, com caminho de WebGL em todo plano, nas condições do kit.
 - **Cuidados:** Jovem (12★); «physics-inspired».
 - **Trazer:** `npm install @open-glass-ui/react`
 - **Origem:** [repositório](https://github.com/moekoelueker/open-glass-ui) · [site](https://moelueker.com/liquid-glass) · último commit em 29.09.2026 · aviso: «© 2026 Moe Luker» · inventário: `inventario/conferencia-e-lacunas.md`
@@ -699,7 +716,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `zepa-folder`: pasta
   - `text-rotate`: palavra que gira
 - **Por quê:** Papel e pasta como matéria.
-- **Cuidados:** Lenis em 11 arquivos (vetado); beam-zepa e text-scramble fora; só no repositório do cliente.
+- **Cuidados:** Lenis em 11 arquivos (da lista aprovada: um mecanismo de inércia só por site); beam-zepa e text-scramble fora; só no repositório do cliente.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/zepa-ui/zepa.design) · [site](https://zepa.design) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Shaik Sameer (Zepa UI)» · inventário: `inventario/registros-shadcn.md`
 
@@ -710,7 +727,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
 - **Peças:**
   - `liquid-glass`: lente de vidro que refrata o DOM vivo (WebGL)
 - **Por quê:** Refração real sobre a página.
-- **Cuidados:** WebGL só no Completo; não trata movimento reduzido (desligar com motion-reduce).
+- **Cuidados:** WebGL em todo plano, nas condições do kit; não trata movimento reduzido (desligar com motion-reduce).
 - **Trazer:** `npm install @samasante/liquid-glass@0.1.1`
 - **Origem:** [repositório](https://github.com/samasante/liquid-glass) · último commit em 23.06.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -721,8 +738,8 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
 - **Peças:**
   - `glsl-film-grain`: grão de filme em GLSL
 - **Por quê:** O grão dentro do shader, com licença clara.
-- **Cuidados:** Trecho estável de 2016; fora do shader, o grão em SVG (feTurbulence) é a primeira escolha.
-- **Trazer:** `npm install glsl-film-grain@1.0.4`
+- **Cuidados:** Trecho estável de 2016; fora do shader, o grão em SVG (feTurbulence) é a primeira escolha. Desde 10.11.2026, a cópia adaptada, sem o glslify e sem pacote, está em `glsl/grao-de-filme.glsl` (a entrada "Trechos GLSL do kit", seção 11); a origem do algoritmo ("Inspired by Martins Upitis") se confere antes do primeiro uso.
+- **Trazer:** a cópia de `glsl/` (sem dependência nova); o pacote, `npm install glsl-film-grain@1.0.4`, pede o glslify
 - **Origem:** [repositório](https://github.com/mattdesl/glsl-film-grain) · último commit em 11.03.2016 · inventário: `inventario/pacotes-de-efeito.md`
 
 ### lamina
@@ -746,7 +763,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `glass-card`: cartão de vidro
   - `glass-dock`: doca de vidro
 - **Por quê:** Vidro com refração real nas bordas.
-- **Cuidados:** Refração em WebGL: só no Completo, com reserva.
+- **Cuidados:** Refração em WebGL: em todo plano, nas condições do kit, com reserva.
 - **Trazer:** `npx shadcn@4.21.0 add @liquefy-ui/glass-card --dry-run`
 - **Origem:** [repositório](https://github.com/liquefy-ui/liquefy-ui) · [site](https://liquefy-ui.com) · último commit em 06.10.2026 · aviso: «Copyright (c) 2026 liquefy-ui contributors» · inventário: `inventario/registros-shadcn.md`
 
@@ -756,7 +773,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
 
 - **Peças:**
   - `liquid-glass-studio`: recriação do vidro da Apple em WebGL2/WebGPU [C]
-- **Por quê:** Vidro com refração física em shader, para a peça de vitrine do Completo.
+- **Por quê:** Vidro com refração física em shader, para a peça de vitrine (de todo plano, onde a direção a desenha; a peça-assinatura sob medida é do Completo).
 - **Cuidados:** As fotos de demonstração (Unsplash, Pexels) saem; os SDF e o smin vêm do Inigo Quilez, em MIT, com o aviso mantido.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/iyinchao/liquid-glass-studio) · último commit em 10.09.2026 · aviso: «Copyright (c) 2024 Charles Yin» · inventário: `inventario/colecoes-e-demos.md`
@@ -767,7 +784,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
 
 - **Peças:**
   - `liquidGL`: vidro com refração real sobre elementos da página [C]
-- **Por quê:** Refração real de vidro aplicada a elementos, para o momento de exibição do Completo.
+- **Por quê:** Refração real de vidro aplicada a elementos, para o momento de exibição (de todo plano, onde a direção o desenha).
 - **Cuidados:** O MIT vale só para scripts/ e package/: o conteúdo de assets/ (áudio, fontes) não se copia.
 - **Trazer:** copiar scripts/ e package/ de https://github.com/naughtyduk/liquidGL
 - **Origem:** [repositório](https://github.com/naughtyduk/liquidGL) · [site](https://liquidgl.naughtyduk.com) · último commit em 01.10.2026 · inventário: `inventario/colecoes-e-demos.md`
@@ -780,7 +797,7 @@ A camada de matéria, luz e profundidade do piso do acabamento, em todo plano (`
   - `threejs-holographic-material`: material holográfico [C]
   - `fake-glow-material-r3f`: brilho falso em R3F [C]
   - `R3F-Ultimate-Lens-Flare`: reflexo de lente [C]
-- **Por quê:** Materiais de luz para joia e objeto da vitrine no Completo.
+- **Por quê:** Materiais de luz para joia e objeto da vitrine (de todo plano).
 - **Cuidados:** threejs-graces (CC BY-NC-ND 4.0) e webgi-jewelry (motor WebGi comercial) ficam fora; na conta há repositórios NOASSERTION e sem licença, então conferir o LICENSE de cada um.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/ektogamat) · inventário: `inventario/colecoes-e-demos.md`
@@ -846,7 +863,7 @@ Peças que são uma coisa do mundo e respondem à mão: a tradução mais direta
   - `wheel-carousel`: carrossel em roda [P]
   - `rolling-card-stack`: pilha que rola
 - **Por quê:** Objetos de papel e livro com gesto, bons para portfólio e cardápio.
-- **Cuidados:** Lenis em dois arquivos (vetado); scroll-stack-deck e perspective-text-scroll só no Completo; holographic-referral-card é catálogo.
+- **Cuidados:** Lenis em dois arquivos (da lista aprovada: um mecanismo de inércia só por site); scroll-stack-deck e perspective-text-scroll em todo plano, nas condições do kit; holographic-referral-card é catálogo.
 - **Trazer:** `npx shadcn@4.21.0 add @uselayouts/3d-book --dry-run`
 - **Origem:** [repositório](https://github.com/iurvish/uselayouts) · [site](https://uselayouts.com) · último commit em 02.10.2026 · aviso: «Copyright (c) 2025 Urvish Mali» · inventário: `inventario/registros-shadcn.md`
 
@@ -864,7 +881,7 @@ Peças que são uma coisa do mundo e respondem à mão: a tradução mais direta
   - `footer-signature`: assinatura no rodapé
   - `image-hotspots`: pontos clicáveis na imagem
 - **Por quê:** Objetos do mundo com gesto, só sobre o Motion, com movimento reduzido citado em 217 arquivos.
-- **Cuidados:** magnetic-button e magnet-lines vetados; confetti-button e particle-text são catálogo. Quatro arquivos ligados à rolagem: só no Completo.
+- **Cuidados:** magnetic-button e magnet-lines vetados; confetti-button e particle-text são catálogo. Quatro arquivos ligados à rolagem: em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @xevrion/folded-map --dry-run`
 - **Origem:** [repositório](https://github.com/xevrion/ui-lab) · [site](https://lab.xevrion.dev) · último commit em 01.10.2026 · aviso: «Copyright (c) 2026 Yash Bavadiya» · inventário: `inventario/registros-shadcn.md`
 
@@ -940,7 +957,7 @@ Peças que são uma coisa do mundo e respondem à mão: a tradução mais direta
   - `track-map`: mapa de pista
   - `driver-name-plate`: placa de piloto
 - **Por quê:** Estética de corrida, útil à oficina.
-- **Cuidados:** Só no repositório do cliente; nicho estreito; WebGL só no Completo.
+- **Cuidados:** Só no repositório do cliente; nicho estreito; WebGL em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add https://react-boxbox.vercel.app/r/start-lights.json --dry-run`
 - **Origem:** [repositório](https://github.com/toyamarodrigo/react-boxbox) · [site](https://react-boxbox.vercel.app) · último commit em 03.10.2026 · aviso: «Copyright (c) 2026 Rodrigo Toyama» · inventário: `inventario/registros-shadcn.md`
 
@@ -967,7 +984,7 @@ Peças que são uma coisa do mundo e respondem à mão: a tradução mais direta
   - `vibe-dial`: disco
   - `liquid-orb`: orbe líquido [C]
 - **Por quê:** Papel e disco com gesto.
-- **Cuidados:** particle-orb é catálogo; WebGL só no Completo.
+- **Cuidados:** particle-orb é catálogo; WebGL em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @uicapsule/paper-roll --dry-run`
 - **Origem:** [repositório](https://github.com/kyh/uicapsule) · [site](https://uicapsule.com) · último commit em 12.10.2026 · aviso: «Copyright (c) 2023 Kaiyu Hsu» · inventário: `inventario/registros-shadcn.md`
 
@@ -1029,7 +1046,7 @@ A tipografia de exibição e o texto que responde. O texto partido em letras ani
 - **Peças:**
   - `tegaki`: animação de escrita à mão para qualquer fonte
 - **Por quê:** Escrita à mão animada que serve à assinatura da marca.
-- **Cuidados:** WebGL e rolagem só no Completo. A nota não dá a versão npm: fixá-la ao instalar.
+- **Cuidados:** WebGL e rolagem em todo plano, nas condições do kit. A nota não dá a versão npm: fixá-la ao instalar.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/gkurt/tegaki) · [site](https://tegaki.ink) · último commit em 11.10.2026 · aviso: «Copyright (c) 2026 Gokhan Kurt» · inventário: `inventario/registros-shadcn.md`
 
@@ -1089,7 +1106,7 @@ A tipografia de exibição e o texto que responde. O texto partido em letras ani
   - `logos-flip`: logotipos que viram
   - `apple-carousel`: carrossel [P]
 - **Por quê:** Troca de palavra e texto circular sobre a pilha aprovada.
-- **Cuidados:** testimonials-marquee é faixa sem fim; cinco arquivos ligados à rolagem só no Completo.
+- **Cuidados:** testimonials-marquee é faixa sem fim; cinco arquivos ligados à rolagem em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @ncdai/text-flip --dry-run`
 - **Origem:** [repositório](https://github.com/ncdai/chanhdai.com) · [site](https://chanhdai.com/components) · último commit em 27.09.2026 · aviso: «Copyright (c) 2026 Chánh Đại» · inventário: `inventario/registros-shadcn.md`
 
@@ -1149,7 +1166,7 @@ A tipografia de exibição e o texto que responde. O texto partido em letras ani
   - `spotlight-card`: cartão com luz
   - `scroll-portal`: portal ligado à rolagem [C]
 - **Por quê:** Revelação em ladrilho, boa para azulejo.
-- **Cuidados:** marquee e text-shimmer fora; rolagem só no Completo.
+- **Cuidados:** marquee e text-shimmer fora; rolagem em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @mewo/tile-reveal --dry-run`
 - **Origem:** [repositório](https://github.com/xmustafa5/mewo-ui) · [site](https://mewo-ui.vercel.app) · último commit em 01.10.2026 · aviso: «Copyright (c) 2026 xmustafa5» · inventário: `inventario/registros-shadcn.md`
 
@@ -1388,7 +1405,7 @@ O número como peça: o que muda quando o visitante mexe num controle [P] e o qu
 
 ## 5. Ações, vínculos, itens e ponteiro
 
-O vocabulário de interação (`../esteira/09-movimento.md`, seção 13): a resposta da ação, do vínculo, do item e do ponteiro, cada papel com a sua, saída da matéria da marca. O botão não anda nem cresce; a imagem e o rótulo junto do ponteiro são do Completo.
+O vocabulário de interação (`../esteira/09-movimento.md`, seção 13): a resposta da ação, do vínculo, do item e do ponteiro, cada papel com a sua, saída da matéria da marca. O botão anda ou cresce só pela direção, sem o alvo sair de baixo do ponteiro (`../esteira/09-movimento.md`, seção 5, item 9); a imagem e o rótulo junto do ponteiro são de todo plano, onde a direção os põe (desde 10.11.2026).
 
 ### Fluid Functionalism ★
 
@@ -1403,7 +1420,7 @@ O vocabulário de interação (`../esteira/09-movimento.md`, seção 13): a resp
   - `queued-stack`: pilha em fila
   - `carousel-dots`: pontos de carrossel
 - **Por quê:** Primitivos com molas, hover por proximidade e peso de fonte que muda: a microinteração vira linguagem do site inteiro.
-- **Cuidados:** Um arquivo com animação ligada à rolagem: só no Completo.
+- **Cuidados:** Um arquivo com animação ligada à rolagem: em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @fluid/tabs-subtle --dry-run`
 - **Origem:** [repositório](https://github.com/mickadesign/fluid-functionalism) · [site](https://www.fluidfunctionalism.com) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Micka Touillaud» · inventário: `inventario/registros-shadcn.md`
 
@@ -1727,7 +1744,7 @@ A peça que inclina, a luz que segue dentro dela, a aresta que acende, como o ti
   - `paralaxe`: camadas sob o ponteiro
   - `arrasto`: peça que se arrasta com mola
 - **Por quê:** Inclinação e relevo sob o ponteiro, por propriedades CSS com mola.
-- **Cuidados:** Magnetismo em botão vetado; efeitos de rolagem só no Completo; MR 3.
+- **Cuidados:** Magnetismo em botão só quando a direção o pede, com o alvo sempre sob o ponteiro; efeitos de rolagem em todo plano, nas condições do kit; MR 3.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/amineyarman/kinesis.js) · [site](https://kinesisjs.com) · último commit em 06.10.2026 · aviso: «© 2024–present Amine Bouyarmane» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -1757,7 +1774,7 @@ A peça que inclina, a luz que segue dentro dela, a aresta que acende, como o ti
 
 ## 7. Imagem e galeria
 
-A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparação, o álbum, o livro, o panorama (`../esteira/14-funcionalidades/03-galeria.md`). A imagem junto do ponteiro e a distorção em WebGL são do Completo; o antes e depois não se publica na odontologia nem na medicina (`../esteira/08-imagem-e-fotografia.md`).
+A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparação, o álbum, o livro, o panorama (`../esteira/14-funcionalidades/03-galeria.md`). A imagem junto do ponteiro e a distorção em WebGL são de todo plano, em imagem sem pessoa (`../esteira/17-conformidade-e-normas.md`, seção 3.6; desde 10.11.2026); o antes e depois não se publica na odontologia nem na medicina (`../esteira/08-imagem-e-fotografia.md`).
 
 ### Cambio ★
 
@@ -1898,7 +1915,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
   - `velocity-ink`: tinta pela velocidade [C]
   - `shader-aurora-veil`: véu de aurora [C]
 - **Por quê:** Papel rasgado e tinta: matéria de imagem e texto.
-- **Cuidados:** magnetic-letters e decode-text são truque; WebGL só no Completo.
+- **Cuidados:** magnetic-letters e decode-text são truque; WebGL em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @bjork-ui/torn-edge-reveal --dry-run`
 - **Origem:** [repositório](https://github.com/isaiahbjork/ui) · [site](https://ui.isaiahbjork.com) · último commit em 11.10.2026 · aviso: «Copyright (c) 2026 Isaiah Bjork» · inventário: `inventario/registros-shadcn.md`
 
@@ -1938,7 +1955,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
   - `tilted-carousel`: carrossel inclinado [P]
   - `compare-slider`: comparação [P]
 - **Por quê:** Galerias com profundidade e papel que rasga.
-- **Cuidados:** Premium pago à parte; 14 arquivos com rolagem só no Completo; emoji-rating-scale é catálogo.
+- **Cuidados:** Premium pago à parte; 14 arquivos com rolagem em todo plano, nas condições do kit; emoji-rating-scale é catálogo.
 - **Trazer:** `npx shadcn@4.21.0 add @reactframe/tearable-reveal --dry-run`
 - **Origem:** [repositório](https://github.com/AhmetLoca/reactframe-public) · [site](https://reactframe.com) · último commit em 27.09.2026 · aviso: «Copyright (c) 2026 ReactFrame» · inventário: `inventario/registros-shadcn.md`
 
@@ -1952,7 +1969,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
   - `draggable-stack`: pilha arrastável [P]
   - `cursor-lens`: lente no ponteiro [C]
 - **Por quê:** Comparação e pilha arrastável.
-- **Cuidados:** magnetic-button vetado.
+- **Cuidados:** magnetic-button só quando a direção o pede, com o alvo sempre sob o ponteiro.
 - **Trazer:** `npx shadcn@4.21.0 add w3cproject/rivelle-ui/compare-slider --dry-run`
 - **Origem:** [repositório](https://github.com/w3cproject/rivelle-ui) · [site](https://github.com/w3cproject/rivelle-ui) · último commit em 18.07.2026 · aviso: «Copyright (c) 2026 Rivelle contributors» · inventário: `inventario/registros-shadcn.md`
 
@@ -2309,7 +2326,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
 - **Peças:**
   - `fast-image-sequence`: sequência de imagens rápida (giro de produto, cena ligada à rolagem)
 - **Por quê:** A cena de produto quadro a quadro, ao estilo das páginas de produto premiadas.
-- **Cuidados:** Licença só declarada no npm; ligado à rolagem só no Completo, por ouvinte com a cena na tela; não trata movimento reduzido (desligar com motion-reduce).
+- **Cuidados:** Licença só declarada no npm; ligado à rolagem em todo plano, nas condições do kit, por ouvinte com a cena na tela; não trata movimento reduzido (desligar com motion-reduce).
 - **Trazer:** `npm install @mediamonks/fast-image-sequence@2.2.0`
 - **Origem:** [repositório](https://github.com/mediamonks/fast-image-sequence) · último commit em 03.06.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -2338,7 +2355,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
 - **Peças:**
   - `DepthGallery`: galeria em profundidade em que cada imagem molda o fundo GLSL, com paralaxe e reação à velocidade
 - **Por quê:** Galeria em que a foto do negócio muda a luz da cena.
-- **Cuidados:** WebGL só no Completo; MR 0; conferir a licença das imagens do demo.
+- **Cuidados:** WebGL em todo plano, nas condições do kit; MR 0; conferir a licença das imagens do demo.
 - **Trazer:** estudar e refazer: https://tympanus.net/Tutorials/DepthGallery/
 - **Origem:** [repositório](https://github.com/houmahani/codrops-depth-gallery) · [site](https://tympanus.net/Tutorials/DepthGallery/) · último commit em 09.03.2026 · aviso: «© 2009–2025 Codrops» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -2357,7 +2374,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
   - `windowslice`: fatias de janela [C]
   - `gl-transitions`: 125 transições de imagem em GLSL (dissolver, livro, mosaico)
 - **Por quê:** Transições entre as fotos reais da marca, com matéria e luz.
-- **Cuidados:** Manter o aviso de cada transição; não trata movimento reduzido. Cada transição declara a licença (123 MIT, 1 BSD-3, 1 BSD-2); usar com o OGL; WebGL só no Completo.
+- **Cuidados:** Manter o aviso de cada transição; não trata movimento reduzido. Cada transição declara a licença (123 MIT, 1 BSD-3, 1 BSD-2); usar com o OGL; WebGL em todo plano, nas condições do kit.
 - **Trazer:** `npm install gl-transitions@1.74.0`
 - **Origem:** [repositório](https://github.com/gl-transitions/gl-transitions) · [site](https://gl-transitions.com) · último commit em 10.10.2026 · inventário: `inventario/colecoes-e-demos.md`; `inventario/pacotes-de-efeito.md`
 
@@ -2384,7 +2401,7 @@ A galeria [P] e o que a fotografia do negócio pede: a ampliação, a comparaç�
   - `Depth`: profundidade
   - `Lightbox`: ampliação
 - **Por quê:** Galeria em shader com transições de matéria (dobra, fita, trama).
-- **Cuidados:** WebGPU/WebGL só no Completo; exemplos com Unsplash a tirar.
+- **Cuidados:** WebGPU/WebGL em todo plano, nas condições do kit; exemplos com Unsplash a tirar.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/niklasp/gpuslider) · [site](https://gpuslider.com) · último commit em 13.10.2026 · aviso: «© 2026 Niklas Jurij Plessing» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -2419,7 +2436,7 @@ A galeria de deslizar [P]: o trilho que o polegar leva. O carrossel que avança 
   - `super-hover-list`: lista que acende no hover
   - `handwritten-response`: resposta escrita à mão
 - **Por quê:** Carrosséis com matéria (vidro, metal fundido) e objetos de gesto que fogem do carrossel genérico.
-- **Cuidados:** Três arquivos ligados à rolagem: só no Completo.
+- **Cuidados:** Três arquivos ligados à rolagem: em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @crafterui/glass-lens-carousel --dry-run`
 - **Origem:** [repositório](https://github.com/SriSomanaath/crafterui) · [site](https://crafterui.com) · último commit em 20.08.2026 · aviso: «Copyright (c) 2026 CrafterUI» · inventário: `inventario/registros-shadcn.md`
 
@@ -2463,7 +2480,7 @@ A galeria de deslizar [P]: o trilho que o polegar leva. O carrossel que avança 
 - **Peças:**
   - `carrosséis`: com os plugins accessibility, fade, auto-height e wheel-gestures do Embla
 - **Por quê:** Carrosséis acessíveis e com esmaecimento, já sobre o Base UI.
-- **Cuidados:** Oito arquivos de rolagem: só no Completo; 62 tratam o movimento reduzido.
+- **Cuidados:** Oito arquivos de rolagem: em todo plano, nas condições do kit; 62 tratam o movimento reduzido.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/appica-dev/appica-ui) · [site](https://appica.dev/ui) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Appica UI» · inventário: `inventario/blocos-e-primitivos.md`
 
@@ -2603,7 +2620,7 @@ A galeria de deslizar [P]: o trilho que o polegar leva. O carrossel que avança 
 - **Peças:**
   - `scrollbooster`: arrasto com inércia e retorno elástico
 - **Por quê:** O gesto de arrastar galeria e mapa.
-- **Cuidados:** Só no contêiner, nunca na página (Lenis vetado).
+- **Cuidados:** Só no contêiner, nunca na página (o Lenis, da lista aprovada, só se a direção pede a inércia, e nunca dois mecanismos).
 - **Trazer:** `npm install scrollbooster`
 - **Origem:** [repositório](https://github.com/ilyashubin/scrollbooster) · [site](https://ilyashubin.github.io/scrollbooster/) · último commit em 09.10.2026 · aviso: «© 2018 Ilya Shubin» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -2655,7 +2672,7 @@ A galeria de deslizar [P]: o trilho que o polegar leva. O carrossel que avança 
 
 ## 9. Navegação, abas, menu e transição de página
 
-A navegação, as abas, o menu e a troca de página (`../esteira/09-movimento.md`, seção 8; `../esteira/13-tecnologia-e-estrutura.md`, seção 3.7). O menu de tela cheia como cena e a transição com a assinatura são do Completo.
+A navegação, as abas, o menu e a troca de página (`../esteira/09-movimento.md`, seção 8; `../esteira/13-tecnologia-e-estrutura.md`, seção 3.7). O menu de tela cheia como cena e a transição com a assinatura são de todo plano, onde a direção os desenha (`../esteira/09-movimento.md`, seção 13.2), e são cena (`../esteira/09-movimento.md`, seção 2; desde 10.11.2026).
 
 ### Transition Kit (shadcn-labs) ★
 
@@ -2758,8 +2775,8 @@ A navegação, as abas, o menu e a troca de página (`../esteira/09-movimento.md
 
 - **Peças:**
   - `next-transition-router`: transição de página no App Router, com saída e entrada
-- **Por quê:** Transição entre páginas com saída coreografada, sobre o Motion.
-- **Cuidados:** Transição com a assinatura é do Completo [C]; tratar movimento reduzido.
+- **Por quê:** Transição entre páginas com saída coreografada, com a animação que a ilha escolher (na receita do kit, a Web Animations API; o pacote só traz a dependência `delegate-it`, conferido no npm em 10.11.2026).
+- **Cuidados:** É cena (`../esteira/09-movimento.md`, seção 2); medir pela régua dos quadros, navegação (`../esteira/13-tecnologia-e-estrutura.md`, seção 3.7, regra 4b; a receita de `../esteira/09-movimento.md`, seção 15.4); tratar movimento reduzido. Na lista aprovada desde 10.11.2026, com a condição da medida da receita (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0). A peça pronta: `../tecnicas/components/ilhas/transicao-de-pagina.tsx` (a cortina, o teclado e o reduzido imediatos), com a receita de `../esteira/09-movimento.md`, seção 15.4, "A transição com saída".
 - **Trazer:** `npm install next-transition-router@0.2.11`
 - **Origem:** [site](https://www.npmjs.com/package/next-transition-router) · último commit em 02.06.2025 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -2785,7 +2802,7 @@ A navegação, as abas, o menu e a troca de página (`../esteira/09-movimento.md
   - `card-flip`: cartão que vira [P]
   - `timeline`: linha do tempo
 - **Por quê:** Menu de tela cheia como cena.
-- **Cuidados:** 13 arquivos ligados à rolagem só no Completo; movimento reduzido em 7 de 53.
+- **Cuidados:** 13 arquivos ligados à rolagem em todo plano, nas condições do kit; movimento reduzido em 7 de 53.
 - **Trazer:** `npx shadcn@4.21.0 add @systaliko-ui/full-screen-navigation-menu --dry-run`
 - **Origem:** [repositório](https://github.com/YoucefBnm/systaliko-ui) · [site](https://systaliko-ui.vercel.app) · último commit em 31.08.2026 · aviso: «Copyright (c) 2025 Youcef Benmessabih» · inventário: `inventario/registros-shadcn.md`
 
@@ -2811,7 +2828,7 @@ A navegação, as abas, o menu e a troca de página (`../esteira/09-movimento.md
   - `flip-card`: cartão que vira [P]
   - `number-counter`: contador [C]
 - **Por quê:** Abas e acordeão com gesto em GSAP.
-- **Cuidados:** 27 arquivos ligados à rolagem só no Completo; magnetic-button vetado.
+- **Cuidados:** 27 arquivos ligados à rolagem em todo plano, nas condições do kit; magnetic-button só quando a direção o pede, com o alvo sempre sob o ponteiro.
 - **Trazer:** `npx shadcn@4.21.0 add @tween-ui/sliding-tabs --dry-run`
 - **Origem:** [repositório](https://github.com/StaticMania/tween-ui) · [site](https://tween-ui.vercel.app) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 StaticMania» · inventário: `inventario/registros-shadcn.md`
 
@@ -3211,7 +3228,21 @@ O que abre por cima e o que responde à espera: a gaveta, o diálogo, o aviso, o
 
 ## 11. Fundo vivo e campo de cor
 
-O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O degradê em CSS é de todo plano; o shader e a malha em WebGL, só do Completo, com a reserva estática, a pausa e a barreira do travamento.
+O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O degradê em CSS, o shader e a malha em WebGL são de todo plano, com a reserva estática, a pausa e a barreira do travamento (desde 10.11.2026). Os trechos de shader com a licença conferida (o ruído, o grão, as misturas, a dissolução, o OKLab) estão em `glsl/`.
+
+### Trechos GLSL do kit (`glsl/`) ★
+
+[todos] · MIT (as origens) e a licença do kit (os da casa) · LIBERADO · cópia do kit · dependência nova: não
+
+- **Peças:**
+  - `comum.glsl`, `ruido-simplex.glsl`, `ruido-classico.glsl`, `ruido-celular.glsl`: o ruído simplex 2D, 3D e 4D, o Perlin clássico e o periódico, o Worley (`stegu/webgl-noise`, MIT)
+  - `ruido-psrd.glsl`: o simplex periódico e girável, com a derivada (`stegu/psrdnoise`, MIT no cabeçalho; o repositório sem LICENSE: reconferir antes do primeiro uso)
+  - `grao-de-filme.glsl`: o grão de filme (`mattdesl/glsl-film-grain`, MIT; a origem do algoritmo a conferir antes do primeiro uso)
+  - `grao-da-casa.glsl`, `misturas.glsl`, `dissolucao.glsl`, `cor-oklab.glsl`: o grão da casa, as cinco misturas do W3C, a passagem por limiar e o OKLab da CSS Color 4 (escritos pela casa; a licença dos trechos de código do W3C a conferir antes do primeiro uso de `cor-oklab.glsl`)
+- **Por quê:** O ruído, o grão e a passagem, a matéria de quase todo fundo vivo dos premiados, prontos e limpos, sem herdar a CC BY-NC-SA do Shadertoy (`README.md`, seção 4, item 1.1). O tempo vai para o mundo da marca, e não para reescrever o ruído.
+- **Cuidados:** Compilam em WebGL 1 e 2, sozinhos e juntos, com as contas conferidas (`../ferramentas/conferir-glsl.mjs`, 30 de 30 em 10.11.2026); a ordem de montagem e a forma no site em `glsl/README.md`; o pós-processamento num passe só, pela receita de `../esteira/09-movimento.md`, seção 15.5, item 6; nunca sobre a pessoa da foto do cliente (`../esteira/09-movimento.md`, seção 15.8); a régua dos quadros com e sem o efeito.
+- **Trazer:** copiar de `producao/componentes/glsl/` para `lib/glsl/` do site, com os `LICENCA-<origem>.txt` (`glsl/README.md`, seção 2)
+- **Origem:** `stegu/webgl-noise@22434e0`, `stegu/psrdnoise@419175a`, `mattdesl/glsl-film-grain@4eea024`; licenças lidas em 10.11.2026
 
 ### @mesh-gradient/core ★
 
@@ -3220,7 +3251,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
 - **Peças:**
   - `mesh-gradient`: malha de cor ao estilo do SwiftUI
 - **Por quê:** O campo de cor vivo do padrão Atlas, leve e com movimento reduzido.
-- **Cuidados:** WebGL só no Completo; nos outros planos, o campo em CSS.
+- **Cuidados:** WebGL em todo plano, nas condições do kit; nos outros planos, o campo em CSS.
 - **Trazer:** `npm install @mesh-gradient/core@2.0.2`
 - **Origem:** [repositório](https://github.com/mikhailmogilnikov/mesh-gradient) · último commit em 05.05.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -3234,7 +3265,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
   - `gradient-card`: cartão com degradê granulado
   - `hazeglow`: degradês com grão e malha de cor (WebGL2)
 - **Por quê:** Grão e luz em WebGL2 sem dependência: matéria de luxo para o campo de cor.
-- **Cuidados:** WebGL só no Completo, com imagem estática de reserva; movimento reduzido citado em um arquivo só.
+- **Cuidados:** WebGL em todo plano, nas condições do kit, com imagem estática de reserva; movimento reduzido citado em um arquivo só.
 - **Trazer:** `npx shadcn@4.21.0 add @hazeglow/gradient-hero --dry-run`
 - **Origem:** [repositório](https://github.com/hazeglow/hazeglow) · [site](https://hazeglow.dev) · último commit em 09.10.2026 · aviso: «Copyright (c) 2026 Jakub Šalmík» · inventário: `inventario/registros-shadcn.md`; `inventario/pacotes-de-efeito.md`
 
@@ -3247,7 +3278,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
   - `DotOrbit`: campo de pontos em órbita
   - `grain`: grão de matéria
 - **Por quê:** Campo de cor vivo e grão em WebGL, sem dependência, na paleta da marca.
-- **Cuidados:** Pré-1.0: travar a versão. Manter LICENSE e NOTICE; só no Completo, nas cinco condições do WebGL, com imagem de reserva e parado sob movimento reduzido; evitar degradê genérico (C4).
+- **Cuidados:** Pré-1.0: travar a versão. Manter LICENSE e NOTICE; em todo plano, nas condições do kit, nas cinco condições do WebGL, com imagem de reserva e parado sob movimento reduzido; evitar degradê genérico (C4).
 - **Trazer:** `npm install @paper-design/shaders-react@0.0.81`
 - **Origem:** [repositório](https://github.com/paper-design/shaders) · último commit em 17.09.2026 · inventário: estudo de 12.10.2026
 
@@ -3272,8 +3303,8 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
   - `halftone-hero`: capa em meio-tom
   - `fluted-glass-app-download`: vidro canelado
   - `color-panels-newsletter`: painéis de cor
-- **Por quê:** Seções sobre o Paper Shaders: o campo de cor vivo do Completo já pronto.
-- **Cuidados:** WebGL só no Completo, com reserva estática. Seções servem de andaime, não de página pronta.
+- **Por quê:** Seções sobre o Paper Shaders: o campo de cor vivo já pronto (de todo plano).
+- **Cuidados:** WebGL em todo plano, nas condições do kit, com reserva estática. Seções servem de andaime, não de página pronta.
 - **Trazer:** `npx shadcn@4.21.0 add @shaderscn/halftone-hero --dry-run`
 - **Origem:** [repositório](https://github.com/mnove/shaderscn) · [site](https://www.shaderscn.com) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Marcello Novelli» · inventário: `inventario/registros-shadcn.md`
 
@@ -3387,7 +3418,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
   - `grid-morph`: grade que se transforma
   - `hero-shader`: capa com shader
 - **Por quê:** Fundos vivos sobre o Paper Shaders.
-- **Cuidados:** WebGL só no Completo; movimento reduzido em 2 de 18.
+- **Cuidados:** WebGL em todo plano, nas condições do kit; movimento reduzido em 2 de 18.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/Devsethi3/Pixel) · [site](https://github.com/Devsethi3/Pixel) · último commit em 31.05.2026 · aviso: «Copyright (c) 2026 Dev Sethi» · inventário: `inventario/registros-shadcn.md`
 
@@ -3419,7 +3450,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
 
 - **Peças:**
   - `shader-starter-kit`: simulação de fluido, degradê e sombras dinâmicas [C]
-- **Por quê:** Campo de cor vivo e fluido para a cena do Completo.
+- **Por quê:** Campo de cor vivo e fluido para a cena (de todo plano).
 - **Cuidados:** Feito para a tela do tldraw: reaproveitar só o shader.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/tldraw/shader-starter-kit) · último commit em 02.10.2026 · aviso: «Copyright (c) 2024 tldraw Inc.» · inventário: `inventario/colecoes-e-demos.md`
@@ -3431,7 +3462,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
 - **Peças:**
   - `fundo de raios`: WebGL com raios que sobem e desviam do cursor
 - **Por quê:** Fundo vivo de luz que responde à mão.
-- **Cuidados:** WebGL só no Completo.
+- **Cuidados:** WebGL em todo plano, nas condições do kit.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/AmunM9/upstream-fx) · [site](https://upstream-fx.vercel.app) · último commit em 07.10.2026 · aviso: «Copyright (c) 2026 Manuel Torres» · inventário: `inventario/registros-shadcn.md`
 
@@ -3439,7 +3470,7 @@ O campo de cor da marca, vivo (`../esteira/19-o-padrao-atlas.md`, seção 5). O 
 
 ## 12. 3D, cena e vídeo interativo
 
-O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas cinco condições (`../esteira/09-movimento.md`, seção 7). O three.js e o que vem sobre ele são dependência nova (`../esteira/13-tecnologia-e-estrutura.md`, seção 9.4).
+O objeto e a cena: o CSS 3D e o WebGL em todo plano, quando a direção os desenha, nas seis condições de `../esteira/09-movimento.md`, seção 7 (desde 08.11.2026; até então, o CSS 3D a partir do Profissional e o WebGL em todo plano, nas condições do kit). O three.js, o React Three Fiber, o drei, o `postprocessing` e o `@google/model-viewer` estão na lista aprovada (`../esteira/13-tecnologia-e-estrutura.md`, seção 10.0); o resto do que vem sobre o three passa pela regra de tecnologia (seção 9.4 do mesmo documento). A peça-assinatura sob medida continua do Completo.
 
 ### AVAL ★
 
@@ -3459,7 +3490,7 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
 - **Peças:**
   - `3dsvg`: transforma um SVG (logotipo, selo, ícone) em objeto 3D extrudado e interativo, com material e luz, exportado como componente React
 - **Por quê:** Dá o 3D «estilo moeda» do Atlas: a ficha extrudada com relevo, feita do próprio logotipo do cliente.
-- **Cuidados:** WebGL só no Completo, com reserva estática; sem movimento reduzido (fazer à mão).
+- **Cuidados:** WebGL em todo plano, nas condições do kit, com reserva estática; sem movimento reduzido (fazer à mão).
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/renatoworks/3dsvg) · [site](https://3dsvg.design) · último commit em 30.05.2026 · aviso: «© 2026 Renato Costa» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -3500,7 +3531,7 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
   - `lumen-cta`: chamada com luz [C]
   - `text-path-studies`: texto em caminho [C]
   - `gallery`: galeria [C]
-- **Por quê:** Matéria de verdade em WebGL (metal, tecido, condensação) para a vitrine do Completo.
+- **Por quê:** Matéria de verdade em WebGL (metal, tecido, condensação) para a vitrine (de todo plano, onde a direção a desenha).
 - **Cuidados:** Hospedar junto o que vem de CDN e de threeui.com; as miniaturas e vídeos do catálogo, o Pro e o Beta ficam fora, e os repositórios kage, complete-shelf e sylva não têm licença.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/MengTo/threeui) · [site](https://threeui.com) · último commit em 01.09.2026 · aviso: «Copyright (c) 2026 Meng To» · inventário: `inventario/colecoes-e-demos.md`
@@ -3784,7 +3815,7 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
 
 - **Peças:**
   - `web-components`: cena 3D declarativa em HTML [C]
-- **Por quê:** Cena 3D declarativa para o objeto ou o ambiente do Completo.
+- **Por quê:** Cena 3D declarativa para o objeto ou o ambiente (de todo plano).
 - **Cuidados:** O motor pesa cerca de 622 KB gz e não trata movimento reduzido: medir na barreira do travamento.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/playcanvas/web-components) · último commit em 13.10.2026 · inventário: `inventario/colecoes-e-demos.md`
@@ -3795,7 +3826,7 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
 
 - **Peças:**
   - `examples`: 199 exemplos de R3F: vidro, luz, sombras assadas e profundidade de campo [C]
-- **Por quê:** Receitas de vidro, luz e sombra em R3F para a cena do Completo.
+- **Por quê:** Receitas de vidro, luz e sombra em R3F para a cena (de todo plano).
 - **Cuidados:** Modelos e texturas têm licença própria (Sketchfab, CC-BY, um «noncommercial» e um «shadertoy»): trocá-los e conferir exemplo a exemplo.
 - **Trazer:** estudar e refazer: https://github.com/pmndrs/examples
 - **Origem:** [repositório](https://github.com/pmndrs/examples) · [site](https://r3f.docs.pmnd.rs) · último commit em 12.10.2026 · aviso: «Copyright (c) 2024 Poimandres» · inventário: `inventario/colecoes-e-demos.md`
@@ -3896,8 +3927,8 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
 
 - **Peças:**
   - `visualizador de modelo 3D`: câmeras, captura e tela cheia
-- **Por quê:** Produto físico em 3D no Completo.
-- **Cuidados:** WebGL só no Completo, com reserva estática; o nome exato do item não está na nota: conferir no índice.
+- **Por quê:** Produto físico em 3D (de todo plano).
+- **Cuidados:** WebGL em todo plano, nas condições do kit, com reserva estática; o nome exato do item não está na nota: conferir no índice.
 - **Trazer:** `npx shadcn@4.21.0 add @3d-viewer/3d-viewer --dry-run`
 - **Origem:** [repositório](https://github.com/michidk/shadcn-3d-viewer) · [site](https://shadcn-3d-viewer.vercel.app) · último commit em 04.10.2026 · aviso: «Copyright (c) 2026 shadcn-3d-viewer contributors» · inventário: `inventario/registros-shadcn.md`
 
@@ -3907,7 +3938,7 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
 
 - **Peças:**
   - `three`: motor 3D de referência
-- **Por quê:** A base dos objetos e cenas em WebGL do Completo.
+- **Por quê:** A base dos objetos e cenas em WebGL (de todo plano).
 - **Cuidados:** Loaders opcionais (draco, rhino3dm) apontam para CDN: hospedar junto; não trata movimento reduzido (desligar com motion-reduce).
 - **Trazer:** `npm install three@0.186.1`
 - **Origem:** [repositório](https://github.com/mrdoob/three.js) · último commit em 24.09.2026 · inventário: `inventario/pacotes-de-efeito.md`
@@ -4031,7 +4062,7 @@ O objeto e a cena: CSS 3D a partir do Profissional; WebGL só no Completo, nas c
 
 ## 13. Ícones e ilustração
 
-O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um conjunto por site, no traço da identidade. Ilustração genérica de banco é marca de IA; o glifo de marca de terceiro, só o oficial.
+O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5 e D4): um conjunto por site, com o peso ou o traço acertado ao texto e registrado no `identidade.md` (`../03-da-identidade-ao-codigo.md`). Os pacotes de ícones aprovados estão na lista de `../esteira/13-tecnologia-e-estrutura.md`, seção 10.0. Ilustração de banco **como veio** é marca de IA (I1); a de biblioteca, transformada, entra nas condições de `../esteira/08-imagem-e-fotografia.md`, seção 2.3, e a de licença CC BY, com o crédito na página de créditos (`README.md`, seção 3.1). O glifo de marca de terceiro, só o oficial. O estudo das fontes, com as licenças lidas em 08.11.2026: `../estudos/2026-11-08-repertorio-icones-e-ilustracoes.md`; o repertório inteiro: `../esteira/22-repertorio.md`.
 
 ### dotLottie (runtime) ★
 
@@ -4087,7 +4118,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
 - **Peças:**
   - `@heroicons/react`: contorno, sólido, mini e micro
 - **Por quê:** Conjunto pequeno e nítido.
-- **Cuidados:** Visual do Tailwind, muito visto. Fixar a versão.
+- **Cuidados:** Visual do Tailwind, muito visto: o `strokeWidth` (1,5 de fábrica) acertado ao texto. 2.2.0 (18.11.2024), conferida em 08.11.2026. São 324 de contorno, 324 sólidos, 324 mini e 316 micro. Sem `"use client"`: serve no servidor, sem script. O Next já o otimiza (`optimizePackageImports`). Acervo pequeno: sem os pictogramas do ofício.
 - **Trazer:** `npm install @heroicons/react`
 - **Origem:** [repositório](https://github.com/tailwindlabs/heroicons) · aviso: «Copyright (c) Tailwind Labs, Inc.» · inventário: estudo de 12.10.2026
 
@@ -4120,7 +4151,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
 - **Peças:**
   - `iconoir-react`: contorno de 1,5 px, geométrico
 - **Por quê:** Traço mais fino e editorial.
-- **Cuidados:** Fixar a versão ao instalar.
+- **Cuidados:** 7.12.2 (04.11.2026); pela regra dos sete dias, a 7.12.1 até 11.11.2026. São 1.383 de traço e 288 preenchidos, traço de 1,5: o fino e editorial, bom par para a serifa leve. Cada ícone leva `"use client"` e lê o `IconoirProvider`: sem script, copiar o desenho para o SVG próprio. Fora do `optimizePackageImports` padrão: acrescentar no `next.config.ts`.
 - **Trazer:** `npm install iconoir-react`
 - **Origem:** [repositório](https://github.com/iconoir-icons/iconoir) · [site](https://iconoir.com) · aviso: «Copyright (c) 2021 Luca Burgio» · inventário: estudo de 12.10.2026
 
@@ -4155,7 +4186,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
   - `@evanhahn/lottie-web-light`: só o lottie_light, menor
   - `lottie-colorify`: recolore o JSON com as cores da marca
 - **Por quê:** Lottie sem WASM, que não inicia o autoplay sob movimento reduzido.
-- **Cuidados:** Arquivos do LottieFiles conferidos um a um; ligar à rolagem só no Completo.
+- **Cuidados:** Arquivos do LottieFiles conferidos um a um; ligar à rolagem em todo plano, nas condições do kit.
 - **Trazer:** `npm install lottie-react@3.1.2`
 - **Origem:** [repositório](https://github.com/Gamote/lottie-react) · último commit em 07.09.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -4166,7 +4197,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
 - **Peças:**
   - `lucide-react`: contorno de 2 px, poda por ícone
 - **Por quê:** Ícone neutro da pilha aprovada.
-- **Cuidados:** É o visual shadcn mais reconhecível: usar pouco. Os derivados do Feather são MIT; versão do kit: 1.49.
+- **Cuidados:** É o visual shadcn mais reconhecível: nunca com o traço de 2 px de fábrica onde o texto é fino. O `strokeWidth`, o `absoluteStrokeWidth` e o `nonScalingStroke` acertam o traço. Os derivados do Feather são MIT. Versão do kit: 1.49; no npm, 1.70.0 (06.11.2026), com uma versão por dia: entra a mais nova com sete dias ou mais (a 1.66.0 em 08.11.2026). São 2.322 ícones. O `Icon` e o contexto levam `"use client"`: sem script, copiar o desenho para o SVG próprio. O Next já o otimiza.
 - **Trazer:** `npm install lucide-react`
 - **Origem:** [site](https://lucide.dev) · inventário: estudo de 12.10.2026
 
@@ -4200,7 +4231,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
 - **Peças:**
   - `@phosphor-icons/react`: seis pesos, inclusive thin, light e duotone; /ssr para servidor
 - **Por quê:** Traço fino e elegante: a melhor relação entre caráter e custo.
-- **Cuidados:** Versão não nas notas: fixar ao instalar.
+- **Cuidados:** 2.1.10 (22.05.2025), conferida em 08.11.2026; são 1.512 ícones em seis pesos (thin, light, regular, bold, fill, duotone): a primeira escolha quando o ícone acompanha o texto, pelo peso. Cada ícone leva os seis pesos no módulo (cerca de 1,4 KB comprimido): contar quando a página roda sem script. No componente de servidor, importar de `@phosphor-icons/react/ssr`, sem o `IconContext`. Fora do `optimizePackageImports` padrão: acrescentar no `next.config.ts`.
 - **Trazer:** `npm install @phosphor-icons/react`
 - **Origem:** [repositório](https://github.com/phosphor-icons/core) · [site](https://phosphoricons.com) · aviso: «Copyright (c) 2023 Phosphor Icons» · inventário: estudo de 12.10.2026
 
@@ -4244,7 +4275,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
 - **Peças:**
   - `@remixicon/react`: linha e preenchido
 - **Por quê:** Acervo amplo com uso comercial e de cliente permitido.
-- **Cuidados:** Remix Icon License v1.0 (jan/2026), não mais Apache: proibido usar ícone como logotipo ou identificador da marca e vender os ícones; só no repositório do cliente.
+- **Cuidados:** Remix Icon License v1.0 (jan/2026), não mais Apache. Proibido usar ícone como logotipo, identificador da marca ou "app icon": nunca no `app/icon.svg`, no `apple-icon.png` nem no `favicon.ico`. Proibido também vender os ícones e fazer biblioteca concorrente. Crédito opcional; no site, sem aviso. Só no repositório do cliente. O pacote `remixicon` (4.9.1) ainda declara Apache-2.0 no `package.json`: vale o `License` do repositório. `@remixicon/react` 4.9.0 (29.01.2026), na lista aprovada como CONDICIONAL. Ícones de preenchimento: sem espessura de traço.
 - **Trazer:** `npm install @remixicon/react`
 - **Origem:** [repositório](https://github.com/Remix-Design/RemixIcon) · inventário: estudo de 12.10.2026
 
@@ -4258,7 +4289,7 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
   - `react-canvas-lite`: versão leve, sem texto e áudio
   - `react-webgl2`: efeitos e malhas em WebGL2 [C]
 - **Por quê:** Ilustração interativa com máquina de estados, que responde à mão.
-- **Cuidados:** WASM do unpkg por padrão: hospedar; arquivos da comunidade são CC BY (crédito) e ficam fora; o plano gratuito exporta com tela de abertura; não trata movimento reduzido (desligar com motion-reduce).
+- **Cuidados:** WASM do unpkg por padrão: hospedar; arquivos da comunidade são CC BY: entram com o crédito na página de créditos (`README.md`, seção 3.1); o plano gratuito exporta com tela de abertura; na lista aprovada, também o `@rive-app/react-canvas-lite`, o menor (4.38.1 em 08.11.2026); não trata movimento reduzido (desligar com motion-reduce).
 - **Trazer:** `npm install @rive-app/react-canvas@4.36.0`
 - **Origem:** [repositório](https://github.com/rive-app/rive-react) · último commit em 30.09.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -4284,6 +4315,93 @@ O ícone desenhado num traço e num peso (`../esteira/11-anti-ia.md`, K5): um co
 - **Cuidados:** Visual de painel: usar no traço da marca. Fixar a versão.
 - **Trazer:** `npm install @tabler/icons-react`
 - **Origem:** [repositório](https://github.com/tabler/tabler-icons) · [site](https://tabler.io/icons) · aviso: «Copyright (c) 2020-2026 Paweł Kuna» · inventário: estudo de 12.10.2026
+
+### Feather
+
+[todos] · MIT · **não entra** · pacote npm · dependência nova: **sim** (react-feather)
+
+- **Peças:**
+  - `react-feather`: 287 ícones de traço
+- **Por quê:** Nenhum: o Lucide é o derivado mantido, com o mesmo desenho.
+- **Cuidados:** O `react-feather` 2.0.10 é de 30.05.2022, e o repositório está sem envio desde 13.02.2024. Usar o Lucide.
+- **Origem:** [repositório](https://github.com/feathericons/feather) · aviso: «Copyright (c) 2013-2023 Cole Bemis» · inventário: estudo de 08.11.2026
+
+### Open Peeps ★
+
+[todos] · CC0 · LIBERADO · cópia do arquivo · dependência nova: não
+
+- **Peças:**
+  - `figuras por partes`: braços, pernas, rostos, roupas e cabelos de traço à mão, em Sketch, Figma, XD, Studio, SVG e PNG
+- **Por quê:** A figura humana de traço à mão, menos associada ao modelo de SaaS; recomposta e na paleta.
+- **Cuidados:** Só transformada, nas condições de `../esteira/08-imagem-e-fotografia.md`, seção 2.3. Baixar da origem (CC0), e não do Blush.
+- **Trazer:** baixar à mão de openpeeps.com
+- **Origem:** [site](https://www.openpeeps.com) · Pablo Stanley · inventário: estudo de 08.11.2026
+
+### Open Doodles
+
+[todos] · CC0 · LIBERADO · cópia do arquivo · dependência nova: não
+
+- **Peças:**
+  - `33 ilustrações`: pessoas em traço à mão, em SVG, PNG e GIF
+- **Por quê:** Estado vazio, 404 e confirmação, no traço à mão.
+- **Cuidados:** Acervo pequeno e muito visto: recompor. Condições de `../esteira/08-imagem-e-fotografia.md`, seção 2.3.
+- **Trazer:** baixar à mão de opendoodles.com
+- **Origem:** [site](https://www.opendoodles.com) · Pablo Stanley · inventário: estudo de 08.11.2026
+
+### Humaaans
+
+[todos] · CC0 · LIBERADO · cópia do arquivo · dependência nova: não
+
+- **Peças:**
+  - `figuras por partes`: cabelo, tronco e pernas, em Sketch e Studio, e SVG
+- **Por quê:** A figura montável, para o passo a passo.
+- **Cuidados:** O estilo plano mais visto: só recomposto e recolorido. O `humaaans` do npm não declara licença nem é do autor: não usar.
+- **Trazer:** baixar à mão de humaaans.com
+- **Origem:** [site](https://www.humaaans.com) · Pablo Stanley · inventário: estudo de 08.11.2026
+
+### IRA Design
+
+[todos] · MIT · LIBERADO · cópia do repositório · dependência nova: não
+
+- **Peças:**
+  - `personagens e objetos`: em degradê e em contorno, em AI, SVG e PNG
+- **Por quê:** A versão de contorno aceita o traço e a cor da marca.
+- **Cuidados:** O degradê arrisca as marcas de cor do anti-IA: preferir o contorno. Repositório parado desde 09.10.2023. Manter o LICENSE ao lado (seção 3.2 do README).
+- **Trazer:** copiar do repositório
+- **Origem:** [repositório](https://github.com/ira-design/ira-illustrations) · [site](https://iradesign.io) · Creative Tim · inventário: estudo de 08.11.2026
+
+### DrawKit (pacotes grátis)
+
+[todos] · licença própria · **CONDICIONAL**, só no repositório do cliente · cópia do arquivo · dependência nova: não
+
+- **Peças:**
+  - `pacotes "Free"`: ilustrações 2D e 3D, em Figma, SVG, PNG, Lottie e GIF
+- **Por quê:** Camadas separadas, que se recompõem.
+- **Cuidados:** Sem crédito e com alteração permitida. Vedados o pacote, a revenda, o treino de IA e o uso "in design templates": nunca no kit nem na base. Os pacotes "Pro" são pagos.
+- **Trazer:** baixar à mão de drawkit.com
+- **Origem:** [licença](https://www.drawkit.com/license) · inventário: estudo de 08.11.2026
+
+### ManyPixels
+
+[todos] · licença própria · **CONDICIONAL**, só no repositório do cliente · cópia do arquivo · dependência nova: não
+
+- **Peças:**
+  - `galeria`: cinco estilos (Playstroke, Birdview, Chromablue, Colossalflat, Azureline)
+- **Por quê:** Acervo amplo por assunto, sem crédito.
+- **Cuidados:** Vedados o pacote, o serviço concorrente e a descarga automatizada sem consentimento: baixar à mão. Estilo plano: só transformado. Formato e troca de cor não verificados.
+- **Trazer:** baixar à mão de manypixels.co/gallery
+- **Origem:** [galeria e licença](https://www.manypixels.co/gallery) · inventário: estudo de 08.11.2026
+
+### unDraw
+
+[todos] · licença própria · **CONDICIONAL**, só no repositório do cliente · cópia do arquivo · dependência nova: não
+
+- **Peças:**
+  - `ilustrações planas`: com a cor principal trocada no site, em SVG e PNG
+- **Por quê:** O acervo grande, com a cor da marca na descarga.
+- **Cuidados:** A licença veda treinar, ajustar ou desenvolver modelos de IA com os desenhos (e não que um agente componha um site com eles), o pacote, o serviço concorrente e a descarga por automação sem consentimento: baixar à mão, uma a uma. É a figura mais associada ao modelo de SaaS: o último recurso, e só transformada.
+- **Trazer:** baixar à mão de undraw.co
+- **Origem:** [licença](https://undraw.co/license) · inventário: estudo de 08.11.2026
 
 ---
 
@@ -4497,7 +4615,7 @@ Seções prontas: andaime, nunca desenho (`../esteira/19-o-padrao-atlas.md`, se�
 - **Peças:**
   - `seções de landing`: mais de 240 seções e componentes
 - **Por quê:** Acervo grande de seções animadas para estudar e recompor.
-- **Cuidados:** O bloco é andaime: refazer no mundo da marca, e as imagens embutidas saem (Pinterest, de terceiros). 44 arquivos de rolagem (só no Completo, por animation-timeline) e 17 de letreiro; o Pro é pago e fica fora.
+- **Cuidados:** O bloco é andaime: refazer no mundo da marca, e as imagens embutidas saem (Pinterest, de terceiros). 44 arquivos de rolagem (em todo plano, nas condições do kit, por animation-timeline) e 17 de letreiro; o Pro é pago e fica fora.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/ruixenui/ruixen.com) · [site](https://ruixen.com) · último commit em 12.09.2026 · aviso: «Copyright (c) 2025 Ruixen UI» · inventário: `inventario/blocos-e-primitivos.md`
 
@@ -4570,7 +4688,7 @@ Seções prontas: andaime, nunca desenho (`../esteira/19-o-padrao-atlas.md`, se�
   - `Alternating screenshot rows`: linhas alternadas de imagem e texto
   - `sticky-scroll`: seção presa à rolagem [C]
 - **Por quê:** A melhor cobertura de movimento reduzido entre os blocos (191 arquivos), com rodapé e navegação de peso editorial.
-- **Cuidados:** O bloco é andaime: refazer no mundo da marca, e as imagens embutidas saem (as do demo). Os 18 de rolagem (container-scroll, hero-parallax, macbook-scroll, tracing-beam e outros) só no Completo por animation-timeline, e têm os nomes da Aceternity: conferir a origem; Aurora, Vortex e o letreiro ficam fora.
+- **Cuidados:** O bloco é andaime: refazer no mundo da marca, e as imagens embutidas saem (as do demo). Os 18 de rolagem (container-scroll, hero-parallax, macbook-scroll, tracing-beam e outros) em todo plano, nas condições do kit por animation-timeline, e têm os nomes da Aceternity: conferir a origem; Aurora, Vortex e o letreiro ficam fora.
 - **Trazer:** `npx shadcn@4.21.0 add @velora/footer-wordmark --dry-run`
 - **Origem:** [repositório](https://github.com/ColorlibHQ/velora-ui) · [site](https://velora.colorlib.com) · último commit em 30.09.2026 · aviso: «Copyright (c) 2026 Aigars Silkalns» · inventário: `inventario/blocos-e-primitivos.md`
 
@@ -4621,7 +4739,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `button-metallic`: botão de metal
   - `shared-layout-bg`: fundo que desliza entre itens
 - **Por quê:** Peças de matéria e gesto com movimento reduzido em 177 de 213 arquivos.
-- **Cuidados:** Pro pago; button-magnetic vetado; Lenis em um arquivo; WebGL e rolagem só no Completo; not-found-glitch é catálogo.
+- **Cuidados:** Pro pago; button-magnetic vetado; Lenis em um arquivo; WebGL e rolagem em todo plano, nas condições do kit; not-found-glitch é catálogo.
 - **Trazer:** `npx shadcn@4.21.0 add @beui/morphing-lightbox --dry-run`
 - **Origem:** [repositório](https://github.com/starc007/ui-components) · [site](https://beui.dev) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Saurabh Chauhan» · inventário: `inventario/registros-shadcn.md`; `inventario/colecoes-e-demos.md`
 
@@ -4639,7 +4757,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `hover-video-player`: vídeo que toca no hover [P]
   - `hero-liquid-metal`: metal líquido em WebGL [C]
 - **Por quê:** Superfícies de textura e metal que traduzem a matéria da marca em peça.
-- **Cuidados:** distorted-glass, hero-liquid-metal e three-d-carousel usam WebGL: só no Completo. Conferir movimento reduzido (46 arquivos).
+- **Cuidados:** distorted-glass, hero-liquid-metal e three-d-carousel usam WebGL: em todo plano, nas condições do kit. Conferir movimento reduzido (46 arquivos).
 - **Trazer:** `npx shadcn@4.21.0 add @cult-ui/texture-card --dry-run`
 - **Origem:** [repositório](https://github.com/nolly-studio/cult-ui) · [site](https://cult-ui.com) · último commit em 01.10.2026 · inventário: estudo de 12.10.2026
 
@@ -4695,7 +4813,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `peek-carousel`: carrossel que espia o próximo [P]
   - `cursor-image-trail`: rastro de imagens no ponteiro [C]
 - **Por quê:** Objetos e matérias com gesto (metal líquido, placar, disco) em 88 componentes sobre a pilha aprovada.
-- **Cuidados:** magnetic-dock e magnet-lines vetados em botão; matrix-rain é catálogo. Duas animações ligadas à rolagem: só no Completo.
+- **Cuidados:** magnetic-dock e magnet-lines fora em botão por omissão (o alvo não pode fugir do ponteiro); matrix-rain é catálogo. Duas animações ligadas à rolagem: em todo plano, nas condições do kit.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/bswxyz/parable) · [site](https://parable-three.vercel.app) · último commit em 22.08.2026 · aviso: «Copyright (c) 2026 Biswas Khatiwada» · inventário: `inventario/registros-shadcn.md`
 
@@ -4713,7 +4831,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `wheel-carousel`: carrossel em roda [P]
   - `perspective-text-scroll`: texto em perspectiva ligado à rolagem [C]
 - **Por quê:** Objetos com gesto e matéria de papel (livro, polaroide) e galerias que respondem à mão.
-- **Cuidados:** Remover o Lenis (1.3); as peças ligadas à rolagem (perspective-text-scroll, scroll-split-cards) só no Completo, por animation-timeline em @supports.
+- **Cuidados:** Tirar o Lenis da peça, salvo quando a direção pede a inércia (um mecanismo só por site) (1.3); as peças ligadas à rolagem (perspective-text-scroll, scroll-split-cards) em todo plano, nas condições do kit, por animation-timeline em @supports.
 - **Trazer:** `npx shadcn@4.21.0 add @uselayouts/3d-book --dry-run`
 - **Origem:** [repositório](https://github.com/iurvish/uselayouts) · [site](https://uselayouts.com) · último commit em 02.10.2026 · aviso: «Copyright (c) 2025 Urvish Mali» · inventário: `inventario/colecoes-e-demos.md`
 
@@ -4824,7 +4942,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `Circular Slider`: controle circular [P]
   - `Tree`: árvore
 - **Por quê:** Troca de palavra e controle circular sobre o Base UI, com o movimento reduzido tratado em 89 arquivos.
-- **Cuidados:** Oito arquivos de rolagem: só no Completo; embla é dependência nova.
+- **Cuidados:** Oito arquivos de rolagem: em todo plano, nas condições do kit; embla é dependência nova.
 - **Trazer:** `npx shadcn@4.21.0 add @cubby-ui/text-morph --dry-run`
 - **Origem:** [repositório](https://github.com/joncoronel/cubby-ui) · [site](https://cubby-ui.dev) · último commit em 10.10.2026 · aviso: «Copyright (c) 2026 joncoronel» · inventário: `inventario/blocos-e-primitivos.md`
 
@@ -4942,7 +5060,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `infinite-perspective-slider`: trilho em perspectiva [P]
   - `phantom-image-trail`: rastro de imagens junto do ponteiro [C]
 - **Por quê:** Matéria metálica e tipografia que responde à mão, com o melhor movimento reduzido do lote.
-- **Cuidados:** Serve ao repositório do cliente, nunca ao kit (a licença proíbe boilerplate e starter kit), e só os 59 efeitos gratuitos. GSAP é dependência nova; remover o Lenis e deixar as peças ligadas à rolagem só no Completo.
+- **Cuidados:** Serve ao repositório do cliente, nunca ao kit (a licença proíbe boilerplate e starter kit), e só os 59 efeitos gratuitos. GSAP é dependência nova; tirar o Lenis da peça, salvo quando a direção pede a inércia (um mecanismo só por site) e deixar as peças ligadas à rolagem em todo plano, nas condições do kit.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/Hyperiux-Immersion-Labs/hyperiux-components) · último commit em 07.10.2026 · inventário: `inventario/colecoes-e-demos.md`
 
@@ -5008,7 +5126,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `block-fold`: bloco que dobra
   - `burning-glass`: vidro em brasa
 - **Por quê:** 400 peças sobre cinco molas calibradas, com movimento reduzido amplo.
-- **Cuidados:** Muitos itens de painel; confetti-pop e disco-floor são catálogo; WebGL e rolagem só no Completo.
+- **Cuidados:** Muitos itens de painel; confetti-pop e disco-floor são catálogo; WebGL e rolagem em todo plano, nas condições do kit.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/Dragoon0x/kinetiq) · [site](https://www.kinetiqui.com) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Dragoon (0xDragoon)» · inventário: `inventario/registros-shadcn.md`
 
@@ -5026,7 +5144,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `mouse-effect-card`: cartão com luz do ponteiro
   - `carousel-cards`: cartões em carrossel [P]
 - **Por quê:** Gavetas e abas bem resolvidas para a interface no mundo da marca.
-- **Cuidados:** attract-button faz o botão andar: vetado; background-paths e liquid-glass-card tendem ao genérico. Ícones do Solar em CC BY 4.0 (crédito obrigatório) no site; attract-button vetado; glitch-text, matrix-text e particle-button fora.
+- **Cuidados:** attract-button faz o botão andar: só quando a direção o pede, com o alvo sempre sob o ponteiro; background-paths e liquid-glass-card tendem ao genérico. Ícones do Solar em CC BY 4.0 (crédito obrigatório) no site; attract-button vetado; glitch-text, matrix-text e particle-button fora.
 - **Trazer:** `npx shadcn@4.21.0 add @kokonutui/smooth-drawer --dry-run`
 - **Origem:** [repositório](https://github.com/kokonut-labs/kokonutui) · [site](https://kokonutui.com) · último commit em 12.10.2026 · inventário: `inventario/registros-shadcn.md`; estudo de 12.10.2026
 
@@ -5044,7 +5162,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `lens`: lupa sobre a imagem [P]
   - `image-trail-effect`: rastro de imagens junto do ponteiro [C]
 - **Por quê:** Vidro, reflexo e objetos em perspectiva que dão luz e profundidade à peça.
-- **Cuidados:** A peça plasma-globe adapta shader no estilo Shadertoy e fica fora, como os fundos de catálogo (cosmic, nebula, hell-background). Trocar as imagens do Unsplash e do Pexels, remover o Lenis e acrescentar o movimento reduzido (2 arquivos).
+- **Cuidados:** A peça plasma-globe adapta shader no estilo Shadertoy e fica fora, como os fundos de catálogo (cosmic, nebula, hell-background). Trocar as imagens do Unsplash e do Pexels, tirar o Lenis da peça, salvo quando a direção pede a inércia (um mecanismo só por site) e acrescentar o movimento reduzido (2 arquivos).
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/codewithMUHILAN/Lightswind-UI-Library) · [site](https://lightswind.com) · último commit em 24.07.2026 · aviso: «Copyright (c) 2025 Muhilan» · inventário: `inventario/colecoes-e-demos.md`
 
@@ -5100,7 +5218,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `page-transition-stack`: transição de página
   - `primitive-3d-tilt-flip`: inclinação e giro 3D [P]
 - **Por quê:** Vocabulário de movimento com caminhos de movimento reduzido em 264 arquivos.
-- **Cuidados:** Textos e dados em CC BY 4.0 (NOTICE); magnetic-action vetado em botão; WebGL e rolagem só no Completo.
+- **Cuidados:** Textos e dados em CC BY 4.0 (NOTICE); magnetic-action fora em botão por omissão (o alvo não pode fugir do ponteiro); WebGL e rolagem em todo plano, nas condições do kit.
 - **Trazer:** `npx shadcn@4.21.0 add @motion-lexicon/image-lightbox --dry-run`
 - **Origem:** [repositório](https://github.com/Ryan-yang125/motion-lexicon) · [site](https://motion-lexicon.pages.dev) · último commit em 19.08.2026 · aviso: «Copyright (c) 2026 Motion Lexicon contributors» · inventário: `inventario/registros-shadcn.md`
 
@@ -5132,7 +5250,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `ImageTrail`: imagem que segue o ponteiro [C]
   - `GlareHover`: reflexo de luz no hover
 - **Por quê:** Acervo amplo de luz e imagem para o repositório do cliente.
-- **Cuidados:** Commons Clause: só no repositório do cliente, nunca no kit. LightRays e PixelBlast fora (Shadertoy); Lenis em um arquivo; Magnet e HoloCard fora. Só no repositório do cliente, nunca no kit. Magnet, TargetCursor e BlobCursor ficam fora; WebGL e GSAP só no Completo, medidos na barreira do travamento.
+- **Cuidados:** Commons Clause: só no repositório do cliente, nunca no kit. LightRays e PixelBlast fora (Shadertoy); Lenis em um arquivo; Magnet e HoloCard fora. Só no repositório do cliente, nunca no kit. Magnet, TargetCursor e BlobCursor ficam fora; WebGL e GSAP em todo plano, nas condições do kit, medidos na barreira do travamento.
 - **Trazer:** `npx shadcn@4.21.0 add @react-bits/GlareHover --dry-run`
 - **Origem:** [repositório](https://github.com/DavidHDev/react-bits) · [site](https://reactbits.dev) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 David Haz» · inventário: `inventario/registros-shadcn.md`; estudo de 12.10.2026
 
@@ -5186,7 +5304,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `cursor-image-trail`: rastro de imagens [C]
   - `catálogo`: lista de peças não extraída pelo estudo; escolher pelo site
 - **Por quê:** A melhor cobertura de movimento reduzido (513 arquivos) com peças de luz e livro.
-- **Cuidados:** magnetic-button vetado; dez arquivos ligados à rolagem só no Completo; emoji-reaction e holographic-foil são catálogo.
+- **Cuidados:** magnetic-button só quando a direção o pede, com o alvo sempre sob o ponteiro; dez arquivos ligados à rolagem em todo plano, nas condições do kit; emoji-reaction e holographic-foil são catálogo.
 - **Trazer:** `npx shadcn@4.21.0 add @smoothui/book --dry-run`
 - **Origem:** [repositório](https://github.com/educlopez/smoothui) · [site](https://smoothui.dev) · último commit em 24.09.2026 · aviso: «Copyright (c) 2024 Eduardo Calvo» · inventário: `inventario/registros-shadcn.md`; estudo de 12.10.2026
 
@@ -5203,7 +5321,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `block-lens-carousel`: carrossel com lente [P]
   - `block-prism-carousel`: carrossel em prisma [P]
 - **Por quê:** Metal líquido, seda e lente num acervo de 1.149 itens.
-- **Cuidados:** WebGL só no Completo; rainbow-glow e capability-matrix são catálogo.
+- **Cuidados:** WebGL em todo plano, nas condições do kit; rainbow-glow e capability-matrix são catálogo.
 - **Trazer:** `npx shadcn@4.21.0 add @spaceui/components-spaceui-detachable-accordion --dry-run`
 - **Origem:** [repositório](https://github.com/usespaceui/ui) · [site](https://www.spaceui.one) · último commit em 11.10.2026 · aviso: «Copyright (c) 2026 Space UI» · inventário: `inventario/registros-shadcn.md`
 
@@ -5280,7 +5398,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `mousetrail`: rastro de imagens junto do ponteiro [C]
   - `timeline-animation`: linha do tempo animada [C]
 - **Por quê:** Revelações, grão, luz e vidro que traduzem a matéria da marca.
-- **Cuidados:** Trocar as imagens do Unsplash apontadas por URL e remover o Lenis; o movimento reduzido é fraco (2 arquivos), e peça com gsap ou three é dependência nova.
+- **Cuidados:** Trocar as imagens do Unsplash apontadas por URL e tirar o Lenis da peça, salvo quando a direção pede a inércia (um mecanismo só por site); o movimento reduzido é fraco (2 arquivos), e peça com gsap ou three é dependência nova.
 - **Trazer:** `npx shadcn@4.21.0 add @ui-layouts/image-reveal --dry-run`
 - **Origem:** [repositório](https://github.com/naymurdev/uilayout) · [site](https://ui-layouts.com) · último commit em 23.08.2026 · aviso: «MIT License Copyright (c) 2024 UI LAYOUT» · inventário: `inventario/colecoes-e-demos.md`
 
@@ -5312,7 +5430,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `reveal`: revelação
   - `temas`: 3 temas sobre um só conjunto de tokens
 - **Por quê:** Botão giratório e tema atmosférico.
-- **Cuidados:** Só no repositório do cliente; rolagem e WebGL só no Completo. Commons Clause: serve ao repositório do cliente, nunca ao kit.
+- **Cuidados:** Só no repositório do cliente; rolagem e WebGL em todo plano, nas condições do kit. Commons Clause: serve ao repositório do cliente, nunca ao kit.
 - **Trazer:** `npx shadcn@4.21.0 add @usva/knob --dry-run`
 - **Origem:** [repositório](https://github.com/matt-pasek/usva) · [site](https://usva.build) · último commit em 03.08.2026 · aviso: «Copyright (c) 2026 Mateusz Pasek» · inventário: `inventario/registros-shadcn.md`; `inventario/blocos-e-primitivos.md`
 
@@ -5328,7 +5446,7 @@ Bibliotecas com peças de muitos papéis. As peças que valem estão em cada ent
   - `apple-cards-carousel`: carrossel de cartões [P]
   - `number-ticker`: número que corre [C]
 - **Por quê:** Peças de hover e lente com boa cobertura de movimento reduzido.
-- **Cuidados:** Muitos nomes repetem o Aceternity e o Magic UI: conferir a origem de cada peça. magnetic-button vetado.
+- **Cuidados:** Muitos nomes repetem o Aceternity e o Magic UI: conferir a origem de cada peça. magnetic-button só quando a direção o pede, com o alvo sempre sob o ponteiro.
 - **Trazer:** `npx shadcn@4.21.0 add @velora/direction-aware-hover --dry-run`
 - **Origem:** [repositório](https://github.com/ColorlibHQ/velora-ui) · [site](https://velora.colorlib.com) · último commit em 30.09.2026 · aviso: «Copyright (c) 2026 Aigars Silkalns» · inventário: `inventario/registros-shadcn.md`
 
@@ -5488,7 +5606,7 @@ Os motores e os utilitários. O Motion é da pilha; os outros são dependência 
 - **Peças:**
   - `@wix/motion`: motor de efeitos (entrada, ponteiro, laço)
 - **Por quê:** Motor de efeitos com movimento reduzido tratado.
-- **Cuidados:** Sem LICENSE no pacote (repositório MIT); a rolagem só no Completo; presets tendem ao catálogo.
+- **Cuidados:** Sem LICENSE no pacote (repositório MIT); a rolagem em todo plano, nas condições do kit; presets tendem ao catálogo.
 - **Trazer:** `npm install @wix/motion@2.1.15`
 - **Origem:** [repositório](https://github.com/wix/interact) · último commit em 21.09.2026 · inventário: `inventario/pacotes-de-efeito.md`
 
@@ -5548,7 +5666,7 @@ Os motores e os utilitários. O Motion é da pilha; os outros são dependência 
 - **Peças:**
   - `gsap`: motor de animação, com SplitText, ScrollTrigger e MorphSVG
 - **Por quê:** Resolve o morfismo de SVG e a divisão de texto quando o Motion não basta.
-- **Cuidados:** Licença da Webflow: gratuita em site de cliente, vedada em ferramenta concorrente; só no repositório do cliente, com a licença registrada. ScrollSmoother vetado (inércia); ligado à rolagem só no Completo; usar gsap.matchMedia para movimento reduzido.
+- **Cuidados:** Licença da Webflow: gratuita em site de cliente, vedada em ferramenta concorrente; só no repositório do cliente, com a licença registrada. ScrollSmoother permitido pela licença; para a inércia, a esteira prefere o Lenis (um mecanismo só por site); ligado à rolagem em todo plano, nas condições do kit; usar gsap.matchMedia para movimento reduzido.
 - **Trazer:** `npm install gsap@3.15.0`
 - **Origem:** [site](https://gsap.com) · último commit em 13.04.2026 · inventário: estudo de 12.10.2026
 
@@ -5585,7 +5703,7 @@ Os motores e os utilitários. O Motion é da pilha; os outros são dependência 
   - `entradas e ênfases`: utilitários com propósito
   - `scroll.css`: rolagem ligada [C]
 - **Por quê:** Movimento em Tailwind com MR (29).
-- **Cuidados:** Módulo de rolagem só no Completo.
+- **Cuidados:** Módulo de rolagem em todo plano, nas condições do kit.
 - **Trazer:** copiar do repositório
 - **Origem:** [repositório](https://github.com/moumen-soliman/tailmotion) · [site](https://tailmotion.moumen.dev/) · último commit em 02.09.2026 · aviso: «© 2026 tailmotion» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -5665,7 +5783,7 @@ Os motores e os utilitários. O Motion é da pilha; os outros são dependência 
 
 - **Peças:**
   - `animation-timeline: view()`: cena ligada à rolagem dentro de @supports
-- **Por quê:** A cena do Completo sem script e sem prender a rolagem.
+- **Por quê:** A cena sem script e sem prender a rolagem (de todo plano).
 - **Cuidados:** Sempre dentro de @supports (animation-timeline: scroll()), com o estado final estático; não Baseline: Safari 26 sim, Firefox em conflito. Nunca em texto essencial.
 - **Trazer:** sem instalação: CSS ou API do navegador
 - **Origem:** [site](https://scroll-driven-animations.style/) · inventário: estudo de 12.10.2026
@@ -5677,7 +5795,7 @@ Os motores e os utilitários. O Motion é da pilha; os outros são dependência 
 - **Peças:**
   - `react-scrollama`: passos de scrollytelling
 - **Por quê:** Capítulos da história do negócio.
-- **Cuidados:** Cena ligada à rolagem: só no Completo; MR 0.
+- **Cuidados:** Cena ligada à rolagem: em todo plano, nas condições do kit; MR 0.
 - **Trazer:** `npm install react-scrollama@2.4.2`
 - **Origem:** [repositório](https://github.com/squirrelsquirrel88/react-scrollama) · [site](https://www.npmjs.com/package/react-scrollama) · último commit em 26.06.2025 · aviso: «© 2020» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -5701,7 +5819,7 @@ Efeitos de alto padrão para estudar a mecânica e refazer para a marca (`../est
   - `3DStackMotion`: pilha em 3D com movimento [P]
   - `interlude`: transições de página em Astro com three.js [C]
 - **Por quê:** A melhor fonte de efeitos premium de texto, imagem e transição para refazer na marca.
-- **Cuidados:** Trocar as fontes (Typekit da Codrops) e as imagens (Midjourney, Unsplash, Vecteezy, Freepik), remover o Lenis, manter o aviso MIT e deixar os ligados à rolagem no Completo. Demos de autores convidados e do Creative Hub valem pela licença de cada repositório.
+- **Cuidados:** Trocar as fontes (Typekit da Codrops) e as imagens (Midjourney, Unsplash, Vecteezy, Freepik), tirar o Lenis da peça, salvo quando a direção pede a inércia (um mecanismo só por site), manter o aviso MIT e deixar os ligados à rolagem nas condições do kit. Demos de autores convidados e do Creative Hub valem pela licença de cada repositório.
 - **Trazer:** estudar e refazer: https://tympanus.net/codrops
 - **Origem:** [repositório](https://github.com/codrops) · [site](https://tympanus.net/codrops) · último commit em 12.10.2026 · aviso: «Copyright (c) 2026 Codrops» · inventário: `inventario/colecoes-e-demos.md`
 
@@ -5719,7 +5837,7 @@ Efeitos de alto padrão para estudar a mecânica e refazer para a marca (`../est
   - `maximilianberndt/riso-print`: impressão risográfica
   - `drcmda/the-substance`: rolagem com refração e shader
 - **Por quê:** Cerca de 60 demos MIT de um efeito só, de tutoriais recentes, para refazer na matéria da marca.
-- **Cuidados:** Licença lida em cada repositório; os 23 sem LICENSE ficam de fora. Conferir imagens e fontes de cada demo; rolagem ligada e WebGL só no Completo.
+- **Cuidados:** Licença lida em cada repositório; os 23 sem LICENSE ficam de fora. Conferir imagens e fontes de cada demo; rolagem ligada e WebGL em todo plano, nas condições do kit.
 - **Trazer:** estudar e refazer: https://tympanus.net/codrops/category/tutorials/
 - **Origem:** [site](https://tympanus.net/codrops/) · último commit em 26.09.2026 · aviso: «MIT em cada repositório de autor; ex.: «Copyright (c) 2009 - 2020 [Codrops]»» · inventário: `inventario/conferencia-e-lacunas.md`
 
@@ -5759,7 +5877,7 @@ Efeitos de alto padrão para estudar a mecânica e refazer para a marca (`../est
 - **Peças:**
   - `demos`: WebGL, CSS e GSAP, como distorção de imagem e transições
 - **Por quê:** A melhor fonte de técnica para os efeitos de identidade.
-- **Cuidados:** Página de licença deu 403: conferir o LICENSE de cada demo. WebGL e GSAP só no Completo.
+- **Cuidados:** Página de licença deu 403: conferir o LICENSE de cada demo. WebGL e GSAP em todo plano, nas condições do kit.
 - **Trazer:** estudar e refazer: https://tympanus.net/codrops
 - **Origem:** [site](https://tympanus.net/codrops) · inventário: estudo de 12.10.2026
 

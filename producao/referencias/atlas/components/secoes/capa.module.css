@@ -1,0 +1,332 @@
+/* A capa (components/secoes/capa.tsx). No celular, desde a parte E (24.11.2026), a tela c1 (no fim deste arquivo). Na mesa, a tela 01 (o contrato da construção, seção 4.1): a
+   janela de 900 px desde o alto, sob o cabeçalho, no --fundo-da-capa; o título, o lide e as ações nos lugares da tela; o
+   globo de 650 × 650 em (395, 185) a 1440 px, na escala s = min(1, largura / 1440), centrado como na tela. As peças de
+   texto ficam acima do canvas do motor (z 1, ilhas/carta-viva.tsx), que fica acima do fundo da seção. */
+
+.globo {
+  position: absolute;
+  inset-inline: 0;
+  top: 3rem;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+/* o <picture> não faz caixa: o pôster fica filho direto do quadro, como antes */
+.foto {
+  display: contents;
+}
+.poster {
+  display: block;
+  width: min(84vmin, 640px);
+  height: auto;
+}
+.rotulo,
+.pontoParado {
+  display: none;
+}
+
+/* A ação secundária, em cápsula de vidro sobre o globo (a parte L, 23.11.2026; decisoes.md, 23.11.2026, item 7; o estudo
+   do vidro líquido, 4.6): a altura do botão principal (48 px; 52 na mesa), 26 px de lado, o vidro claro do estudo (a
+   branca de 0,10 a 0,08, com o aro escuro e a sombra) sobre um véu marinho a 0,45, que dá folga ao bronze sobre as
+   linhas do globo; 6 px de desfoque e, onde o navegador refrata, a refração (data-vidro-liquido, capa.tsx). Com menos
+   transparência, a cor que o vidro dá sobre o fundo liso, inteira. */
+.vinculo {
+  --vidro-filtro: saturate(140%);
+  min-height: 48px;
+  padding-inline: 26px;
+  border: 1px solid var(--vidro-liquido-contorno);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(179 179 179 / 0.08)),
+    rgb(15 42 71 / 0.45);
+  -webkit-backdrop-filter: blur(6px) var(--vidro-filtro);
+  backdrop-filter: blur(6px) var(--vidro-filtro);
+  box-shadow:
+    0 12px 30px -12px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 var(--vidro-liquido-aro-topo),
+    inset 0 0 0 1px var(--vidro-liquido-aro-fio),
+    inset 0 -1px 0 var(--vidro-liquido-aro-base);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vinculo {
+    background: linear-gradient(180deg, rgb(39 63 89), rgb(28 53 80));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .capa {
+    display: block;
+    height: 900px;
+    min-height: 0;
+    margin-top: -4.5rem; /* os 72 px do cabeçalho: a cena começa no alto, como as aberturas */
+    padding: 0;
+    background-image: var(--fundo-da-capa);
+    letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+  }
+  /* o palco e o texto cobrem a cena (nenhum invólucro de 0 px: as peças são absolutas dentro deles) */
+  .palco,
+  .texto {
+    position: absolute;
+    inset: 0;
+  }
+  .texto {
+    z-index: 2;
+    max-width: none;
+    padding: 0;
+    isolation: auto;
+  }
+  /* o anteparo da esfera de antes (.mov-anteparo) não existe na tela */
+  .texto::before {
+    content: none;
+  }
+  .titulo {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - 720px); /* o invólucro de 1440 px da tela, centrado */
+    top: 314px;
+    width: 1440px;
+    max-width: none;
+    margin: 0;
+    letter-spacing: -0.03em; /* --a1-ls-h1 */
+  }
+  /* o "24h": o degradê fixo da tela 01, de 155°, da tinta à tinta na luz, por background-clip: text, numa camada só, como
+     a tela (01-capa.html, .h24). Até a etapa 7 era uma segunda camada (::after) com a letra repetida: saía fora de registro
+     (a dupla impressão, G1) e o leitor de tela lia "24h 24h" (R2). */
+  .h24 {
+    padding-right: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: transparent;
+    background-image: linear-gradient(155deg, var(--foreground) 18%, var(--tinta-na-luz) 82%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .lide {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - 255px);
+    top: 505px;
+    width: 510px;
+    max-width: none;
+    margin: 0;
+    isolation: isolate;
+  }
+  /* a parte Z (25.11.2026): com o giro perpétuo também na mesa, as linhas do globo passam o tempo todo atrás do lide (o
+     pior pixel caía a 2,97:1); um véu marinho mais leve que o do celular (a parte W), a 0,72, o deixa acima de 4,5:1 (a 0,6
+     bastava ao lide de uma linha e meia; o lide de três linhas da parte AB, a T1, desce sobre a terra mais clara: 3,81:1) */
+  .lide::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -18px -10px;
+    border-radius: 24px;
+    background: rgb(15 42 71 / 0.72);
+    filter: blur(12px);
+    pointer-events: none;
+  }
+  .acoes {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - 720px);
+    top: 606px;
+    width: 1440px;
+    margin: 0;
+    gap: 32px;
+  }
+  /* o vínculo da tela 01: 18 px, peso 600, a seta a 8 px; desde a parte L, a cápsula de 52 px, com 26 px de lado (até
+     23.11.2026, 14 por 4 px de respiro) */
+  .vinculo {
+    min-height: 52px;
+    padding: 14px 26px;
+    gap: 8px;
+    font-size: var(--text-corpo-mesa);
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .globo {
+    inset: auto;
+    left: calc(50% - min(325px, 22.5694vw));
+    top: calc(510px - min(325px, 22.5694vw));
+    display: block;
+    width: min(650px, 45.1389vw);
+    height: min(650px, 45.1389vw);
+  }
+  .poster {
+    width: 100%;
+    height: 100%;
+  }
+  /* o rótulo de Niterói, em (702, 683) a 1440 px: 307 e 498 px dentro do quadro do globo, na mesma escala */
+  .rotulo {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - min(325px, 22.5694vw) + min(307px, 21.3194vw));
+    top: calc(510px - min(325px, 22.5694vw) + min(498px, 34.5833vw));
+    display: block;
+    font-size: var(--text-pequeno);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .pontoParado {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+/* com o motor ligado (html.vivo), o ponto é o ponto único; o pôster sai (pelo motor, por opacidade) enquanto o globo
+   gira ou se desdobra, e volta parado no quadro 24 (na mesa e, desde a parte E, no celular) */
+:global(html.vivo) .pontoParado {
+  opacity: 0;
+}
+
+/* O celular (a parte E, 24.11.2026; direcao/telas-quietas/c1-capa-celular.html): a cena começa no alto, sob o cabeçalho,
+   no --fundo-da-capa; o globo de 598 px a 390 (14,27 vezes o título) em sangria, centrado, com o alto 117 px acima do
+   título; o pôster do celular (public/capa/globo-celular.svg) leva a máscara da tela, e o anteparo sai; o ponto e
+   "Niterói" nos lugares da tela (o rótulo em 282 e 457 px dentro do quadro de 598). O título, o lide e as ações ficam
+   onde estavam (a tela os pôs nos mesmos lugares), acima do canvas do motor (z 2). */
+@media (width < 64rem) {
+  .capa {
+    margin-top: -4.5rem;
+    padding-top: 10.5rem; /* os 72 px do cabeçalho e os 96 do py-24 da seção */
+    min-height: 100svh;
+    background-image: var(--fundo-da-capa);
+  }
+  /* o globo acompanha o título (598 px para o de 41,9 px a 390, a razão da tela): a máscara do pôster cai sobre as letras
+     em qualquer largura, também deitado. Desde a parte D (24.11.2026), o título "O rascunho do seu site em 24h" fica em
+     duas linhas como o de antes: abaixo de 64rem, a letra não passa do que cabe na coluna ("seu site em 24h" mede 8,19
+     vezes a letra; a 390, 41,5 px em vez de 41,9; a 320, 33 px). Deitado e no tablet, a letra é a de sempre. */
+  /* Desde a parte U (24.11.2026; decisoes.md, item 15): o globo menor e inteiro, sem sangria, de min(largura − 48, 340)
+     px, centrado, com o ponto de Niterói 24 px abaixo das ações (o ponto fica a 0,7745 do quadro: 0,5 + 57,1/208);
+     assim o título fica acima do globo, e o lide e as ações, sobre a metade de cima dele, com o véu atrás. O pôster já
+     não leva a máscara do título; "Niterói" fica à direita do ponto, abaixo de "Montar orçamento". */
+  .palco {
+    --titulo-celular: min(var(--text-display), calc((100vw - 48px) / 8.25));
+    --w: min(100vw - 48px, 340px);
+  }
+  .titulo {
+    font-size: var(--titulo-celular);
+  }
+  .texto {
+    z-index: 2;
+  }
+  .texto::before {
+    content: none;
+  }
+  /* o véu atrás do lide: o marinho da capa, liso no meio e desfeito na borda (o contraste do lide sobre as linhas do
+     globo); as ações são sólidas ou de vidro e não precisam dele */
+  .lide {
+    position: relative;
+    isolation: isolate;
+  }
+  /* a cápsula de vidro sobre o globo inteiro (a parte U): sem a máscara do pôster, as linhas acesas passavam pelo vidro
+     e o bronze caía a 2,46:1; o véu marinho do vidro sobe de 0,45 a 0,86 e o branco do vidro desce de 0,1 a 0,06 (o vidro, o aro e a refração
+     continuam; 0,8 e 0,1 até a parte AB, quando o lide de três linhas desceu as ações sobre a terra mais clara, e o bronze
+     caiu a 4,42:1) */
+  .vinculo {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(179 179 179 / 0.05)),
+      rgb(15 42 71 / 0.86);
+  }
+  /* e o mesmo véu atrás das ações: a cápsula de vidro desfoca o que está atrás dela, e o que está atrás passa a ser o
+     marinho, e não as linhas acesas do globo (o bronze a 4,02:1 só com o véu do vidro) */
+  .acoes {
+    position: relative;
+    isolation: isolate;
+  }
+  .acoes::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8px 6px;
+    border-radius: 32px;
+    background: rgb(15 42 71 / 0.9);
+    filter: blur(12px);
+    pointer-events: none;
+  }
+  /* a parte W: com o giro perpétuo, as linhas acesas passam o tempo todo atrás do lide; o véu desce e sobe 18 px além
+     das linhas (a borda desfeita do desfoque ficava sobre o texto e deixava o pior pixel em 2,76:1) */
+  .lide::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -18px -10px;
+    border-radius: 24px;
+    background: rgb(15 42 71 / 0.95);
+    filter: blur(12px);
+    pointer-events: none;
+  }
+  .globo {
+    inset: auto;
+    left: calc(50% - var(--w) / 2);
+    top: calc(100% + 24px - var(--w) * 0.7745);
+    display: block;
+    width: var(--w);
+    height: var(--w);
+  }
+  .poster {
+    width: 100%;
+    height: 100%;
+  }
+  /* o começo do trilho (a parte U): a linha da margem, de logo abaixo do globo ao pé da capa; o andado e o ponto vêm
+     do trilho de secoes/passos.module.css, que começa no mesmo lugar (ilhas/meridiano.tsx). Desde a parte Y, a linha é
+     a escala gráfica (app/globals.css, --escala-*); aqui ela começa no trilho, sem fase. */
+  .palco::after {
+    content: "";
+    position: absolute;
+    left: calc(18px + env(safe-area-inset-left));
+    top: calc(100% + 24px + var(--w) * 0.2255 + 8px);
+    width: 9px;
+    height: 100svh;
+    color: rgb(243 239 236 / 0.4);
+    background-image: var(--escala-imagens);
+    background-size: var(--escala-tamanhos);
+    background-position-x: var(--escala-x);
+    background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+    pointer-events: none;
+  }
+  .rotulo {
+    position: absolute;
+    z-index: 2;
+    left: calc(50% - var(--w) * 0.0548 + 14px);
+    top: calc(100% + 24px - 0.5em);
+    display: block;
+    font-size: var(--text-pequeno);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    isolation: isolate;
+  }
+  /* o mesmo véu atrás de "Niterói" (a parte W): o rótulo anda com o globo e passa sobre as linhas acesas */
+  .rotulo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8px -10px;
+    border-radius: 12px;
+    background: rgb(15 42 71 / 0.94);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+  .pontoParado {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+@media (48rem <= width < 64rem) {
+  .capa {
+    padding-top: 13.5rem; /* os 72 px do cabeçalho e os 144 do md:py-36 */
+  }
+}

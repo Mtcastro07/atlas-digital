@@ -78,4 +78,4 @@ for (const arquivo of arquivos) {
       `${viradas} virada(s) de valor · área com cor ${((100 * comCor) / amostras).toFixed(1).replace(".", ",")}%`,
   );
 }
-console.log("\nA estratégia (producao/esteira/19-o-padrao-atlas.md, seção 5): campo de cor (muita área com cor e viradas), cena imersiva (80% ou mais de um valor, com a luz da matéria) ou folha clara extrema (claro, com a tipografia de cartaz e a textura). Claro, sem cor e sem viradas, e sem a escala e a textura da folha: a página sem cor (P2).");
+console.log("\nCompare com o mapa de valor do identidade.md (producao/esteira/19-o-padrao-atlas.md, seção 5; producao/esteira/06-cor-forma-e-superficie.md, seções 2.1 e 9.1). Três mapas medidos em 09.10.2026, como exemplos: o campo de cor, a cena imersiva e a folha clara extrema. Claro, sem cor e sem viradas, e sem a escala e a textura da folha: a página sem cor (P2). Para os fundos, os cortes, as emendas, a névoa e o salto duplo: node ferramentas/regua/conferir-cor.mjs.");

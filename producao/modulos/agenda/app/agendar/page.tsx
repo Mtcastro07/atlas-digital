@@ -61,15 +61,15 @@ export default async function Agendar({ searchParams }: { searchParams: Promise<
   return (
     <main id="conteudo" tabIndex={-1} className="outline-none">
       <section className="envelope mx-auto max-w-pagina pt-14 pb-10 md:pt-20">
-        <h1 className="max-w-[16ch] text-display font-semibold">{paginaDe("agendar").titulo}</h1>
-        <p className="mt-6 max-w-[52ch] text-destaque text-muted-foreground">{t.lide}</p>
+        <h1 className="max-w-[16ch] font-semibold">{paginaDe("agendar").titulo}</h1>
+        <p className="mt-6 max-w-[52ch] text-lide text-muted-foreground">{t.lide}</p>
         <div className="mt-8">
           <AcaoWhatsApp discreta />
         </div>
       </section>
 
       <section aria-labelledby="escolha" className="envelope mx-auto max-w-pagina pb-10">
-        <h2 id="escolha" className="text-titulo font-semibold">
+        <h2 id="escolha" className="font-semibold">
           {t.escolha}
         </h2>
         {servicos.length === 0 ? (
@@ -141,10 +141,10 @@ export default async function Agendar({ searchParams }: { searchParams: Promise<
 
       {servico && opcoes && (
         <section aria-labelledby="horarios" className="envelope mx-auto max-w-pagina pb-14">
-          <h2 id="horarios" className="text-titulo font-semibold">
+          <h2 id="horarios" className="font-semibold">
             {t.horarios}
           </h2>
-          <p className="mt-4 text-destaque text-muted-foreground">
+          <p className="mt-4 text-lide text-muted-foreground">
             {servico.nome}, {diaPorExtenso(instanteEmNiteroi(dia, "12:00"))}
           </p>
           {opcoes.length === 0 ? (

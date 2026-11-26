@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Fixar quanto um site do Atlas pode pesar e demorar no aparelho de quem o visita, como se mede sem se enganar, que técnicas cumprem os limites (cada uma com o caso real que a ensinou) e o que ainda está acima da meta."
+---
+
 # 15 · Desempenho
 
 > **Para que serve.** Fixar quanto um site do Atlas pode pesar e demorar no aparelho de quem o visita, como se mede sem se enganar, que técnicas cumprem os limites (cada uma com o caso real que a ensinou) e o que ainda está acima da meta.
@@ -12,7 +19,7 @@
 > - A meta de INP e a da troca de página são RATIFICADO (vêm do padrão de design de 07.10.2026); nenhuma das duas foi medida.
 > - O ritmo de 60 quadros por segundo (seção 2.4) é porta de entrega de todo site desde 28.10.2026, por pedido do usuário (22 e 27.10.2026). As técnicas das seções 5.15 a 5.17 foram medidas no site do Atlas em 27 e 28.10.2026, e a 5.18 em 01 e 02.11.2026. A entrada por CSS e a página no topo estão na base desde 02.11.2026 (seção 2.4); o site do Atlas ainda não cumpre a porta na navegação (seção 6).
 >
-> **Atualizado em:** 03.11.2026: o vidro sai enquanto a página rola (seção 5.19) e a passiva começa com metade à vista (seção 5.8). Antes, 02.11.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor: "o desempenho medido também fica, como qualidade"): as Core Web Vitals como meta que avisa nos sites de marca (seção 2.2); a imagem nos pixels de tela, com a decodificação que não trava (seção 5.9); o 3D em todo plano, depois do LCP (seção 5.11); o ambiente de todo plano (seção 5.8). Antes, 03.11.2026: o vidro sai enquanto a página rola (seção 5.19) e a passiva começa com metade à vista (seção 5.8).
 
 ---
 
@@ -25,7 +32,7 @@
   - **o deslocamento da página (CLS):** reprova;
   - **o funcionamento sem script e com movimento reduzido:** reprova (`00-principios.md`, seção 4);
   - **o ritmo dos quadros:** reprova quando a página não desenha a 60 quadros por segundo na rolagem, no menu, na navegação e na figura, no celular médio e na mesa (seção 2.4);
-  - **o travamento:** reprova só além da barreira, quando a página trava até num aparelho médio (seção 2.1). Abaixo dela, o tempo (LCP, TBT, INP) e o peso só se medem e se relatam, sem meta nem porta de regressão (decisão de Gabriel Ribeiro Ota Yida (CEO), transmitida pelo usuário em 08.10.2026, à noite: "o tamanho do site não importa, e sim só seu design. Apenas em casos extremos, onde ele ultrapassa uma barreira muito grande e fica travado até mesmo para dispositivos médios").
+  - **o travamento:** reprova só além da barreira, quando a página trava até num aparelho médio (seção 2.1). Abaixo dela, o peso só se mede e se relata, e o tempo (LCP, TBT, INP) é **meta que avisa** desde 08.11.2026 (seção 2.2): o aviso vai ao relatório de QA com a causa e o conserto proposto, e nunca reprova nem tira uma cena da direção de arte; não há porta de regressão (até 08.11.2026, "sem meta"; a decisão de Gabriel Ribeiro Ota Yida (CEO), transmitida pelo usuário em 08.10.2026, à noite: "o tamanho do site não importa, e sim só seu design. Apenas em casos extremos, onde ele ultrapassa uma barreira muito grande e fica travado até mesmo para dispositivos médios").
 - **O peso compra o que se vê, e o que é da marca:** o motor da peça, o vídeo da capa, a fonte da marca, o movimento. Nunca o efeito de catálogo, que a avaliação anti-IA continua reprovando (`11-anti-ia.md`; `00-principios.md`, seção 9). O peso que não aparece na tela (uma biblioteca inteira para um efeito, uma imagem sem recorte) continua defeito: entra pela regra de tecnologia (`13-tecnologia-e-estrutura.md`, seção 9).
 - **No site do Atlas,** vale a ordem do `CLAUDE.md` do repositório do Atlas: celular primeiro, desempenho em aparelho modesto e acabamento premium, nesta ordem (DECIDIDO).
 
@@ -64,9 +71,9 @@ Valem para **todo plano e todo site** ([todos]), **no computador e no celular**:
 | **TBT** (o bloqueio da página na carga) | **300 ms** | Idem | **Não cumprida:** 716 ms de mediana no início, em 03.10 (seção 6). Coincidência de número: os 716 ms de linha principal do módulo da onda do Spell UI (seções 4.5 e 5.7) são outra grandeza, medida no rastro, antes da correção |
 | **INP** (a resposta a um toque ou clique) | **200 ms** | Seção 4.6 | **Nunca medido.** O limite é o "bom" do Google [V: https://web.dev/articles/vitals] |
 | **Troca de página** | **400 ms** | À mão, gravando a tela | RATIFICADO (do padrão de design). A transição do Atlas leva mais: a página que entra começa aos 160 ms e dura 700 ms. A decidir em `09-movimento.md` |
-| **Notas do Lighthouse**, perfil de celular padrão | Desempenho ≥ 90; Acessibilidade, Boas práticas e SEO = 100 | Lighthouse, 3 execuções | Cumpridas em 01.10, salvo o desempenho da barbearia de exemplo (87 a 89, pela compilação do 3D no desenho em software do Lighthouse). **[ex]** O SEO dá 66 nos sites de exemplo por causa do `noindex` obrigatório; não é defeito |
+| **Notas do Lighthouse**, perfil de celular padrão | Desempenho ≥ 90; Acessibilidade, Boas práticas e SEO = 100 | Lighthouse, 3 execuções | Cumpridas em 01.10, salvo o desempenho da barbearia de exemplo (87 a 89, pela compilação do 3D no desenho em software do Lighthouse). Desde 10.11.2026, o site com WebGL mede-se também com a cena desligada, e a nota que vale é a da reserva; a diferença é "o custo da cena no desenho em software", registrado sem aviso de defeito (`../qualidade/08-desempenho.md`, seção 3). **[ex]** O SEO dá 66 nos sites de exemplo por causa do `noindex` obrigatório; não é defeito |
 
-**Nos sites de marca, desde 08.10.2026, à noite, o tempo não é porta** (decisão de Gabriel Ribeiro Ota Yida (CEO), transmitida pelo usuário em 08.10.2026, à noite: "o tamanho do site não importa, e sim só seu design. Apenas em casos extremos, onde ele ultrapassa uma barreira muito grande e fica travado até mesmo para dispositivos médios"). As metas desta tabela e a regressão relativa (seção 4.4) ficam para o site do Atlas e para o diagnóstico: quando a barreira do travamento (seção 2.1) reprova, o Lighthouse e o rastro de desempenho dizem onde está a causa. A porta é a barreira, porque ela é alta o bastante para não reprovar por sorte: o TBT do mesmo código variou de 357 a 1.089 ms em sete execuções, e a barreira de bloqueio é de 3 s com a CPU 4×.
+**Nos sites de marca, desde 08.10.2026, à noite, o tempo não é porta; desde 08.11.2026, é meta que avisa** (os limiares "bons" do Google: LCP de 2,5 s, INP de 200 ms, CLS de 0,1, no percentil 75, https://web.dev/articles/vitals [V]; o TBT de 300 ms), e o aviso vai ao relatório de QA com a causa. O júri de desenvolvimento do Awwwards lê o desempenho, e a busca usa esses limiares (`../estudos/2026-11-08-limitadores-e-conducao.md`, M-23). A porta continua a barreira e os quadros. **Desde 08.10.2026, à noite, a regra era:** (decisão de Gabriel Ribeiro Ota Yida (CEO), transmitida pelo usuário em 08.10.2026, à noite: "o tamanho do site não importa, e sim só seu design. Apenas em casos extremos, onde ele ultrapassa uma barreira muito grande e fica travado até mesmo para dispositivos médios"). As metas desta tabela e a regressão relativa (seção 4.4) ficavam para o site do Atlas e para o diagnóstico (desde 08.11.2026, as metas também avisam nos sites de marca, sem reprovar): quando a barreira do travamento (seção 2.1) reprova, o Lighthouse e o rastro de desempenho dizem onde está a causa. A porta é a barreira, porque ela é alta o bastante para não reprovar por sorte: o TBT do mesmo código variou de 357 a 1.089 ms em sete execuções, e a barreira de bloqueio é de 3 s com a CPU 4×.
 
 **No site do Atlas,** como até então: a meta absoluta **avisa**, e a **regressão relativa** bloqueia (seção 4.4).
 
@@ -93,6 +100,9 @@ Valem para **todo plano e todo site** ([todos]), **no computador e no celular**:
 - **Como se mede:** a régua dos quadros (`../qualidade/02-regua.md`, seção 12). **Como se lê:** a mediana de 3, duas sessões separadas, o controle e o A/B intercalado (`../qualidade/08-desempenho.md`, seção 11).
 - **Junto da barreira do travamento (seção 2.1), não no lugar dela.** A barreira barra o extremo, na carga e no aparelho médio; esta régua mede o quadro a quadro dos gestos.
 - **O "sem matar o celular":** a régua relata a ocupação da linha principal durante o gesto, sem reprovar. É a folga que o site deixa ao aparelho.
+- **O pé da tela, a GPU e o aparelho real** (desde 10.11.2026; `../qualidade/02-regua.md`, seção 12, "O que ela não vê"): no celular, o quadro parcial do pé da tela (`Swap skipped.`) sai do em dia e do p95, e o pior com ele fica como aviso; o tempo de GPU por quadro e o desenhador do WebGL se relatam (aviso acima de 8 ms na mesa; a medida em desenho por software não vale como prova); e o perfil `android` (`--aparelho=android`) mede no aparelho, sem estrangulamento, como aviso. A porta no aparelho real para a cena de GPU e o aparelho de referência: pendente de decisão dos sócios (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`); até lá, a porta é a desta tabela.
+- **A origem dos 95%:** a calibrar com as técnicas da lista aprovada (`../qualidade/regua/calibracao/README.md`; a lacuna L12); até lá, o número de 22.10.2026, sem fonte.
+- **A navegação com a cortina** (a troca com a assinatura, `13-tecnologia-e-estrutura.md`, seção 3.7, regra 4b; desde 10.11.2026): **pendente de decisão dos sócios** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`), a leitura da porta quando a cortina parada cobre o commit. Até lá, ela se mede pelo critério desta tabela, sem regra especial.
 
 **Objetivo.** O movimento é parte do premium (`09-movimento.md`), e o premium que engasga no celular parece quebrado. Os 50 ms são o limiar da tarefa longa: três batidas perdidas seguidas são um tropeço que se vê. O cliente do comércio local abre o site num Android intermediário; por isso a porta é a CPU 4×, e o aparelho de entrada (6×) avisa.
 
@@ -350,7 +360,7 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
 - **Regra:** o que não aparece na primeira tela e depende de um gesto carrega quando o gesto começa (ponteiro, toque, foco), não com o navegador ocioso. Use `next/dynamic` com `ssr: false`.
 - **Objetivo:** a carga ociosa executa o módulo inteiro para quem nunca o usa.
 - **Caso real:** pré-carregar o painel do menu com o navegador ocioso custava 160 ms com CPU 20×.
-- **Exceção:** a carga ociosa (`lib/ocioso.ts`) serve ao que é certo de ser usado e caro de preparar, como as faces do 3D (seção 5.11).
+- **Exceção:** a carga ociosa (`lib/ocioso.ts`) serve ao que é certo de ser usado e caro de preparar, como as faces do 3D (seção 5.11). A cena 3D segue os quatro casos de `09-movimento.md`, seção 7, condição 2 (desde 10.11.2026): a da primeira tela e a seguinte, no ocioso; as demais, pela aproximação; a que só abre por gesto, no primeiro sinal de intenção.
 
 ### 5.4 · Elemento nativo antes de biblioteca de primitivos
 
@@ -358,15 +368,22 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
 - **Objetivo:** o `Button` do Base UI custava 17 KB de script inicial; com `Toggle` e `ToggleGroup`, ~36 KB. Isso é três quartos da folga do teto (seção 2.1), sem ganho para o visitante.
 - **Varia por:** o Base UI fica onde resolve o que o nativo não resolve bem: o painel lateral (`Sheet`), que carrega sob demanda. A auditoria técnica de 07.10.2026 propôs (P2) o `<dialog>` nativo também no menu: sairiam o `@base-ui/react` e o `cn` do código do navegador. Num site novo, comece pelo `<dialog>` (`16-acessibilidade.md`, seção 3.5) e só traga o `Sheet` se medir ganho.
 
-### 5.5 · A menor versão da biblioteca, e o resto fora dela
+### 5.5 · A menor versão que faz o gesto
 
-- **Regra:** do Motion, só `motion/mini` e `motion/react-mini`.
-  - **Contagem de números:** `lib/contar.ts`, que escreve o texto do elemento direto.
+> **REVISTO em 10.11.2026, pelo condutor** (`../estudos/2026-11-10-limitantes-de-design/correcoes/02-T1-T12-movimento-e-tecnica.md`, T6). Até então: "do Motion, só `motion/mini` e `motion/react-mini`", regra do tempo em que havia teto de script; ela tirava o arraste com elástico, o `layout`, o `layoutId` e a mola ligada ao ponteiro que a `09-movimento.md`, seção 16, pede.
+
+- **Regra:**
+  - **A interface comum** (a entrada, a confirmação, a sequência curta): `motion/react-mini`, o `useAnimate` de 3,3 kB, que "exclusively uses WAAPI" (Motion, "Reduce bundle size") [V].
+  - **O gesto e o leiaute** (o arraste com elástico, a soltura que herda a velocidade, o `layout`, o `layoutId`, a mola ligada ao ponteiro): o componente `m` dentro de `LazyMotion`, "just over 5kb for the initial render", com os recursos carregados depois da primeira renderização, por `features={() => import("./recursos-do-gesto").then((r) => r.default)}` [V]. O arquivo de recursos exporta `domMax` (+38 kB: "pan and drag gestures and layout animations") quando há arraste ou leiaute; `domAnimation` (+24 kB: animações, variantes, saída, toque, hover e foco, sem arraste nem leiaute) quando basta [V]. `LazyMotion` com `strict`, para que um `motion.div` inteiro não entre por engano.
+  - **Só na ilha do gesto,** carregada no primeiro sinal de intenção (`13-tecnologia-e-estrutura.md`, seção 3.1, regra 2), com `MotionConfig reducedMotion="user"`.
+  - **Contagem de números:** `lib/contar.ts` (na base desde 10.11.2026), que escreve o texto do elemento direto, sem dependência; o countUp.js entra só pelo catálogo (`componentes/README.md`, seção 6).
   - **Classes no navegador:** sem `cn`. Use string montada à mão.
 - **Objetivo:**
-  - a versão híbrida do Motion, que anima números, custaria 23 KB a mais só para a contagem;
+  - nos sites de marca não há teto de script (seção 2.1): o que conta é que o peso chegue depois da primeira tela e só na página que tem o gesto. A regra antiga vinha do tempo dos 180 KB;
+  - a versão híbrida do Motion, que anima números, custaria 23 KB a mais só para a contagem (a versão híbrida só para contar não se justifica);
   - o motor de fusão de classes custava ~9 ms de CPU na carga, 180 ms com CPU 20×.
-- **Como conferir:** a régua (script inicial), antes e depois de cada import novo.
+- **Como conferir:** a régua (script inicial), antes e depois de cada import novo, sem o `domMax` na carga da página; a régua dos quadros no gesto `figura` da ilha, no celular 4×.
+- **Alternativa:** o utilitário de arraste próprio, sem o Motion, para o site que não quer a dependência (a lacuna L11 do estudo de 10.11.2026).
 
 ### 5.6 · Fontes: poucas, recortadas, da casa
 
@@ -374,8 +391,8 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   1. Hospedadas junto ao site (`next/font/local`), nunca de servidor externo.
   2. Até duas famílias.
   3. Recortadas ao subconjunto latino, aos pesos e aos recursos tipográficos usados (o procedimento em `05-tipografia.md`).
-  4. Pré-carga só das fontes **desta** página.
-  5. `display: swap` por padrão; `optional` quando a troca tardia refaz o leiaute e pesa no TBT.
+  4. **Pré-carga só das fontes desta página,** e sempre a do título da capa.
+  5. **`display: swap` em toda fonte de exibição e de título,** com a reserva métrica do `next/font` (`adjustFontFallback`, que ajusta o tamanho e as alturas da fonte do sistema sob a da marca; no `next/font/local`, `'Arial'` por padrão ou `'Times New Roman'` para a serifa) [V, `node_modules/next/dist/docs/01-app/03-api-reference/02-components/font.md`, conferido no Next 16.4.5 da base em 10.11.2026]. **`optional` só na fonte do corpo,** e só quando a troca tardia pesa no TBT medido no protocolo da seção 4.3. A fonte da capa nunca em `optional`: a primeira impressão se forma em ~50 ms (Lindgaard et al., 2006, `../estudos/2026-11-10-percepcao-premium/04-percepcao-e-lacunas.md`, A1), e é a da primeira visita. Até 10.11.2026: "`display: swap` por padrão; `optional` quando a troca tardia refaz o leiaute e pesa no TBT", que podia deixar o título da capa na fonte do aparelho justo na primeira visita.
 - **Objetivo:** fonte é o maior custo de bytes de um site de marca e pode deslocar o leiaute.
 - **Por que hospedar junto:** nenhum dado do visitante sai do domínio; o carregamento acelera, porque some a resolução de nome e a negociação com dois domínios estranhos; e o site passa a funcionar sem rede externa. **Custo:** de 4 a 6 arquivos por nicho, de 100 a 200 KB, que se mede e não se presume [FU: pacote de conformidade de 30.08.2026, seção 5, no repositório do Atlas].
 - **Casos reais:**
@@ -384,12 +401,20 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   - **Pré-carga seletiva piorou:** pré-carregar só a Archivo Black, em vez das três, levou o FCP simulado de 0,90 para 1,36 s e o LCP com CPU 20× de 2,13 para 2,86 s. As três seguiram pré-carregadas. **Meça antes de mudar a pré-carga.**
   - **Fonte de outro site:** a pré-busca do `<Link>` e a fusão de CSS do empacotador traziam as fontes da nutrição para "Para quem". Resolvido com `<a>` comum para os sites de exemplo e uma declaração própria da fonte da tela (`13-tecnologia-e-estrutura.md`, seção 3.7).
 - **Custo aceito:** nos aparelhos da Apple, o Inter é baixado e não é usado (a pré-carga não sabe o aparelho): 22,4 KB.
-- **Como conferir:** a régua (fontes por página); o protocolo da seção 4.3 quando mudar `display` ou pré-carga.
+- **Como conferir:** a régua (fontes por página); o protocolo da seção 4.3 quando mudar `display` ou pré-carga (o CLS na carga, o LCP e o TBT, antes e depois); o CLS na carga continua em 0,05 (falha); a captura da capa com a rede lenta (o perfil de celular) mostra a fonte da marca no LCP.
 
-### 5.7 · Nenhum script escreve estilo a cada quadro
+### 5.7 · O que reprova é o quadro perdido, e não a propriedade
 
-- **Regra:** movimento é CSS ou Web Animations API, em `transform` e `opacity`. Nada de `requestAnimationFrame` que escreva estilo ou variável de CSS a cada quadro, salvo o ajuste medido de uma peça interativa (a inclinação: uma escrita por quadro, só com ponteiro fino).
-- **Objetivo:** escrever estilo por quadro obriga o navegador a recalcular estilo e pintar a cada quadro, na mesma linha principal que desenha a página.
+> **REVISTO em 10.11.2026, pelo condutor** (`../estudos/2026-11-10-limitantes-de-design/correcoes/02-T1-T12-movimento-e-tecnica.md`, T5). Até então, a seção se chamava "Nenhum script escreve estilo a cada quadro" e dizia: "movimento é CSS ou Web Animations API, em `transform` e `opacity`. Nada de `requestAnimationFrame` que escreva estilo ou variável de CSS a cada quadro, salvo o ajuste medido de uma peça interativa". A letra vetava o MorphSVG, o Lottie em SVG, o canvas 2D, o traço que se desenha, a fonte variável animada e a luz que segue o ponteiro, que a `09-movimento.md`, seção 5, e a lista aprovada já permitiam pela medida.
+
+- **Regra:** o movimento parte do compositor (`transform`, `opacity`, `translate`, `rotate`, `scale`), pelo CSS ou pela Web Animations API. O resto entra **pela medida**, e não por uma lista: o script que escreve a cada quadro (o GSAP, o Motion, o laço do three.js, o canvas 2D, o Lottie, o MorphSVG, a luz que segue o ponteiro) é permitido quando a régua dos quadros aprova, no celular 4× e na mesa, e, se a cena pesa na GPU, no aparelho real (`../qualidade/08-desempenho.md`, seção 8).
+- **O que continua vedado:** escrever a cada quadro uma propriedade que refaça o **leiaute** da página (largura, altura, margem, `top`, a posição de um elemento no fluxo), e trocar a cada quadro uma classe ou um atributo que o CSS da página inteira lê (o caso da lente de `/para-quem`, abaixo).
+- **As propriedades que repintam,** cada uma com o cuidado:
+  - `stroke-dashoffset` (o traço que se desenha) e o `d` do SVG (o MorphSVG): só dentro de um SVG com tamanho fixo e isolado (`contain: strict` no invólucro);
+  - `font-variation-settings`: só num título curto, com a variável registrada (`@property`, `inherits: false`);
+  - `background-position` e o degradê: só numa camada própria;
+  - o canvas 2D: com a resolução limitada a 2× e parado fora da tela e na pausa (`09-movimento.md`, seção 5, itens 4 e 5).
+- **Objetivo:** escrever a cada quadro o que obriga o navegador a refazer o leiaute ou a recalcular o estilo da página inteira custa a linha principal que desenha a página; o que fica no compositor, ou repinta só uma camada pequena e isolada, a régua dos quadros mede e aprova ou reprova. Os casos abaixo ficam como lição: mostram o que a medida pega, e não uma propriedade proibida.
 - **Caso real (03.10):** a primeira adaptação da onda de cor movia o degradê por uma variável de CSS a cada quadro, por ~2,7 s, durante a carga. Com CPU 20×, foram:
   - 716 ms de linha principal no módulo dela;
   - ~800 ms a mais de estilo e pintura no documento;
@@ -398,7 +423,7 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   Refeita só com `transform` (uma cópia da palavra numa janela que passa), virou componente de servidor e a diferença sumiu. O Shimmer Text original tinha o mesmo defeito: movia o fundo.
 - **Caso da régua dos quadros** (22.10.2026, numa versão do Atlas descontinuada no mesmo dia, 8cb50ad: o número não vale para o site de hoje; o mecanismo vale): a lente de `/para-quem` trocava um atributo `data-*` nos rótulos e nos nós a cada movimento do ponteiro. Cada troca recalculava o estilo: ~10 ms por quadro com a CPU 4×, e só 67% dos quadros em dia no celular 6×. Trocar atributo ou classe a cada quadro é escrever estilo a cada quadro.
 - **Como fazer, quando uma variável de CSS precisa animar:** registrá-la com `@property` e `inherits: false`. Sem isso, ela força repintura [V: Motion, lista de desempenho de animações].
-- **Como conferir:** o rastro com CPU 20× durante a entrada; nenhuma tarefa periódica de script durante a animação.
+- **Como conferir:** a régua dos quadros no gesto que a peça anima, no celular 4× e na mesa; e o rastro com CPU 20× durante a entrada da capa (o LCP não pode atrasar: `09-movimento.md`, seção 5, item 11).
 
 ### 5.8 · Movimento contínuo só onde se vê
 
@@ -411,15 +436,15 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   - **Pausa barata:** a pausa deixou de usar seletor universal.
   - **SVG redesenhado:** os meridianos da esfera da capa animam `transform` em elementos SVG, que o navegador redesenha a cada quadro (não vão para a GPU como em HTML), numa volta de 16 s. Por isso: quatro meridianos no celular (a metade), pausa fora de vista e nenhuma camada extra, porque oito camadas de 640 px custariam dezenas de MB de memória de vídeo. A esfera em si não pesou no TBT: sem a animação, o número foi o mesmo.
   - **O laço que desenha a cada quadro** (22.10.2026, na mesma versão descontinuada; confirmado por retirada): o mostrador do prazo desenhava um `Path2D` por casa de 3 px a cada quadro da troca de algarismo, a cada segundo, e a Terra rodava a 30 quadros por segundo. Com a pausa do próprio site, na rolagem do início no celular 4×, os quadros parciais caíram de 19–71 para 5–8 por vez, o em dia subiu de 96,1% para 99,3% e o pior caiu de 12 para 2 batidas. Na tela, o laço disputa a linha principal com a rolagem: meça a rolagem com e sem a pausa.
-- **Varia por:** **[E]** e **[P]** não têm ambiente contínuo; **[C]** tem a camada completa, com as mesmas regras (`03-planos.md`).
+- **Varia por:** nada; o ambiente é de todo plano, com as mesmas regras (`09-movimento.md`, seção 4). Até 08.11.2026, a linha dizia que o Essencial e o Profissional não tinham ambiente contínuo, em contradição com `09-movimento.md`, seção 4, desde 09.10.2026.
 
 ### 5.9 · Imagens preparadas, com dimensão e prioridade certas
 
 - **Regra:**
-  1. **Preparo antes de publicar:** toda imagem é preparada na hora de entrar em `public/`, em WebP (AVIF quando ganhar no tamanho), na largura em que aparece. Os retratos saem em 480 × 480, qualidade 82 (`ferramentas/preparar-fotos.mjs`, em `13-tecnologia-e-estrutura.md`, seção 4).
+  1. **Preparo antes de publicar:** toda imagem é preparada na hora de entrar em `public/`, em AVIF e WebP, nos **pixels de tela** em que aparece (a largura em px CSS × 1, × 2 e, no celular, × 3), numa geração só a partir do original, com a qualidade escolhida pela medida (SSIMULACRA 2 de 85 ou mais nas fotos do cliente) e não por um número fixo (`ferramentas/preparar-fotos.mjs`; `08-imagem-e-fotografia.md`, seção 8). Até 08.11.2026, a regra pedia WebP "na largura em que aparece" e os retratos em 480 × 480, qualidade 82; a largura em px CSS sem a densidade amoleceu as fotos na tela Retina.
   2. **Dimensão declarada:** `<img>` com `width` e `height` sempre.
   3. **Prioridade:** a maior imagem da primeira tela carrega **com prioridade** (`fetchPriority="high"`, sem `loading="lazy"`).
-  4. **O resto:** `loading="lazy"`, `decoding="async"` e o esqueleto enquanto não chega.
+  4. **O resto:** `loading="lazy"`, `decoding="async"` e o esqueleto enquanto não chega. A revelação de uma foto espera o `img.decode()` antes de animar, e nada repinta a foto a cada quadro durante a rolagem (filtro, máscara animada, `backdrop-filter`). Quando a régua dos quadros acusa o travamento, corrige-se a causa (a revelação, o filtro), e não a resolução da foto: o Chromium decodifica as imagens fora da linha principal ("image decoding can proceed in parallel on other threads", https://chromium.googlesource.com/chromium/src/+/HEAD/docs/how_cc_works.md) [FU]. A régua da imagem (`../qualidade/regua/conferir-imagem.mjs`) reprova a foto ampliada.
   5. **JPEG:** só no cartão de compartilhamento (1200 × 630, de 53 a 92 KB no Atlas), onde a compatibilidade com os aplicativos de mensagem pesa mais.
   6. **Mesmo código nos dois modos:** `<img>` comum com arquivos já preparados. O export estático perde a otimização de imagem do Next sem um carregador próprio (documentação do Next, guia de export estático) [V].
 - **Objetivo:**
@@ -440,12 +465,12 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
 - **Proibido por padrão:** `content-visibility: auto` nas seções. A altura estimada tirava as âncoras do lugar (`#duvidas` caía 1.693 px fora) e trocava um CLS por um defeito de navegação. **A exceção** (desde 28.10.2026) é a da seção 5.17: só quando a régua dos quadros a pede, com as âncoras que desenham antes de medir e a página que abre no topo.
 - **Caso real:** a esfera da capa nascia centrada num bloco de texto ainda curto (numa carga em partes, a primeira pintura chegava antes do fim do HTML) e descia 150 px quando o bloco crescia, e o anteparo subia: CLS de até 0,1 com CPU lenta. A correção de 01.10: a esfera vem **depois do texto no HTML**, e o topo do anteparo é fixo, em `rem`; o CLS ficou em 0 [V: `documentacao/atlas--arquitetura-web.md`, seção 3]. Resta um CLS de 0,1 intermitente com CPU 20× (seção 6).
 
-### 5.11 · 3D: motor próprio, carga por partes, resolução ajustada
+### 5.11 · 3D: depois do LCP, por partes, com a resolução ajustada
 
-**Varia por:** só **[C]**, e só nas condições de `13-tecnologia-e-estrutura.md`, seção 9.2.
+**Varia por:** nada; em todo plano, nas condições de `09-movimento.md`, seção 7 (desde 08.11.2026; até então, só [C]).
 
 - **Regra:**
-  1. Motor próprio ou leve, medido (o da barbearia de exemplo tem ~16 KB), carregado depois da página.
+  1. A biblioteca da lista aprovada (o three.js, com o React Three Fiber; `13-tecnologia-e-estrutura.md`, seção 10.0) ou o motor próprio, medidos, carregados depois do LCP (`next/dynamic` com `ssr: false`, numa ilha), pelos quatro casos de `09-movimento.md`, seção 7, condição 2 (a posição da cena e o gesto; desde 10.11.2026). O `<canvas>` não é elemento do LCP: o LCP é o texto ou o pôster, e baixar o three.js antes dele o atrasa (https://web.dev/articles/lcp) [V]. A compilação dos shaders e a decodificação do modelo em cima de um clique pioram o INP: fazem-se no ocioso, antes da interação.
   2. Compilação paralela dos *shaders* (`KHR_parallel_shader_compile`).
   3. As faces preparadas uma ficha por vez, com o navegador ocioso, as da página aberta primeiro.
   4. Textura num canal só (luminância) quando a peça é monocromática.
@@ -463,6 +488,16 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   - o vídeo, quando o plano o prevê, é hospedado junto;
   - o WhatsApp é um vínculo (navegação), não um componente.
 - **Objetivo:** cada terceiro custa DNS, conexão, script que o site não controla e dado do visitante enviado para fora.
+- **O serviço de fora e o equivalente do próprio domínio** (desde 10.11.2026, pelo condutor): a direção não corta a técnica por achar que ela exige terceiros; traz-se a técnica para casa.
+
+  | O que o premiado busca fora | O equivalente do próprio domínio | A peça do kit |
+  |---|---|---|
+  | O vídeo no Vimeo, no Mux ou no YouTube | O arquivo preparado (as versões por largura, o pôster) e, para o vídeo longo, o HLS servido do domínio, com o bloco da política de conteúdo para o fluxo | `08-imagem-e-fotografia.md`, seção 9; as lacunas L7 (o preparo) e L1 (a política) do estudo de 10.11.2026 |
+  | A fonte por assinatura (Adobe Fonts e afins, que servem só dos próprios servidores [NV]) | A fonte comprada com a licença de fonte para web **com auto-hospedagem**, recortada e servida em `.woff2` (`05-tipografia.md`); a licença guardada ao lado do arquivo. **Pendente de decisão de Matheus Azevedo Abreu** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`): a leitura de cada licença de fonte para auto-hospedagem, caso a caso. Até lá, vale a regra de hoje: só a fonte cuja licença, lida no arquivo, permite hospedar no site (`05-tipografia.md`, seção 3) | `ferramentas/baixar-fonte.mjs` |
+  | A cena hospedada no Spline | O `.glb` do Blender, com o Draco e o KTX2 do domínio | `09-movimento.md`, seção 15.5; a lacuna L1 |
+  | O mapa 3D ou o mapa incorporado | O mapa vetorial do bairro, dos dados abertos com a atribuição; o relevo extrudado em three.js, se a direção o pede; o mapa externo só como vínculo | `ferramentas/gerar-mapa.mjs` |
+  | A CDN de imagem (o redimensionamento sob demanda) | As versões preparadas no build, em AVIF, WebP e JPEG, por largura | `ferramentas/preparar-fotos.mjs` |
+  | O decodificador ou o WASM no CDN da biblioteca (o Draco no `gstatic`, o Rive e o dotLottie no `unpkg` e no `jsdelivr`) | O arquivo copiado para `public/`, com o caminho local na API (`useGLTF(caminho, "/draco/")`; `RuntimeLoader.setWasmUrl`; `setWasmUrl`) | A lacuna L1 |
 - **Como conferir:** a régua, bloco 5: o pedido externo e a violação da política de conteúdo reprovam.
 
 ### 5.13 · Cache: o que tem hash é para sempre; o resto, não
@@ -489,7 +524,7 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
 
 ### 5.15 · A troca de página sem a View Transition do React
 
-- **Regra:** a troca de página é a **entrada por CSS**: a página nova sobe e acende a partir do commit, e a que sai some de uma vez. **Não** o `<ViewTransition>` do React na troca de página. O código está em `13-tecnologia-e-estrutura.md`, seção 3.7, regra 4; as durações, em `09-movimento.md`, seção 8.
+- **Regra:** a troca de página é a **entrada por CSS**: a página nova sobe e acende a partir do commit, e a que sai some de uma vez. **Não** o `<ViewTransition>` do React na troca de página. O código está em `13-tecnologia-e-estrutura.md`, seção 3.7, regra 4; as durações, em `09-movimento.md`, seção 8. A troca com a assinatura (a cortina que cobre o commit, pelo `next-transition-router`) é o caminho (b) da mesma regra, desde 10.11.2026, com a cortina fora da caixa do `template.tsx` e os cuidados abaixo.
 - **Objetivo:** a navegação a 60 quadros no celular (seção 2.4).
 - **Caso real** (27.10.2026, o site do Atlas, `/` no celular 4×; o rastro com as categorias `blink`, `cc`, `viz` e `gpu`). O toque no vínculo abre uma cadeia de tarefas seguidas, com a tela pausada pela View Transition entre elas:
   1. a captura da página velha: 27,2 ms, com um recálculo de estilo de 18,6 ms em 672 elementos (a página inteira, com os pseudoelementos);
@@ -654,11 +689,13 @@ Antes do rascunho e antes da publicação (o ciclo completo está em `../qualida
 - [ ] Régua sem falha no bloco 5: nos sites de marca, o peso relatado, sem teto (no Atlas, 180 KB, 90 KB e 1,5 MB); CLS ≤ 0,05, zero pedido externo, zero erro.
 - [ ] A barreira do travamento sem falha (régua, passagem 2b). No site do Atlas, também o Lighthouse no protocolo (seção 4.3): LCP com CPU 20× ≤ 2,5 s; TBT anotado, com a comparação à base quando houver mudança de script.
 - [ ] A régua dos quadros sem falha (seção 2.4): a rolagem, o menu, a navegação e a figura, no celular 4× e na mesa, em duas sessões separadas; os avisos do 6× lidos e registrados.
-- [ ] Notas do perfil padrão: Desempenho ≥ 90; Acessibilidade, Boas práticas e SEO = 100 (SEO 66 só em **[ex]**). Abaixo de 90, a causa fica registrada.
+- [ ] Notas do perfil padrão: Desempenho ≥ 90; Acessibilidade, Boas práticas e SEO = 100 (SEO 66 só em **[ex]**). Abaixo de 90, a causa fica registrada. No site com WebGL, as duas medianas (com a cena e com `--disable-webgl`): a reserva abaixo de 90 é defeito; a cena abaixo, com a reserva em 90 ou mais, é o custo da cena, registrado (`../qualidade/08-desempenho.md`, seção 3).
 - [ ] A maior imagem da primeira tela com prioridade; as outras preguiçosas, com dimensão.
 - [ ] Nenhuma fonte de outro site pré-carregada; nenhuma fonte de servidor externo.
-- [ ] Nenhum script escrevendo estilo a cada quadro; o ambiente pausa fora da tela.
+- [ ] Nenhum script repintando ou refazendo o leiaute a cada quadro (o GSAP, o Lenis e o three.js escrevem no compositor, medidos na régua dos quadros); o ambiente pausa fora da tela.
 - [ ] O vidro sob o qual a página passa deixa o desfoque enquanto ela rola (seção 5.19).
-- [ ] **[C]** 3D: carga por partes, reserva sem WebGL, resolução ajustada, TBT medido no perfil de computador e no de celular.
+- [ ] 3D (em todo plano): carga depois do LCP, por partes, reserva sem WebGL, resolução ajustada, TBT e INP medidos no perfil de computador e no de celular.
+- [ ] As Core Web Vitals lidas contra a meta que avisa (LCP 2,5 s, INP 200 ms, CLS 0,1), com a causa de cada aviso no relatório de QA.
+- [ ] A régua da imagem sem falha (`../qualidade/regua/conferir-imagem.mjs`): nenhuma foto acima de 1,25× a densidade-alvo.
 - [ ] Depois de publicar: Lighthouse e primeiro byte no endereço real (`18-publicacao-e-manutencao.md`).
 - [ ] As medidas registradas no `README.md` ou no `decisoes.md` do cliente, com data, máquina e commit.

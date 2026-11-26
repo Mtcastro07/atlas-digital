@@ -2,15 +2,15 @@
 
 > **Para que serve.** Os estudos de 30.08 a 08.10.2026 aplicados em código: os três sites de exemplo do Atlas, um por plano, cada um com a identidade, as páginas, a funcionalidade do ofício e a camada de movimento do seu plano. É o lugar de ver **como** uma regra da esteira vira tela, sobretudo no que é difícil de escrever do zero: a peça-assinatura em 3D, a cena de rolagem, o estado da loja ao vivo, a calculadora e o talão que fecha no WhatsApp.
 >
-> **Para estudo, não para cópia.** A identidade de cada cliente sai do briefing e da direção de arte do ramo (`../esteira/04-direcao-de-arte.md`), nunca de um exemplo. Os três saíram "sem parentesco" de propósito (pedido do usuário em 01.10.2026), e cada um tem marcas de IA registradas que não se repetem num cliente (`../esteira/11-anti-ia.md`, seção 7).
+> **Para estudo, não para cópia.** A identidade de cada cliente sai do negócio dele e do quadro de referências premiadas do projeto (`../esteira/04-direcao-de-arte.md`, passo 3.2; `../esteira/12-inspiracao-e-referencias.md`, seção 6.1), nunca de um exemplo do Atlas. Estes sites mostram o **método** em código; a **direção** vem dos premiados do Awwwards, e o acabamento destes sites é o **piso**, e não o alvo (DECIDIDO em 08.11.2026, pelo condutor; `../esteira/19-o-padrao-atlas.md`, seção 1). Os três saíram "sem parentesco" de propósito (pedido do usuário em 01.10.2026), e cada um tem marcas de IA registradas que não se repetem num cliente (`../esteira/11-anti-ia.md`, seção 7).
 >
 > **De onde vem.** `sites-de-exemplo/` é uma cópia gerada do `web/` do repositório do Atlas, pelo `../ferramentas/atualizar-referencias.mjs` (a data e o commit estão em `sites-de-exemplo/ORIGEM.md`). Não se edita à mão: muda-se o `web/` e roda-se o script de novo. A cópia não compila sozinha, porque mora dentro do app do Atlas, com o layout raiz e a folha global dele. O site do cliente a ignora: o `tsconfig.json` exclui `producao/`, e o CSS também.
 >
-> **O site do próprio Atlas** (desde 09.10.2026): `atlas/`, a cópia gerada da página inicial e das páginas do Atlas, com os componentes e o CSS das técnicas do acabamento (a esfera, os globos, o vidro líquido, as caixas empilhadas, a chamada final com o grão, a faixa de luz, o orbe sob o cursor). É a referência de nível de todo site (`../esteira/19-o-padrao-atlas.md`, seção 8.3). As duas cópias levam o `app/globals.css` e o que ele importa (`vidro.css`, `movimento.css`): antes, o código das técnicas vinha sem o CSS delas.
+> **O site do próprio Atlas** (desde 09.10.2026): `atlas/`, a cópia gerada da página inicial e das páginas do Atlas, com os componentes e o CSS das técnicas do acabamento (a esfera, os globos, o vidro líquido, as caixas empilhadas, a chamada final com o grão, a faixa de luz, o orbe sob o cursor). É a referência de técnica de todo site e, com os exemplos, o piso do acabamento (`../esteira/19-o-padrao-atlas.md`, seções 1 e 8.3); o alvo são as referências-alvo do quadro de cada projeto. As duas cópias levam o `app/globals.css` e o que ele importa (`vidro.css`, `movimento.css`): antes, o código das técnicas vinha sem o CSS delas.
 >
 > **A troca de página destes sites é anterior à regra.** Eles ainda trazem o `<ViewTransition>` (`transicao-de-pagina.tsx`), que reprova os 60 quadros no celular: **não o copie.** Num site novo, vale a entrada por CSS da base (`../esteira/13-tecnologia-e-estrutura.md`, seção 3.7, regra 4).
 >
-> **Atualizado em:** 02.11.2026.
+> **Atualizado em:** 08.11.2026 (os exemplos como piso e método, e não como alvo; a marca que se troca, e não só se evita). Antes, 02.11.2026.
 
 ---
 
@@ -51,7 +51,7 @@ Cada exemplo tem marcas de IA da linha de base de 07.10.2026, registradas para a
 - **no depósito:** a faixa zebrada, o quadriculado, a monoespaçada, a navegação numerada, cinco cartões iguais;
 - **na barbearia:** o escuro com um acento só, a serifa itálica em "esquina.", a navegação numerada, o sobretítulo espaçado, nenhuma foto.
 
-Estude a solução; não leve a marca. E três defeitos conhecidos, para não copiar:
+Estude a solução; não leve a marca. Num cliente, a marca achada se troca pelo que cumpre a mesma função com os meios da marca dele (`../esteira/11-anti-ia.md`, passo 6 e seção 5.11). E três defeitos conhecidos, para não copiar:
 - o talão do depósito envia por `onSubmit` com `window.open`, e sem script não sai nada;
 - o botão de agendar da barbearia some abaixo de 640 px;
-- os cantos retos do depósito estão a decidir. Num cliente, canto reto só com motivo escrito no `identidade.md`.
+- os cantos retos do depósito estão a decidir. Num cliente, a forma (o canto vivo, o arredondado, o chanfro) é a da direção de arte, escrita no `identidade.md` (`../esteira/06-cor-forma-e-superficie.md`; revisto em 08.11.2026).

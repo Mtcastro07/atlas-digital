@@ -4,20 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "prebuild": "node --experimental-strip-types --no-warnings=ExperimentalWarning ferramentas/gerar-escala.mjs --conferir",
+    "build": "next build --webpack",
     "postbuild": "node ferramentas/preparar-standalone.mjs && node ferramentas/gerar-htaccess.mjs",
     "start": "next start",
     "servidor": "node .next/standalone/server.js",
     "estatico": "node ferramentas/servir.mjs",
     "regua": "node ferramentas/regua/regua.mjs",
     "paleta": "node ferramentas/conferir-paleta.mjs",
+    "escala": "node --experimental-strip-types --no-warnings=ExperimentalWarning ferramentas/gerar-escala.mjs",
+    "direcao": "node ferramentas/exportar-direcao.mjs",
+    "fidelidade": "node ferramentas/conferir-fidelidade.mjs",
+    "fotos": "node ferramentas/preparar-fotos.mjs",
     "termos": "node --no-warnings=ExperimentalWarning ferramentas/verificar-termos.mjs",
     "unicidade": "node ferramentas/unicidade.mjs",
     "pronto": "node --experimental-strip-types --no-warnings=ExperimentalWarning ferramentas/conferir-pronto.mjs",
     "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test testes/*.test.ts"
   },
   "dependencies": {
-    "next": "16.3.8",
+    "next": "16.4.5",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -27,6 +32,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "playwright": "1.64.0",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3"
   },

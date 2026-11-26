@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "A ordem é o arquivo que transforma o pedido do usuário em site."
+---
+
 # 02 · A ordem de produção
 
 > **Para que serve.** A ordem é o arquivo que transforma o pedido do usuário em site. Diz o que se vai fazer:
@@ -33,7 +40,7 @@
 | `whatsapp` | ● | Padrão `5521900000000` | `55` + DDD + número, só algarismos (a máscara é tirada) | `conteudo/contato.ts`. O fictício é recusado num cliente e exigido num exemplo |
 | `telefone` | — | — | Igual ao WhatsApp; padrão: o próprio WhatsApp | `conteudo/contato.ts` |
 | `condicaoDeFundacao` | — | — | O número do contrato (1, 2 ou 3) ou `false` | A linha do `CLAUDE.md`. Lembra o estudo de caso da entrega (`producao/esteira/01-processo.md`, etapa 12) |
-| `briefingCompletoEm` | ● | — | `"AAAA-MM-DDTHH:MM"`, hora de Niterói (UTC−3) | O relógio das 24 horas: o `CLAUDE.md` recebe a hora do briefing e a do rascunho prometido (mais 24 horas; se o briefing, seção 11, diz outra, vale a do briefing) |
+| `briefingCompletoEm` | ● | — | `"AAAA-MM-DDTHH:MM"`, hora de Niterói (UTC−3) | O D0 do calendário do cliente, a hora em que o briefing completo chegou ao grupo (desde 15.11.2026; `esteira/01-processo.md`, seção 3). O `CLAUDE.md` recebe as cinco datas, em dias corridos: o D0, o MVP no D+1, a primeira checagem no D+5, a segunda no D+10 e a entrega final no D+15. Se o briefing, Bloco 11, diz outra data, vale a do briefing |
 | `briefing` (ou `--briefing=` na linha de comando) | ● | — (o fictício entra depois, no `briefing.md`) | O caminho do arquivo do briefing preenchido | Os campos ● conferidos **antes** de criar qualquer arquivo; o arquivo vira o `briefing.md` do site. No exemplo sem ele, sai o modelo, para o briefing fictício |
 | `observacoes` | — | — | Texto livre | Só copiado para `ordem.json` |
 

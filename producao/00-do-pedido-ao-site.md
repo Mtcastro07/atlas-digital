@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "O protocolo de entrada. O usuário diz, no terminal, algo como \"faz um site pra barbearia do Fulano, plano Completo\". Daqui saem: cliente ou exemplo; o nicho: um dos doze, ou um novo; o plano e os módulos; o que perguntar; o que bloqueia;…"
+---
+
 # 00 · Do pedido ao site
 
 > **Para que serve.** O protocolo de entrada. O usuário diz, no terminal, algo como "faz um site pra barbearia do Fulano, plano Completo". Daqui saem:
@@ -12,7 +19,7 @@
 >
 > **Quando ler.** Antes da primeira pergunta ao usuário, a cada site novo. O comando `/novo-site` (`claude/novo-site.md`) segue este documento.
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira pedida pelo condutor (Matheus Castro Oliveira de Luna Garcia): a direção de arte é a etapa principal e vem antes do código, com prazo próprio; o plano decide a quantidade, nunca a técnica; a rolagem com inércia é opção da direção; o banco de imagens é repertório, nunca prova; os programas da lista de instalação, o Claude Code instala. Antes, 08.10.2026.
 
 ---
 
@@ -77,7 +84,7 @@
 |---|---|---|
 | Ser encontrado e chamado: um serviço principal, um decisor, ticket baixo; hoje só boca a boca e Instagram | **Essencial** (até 3 páginas) | R$ 900 · R$ 190 |
 | Ser escolhido: é comparado antes da compra, tem catálogo ou obra para mostrar, perde cliente por não responder a dúvida | **Profissional** (até 6 páginas; formulário, galeria, uma funcionalidade do ofício) | R$ 1.500 · R$ 250 |
-| Trabalhar pelo negócio: marcar, orçar, preparar, filtrar; ou muitas páginas (um tratamento, um imóvel por página) | **Completo** (sem limite de páginas; duas funcionalidades, peça-assinatura, 3D nas cinco condições) | R$ 2.400 · R$ 400 |
+| Trabalhar pelo negócio: marcar, orçar, preparar, filtrar; ou muitas páginas (um tratamento, um imóvel por página) | **Completo** (sem limite de páginas nem de cenas; duas funcionalidades; peça-assinatura sob medida) | R$ 2.400 · R$ 400 |
 
 **Os módulos** (`producao/esteira/03-planos.md`, seção 8):
 
@@ -109,9 +116,9 @@ Pergunte **numa mensagem só**, com a sua recomendação em cada item. O que o p
 | 2 | "Plano e módulos: confirmo <recomendação>?" | Sim |
 | 3 | "Domínio?" (está no briefing: "Domínio verificado, com duas alternativas") | Sim |
 | 4 | "O WhatsApp que atende de verdade?" (do briefing) | Sim |
-| 5 | "A que horas o material completo chegou ao grupo?" (o relógio das 24 horas) | Sim |
+| 5 | "A que horas o material completo chegou ao grupo, com as fotos e o logotipo em arquivo original?" (o D0 do calendário: o MVP no D+1, as checagens no D+5 e no D+10 e a entrega final no D+15, em dias corridos: `producao/esteira/01-processo.md`, seção 3) | Sim |
 | 6 | "É um dos três contratos da Condição de Fundação?" | Não (padrão: não) |
-| 7 | "As fotos e o logotipo estão onde?" (o protocolo de fotos; o arquivo do logotipo, ou "não há") | Sim, para a construção; não, para criar o repositório |
+| 7 | "As fotos e o logotipo estão onde, em arquivo original?" (por link ou como Documento, nunca pela galeria do aplicativo de mensagem: `producao/esteira/08-imagem-e-fotografia.md`, seção 6.1; o arquivo do logotipo, ou "não há") | Sim, para a direção de arte (as fotos vêm antes dela); não, para criar o repositório |
 | 8 | "O contrato está assinado, com a primeira parcela paga ou com data?" (producao/esteira/01-processo.md, etapa 0) | **Sim** |
 | 9 | Com formulário [P][C] ou Agenda: o aviso da coleta (seção 4). As dependências (`nodemailer`, `mysql2`) já estão aprovadas (`modulos/README.md`, seção 3) | Não para criar; **sim** para publicar com envio real |
 | 10 | "Onde criar o site?" | Não. Padrão: neste projeto, ao lado de `producao/`; no repositório do Atlas, numa pasta nova ao lado dele |
@@ -137,7 +144,7 @@ Pergunte **numa mensagem só**, com a sua recomendação em cada item. O que o p
 - as normas;
 - o limite de páginas.
 
-**Nunca se pergunta o que é da direção de arte** (cores, fontes): sai do briefing e das referências, na etapa 4.
+**Nunca se pergunta o que é da direção de arte** (cores, fontes): sai do briefing, da marca do cliente e das referências premiadas, na etapa 4, e se aprova pelo caderno em PDF e pelas telas-chave, antes de qualquer código (`producao/esteira/00-principios.md`, seção 7.1). O que o cliente pensa, quer e não quer entra pelo briefing (Bloco 6: o ponto de vista, o objetivo da marca, o público e a dor).
 
 ## 6. O que não se aceita como está
 
@@ -148,16 +155,19 @@ O pedido abaixo não se recusa em silêncio. Diga a regra, ofereça a alternativ
 | Loja virtual com pagamento, carrinho, estoque | Fora dos planos; exige servidor, PCI e contrato próprio | O montador de pedido que fecha no WhatsApp (`producao/esteira/14-funcionalidades/07-funcionalidades-do-oficio.md`); orçamento à parte, decisão dos sócios |
 | Blog com painel para o cliente escrever (CMS) | Nenhum CMS por padrão (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 8.3) | A manutenção mensal muda o texto; página nova pela Página adicional |
 | Google Analytics, pixel, chat de terceiros, mapa embutido do Google | Nenhum pedido externo, cookie ou rastreador (`producao/esteira/17-conformidade-e-normas.md`) | O relatório de acessos com os dados da Hostinger [P][C]; "Ver no mapa" como vínculo; o WhatsApp |
-| Rolagem com inércia (Lenis e afins) | Vedada pela ata v3.0 (V) | — |
-| Foto de banco ou gerada por IA, depoimento ou número inventado | Princípio 1 (`producao/esteira/00-principios.md`) | Os substitutos sem foto de `producao/esteira/08-imagem-e-fotografia.md`; o protocolo de fotos |
+| Foto de banco como se fosse do cliente, imagem gerada por IA, depoimento ou número inventado | Princípio 1 (`producao/esteira/00-principios.md`) | O repertório de banco que não se passa pelo cliente e os substitutos sem foto de `producao/esteira/08-imagem-e-fotografia.md` (seções 2.2 e 4); o protocolo de fotos |
 | "O melhor da cidade", superlativo sem prova, preço baixo como argumento | Registro e ata (IV.1) | O fato específico do briefing |
 | Preço onde o conselho veda (odontologia, honorário na advocacia, procedimento na medicina) | A norma do nicho | A avaliação, o convênio, a forma de pagamento |
-| Site pronto em 24 horas | O que sai em 24 horas é o **rascunho navegável** (ata v3.0, IV.4) | O prazo de publicação do plano, depois da aprovação |
+| Site pronto em 24 horas | O que sai no dia seguinte ao briefing completo (um dia inteiro de trabalho, apresentado ao cliente no fim dele) é o **primeiro protótipo navegável, o MVP** (a ata v3.0, IV.4, revista pelos sócios em 11.11.2026), não o site publicado (`producao/esteira/01-processo.md`, seção 3) | A entrega final no D+15, depois das duas checagens |
 | Página além do limite do plano | Escopo | A Página adicional, orçada antes |
+
+**A rolagem com inércia** saiu desta lista em 08.11.2026: é opção da direção de arte, nas condições de `producao/esteira/09-movimento.md`, seção 15.3 (REVISTO pelo condutor).
+
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo". A regra nova a trata como opção da direção de arte, nas condições de acessibilidade de `producao/esteira/09-movimento.md`, seção 15.3 (a divergência registrada em `producao/esteira/13-tecnologia-e-estrutura.md`, seção 9.1). Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.
 
 ## 7. Do pedido à ordem, passo a passo
 
-0. **O ambiente:** `node producao/ferramentas/conferir-ambiente.mjs`. O que bloqueia (o Node 22, o npm, o Chrome), o usuário instala antes do passo 7, pelo comando que a ferramenta imprime. O recomendado e as permissões vão na mensagem do passo 3 (`claude/novo-site.md`, "Antes de tudo").
+0. **O ambiente:** `node producao/ferramentas/conferir-ambiente.mjs`. O que bloqueia (o Node 22, o npm, o Chrome) se instala antes do passo 7: o que está na lista de instalação (`claude/ferramental.md`, seção 1.1), o Claude Code instala, com o comando mostrado antes (liberado pelo condutor em 08.11.2026); o que pede conta, compra ou senha, o usuário instala, pelo comando que a ferramenta imprime. O MCP do Figma deixou de ser obrigatório em 08.11.2026 (`claude/ferramental.md`, seção 2). O recomendado e as permissões vão na mensagem do passo 3 (`claude/novo-site.md`, "Antes de tudo").
 1. Leia o pedido e o que veio junto. Classifique: cliente ou exemplo (seção 2), nicho (seção 3), plano e módulos (seção 4).
 2. Leia, antes de escrever o briefing:
    - `producao/esteira/nichos/<nicho>.md`, **inteiro**: a norma, as páginas, as funcionalidades e "No briefing, bloqueante neste nicho";

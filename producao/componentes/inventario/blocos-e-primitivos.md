@@ -1,3 +1,10 @@
+---
+tipo: registro
+estado: vigente
+atualizado: 2026-11-08
+descricao: "Inventário do catálogo de componentes (`../README.md`): a frente 4 da pesquisa de 12 e 13.10.2026, guardada como veio, com as citações."
+---
+
 # Frente 4 — blocos e seções, kits de interface e primitivos (12–13/10/2026)
 
 > **Inventário do catálogo de componentes** (`../README.md`): a frente 4 da pesquisa de 12 e 13.10.2026, guardada como veio, com as citações. É registro datado: a licença se reconfere no ato de usar (`../README.md`, seção 3), e «frente N» remete ao arquivo desta pasta pela tabela de `../README.md`, seção 7.
@@ -69,7 +76,7 @@ Linha mista (parte livre, parte paga) vai com o veredito da parte livre, e a fro
    - **ChatDeck:** lê imagens do demo pago do Startup Template da Magic UI.
    - **Retratos fictícios** de randomuser.me, pravatar, uifaces e dicebear.
 
-   As de `images.unsplash.com` são de licença livre, mas são pedido externo, vedado pelo kit. A regra é uma só: **toda imagem de bloco sai e entra a fotografia do negócio.**
+   As de `images.unsplash.com` são de licença livre, mas são pedido externo, vedado pelo kit. A regra é uma só: **toda imagem de bloco sai do código; entra a fotografia do negócio ou o repertório de banco baixado e hospedado no próprio domínio, com a licença registrada** (`../../esteira/08-imagem-e-fotografia.md`, seção 2.2; revisto em 08.11.2026).
 8. **Vetos do kit encontrados no código:**
    - O **uiable** declara `lenis` (rolagem com inércia, vetada pela ata v3.0) e `three`.
    - Velora, Ruixen, UI Layouts, MVPBlocks, Beste, Cubby, Intent UI e Appica têm componentes **ligados à rolagem**: só no Completo, e só por `animation-timeline` dentro de `@supports`, nunca com inércia.

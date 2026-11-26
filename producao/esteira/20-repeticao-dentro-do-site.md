@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-14
+descricao: "A regra de que, dentro de um site, nenhum componente ou efeito se aplica em série; a conferência que a prova, a contagem por página; e o estudo que a fundou, o passe de 14 a 16.10.2026 nos sete sites do Atlas (o próprio site e os seis de…"
+---
+
 # 20 · A repetição dentro do site: nenhum efeito em série
 
 > **Para que serve.** A regra de que, dentro de um site, nenhum componente ou efeito se aplica em série; a conferência que a prova, a contagem por página; e o estudo que a fundou, o passe de 14 a 16.10.2026 nos sete sites do Atlas (o próprio site e os seis de exemplo), com as contagens de antes e de depois, os vereditos dos críticos de fora e as lições. A segunda camada da regra, a repetição de composição, saiu do próprio estudo.
@@ -6,6 +13,8 @@
 > 1. "Você está repetindo efeitos entre os sites de forma muito explícita, tente diversificar ou não utilizar sempre os mesmos em todos os sites. Registre isso dentro do arquivo de produção."
 > 2. Logo depois, retificando: "No caso, não tem problema em você usar os efeitos dentro dos sites, mas busque enriquecer também o site de nutrição, barbearia e material de construção. O que vejo seria que você está usando eles de forma repetitiva dentro dos sites, parecendo que você está spamando os mesmos componentes."
 > 3. Depois do estudo: "registre esse estudo dentro do arquivo de produção."
+>
+> **Atualizado em 08.11.2026,** pelo condutor, na reforma da esteira (`../estudos/2026-11-08-anti-ia-e-criticos.md`, mudanças 35 e 36; `../estudos/2026-11-08-limitadores-e-conducao.md`, M-08): a série corrigida recebe o momento de cada cena, nunca o vazio; a cota do gesto de marca ("uma ou duas vezes por página") sai, e fica a regra da série; a contagem vai aos críticos de IA e de direção de arte, com a ficha da troca de cada série.
 >
 > **Leia com.**
 > - `09-movimento.md`, seções 1, 5, 6.1, 12 e 13;
@@ -21,7 +30,7 @@
 - **Dentro de um site, o defeito é a série:** o mesmo componente ou efeito aplicado a toda seção, todo cartão, todo título ou toda ação. Toda seção entra igual, todo cartão inclina igual, todo bloco acende a mesma luz, todo título leva a mesma tarja, todo botão o mesmo brilho, cada elemento a mesma revelação. A página lê como componente "spamado": é a marca M1 (`11-anti-ia.md`, seção 5.5).
 - **O kit já dizia isto, e não foi seguido:**
   - "Um momento orquestrado vale mais que efeitos espalhados. Esmaecer e subir em toda seção, e transição de hover em todo cartão, são o padrão genérico, que se lê como gerado" (`09-movimento.md`, seção 1);
-  - "um gesto de marca, uma ou duas vezes por página" (`09-movimento.md`, seção 6.1; `19-o-padrao-atlas.md`);
+  - "um gesto de marca, uma ou duas vezes por página" (`09-movimento.md`, seção 6.1; `19-o-padrao-atlas.md`; a cota saiu em 08.11.2026, e ficou a regra da série);
   - a marca M1, "a mesma entrada em todas as seções" (`11-anti-ia.md`).
 
   O usuário já tinha pedido o mesmo em 09.10.2026: "estou sentindo uma repetição de efeitos entre páginas, e partes da UI" (`19-o-padrao-atlas.md`, cabeçalho). Por isso a regra ganha, agora, uma conferência com número (seção 3).
@@ -33,7 +42,7 @@
 ### 2.1 · A primeira camada: o efeito
 
 **Regra.** Dentro de um site, nenhum componente ou efeito se aplica em série: em toda seção, todo cartão, todo título ou toda ação. Cada efeito vale onde é o momento certo:
-1. **O gesto de marca:** uma ou duas vezes por página, no ponto de decisão (`09-movimento.md`, seção 6.1).
+1. **O gesto de marca:** onde é o momento, no ponto de decisão, e nunca em série (`09-movimento.md`, seção 6.1). REVISTO em 08.11.2026, pelo condutor: saiu a cota de "uma ou duas vezes por página", porque o teto de gesto empurra para o tirar, e a série continua vedada por esta regra.
 2. **Cada efeito da identidade, num lugar:** a cena ou a peça em que ele diz algo do conteúdo, como o rolo de tinta sobre a lista de preços, o pontilhado na carta de valores, a faixa de luz na ação de decisão. Fora desse lugar, a peça fica quieta e pronta no HTML.
 3. **Cada página tem o seu momento, e cada cena, o seu.** O momento de uma cena é o que a faz ser lembrada: a entrada, a resposta à mão, a peça, a cor ou a composição. Ele não é o da cena vizinha, e todos saem da mesma matéria e da mesma luz (`09-movimento.md`, seção 12), o que os separa dos efeitos espalhados (M2). Momento por cena não é série; série é o mesmo efeito em todas.
 4. **O efeito segue o papel e o momento, nunca a instância.** A mesma ação responde do mesmo jeito onde aparece: é o sistema. O efeito expressivo fica na instância que é o momento, como a ação de decisão, e as outras respondem com o sistema. Três botões iguais com três respostas diferentes não corrigem a série: viram a amostra de efeitos (M2).
@@ -59,12 +68,25 @@ Duas cenas seguidas já mudam duas de quatro coisas (`19-o-padrao-atlas.md`, se�
 
 **Objetivo.** Os sete críticos de fora do estudo, depois de tirada a série de movimento, acusaram a série de composição (seção 4.3). Sem os efeitos por cima, o molde de baixo fica à vista.
 
+### 2.3 · A série e o sistema (desde 10.11.2026)
+
+> **DECIDIDO em 10.11.2026,** pelo condutor (Matheus Castro Oliveira de Luna Garcia); antes, toda repetição era "série até prova em contrário", sem a forma da prova.
+
+**Regra.** **A série** é o mesmo enfeite ou o mesmo molde em toda peça, por omissão, e continua vedada. **O sistema** é a estrutura que se repete de propósito e é a assinatura: o título sempre no mesmo ponto da página, o mesmo abridor de seção, a mesma gramática de revelação. O sistema entra com três condições:
+1. está declarado no caderno da direção, na página do sistema (`04-direcao-de-arte.md`, passo 6.4, item 10), com o que se repete e o que muda em cada cena;
+2. o que muda se vê em toda cena: duas das quatro coisas de `19-o-padrao-atlas.md`, seção 4, item 3, fora o que o sistema fixa;
+3. o painel o lê como assinatura: na comparação às cegas contra uma versão variada, dois de três preferem o sistema, nas duas ordens (`../qualidade/11-design-e-anti-ia.md`, seção 11.6.4).
+
+Declarado e provado, ele sai da contagem da série (seção 3) e entra no inventário como "sistema". O evento tipográfico de toda cena (`19-o-padrao-atlas.md`, seção 4, item 4) e o `h1` fixo de todas as páginas (`05-tipografia.md`, seção 6.0, item 4) são sistema por definição.
+
+**Objetivo.** O kit lista o "sistema tipográfico rígido" entre os traços dos vencedores (`12-inspiracao-e-referencias.md`, seção 3.5: a Phive e a Aventura), e a repetição deliberada age pela fluência (Reber et al., 2004; `../estudos/2026-11-10-percepcao-premium/04-percepcao-e-lacunas.md`, A5). A regra separa o defeito (o molde por omissão) da assinatura.
+
 ---
 
 ## 3. A conferência: contar
 
 **Regra.** No passe da mesa e no passe do celular, conta-se, por página, a 1440 e a 390 px. A primeira contagem é o inventário, antes de corrigir; a segunda vai à porta de cada passe.
-1. **Cada efeito:** quantos elementos o correm na carga, ao rolar, sob o ponteiro e no toque. O que aparece em mais de um bloco da mesma página, ou em todas as páginas, é série até prova em contrário: fica no lugar dele, ou o registro diz por que é sistema.
+1. **Cada efeito:** quantos elementos o correm na carga, ao rolar, sob o ponteiro e no toque. O que aparece em mais de um bloco da mesma página, ou em todas as páginas, é série até prova em contrário: fica no lugar dele, e as outras ocorrências recebem o momento de cada cena (seção 2.1, item 3), nunca o vazio; ou o registro diz por que é sistema, pelas três condições da seção 2.3 (o que passa sai da contagem e entra no inventário na coluna "sistema"). A troca de cada série vem com a ficha (`11-anti-ia.md`, passo 6).
 2. **Cada molde:** o cabeçalho de seção, o molde de cena e o recipiente, isto é, quantas cenas abrem e se arrumam do mesmo jeito; e os objetos repetidos na mesma tela.
 3. **Os blocos repetidos entre páginas:** o mesmo bloco, o mesmo fato em número grande, a mesma chamada.
 
@@ -73,7 +95,7 @@ A contagem vai ao relatório de QA (`../qualidade/modelos/relatorio-de-qa.md`, s
 **Como fazer.**
 - **O inventário, antes de mudar:** uma tabela por site, efeito por efeito, com o que é, as ocorrências por página, onde ele fica (o lugar em que é o momento) e o que entra no lugar das outras ocorrências. É a forma que o estudo usou (seção 4.1).
 - **Pelo código:** a classe ou o atributo de cada efeito, buscado página a página (por exemplo, `grep -rn "data-revela" app components`).
-- **Pela página:** o que se anima na carga e numa rolagem lenta, pelos eventos `animationstart` e `transitionrun`. O hover e o toque se contam à mão, passando o ponteiro e tocando em cada papel. O script abaixo, com o site servido (`npm run estatico`), conta por página:
+- **Pela página:** o que se anima na carga e numa rolagem lenta, pelos eventos `animationstart` e `transitionrun`. O hover e o toque se contam à mão, passando o ponteiro e tocando em cada papel. O script abaixo, com o site servido (`npm run estatico`), conta por página; desde 14.11.2026 ele vem pronto na base (`ferramentas/contar-efeitos.mjs`), e os argumentos vão por posição, sem `--base=`:
 
   ```js
   // ferramentas/contar-efeitos.mjs — node ferramentas/contar-efeitos.mjs <base> <largura> <caminho...>
@@ -111,7 +133,7 @@ A contagem vai ao relatório de QA (`../qualidade/modelos/relatorio-de-qa.md`, s
 
 **Como conferir.**
 - O relatório de QA traz a tabela da contagem, por página e nas duas larguras.
-- O crítico de fora recebe a contagem e responde ao que se repete dentro do site (`19-o-padrao-atlas.md`, seção 8.5, pergunta 3).
+- Os críticos de IA e de direção de arte recebem a contagem, e cada série achada vem com a ficha da troca (`11-anti-ia.md`, passo 6; `19-o-padrao-atlas.md`, seção 8.5, pergunta 3; `../qualidade/11-design-e-anti-ia.md`, seção 11).
 
 **Varia por.** Nada. A regra vale em todo plano: o plano muda quantos efeitos o site tem, não quantas vezes cada um se repete.
 
@@ -292,11 +314,11 @@ Ela se registra como a segunda camada da regra (seção 2.2), com a conferência
 ## 6. Lista de conferência
 
 - [ ] O inventário por página, a 1440 e a 390 px: cada efeito, as ocorrências e o lugar em que ele é o momento.
-- [ ] Nenhum efeito em série: o gesto de marca uma ou duas vezes por página; cada efeito da identidade num lugar; cada cena com o seu momento, diferente do da vizinha.
+- [ ] Nenhum efeito em série: o gesto de marca onde é o momento, nunca em série; cada efeito da identidade num lugar; cada cena com o seu momento, diferente do da vizinha; a série corrigida com o momento no lugar, e não com o vazio.
 - [ ] A mesma ação com a mesma resposta; o efeito expressivo só na instância que é o momento.
 - [ ] Os moldes contados: o cabeçalho de seção, o molde de cena, o recipiente, o objeto repetido e os blocos repetidos entre páginas.
 - [ ] A contagem no relatório de QA, com o antes e o depois, na porta da mesa e na do celular.
-- [ ] O crítico de fora respondeu ao que se repete dentro do site, com a contagem na mão.
+- [ ] Os críticos de IA e de direção de arte responderam ao que se repete dentro do site, com a contagem na mão e a ficha da troca de cada série.
 
 ---
 

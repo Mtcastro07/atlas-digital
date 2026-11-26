@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-26
+descricao: "Quando rodar o quê, do primeiro commit ao fim do contrato: o que precisa estar verde em cada porta do processo (`../esteira/01-processo.md`); o aceite por plano e por módulo; quem assina."
+---
+
 # 14 · O ciclo de QA
 
 > **Para que serve.** Quando rodar o quê, do primeiro commit ao fim do contrato:
@@ -6,6 +13,8 @@
 > - quem assina.
 >
 > As camadas estão em `02` a `13`; este documento é o calendário delas.
+>
+> **Atualizado em 08.11.2026,** na reforma da esteira (pedido do condutor, Matheus Castro Oliveira de Luna Garcia): na porta do rascunho, a ficha da troca de cada marca e nenhuma retirada sem prova (item 2), as réguas da imagem, da cor e da escala (item 1) e a nota do júri pelo painel de direção de arte (item 11).
 >
 > **Estado.** A régua em cada mudança e antes do rascunho: DECIDIDO (desde 07.10.2026). O resto do calendário segue o processo da esteira (RATIFICADO) e usa as camadas do plano, que entram conforme a ordem de adoção (`13-integracao-continua.md`, seção 9). Até lá, o que não está automatizado se faz à mão, com a mesma lista.
 
@@ -18,8 +27,9 @@
 | Cada edição | 6 · Construção | Formatação e lint do arquivo (gancho) | Claude Code | O gancho devolve o erro |
 | Cada mudança de interface | 6 · Construção | A régua nas páginas tocadas | Claude Code | Nenhuma falha nova |
 | Antes de dizer "pronto" | 6 · Construção | Tipos, lint, unidade (gancho de fim); a régua inteira | Claude Code | Tudo verde |
-| **Antes do rascunho** | 7 · Verificação | Seção 3 | Claude Code; Matheus Castro Oliveira de Luna Garcia confere | Régua sem falha e anti-IA sem marca de peso alto |
-| Cada rodada de ajuste | 9 · Rodadas | A régua nas páginas tocadas; os testes da funcionalidade tocada | Claude Code | Régua sem falha; o cliente aprova por escrito |
+| **Antes do MVP** (o fim da tarde do D+1) | 8 · O MVP | A régua: os blocos de acessibilidade e de conformidade sem falha; o `noindex` no endereço | Claude Code; Matheus Castro Oliveira de Luna Garcia confere | Sem falha nesses blocos |
+| **Antes do rascunho** (o site da segunda checagem, até D+9) | 7 · Verificação | Seção 3 | Claude Code; Matheus Castro Oliveira de Luna Garcia confere | Régua sem falha e anti-IA sem marca de peso alto |
+| Cada checagem (D+5 e D+10) e a rodada que ela abre | 9 · As checagens | A régua nas páginas tocadas; os testes da funcionalidade tocada | Claude Code | Régua sem falha; o cliente aprova por escrito |
 | **Antes da publicação** | 10 · Conformidade e 11 · Publicação | Seções 4 e 5 | Os três sócios, cada um na sua parte | A lista de publicação inteira (`modelos/checklist-de-publicacao.md`) |
 | Até 15 min depois da publicação | 11 · Publicação | Seção 6 | Sócio de desenvolvimento | A conferência pós-publicação sem falha |
 | Todo mês | 13 · Manutenção | Seção 7 | Sócio de desenvolvimento; Matheus Azevedo Abreu no suporte | Toda mudança passa pela régua antes de ir ao ar |
@@ -36,7 +46,7 @@
 1. **A cada edição:** o gancho formata e confere o arquivo (`13`, seção 7). Até o gancho existir, e só com o ESLint já instalado, rode `npx eslint <arquivo>` à mão nas ilhas (sem ele, o `npx` baixaria um pacote: dependência nova).
 2. **A cada mudança de interface:** `npm run regua -- --pagina=<as páginas tocadas> --rapida`, contra o build de produção. No sandbox do Claude Code, com o sandbox desligado para o Chrome.
 3. **Antes de dizer "pronto":** a régua inteira, sem `--rapida`, e os tipos (o `npm run build`). O lint e os testes de unidade da lógica tocada passam **quando adotados** (`13-integracao-continua.md`, seção 9; cada ferramenta entra com pedido explícito); antes disso, não são porta.
-4. **Ao fim de cada passe de design:** a varredura anti-IA, como autoconferência (`11`, seção 2), com a contagem de cada efeito e de cada molde por página: a 1440 px na porta da mesa e a 390 px no passe do celular (`../esteira/20-repeticao-dentro-do-site.md`, seção 3).
+4. **Ao fim de cada passe de design:** a varredura anti-IA, como autoconferência (`11`, seção 2), com a ficha da troca de cada marca (`../esteira/11-anti-ia.md`, passo 6) e a contagem de cada efeito e de cada molde por página: a 1440 px na porta da mesa e a 390 px no passe do celular (`../esteira/20-repeticao-dentro-do-site.md`, seção 3).
 5. **No relatório ao usuário:** o resultado, com os números da régua. Se algo ficou vermelho, diga isso com a saída. Nunca "pronto" com falha escondida.
 6. **Depois de uma mudança grande** (revisão de código, atualização de dependência, passe de design): a varredura de erros de passe completo, no modelo de 03.10.2026. Todas as páginas a 320, 390, 768, 1024 e 1440 px, em desenvolvimento e na compilação de produção, sem erro de console, falha de rede, rolagem lateral, `id` duplicado ou âncora quebrada; no Atlas, as sete páginas nas cinco larguras e os 16 endereços dos exemplos a 320, 390 e 1440 px. Com as interações conferidas, à mão ou por teste: escolher plano e módulos, as âncoras, o mapa das dúvidas, o simulador, o menu do celular e o cabeçalho de 1024 a 1280 px. O resultado entra no relatório de QA.
 
@@ -46,14 +56,14 @@
 
 ---
 
-## 3. Antes do rascunho de 24 horas
+## 3. Antes do rascunho (o site da segunda checagem)
 
-**Regra.** O rascunho só vai ao cliente com tudo abaixo verde. Isso entra na janela de H+16 a H+20 das 24 horas (`../esteira/01-processo.md`, seção 3).
+**Regra.** O rascunho, o site completo que o cliente confere na segunda checagem (D+10), só vai a ele com tudo abaixo verde, até D+9 (`../esteira/01-processo.md`, seção 3; desde 15.11.2026: antes, era a janela de H+16 a H+20 do rascunho de 24 horas). O MVP passa só pela régua de acessibilidade e de conformidade (seção 1).
 
 | # | Verificação | Onde | Bloqueia |
 |---|---|---|---|
-| 1 | A régua inteira, **sem falha**, nas páginas do plano; cada aviso com decisão. **A régua dos quadros** (desde 28.10.2026): 60 quadros por segundo na rolagem, no menu, na navegação e na figura, no celular 4× e na mesa, em duas sessões separadas. **As passivas** (desde 02.11.2026): `conferir-passivas` sem falha e `conferir-pausa` sem nada mudando | `02`; a dos quadros, `02`, seção 12, e `08`, seção 11; as passivas, `../esteira/09-movimento.md`, seção 14 | Sim |
-| 2 | A avaliação anti-IA completa: capturas a 390 e a 1440 px; **nenhuma marca de peso alto**, a página chapada inclusive; **o teste da vitrine com o veredito** (nunca "pendente"), depois do crítico de fora; **a unicidade** (`npm run unicidade`) sem falha; **a contagem da série**, por página, a 1440 e a 390 px, sem efeito nem molde em série sem decisão escrita | `11`, seções 3 e 9; `../esteira/19-o-padrao-atlas.md`, seções 7 e 8; `../esteira/20-repeticao-dentro-do-site.md`, seção 3 | Sim |
+| 1 | A régua inteira, **sem falha**, nas páginas do plano; cada aviso com decisão. **A régua dos quadros** (desde 28.10.2026): 60 quadros por segundo na rolagem, no menu, na navegação e na figura, no celular 4× e na mesa, em duas sessões separadas. **As passivas** (desde 02.11.2026): `conferir-passivas` sem falha e `conferir-pausa` sem nada mudando. **Desde 08.11.2026:** a régua da imagem (`conferir-imagem`) sem falha, nenhuma foto acima de 1,25× a densidade 2; a escala (`conferir-escala`) sem falha; a cor (`conferir-cor`) rodada, com cada aviso lido contra o mapa de valor | `02`; a dos quadros, `02`, seção 12, e `08`, seção 11; as passivas, `../esteira/09-movimento.md`, seção 14; a imagem, a cor e a escala, `02`, seções 13 a 15 | Sim (a cor, só aviso, com decisão escrita) |
+| 2 | A avaliação anti-IA completa: capturas pelo protocolo de `11`, seção 11.3 (a densidade 2 e 3, por cena, os recortes 1:1 e a tira de quadros); **nenhuma marca de peso alto**, a página chapada inclusive, cada marca com a ficha da troca e **nenhuma retirada sem prova** (`../esteira/11-anti-ia.md`, passo 6); **o teste da vitrine com o veredito** (nunca "pendente"), com as referências-alvo, depois dos três críticos de fora; **a unicidade** (`npm run unicidade`) sem falha; **a contagem da série**, por página, a 1440 e a 390 px, sem efeito nem molde em série sem decisão escrita | `11`, seções 3, 9 e 11; `../esteira/19-o-padrao-atlas.md`, seções 7 e 8; `../esteira/20-repeticao-dentro-do-site.md`, seção 3 | Sim |
 | 3 | A lista de 22 itens | `11`, seção 5 | Sim, nos itens que a régua mede; nos outros, decisão registrada |
 | 4 | As normas do nicho no texto, frase a frase | `10`, seção 3 | Sim |
 | 5 | A tabela de afirmações completa: todo número com fonte | `00`, seção 7; `10`, seção 2 | Sim |
@@ -61,9 +71,11 @@
 | 7 | **[P] [C]** A funcionalidade do ofício, de ponta a ponta, com e sem script, na versão inicial | `05` | Sim |
 | 8 | O roteiro de teclado e o roteiro curto do leitor de tela | `06`, seções 4 e 5 | Sim, para defeito S1 e S2 (armadilha, controle sem nome, foco invisível) |
 | 9 | O rascunho no endereço temporário do próprio site, com `X-Robots-Tag: noindex, nofollow` | `../esteira/18-publicacao-e-manutencao.md`, seção 6.2 | Sim |
-| 10 | **A revisão do Impeccable a 100%** (desde 16.10.2026): o detector, o `critique` com A e B isolados e o `audit`; o mapa de convergência contra o kit anti-IA; as mudanças devidas; e o relatório no chat. É a última porta, antes do commit, em todo fechamento de site, do Atlas e de nicho | `15-revisao-do-impeccable.md` | Sim: nada que converge e é real fica aberto sem decisão escrita |
+| 10 | **A revisão do Impeccable a 100%** (desde 16.10.2026): o detector, o `critique` com A e B isolados e o `audit`; o mapa de convergência contra o kit anti-IA; as mudanças devidas; e o relatório no chat. É a última porta, antes do commit, em todo fechamento de site, do Atlas e de nicho. Desde 08.11.2026, a nota de Nielsen vai ao painel como insumo da usabilidade, e não como nota de design | `15-revisao-do-impeccable.md` | Sim: nada que converge e é real fica aberto sem decisão escrita |
+| 11 | **A nota do júri** (desde 08.11.2026): o painel de três críticos de direção de arte, às cegas e calibrado contra as âncoras reais, dá as quatro notas (design 40%, usabilidade 30%, criatividade 20%, conteúdo 10%), com a média, a faixa e o desvio de calibração. **A meta (REVISTO em 10.11.2026):** a do rascunho do plano, com a margem do painel, em uma rodada só (`11`, seção 11.8). Acima do piso e abaixo da meta, o rascunho vai ao cliente com a nota e a distância, e as rodadas seguintes passam à etapa 9; se a nota estacionar, o relatório diz o que sobe o teto (o material, a direção ou a técnica). **O teto, ao lado (desde 10.11.2026, P5):** o relatório registra a criatividade do painel contra 8 e as três distâncias da pergunta de teto, que não decidem a porta | `11`, seções 11.6.3 (item 9) e 11.8 (regras 1 a 6) | Só abaixo do piso (desde 10.11.2026; de 09.11.2026 a 10.11.2026, abaixo de 9 na nota Atlas) |
+| 12 | **A checagem da percepção premium** (desde 10.11.2026, pelo condutor): os 20 itens, cada um medido por ferramenta [M] ou conferido por pessoa [P]; os de direção (1 a 6) já conferidos nas telas da N4 | `11`, seção 12 | Sim, menos o item 3 (a complexidade da primeira tela), aviso até o limite ser calibrado no primeiro site |
 
-**O que o rascunho não precisa ter.** O resto da conferência manual (seção 4: aparelhos reais, roteiro completo do leitor de tela, zoom, cores forçadas, teste do desconhecido) e a porta de conformidade (seção 5) vêm antes da **publicação**. O rascunho é navegável, não publicado (ata v3.0, IV.4).
+**O que o rascunho não precisa ter.** O resto da conferência manual (seção 4: aparelhos reais, roteiro completo do leitor de tela, zoom, cores forçadas, teste do desconhecido) e a porta de conformidade (seção 5) vêm antes da **publicação**. O rascunho é navegável, não publicado (ata v3.0, IV.4, revista pelos sócios em 11.11.2026).
 
 **Como conferir.** O relatório de QA do rascunho (`modelos/relatorio-de-qa.md`), assinado pelo sócio de desenvolvimento.
 
@@ -83,6 +95,8 @@
 | 6 | **O teste do desconhecido** | `11`, seção 4 | [todos] |
 | 7 | O 3D e a peça-assinatura no aparelho real: compila sem travar? Esquenta? A reserva sem WebGL aparece? | `08`, seção 8; reserva: o WebGL desligado no navegador | [C] |
 | 8 | Uma sessão de exploração por categoria de risco alto | `12`, seção 3; `modelos/carta-de-exploracao.md` | [todos] |
+| 9 | **O teste da tarefa** (desde 10.11.2026, pelo condutor): de três a cinco pessoas de fora fazem a ação principal do plano no rascunho, sem ajuda. A hesitação em duas pessoas ou mais é S2 | `modelos/teste-da-tarefa.md` | [todos] |
+| 10 | **O navegador do júri** (desde 10.11.2026, pelo condutor): cada página a 1440 px no Safari do Mac e no Firefox, ao lado do Chrome; a régua visual da máquina é só Chrome. Na N6, a primeira passada sai do WebKit e do Firefox do Playwright (`node ferramentas/fotografar.mjs --navegador=webkit`, `--navegador=firefox`); aqui, o Safari de verdade, por pessoa | Abrir cada página, rolar, passar o ponteiro nas ações, abrir o menu; anotar o que difere do Chrome | [todos] |
 
 **Objetivo.** O WebKit do Playwright não é o Safari do iPhone; a CPU 20× não é a GPU do Android de entrada; o axe não ouve. A automação acha cerca de 57% dos problemas de acessibilidade (`06`, seção 1). Esta conferência cobre o resto.
 
@@ -194,7 +208,9 @@ O quadro de `../esteira/03-planos.md`, seção 9, com o lugar de cada verificaç
 | Item | [E] | [P] | [C] | Onde |
 |---|---|---|---|---|
 | Régua sem falha nas páginas do plano | ✓ | ✓ | ✓ | `02` |
-| Avaliação anti-IA sem marca de peso alto | ✓ | ✓ | ✓, com o teste de unicidade | `11`, seção 3 |
+| Avaliação anti-IA sem marca de peso alto, com a ficha da troca de cada marca e nenhuma retirada sem prova | ✓ | ✓ | ✓, com o teste de unicidade | `11`, seção 3; `../esteira/11-anti-ia.md`, passo 6 |
+| A nota do júri pelo painel de direção de arte, com a média, a faixa e o desvio; na meta da publicação do plano, com a margem, ou com o envio com ressalva registrado; nunca abaixo do piso (`11`, seção 11.8; REVISTO em 10.11.2026) | ✓ | ✓ | ✓ | `11`, seção 11 |
+| A régua da imagem e a da escala sem falha (desde 08.11.2026) | ✓ | ✓ | ✓ | `02`, seções 13 e 15 |
 | Lista de revisão de 22 itens | ✓ | ✓ | ✓ | `11`, seção 5 |
 | Normas do nicho conferidas no texto final | ✓ | ✓ | ✓ | `10`, seção 3 |
 | Ação na primeira tela do celular | ✓ | ✓ | ✓ | Régua, bloco 6 (aviso que, no aceite, precisa estar resolvido ou decidido) |
@@ -222,10 +238,10 @@ O quadro de `../esteira/03-planos.md`, seção 9, com o lugar de cada verificaç
 
 | Assinatura | Quem | O que atesta |
 |---|---|---|
-| O relatório de QA do rascunho | Matheus Castro Oliveira de Luna Garcia | A régua, a avaliação anti-IA, os 22 itens, a leitura |
+| O relatório de QA do rascunho | Matheus Castro Oliveira de Luna Garcia | A régua, a avaliação anti-IA (as fichas da troca e a nota do painel), os 22 itens, a leitura |
 | A conformidade | Matheus Azevedo Abreu | A porta de `../esteira/17-conformidade-e-normas.md`, seção 9 |
 | O briefing atendido | Gabriel Ribeiro Ota Yida | O que o cliente pediu está no site, no tom combinado |
 | A publicação | Matheus Castro Oliveira de Luna Garcia | A lista de publicação e a conferência pós-publicação |
-| O aceite | O cliente, por escrito (mensagem basta) | O rascunho, cada rodada e a versão publicada |
+| O aceite | O cliente, por escrito (mensagem basta) | A direção, na primeira checagem; o que vai ao ar, na segunda; a versão publicada, na entrega final |
 
 *Fonte das funções: ata v3.0, I.1 e I.3, e `../esteira/01-processo.md`, seção 1. Todos os sócios podem atuar no desenvolvimento. Quem constrói não assina sozinho a avaliação do que construiu: o Claude Code faz, e o sócio confere.*

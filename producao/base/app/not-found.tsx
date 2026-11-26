@@ -10,8 +10,8 @@ export const metadata = { title: `Página não encontrada · ${negocio.nome}` };
 export default function NaoEncontrada() {
   return (
     <main id="conteudo" tabIndex={-1} className="envelope mx-auto max-w-pagina pt-20 pb-10 outline-none">
-      <h1 className="max-w-[16ch] text-display font-semibold">{naoEncontrada.titulo}</h1>
-      <p className="mt-6 max-w-[48ch] text-destaque text-muted-foreground">{naoEncontrada.lide}</p>
+      <h1 className="max-w-[16ch] font-semibold">{naoEncontrada.titulo}</h1>
+      <p className="mt-6 max-w-[48ch] text-lide text-muted-foreground">{naoEncontrada.lide}</p>
       <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <AcaoWhatsApp discreta />
         <Link href="/" className="inline-flex min-h-11 items-center text-accent">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -36,9 +37,10 @@ const naTela = new WeakSet<Element>();
  */
 export function GiroDoGlobo() {
   const caminho = usePathname();
+  const menos = useMenosMovimento();
   useEffect(() => {
     if (!window.matchMedia("(hover: none)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (menos) return;
 
     const observador = new IntersectionObserver(
       (entradas) => {
@@ -53,7 +55,7 @@ export function GiroDoGlobo() {
     );
     document.querySelectorAll("[data-globo]").forEach((globo) => observador.observe(globo));
     return () => observador.disconnect();
-  }, [caminho]);
+  }, [caminho, menos]);
 
   return null;
 }

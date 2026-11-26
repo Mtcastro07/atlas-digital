@@ -1,3 +1,10 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-02
+descricao: "O esquema do MySQL do plano, um arquivo por módulo."
+---
+
 # esquema/
 
 O esquema do MySQL do plano, um arquivo por módulo. Rode cada um **uma vez**, no banco do cliente (um por cliente, `127.0.0.1`) (o `mysql2` foi aprovado em 08.10.2026: `producao/modulos/README.md`, seção 3). A versão do banco se confere com `SELECT VERSION()`: o `DEFAULT (UTC_TIMESTAMP())` pede MySQL 8.0.13 ou MariaDB 10.2.1. Tudo em UTC.

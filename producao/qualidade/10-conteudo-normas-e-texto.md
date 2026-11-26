@@ -1,10 +1,17 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-15
+descricao: "Como conferir o que o site diz: a verdade de cada afirmação; o que a norma do conselho veda e o que obriga a exibir; a lei do consumidor e o que a ata do Atlas proíbe; o registro verbal e a voz (no site de cliente, contra a folha de voz…"
+---
+
 # 10 · Conteúdo, normas e texto
 
 > **Para que serve.** Como conferir o que o site **diz**:
 > - a verdade de cada afirmação;
 > - o que a norma do conselho veda e o que obriga a exibir;
 > - a lei do consumidor e o que a ata do Atlas proíbe;
-> - o registro verbal;
+> - o registro verbal e a voz (no site de cliente, contra a folha de voz aprovada);
 > - a coerência entre as páginas;
 > - os metadados, o mapa do site e os dados estruturados.
 >
@@ -44,7 +51,7 @@ Uma frase errada, aqui, custa mais que qualquer defeito de leiaute (`00-entender
 **Como fazer.**
 1. Extraia os números do texto: a busca por algarismos e por palavras de quantidade nos arquivos de conteúdo.
 2. Cada um tem a linha dele na tabela: fonte (o briefing, o documento do cliente, a ata), data e quem confirmou.
-3. A promessa do Atlas vai sempre com a definição da ata: "rascunho em até 24 horas após o briefing **completo**" (ata v3.0, IV.4).
+3. A promessa do Atlas vai sempre com a definição da ata, revista pelos sócios em 11.11.2026: "o primeiro protótipo navegável no dia seguinte ao briefing **completo**, apresentado no fim desse dia" (ata v3.0, IV.4; `../esteira/01-processo.md`, seção 3).
 
 **O exemplo do Atlas (02.10.2026).** A conferência dos textos do site contra os documentos da sociedade:
 - **Saíram:**
@@ -98,7 +105,7 @@ Uma frase errada, aqui, custa mais que qualquer defeito de leiaute (`00-entender
 
 ## 5. O registro verbal
 
-**Regra.** O texto é impessoal, de frases curtas, sem superlativo sem prova, sem as marcas de texto gerado (`../esteira/10-texto-e-conteudo.md`).
+**Regra** (REVISTO em 08.11.2026, pelo condutor; antes, "o texto é impessoal" em todo site). No site do Atlas, o texto é impessoal. No site de cliente, ele está na voz do cliente, fixada na folha de voz do caderno da direção (`../esteira/10-texto-e-conteudo.md`, seção 1.2; o `identidade.md`, seção 1.2). Em qualquer site, de frases curtas, sem superlativo sem prova, sem as marcas de texto gerado (`../esteira/10-texto-e-conteudo.md`).
 
 **A conferência automática** é da régua, bloco 10, e é **aviso**:
 - a mediana acima de 14 palavras por período;
@@ -118,6 +125,7 @@ Uma frase errada, aqui, custa mais que qualquer defeito de leiaute (`00-entender
 | Travessão em excesso | Vários por parágrafo | Cadência de texto gerado, quando satura |
 | Segunda pessoa no site do Atlas | "você", "seu negócio" | O registro é impessoal; o slogan é a única exceção decidida |
 | O mesmo fato dito duas vezes | O horário no topo, no corpo e no rodapé, com palavras diferentes | Cada fato uma vez (`../esteira/10-texto-e-conteudo.md`) |
+| No site de cliente, a voz fora da folha | A página no impessoal da casa quando a folha diz "eu"; o tratamento que muda entre as páginas; uma frase do "o que nunca se diz" | A voz é a do cliente, e a folha aprovada é a referência (`../esteira/10-texto-e-conteudo.md`, seção 1.2). Lê-se cada página ao lado das frases de exemplo da folha |
 
 **O aviso aberto do Atlas.** A mediana de 16 palavras por período em O Atlas (rodada de 08.10.2026) espera decisão. É o tipo de aviso que exige leitura, não correção automática.
 

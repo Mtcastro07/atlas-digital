@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-26
+descricao: "Tudo o que o site de um consultório ou clínica odontológica precisa, do briefing à entrega: a norma do conselho (a mais delicada depois da advocacia), as páginas por tratamento, o pedido de avaliação, o plano de sessões, a direção de…"
+---
+
 # Odontologia · Completo
 
 > **Para que serve.** Tudo o que o site de um consultório ou clínica odontológica precisa, do briefing à entrega: a norma do conselho (a mais delicada depois da advocacia), as páginas por tratamento, o pedido de avaliação, o plano de sessões, a direção de arte de partida, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Odontologia Boa Viagem") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-odontologia--2026-09-05.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -169,7 +176,7 @@ Cerâmica, esmalte, aço cirúrgico, a luz do refletor, o branco quente do consu
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário), raio generoso nos cartões: a forma macia combina com o cuidado.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6), raio generoso nos cartões: a forma macia combina com o cuidado.
 
 ### 6.6 · O gesto
 
@@ -186,7 +193,7 @@ Cantos arredondados (preferência do usuário), raio generoso nos cartões: a fo
 
 **O mapa dos dentes como objeto de vitrine** (revisto em 08.10.2026, à noite): as duas arcadas em escala de capa, em cerâmica e esmalte, em relevo, em CSS 3D ou em WebGL, a partir de referência anatômica. O objeto gira até a região escolhida e, na capa, acompanha a rolagem (a cena do Completo: `../09-movimento.md`, seção 5, item 7). O desenho vetorial de traço fica como a função, que é a escolha da região, e como a reserva sem script e sem WebGL. No exemplo de 08.10.2026, o mapa só em traço fino, como a única imagem da capa, foi o que mais o afastou da barbearia.
 
-A alternativa é um estudo de material (cerâmica, esmalte) fotografado no próprio consultório. **O dente 3D brilhante, isolado, é clichê**: o objeto é a arcada do odontograma, com a numeração FDI, nas cinco condições de `../09-movimento.md`, seção 7.
+A alternativa é um estudo de material (cerâmica, esmalte) fotografado no próprio consultório. **O dente 3D brilhante, isolado, é clichê**: o objeto é a arcada do odontograma, com a numeração FDI, nas seis condições de `../09-movimento.md`, seção 7.
 
 ### 6.8 · O que não fazer
 
@@ -202,7 +209,7 @@ A alternativa é um estudo de material (cerâmica, esmalte) fotografado no próp
 
 ## 7. Texto
 
-**Registro.** Impessoal, calmo e preciso. O tempo no lugar do preço.
+**Registro.** A voz é a do dentista, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, calma e precisa. O tempo no lugar do preço.
 
 **O que dizer:**
 - o que acontece na avaliação, e que ela não executa procedimento (se for a política da casa);
@@ -285,4 +292,4 @@ Análise **incompleta** de setembro de 2026 (`nichos/analises/atlas--analise-odo
 - [ ] O mapa dos dentes funciona por teclado e tem reserva em tabela sem script.
 - [ ] Nenhuma avaliação de paciente republicada; o perfil no Google não pede avaliação.
 - [ ] Os convênios, se houver, só como informação: sem preço, desconto ou condição; nunca "popular".
-- [ ] Exibição serena na capa (razão ≥ 4); o mapa dos dentes como objeto de vitrine; os efeitos da identidade; o movimento sereno, com a camada do Completo inteira; o teste da vitrine ao lado da barbearia.
+- [ ] Exibição serena na capa (razão ≥ 4); o mapa dos dentes como objeto de vitrine; os efeitos da identidade; o movimento sereno, com a camada do Completo inteira; o teste da vitrine ao lado das referências-alvo.

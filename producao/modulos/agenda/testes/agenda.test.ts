@@ -23,6 +23,7 @@ import { repositorioEmMemoria, SEMENTE_DE_EXEMPLO } from "../lib/agenda/memoria.
 import { avisoDeCancelamentoAoDono, avisoDeCancelamentoAPessoa, mensagemDeLembrete, mensagensDaReserva } from "../lib/agenda/mensagens.ts";
 import { processarReserva } from "../lib/agenda/processar.ts";
 import type { DependenciasDaReserva } from "../lib/agenda/processar.ts";
+import { telefoneVisivel } from "../lib/whatsapp.ts";
 import { reservarHorario } from "../lib/agenda/reserva.ts";
 import type { PedidoDeReserva } from "../lib/agenda/reserva.ts";
 import { autorizadoPeloSegredo, enviarLembretes, limiteDaGuarda, manter } from "../lib/agenda/tarefas.ts";
@@ -715,7 +716,9 @@ test("e-mails: o aviso ao dono leva o contato da pessoa e o painel — e nunca o
   assert.match(dono.assunto, /^Nova reserva: Corte e barba, sexta-feira, 9 de outubro, às 10h$/);
   assert.ok(dono.texto.includes("Nome: Maria Bcc: roubo@exemplo.com.br")); // a quebra virou espaço
   assert.ok(dono.texto.includes("E-mail: maria@exemplo.com.br"));
-  assert.ok(dono.texto.includes("Telefone: (21) 90000-0000"));
+  // O telefone pela mesma função do site: o telefoneVisivel da base põe um espaço sem quebra depois do DDD, e a versão
+  // anterior deste teste esperava o espaço comum e reprovava em todo site (achado em 08.11.2026, na integração 5).
+  assert.ok(dono.texto.includes(`Telefone: ${telefoneVisivel("5521900000000")}`));
   assert.ok(dono.texto.includes("https://exemplo.com.br/painel"));
   assert.equal(dono.texto.includes("/cancelar/"), false);
   assert.equal(dono.texto.includes(codigo), false);

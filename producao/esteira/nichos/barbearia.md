@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de uma barbearia de bairro precisa, do briefing à entrega: as páginas, o pedido de horário, a janela de retorno, a peça-assinatura, a direção de arte de partida, o texto e a conferência."
+---
+
 # Barbearia · Completo
 
 > **Para que serve.** Tudo o que o site de uma barbearia de bairro precisa, do briefing à entrega: as páginas, o pedido de horário, a janela de retorno, a peça-assinatura, a direção de arte de partida, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** A Barbearia Santa Rosa, no repositório do Atlas: `web/app/demos/barbearia/` (sete páginas), o conteúdo em `web/conteudo/demos/barbearia.ts`, o pedido em `web/components/ilhas/demos/agenda-da-barbearia.tsx`, o palco 3D em `web/components/ilhas/demos/palco-3d/`.
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -81,7 +88,7 @@ Nenhum conselho regula o ramo.
 
 | Plano | O que muda |
 |---|---|
-| **Profissional** [P] (+ Agenda, o caso típico) | Seis páginas: Início, Serviços, Equipe, Agendar (a funcionalidade do ofício: o pedido de horário; ou a Agenda), A casa (com a galeria), Onde. Sem a janela de retorno, sem a peça-assinatura, sem ambiente contínuo nem 3D; o gesto é o "Copiar pedido" |
+| **Profissional** [P] (+ Agenda, o caso típico) | Seis páginas: Início, Serviços, Equipe, Agendar (a funcionalidade do ofício: o pedido de horário; ou a Agenda), A casa (com a galeria), Onde. Sem a janela de retorno e sem a peça-assinatura sob medida; o gesto de utilidade é o "Copiar pedido"; o ambiente e o 3D, se a direção os pede, dentro das quatro cenas coreografadas |
 | **Essencial** [E] | Três páginas: Início (serviços com preço e duração, a equipe em resumo), A casa e a equipe, Onde. O pedido sai pelo WhatsApp com mensagem pronta; o gesto é o marca-texto |
 
 **No briefing, bloqueante neste nicho:** em todo plano, o preço e a duração de cada serviço; de cada barbeiro, o nome, a especialidade e o retrato, com a autorização escrita; e a política de fila e de hora marcada (se a hora marcada tem prioridade, se há atendimento por ordem de chegada). No Profissional e no Completo [P][C], de cada barbeiro, desde quando está na casa e os dias em que atende (a ficha da equipe e o pedido de horário). Só no Completo [C], os tipos de corte e a faixa de retorno de cada um, em dias (as faixas da casa); e os serviços que cada barbeiro faz (a página de cada um). Sem isso, as páginas de serviços, de equipe e de retorno não se escrevem.
@@ -154,18 +161,18 @@ Latão, couro da cadeira, terrazzo e azulejo, o letreiro pintado à mão na vitr
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário); a ficha redonda, a moeda, o espelho oval. Pílula no botão.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6); a ficha redonda, a moeda, o espelho oval. Pílula no botão.
 
 ### 6.6 · O gesto
 
 - **Do ofício:** o **quadro de serviços** que preenche a mensagem com o serviço e o barbeiro (padrão de design de 08.10).
 - **Do Spell UI no Completo:** onda, brilho ou inclinação — **um** como assinatura, no ponto de decisão (`../09-movimento.md`). O exemplo usa três: a faixa de latão em "esquina.", o brilho em "Desde 1996" e o "Copiar pedido" no bilhete. A faixa e o itálico em "esquina." estão no título, marca de IA da linha de base (`../11-anti-ia.md`, seção 7). Num cliente: um gesto de marca, fora do título.
-- **Movimento do Completo:** a camada completa, com o ambiente pausável e parado fora da tela.
+- **Movimento:** o do roteiro de movimento, com o ambiente pausável e parado fora da tela; no Completo, sem limite de cenas coreografadas (`../09-movimento.md`, seção 4).
 
 ### 6.7 · A peça-assinatura (Completo)
 
 - **No exemplo:** fichas de latão em WebGL, com o relevo tipográfico da casa, que viram como moeda entre as seções e as páginas.
-- **As cinco condições do 3D** (`../09-movimento.md`, seção 7), todas cumpridas no exemplo:
+- **As cinco condições do 3D de 01.10.2026** (hoje, as seis de `../09-movimento.md`, seção 7), todas cumpridas no exemplo:
   1. motor próprio e leve, medido (~16 KB, contra ~178 KB do three.js);
   2. carga ociosa, sem travar a página;
   3. a página inteira sem WebGL ou sem script (reserva em traço);
@@ -178,18 +185,18 @@ Cantos arredondados (preferência do usuário); a ficha redonda, a moeda, o espe
 
 | Não | Por quê |
 |---|---|
-| Rolagem com inércia | Zero de cinco barbearias usam; é assinatura de alto padrão, não de serviço de bairro (`README.md`, seção 3.5) |
+| Rolagem com inércia por omissão | Zero de cinco barbearias usam; é assinatura de alto padrão. Entra quando a marca pede o peso da rolagem, nas condições de `../09-movimento.md`, seção 15.3 (`README.md`, seção 3.5) |
 | O kit "old school": poste listrado em todo canto, bigode, caveira, navalhas cruzadas como ícone | Clichê do ramo; cabe em qualquer barbearia |
 | Quase-preto com um acento só; serifa itálica no título | Marcas de IA da avaliação de 07.10, presentes no exemplo |
 | Navegação numerada e sobretítulo espaçado em caixa-alta | Idem |
-| Foto de banco de barba | Banco de imagens é vedado; o retrato real é o que decide |
+| Foto de banco de barba | O banco como prova é vedado (`../08-imagem-e-fotografia.md`, seção 2.2); o retrato real é o que decide |
 | Painel externo de avaliações | Pedido externo e cookie |
 
 ---
 
 ## 7. Texto
 
-**Registro.** Impessoal, com os nomes da casa. O calor vem da especificidade.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal, com os nomes da casa"). Em qualquer voz, os nomes da casa, e o calor da especificidade.
 
 **O que dizer:**
 - cada serviço com nome próprio, o que compreende, a duração e o preço (no demo de setembro: O Clássico, corte, 40 min, R$ 45; A Navalha, barba, 30 min, R$ 35; O Conjunto, corte e barba, 1 h 10, R$ 70; O Acerto, pescoço e contorno, 15 min, R$ 20);
@@ -197,7 +204,7 @@ Cantos arredondados (preferência do usuário); a ficha redonda, a moeda, o espe
 - a política de fila e de hora marcada;
 - o fato da casa (os anos na esquina) em número.
 
-**O que evitar:** superlativo sem prova ("o melhor degradê"); número de clientes sem contagem; a informalidade ("corte de gente grande"); fato geográfico falso (o demo de setembro dizia "a duas quadras da praia" de Santa Rosa, que não fica na orla).
+**O que evitar:** superlativo sem prova ("o melhor degradê"); número de clientes sem contagem; a informalidade no lugar do fato ("corte de gente grande"), que só entra se for a voz do dono, escrita na folha, e ao lado do fato; fato geográfico falso (o demo de setembro dizia "a duas quadras da praia" de Santa Rosa, que não fica na orla).
 
 **Exemplos no registro certo:**
 - "Trinta anos na mesma esquina." (título do exemplo)
@@ -246,7 +253,7 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-barbearia.md`, no 
 
 - **Defeito do exemplo:** abaixo de 640 px, o botão "Agendar horário" some e a primeira tela do celular fica sem ação. Num cliente, a ação fica sempre até 60% da primeira tela do celular.
 - **Profissional ou Completo:** o vendedor oferece o Completo pelo exemplo, mas a barbearia típica compra o Profissional com a Agenda (ressalva registrada).
-- **3D em WebGL e ligado à rolagem:** exceção pedida pelo usuário em 01.10.2026, que diverge da norma de produção de setembro; ratificada em 08.10.2026. O custo na placa de vídeo cresceu com a nitidez (até ~2,4 vezes de pixels no computador); o ajuste por quadros cuida dos aparelhos lentos.
+- **3D em WebGL e ligado à rolagem:** exceção pedida pelo usuário em 01.10.2026, que diverge da norma de produção de setembro; ratificada em 08.10.2026; desde 08.11.2026, técnica de todo plano (`../09-movimento.md`, seção 0). O custo na placa de vídeo cresceu com a nitidez (até ~2,4 vezes de pixels no computador); o ajuste por quadros cuida dos aparelhos lentos.
 - **Marcas de IA do exemplo** (escuro com um acento, serifa itálica em "esquina.", navegação numerada, sobretítulo espaçado, nenhuma foto): registradas para a decisão dos sócios.
 - **Autorização de imagem** de cada barbeiro antes da sessão de fotos.
 
@@ -259,10 +266,10 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-barbearia.md`, no 
 - [ ] Cada barbeiro tem retrato real, com autorização escrita guardada.
 - [ ] O pedido de horário funciona sem script (vínculo com a instrução) e não grava nada.
 - [ ] A janela de retorno usa as faixas da casa e o fuso de São Paulo, com a ressalva de estimativa.
-- [ ] A peça 3D cumpre as cinco condições e tem reserva sem WebGL e sem script.
+- [ ] A peça 3D cumpre as seis condições de `../09-movimento.md`, seção 7, e tem reserva sem WebGL e sem script.
 - [ ] Com movimento reduzido, a peça fica parada e nada acompanha a rolagem.
 - [ ] O ambiente contínuo pausa pelo botão e fora da tela.
-- [ ] Nenhuma rolagem com inércia.
+- [ ] Se há rolagem com inércia, as condições de `../09-movimento.md`, seção 15.3, conferidas.
 - [ ] Nenhum superlativo sem prova; nenhum número de clientes sem contagem.
 - [ ] Nenhum fato geográfico falso sobre o bairro.
 - [ ] Um gesto do Spell UI como assinatura, no ponto de decisão.

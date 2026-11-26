@@ -1,3 +1,10 @@
+---
+tipo: indice
+estado: vigente
+atualizado: 2026-11-26
+descricao: "O manual completo para fazer um site do Atlas — de cliente ou de exemplo — do briefing à manutenção."
+---
+
 # Esteira de produção do Atlas Digital · v3
 
 > **O que é.** O manual completo para fazer um site do Atlas — de cliente ou de exemplo — do briefing à manutenção. Mora dentro do kit de produção (`producao/`), que se **copia inteiro para um projeto vazio**, e é lido pelo Claude Code antes da primeira linha de código: cada documento diz o que fazer, como fazer, como conferir e **por quê**. Nada aqui depende de conversa anterior.
@@ -15,6 +22,8 @@
 >
 > **Estado.** RATIFICADA em 08.10.2026, a pedido do usuário ("Faça a ratificação completa da esteira de produção"), com a qualidade e o resto do kit (ata v3.0, VI, itens 14 a 17). Fica fora da ratificação o que é da sociedade, do comércio ou do próprio site do Atlas, e o que depende de terceiro (A CONFIRMAR): cada item diz o seu estado e a fonte.
 >
+> **Atualizado em 08.11.2026,** a pedido do condutor, Matheus Castro Oliveira de Luna Garcia, depois do site de Andreia Meireles, que saiu "liso, enxuto, sem atrativo": a reforma da esteira, criativa e não limitante. As diretrizes dele mandam sobre as regras antigas: a direção de arte visual é a etapa primordial; as referências premiadas e o repertório são fonte da direção, e a Apple deixa de ser referência; o catálogo anti-IA troca em vez de tirar; os críticos ficam justos, com o júri do Awwwards como régua; o "menos é mais" se faz com elevação; ficam a lei (a norma do conselho, a LGPD, as licenças, a acessibilidade) e a privacidade. Os estudos e os registros da integração estão em `../estudos/`; o resumo, em `99-rastreabilidade.md`, seção 17.
+>
 > **A qualidade tem pasta própria:** `producao/qualidade/` — como entender um projeto, testá-lo e atacar as falhas. As duas pastas se leem juntas.
 >
 > **O kit em volta (desde 08.10.2026):** esta pasta mora em `producao/`, com a qualidade (`../qualidade/`) e o caminho executável do pedido ao site (`../README.md`):
@@ -25,6 +34,7 @@
 > - os módulos;
 > - os gestos;
 > - o catálogo de componentes de terceiros, com a licença conferida para site vendido (desde 13.10.2026);
+> - os estudos de caso sobre os limites do próprio kit (`../estudos/`, desde 08.11.2026);
 > - os comandos do Claude Code;
 > - um exemplo resolvido.
 >
@@ -56,8 +66,8 @@ Os passos abaixo são o que o `novo-site` faz e o que se faz à mão sem ele (`.
    2. `01-processo.md`: as etapas, as portas e os prazos.
    3. `03-planos.md`: as seções 1 e 2 (a escada, onde roda, a fotografia, os prazos), a do plano contratado e as seções 6, 7 e 9 (o que nenhum plano faz, o pedido misto, o aceite).
    4. `nichos/<nicho>.md`: as normas, a estrutura, as funcionalidades e a direção de arte do ramo.
-   5. `19-o-padrao-atlas.md`: o nível que todo site alcança, o mundo da marca, as cenas, a cor, a interface, a unicidade e o método de construção; e `20-repeticao-dentro-do-site.md`: nenhum efeito nem molde em série dentro do site, e a contagem que o prova. Depois, `04-direcao-de-arte.md`, `05-tipografia.md`, `06-cor-forma-e-superficie.md`, `07-composicao.md`, `08-imagem-e-fotografia.md`, `09-movimento.md`, `10-texto-e-conteudo.md`: como desenhar.
-   6. `11-anti-ia.md` e `12-inspiracao-e-referencias.md`: como fugir do genérico e onde buscar o melhor.
+   5. `19-o-padrao-atlas.md`: o nível que todo site alcança, o mundo da marca, as cenas, a cor, a interface, a unicidade e o método de construção; e `20-repeticao-dentro-do-site.md`: nenhum efeito nem molde em série dentro do site, e a contagem que o prova. Depois, `12-inspiracao-e-referencias.md` (o quadro de referências premiadas, o "menos é mais" e o júri como gabarito) e `22-repertorio.md` (os recursos de terceiros, tema a tema), antes da direção; e `04-direcao-de-arte.md`, `05-tipografia.md`, `06-cor-forma-e-superficie.md`, `07-composicao.md`, `08-imagem-e-fotografia.md`, `09-movimento.md`, `10-texto-e-conteudo.md`: como desenhar.
+   6. `11-anti-ia.md`: como reconhecer o genérico e trocá-lo pelo que enriquece o site (a ficha da troca e o catálogo de substituições).
    7. `13-tecnologia-e-estrutura.md` e `14-funcionalidades/`: como construir. Depois, para trazer as peças de terceiros, o catálogo do kit (`../componentes/README.md`).
    8. `15-desempenho.md`, `16-acessibilidade.md`, `17-conformidade-e-normas.md`: os limites.
    9. `18-publicacao-e-manutencao.md`: como entregar e manter; e `21-busca-e-ias.md`: como todo site, em todo plano, aparece nas buscas e nas respostas de IA (o que a base já faz, o que se confere na publicação e o que depende do dono).
@@ -92,20 +102,22 @@ Os passos abaixo são o que o `novo-site` faz e o que se faz à mão sem ele (`.
 | `08-imagem-e-fotografia.md` | Direção da foto, protocolo do celular, pedido ao fotógrafo, formatos, vídeo |
 | `09-movimento.md` | Para que serve, tokens de duração e curva, camadas por plano, gestos, 3D, transições, as passivas |
 | `10-texto-e-conteudo.md` | Registro verbal, conteúdo tipado, metadados, microtexto, o que cada conselho veda no texto |
-| `11-anti-ia.md` | O método para julgar se um site tem cara de gerado, e a disciplina para não gerar |
-| `12-inspiracao-e-referencias.md` | Como buscar e estudar os melhores, sem copiar, e as referências por nicho |
+| `11-anti-ia.md` | O método para julgar se um site tem cara de gerado, a disciplina para não gerar e, desde 08.11.2026, a troca: cada marca é um sinal que se diagnostica e se troca por um recurso que enriquece, com a ficha da troca, a prova de toda retirada e o catálogo de substituições das 102 marcas |
+| `12-inspiracao-e-referencias.md` | As referências premiadas como fonte da direção (desde 08.11.2026): onde buscar, o quadro de referências do projeto e a ficha de cada uma, da referência à decisão própria sem cópia (o direito autoral), o "menos é mais" que o júri premia, o júri do Awwwards como gabarito, com as faixas, e as referências por nicho |
 | `13-tecnologia-e-estrutura.md` | A pilha, a estrutura do repositório, as convenções de código, os scripts, a regra de tecnologia nova |
 | `14-funcionalidades/` | Cada funcionalidade: plano, nicho, objetivo e implementação |
 | `15-desempenho.md` | Os orçamentos, o ritmo de 60 quadros, como medir e as técnicas que os cumprem |
 | `16-acessibilidade.md` | WCAG 2.2 AA como obrigação legal, e como cumprir |
 | `17-conformidade-e-normas.md` | LGPD, cookies, imagem, conselhos, crédito, a porta de publicação |
 | `18-publicacao-e-manutencao.md` | Hospedagem, domínio, publicação, manutenção mensal, atualização em ondas |
-| `19-o-padrao-atlas.md` | O padrão Atlas (09.10.2026): o diagnóstico medido de seis sites, o mundo da marca, a página em cenas, o nível de site premiado (o nível Apple, só no site do Atlas, saiu do kit em 03.11.2026), as três estratégias de cor, a interface, a unicidade entre os sites, o que o plano restringe e o método (o andaime, o roteiro de cenas, as referências de código, a lapidação, o crítico de fora, a vitrine, a construção em partes) |
+| `19-o-padrao-atlas.md` | O padrão Atlas (09.10.2026): o diagnóstico medido de seis sites, o mundo da marca, a página em cenas, o nível de site premiado (os melhores do Awwwards; a Apple não é modelo, desde 08.11.2026), o mapa de valor da cor, a interface, a unicidade entre os sites, o que o plano restringe (a quantidade, nunca a técnica) e o método (o andaime, o roteiro de cenas, as referências de código, a lapidação, os três críticos de fora, a vitrine com as referências-alvo, a construção em partes) |
 | `20-repeticao-dentro-do-site.md` | A repetição dentro do site (14.10.2026): nenhum componente nem efeito em série, e depois nenhum molde de seção ou de cena; o mesmo efeito entre sites, liberado; a contagem por página na porta da mesa e no passe do celular; o estudo de 14 a 16.10.2026 nos sete sites, com as contagens, os vereditos dos críticos de fora e as lições |
 | `21-busca-e-ias.md` | A busca e as respostas de IA em todo site, de qualquer plano (16.10.2026): o que cada robô faz e como tratá-lo, o `robots.txt` por tipo de site, o mapa do site com a data verdadeira, o título que diz o que se vende e onde, o JSON-LD do conteúdo visível, o texto que o robô lê, o `llms.txt` com a evidência honesta, o IndexNow depois de cada publicação, o que depende do dono e a linha da porta de publicação |
+| `22-repertorio.md` | O repertório de recursos de terceiros (08.11.2026), livre para consulta, em dez temas: ícones, paletas, movimento e animação, fotos e vídeos de banco, ilustrações, fontes, ferramentas de UI e UX, inspiração de design além do Awwwards, mockups e 3D. Cada tema com a tabela (o que oferece, a licença no site de cliente, a conta, o pacote, o uso e a etapa), a recomendação e o cuidado para não parecer genérico |
 | `nichos/` | Um documento por nicho (doze) e o quadro comum |
 | `modelos/` | Os modelos para o repositório novo: `CLAUDE.md`, briefing, identidade, decisões, roteiro de conteúdo, aviso de privacidade, declaração de acessibilidade, autorização de imagem |
-| `99-rastreabilidade.md` | Onde cada estudo, medição e lição de 30.08 a 08.10.2026 entrou nesta esteira e na pasta de qualidade; a lista de conferência da entrega |
+| `99-rastreabilidade.md` | Onde cada estudo, medição e lição de 30.08 a 08.10.2026 entrou nesta esteira e na pasta de qualidade; a lista de conferência da entrega; os registros de cada mudança desde então (a reforma de 08.11.2026 na seção 17) |
+| `../estudos/` (fora desta pasta, no kit) | Os estudos de caso sobre os limites do próprio kit, desde 08.11.2026: por que o site de Andreia Meireles saiu simples, e os estudos da reforma (o anti-IA e os críticos, as referências e o "menos é mais", a cor, a imagem, a direção de arte e a tipografia, os limitadores e a condução, o repertório de ícones e ilustrações, a matriz de maturidade), com os registros de cada integração (`2026-11-08-integracao-<n>-*.md`) |
 
 ---
 
@@ -180,12 +192,18 @@ Os passos abaixo são o que o `novo-site` faz e o que se faz à mão sem ele (`.
 | **Gesto** | O movimento que assina a marca: o gesto do Spell UI da camada do plano (um gesto de marca, no ponto de decisão; `09-movimento.md`, seção 6) e, quando o nicho o define, o gesto do ofício (`nichos/<nicho>.md`, seção 6). Copiar e espera, do Profissional, são de utilidade, não de marca |
 | **Peça-assinatura** | No Completo, o objeto que só esta marca tem: 3D, mapa do bairro, ilustração (`14-funcionalidades/08-peca-assinatura.md`) |
 | **Funcionalidade sob medida** (ou **do ofício**) | A ferramenta do ramo que o plano inclui: nenhuma no Essencial, uma no Profissional, duas no Completo (ata v3.0, IV.2.1). Os dois nomes são sinônimos (`14-funcionalidades/07-funcionalidades-do-oficio.md`) |
-| **Rascunho de 24 horas** | O primeiro site navegável, por endereço, em até 24 horas após o briefing completo (ata v3.0, IV.4) |
+| **MVP** (o primeiro protótipo) | O primeiro protótipo navegável do site, apresentado ao cliente no fim do dia seguinte ao briefing completo (o D+1, um dia inteiro só para ele), e depois deixado com ele por endereço; não é o site publicado (ata v3.0, IV.4, revista pelos sócios em 11.11.2026; `01-processo.md`, seção 3) |
+| **Calendário do cliente** | Os cinco marcos, em dias corridos do briefing completo (D0): o MVP no D+1, a primeira checagem no D+5, a segunda no D+10 e a entrega final no D+15 (`01-processo.md`, seção 3) |
+| **Checagem** | A consulta marcada com o cliente, no D+5 e no D+10; cada uma é uma rodada |
+| **Rascunho** | O site completo no endereço temporário, que o cliente confere na segunda checagem |
 | **Endereço temporário** | O endereço `*.hostingersite.com` do próprio site, onde ficam o rascunho e as rodadas, com `noindex` (`18-publicacao-e-manutencao.md`, seção 6.2). A "homologação permanente" é outra coisa: um segundo web app, opcional |
-| **Rodada** | Uma volta de ajustes pedidos pelo cliente; são duas, incluídas |
-| **Régua** | A verificação automática dos dez blocos, no navegador, contra o build de produção (`../qualidade/02-regua.md`) |
+| **Rodada** | Uma volta de ajustes pedidos pelo cliente; são duas, incluídas, uma por checagem |
+| **Régua** | A verificação automática dos dez blocos, no navegador, contra o build de produção (`../qualidade/02-regua.md`); à parte, a dos quadros, a da imagem, a da cor e a da escala (seções 12 a 15 de lá) |
 | **Bloco** | Na régua, um dos dez grupos de verificação (`../qualidade/02-regua.md`, seção 5); no briefing, um dos onze grupos de campos (`02-briefing.md`, seção 2). Cite "régua, bloco N" ou "briefing, bloco N" |
-| **Avaliação anti-IA** | O método para julgar se o site tem cara de gerado (`11-anti-ia.md`) |
+| **Avaliação anti-IA** | O método para julgar se o site tem cara de gerado e trocar o que é escolha por omissão pelo que enriquece (`11-anti-ia.md`) |
+| **Ficha da troca** | O registro de cada marca achada: o diagnóstico com a função, duas ou três substituições com a fonte e a escolhida pelos quatro filtros (a lei, a direção aprovada, o ganho no júri, o custo); toda retirada com a prova (`11-anti-ia.md`, passo 6) |
+| **Quadro de referências** | As três a cinco premiadas (referências-alvo, com as notas do júri) e as seis a doze de detalhe de um projeto, cada uma com a ficha; a fonte da direção, ao lado do negócio do cliente (`12-inspiracao-e-referencias.md`, seção 6.1) |
+| **Painel de direção de arte** | Os três críticos de fora, às cegas e calibrados contra as notas reais do júri, que dão a nota com a média e a faixa (`../qualidade/11-design-e-anti-ia.md`, seção 11) |
 | **Porta** | Uma verificação que impede a passagem para a etapa seguinte |
 | **Ilha** | Componente de cliente (`"use client"`), o único lugar com estado e script |
 | **Sistema do nicho** | A paleta, a tipografia e a forma estudadas para o ramo; ponto de partida do Essencial |
@@ -199,7 +217,7 @@ Os passos abaixo são o que o `novo-site` faz e o que se faz à mão sem ele (`.
 
 - **Defeito novo** que reaparece em mais de um site vira regra aqui, com o objetivo e a data. Toda regra nasce de um defeito ou de uma medição.
 - **Regra que dispara em não-defeito** volta para "aviso" até ser corrigida. Porta que acusa o que não é defeito ensina a ignorar portas.
-- **Listas que envelhecem:** as marcas de IA, as referências premiadas e as versões de biblioteca. Revisão a cada trimestre (`11-anti-ia.md`, `12-inspiracao-e-referencias.md`, `13-tecnologia-e-estrutura.md`).
+- **Listas que envelhecem:** as marcas de IA e o catálogo de substituições, as referências premiadas e as faixas do júri, as âncoras dos críticos, o repertório e as versões de biblioteca. Revisão a cada trimestre (`11-anti-ia.md`, `12-inspiracao-e-referencias.md`, `22-repertorio.md`, `../qualidade/11-design-e-anti-ia.md`, `13-tecnologia-e-estrutura.md`).
 - **Mudança de tecnologia** só pela regra de `13-tecnologia-e-estrutura.md`, seção 9.
 - **Mudança de regra ou de número:** a verificação é recursiva. Depois de mudar um valor, uma data ou uma regra, procure o mesmo fato nos outros documentos, por mais de um termo (o número, o nome da norma, a palavra-chave), e corrija todos no mesmo ato; rode o verificador de referências (`99-rastreabilidade.md`, seção 6) e registre a mudança no registro de decisões e, quando for decisão dos sócios, na ata (V e VI). **Objetivo:** a verificação de 08.10.2026 achou 45 contradições entre os documentos de origem e 26 divergências de fato (`99-rastreabilidade.md`, seções 3 e 6); uma regra dita de dois jeitos custa mais do que a própria regra. Pedido do usuário em 08.10.2026: ser recursivo, conferindo sempre se o estado atual da documentação está correto ou pode melhorar, e atualizar os documentos das atas.
 - **Cada mudança** fica no registro de decisões do Atlas (`documentacao/atlas--decisoes.md`, no repositório do Atlas), com a razão.

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-02
+descricao: "Como as verificações das outras camadas viram portas entre um envio e o ar: os trabalhos no GitHub Actions e o custo deles; a publicação por um ramo que só avança quando tudo passa; a homologação; os ganchos locais e os ganchos do Claude…"
+---
+
 # 13 · Integração contínua
 
 > **Para que serve.** Como as verificações das outras camadas viram **portas** entre um envio e o ar:

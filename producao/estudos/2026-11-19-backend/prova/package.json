@@ -1,0 +1,1 @@
+{"name":"prova-prisma","private":true,"type":"module","engines":{"node":">=22.12"},"dependencies":{"@prisma/adapter-mariadb":"7.10.1","@prisma/adapter-pg":"7.10.1","@prisma/client":"7.10.1","prisma":"7.10.1","tsx":"4.23.15"}}

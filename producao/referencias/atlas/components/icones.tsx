@@ -89,3 +89,18 @@ export function IconeVisto({ className }: IconeProps) {
     </Traco>
   );
 }
+
+/**
+ * O símbolo de acessibilidade do rodapé (14.11.2026; Lei 13.146/2015, art. 63, § 1º: "símbolo de acessibilidade em
+ * destaque"), o desenho do kit (producao/base/components/simbolos.tsx): uma figura de braços abertos num círculo. A
+ * forma é A CONFIRMAR com advogado (producao/esteira/17-conformidade-e-normas.md, seção 3.3).
+ */
+export function SimboloDeAcessibilidade({ className }: IconeProps) {
+  return (
+    <Traco className={className}>
+      <circle cx="12" cy="12" r="10.5" />
+      <circle cx="12" cy="6.6" r="1.4" fill="currentColor" stroke="none" />
+      <path d="M6.5 9.4c3.6 1 7.4 1 11 0M12 10.6v3.6M12 14.2l-2.6 4.6M12 14.2l2.6 4.6" />
+    </Traco>
+  );
+}

@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de um estúdio de pilates, de treino funcional ou de uma academia de bairro precisa, do briefing à entrega: a norma profissional, as páginas, a grade semanal com vagas, a aula experimental, a direção de arte de partida,…"
+---
+
 # Academia e pilates · Profissional
 
 > **Para que serve.** Tudo o que o site de um estúdio de pilates, de treino funcional ou de uma academia de bairro precisa, do briefing à entrega: a norma profissional, as páginas, a grade semanal com vagas, a aula experimental, a direção de arte de partida, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Movimento Charitas") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-academia--2026-09-05.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -145,7 +152,7 @@ Borracha do piso, magnésio, aço, as anilhas coloridas; no pilates, a madeira e
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário); a pílula do botão; o raio das fichas de turma.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6); a pílula do botão; o raio das fichas de turma.
 
 ### 6.6 · O gesto
 
@@ -154,7 +161,7 @@ Cantos arredondados (preferência do usuário); a pílula do botão; o raio das 
 
 ### 6.7 · A peça-assinatura (só no Completo)
 
-O relógio da próxima aula em escala de cartaz, como um placar de intervalo, com os aparelhos da casa desenhados por ilustrador. Desde 09.10.2026, o "sem 3D" saiu: no Completo, a peça pode ganhar o objeto em WebGL quando o objeto é do ofício e passa no teste do desconhecido (`../09-movimento.md`, seção 7), e o desenho em traço fica como reserva sem script.
+O relógio da próxima aula em escala de cartaz, como um placar de intervalo, com os aparelhos da casa desenhados por ilustrador. Desde 09.10.2026, o "sem 3D" saiu: a peça pode ganhar o objeto em 3D, em todo plano desde 08.11.2026, quando o objeto é do ofício e passa no teste do desconhecido (`../09-movimento.md`, seção 7), e o desenho em traço fica como reserva sem script.
 
 ### 6.8 · O que não fazer
 
@@ -170,7 +177,7 @@ O relógio da próxima aula em escala de cartaz, como um placar de intervalo, co
 
 ## 7. Texto
 
-**Registro.** Impessoal, numérico, sem exortação.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal, numérico, sem exortação"). Em qualquer voz, numérica; a exortação, só se for a do professor, escrita na folha, e nunca junto de prazo ou de resultado no corpo (abaixo).
 
 **O que dizer:** o número máximo de alunos por turma; a duração; as vagas; a aula experimental (sem custo, se for); a avaliação inicial e o valor; os planos e a regra de saída; o registro de cada professor; o que a casa não faz.
 

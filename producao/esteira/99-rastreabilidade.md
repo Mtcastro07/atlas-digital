@@ -1,3 +1,10 @@
+---
+tipo: registro
+estado: vigente
+atualizado: 2026-11-26
+descricao: "Mostrar de onde vem o que esta esteira e a pasta de qualidade sabem, e onde cada estudo, medição, lição e decisão de 30.08 a 08.10.2026 entrou."
+---
+
 # 99 · Rastreabilidade
 
 > **Para que serve.**
@@ -100,7 +107,7 @@ O inventário de 08.10.2026 achou 45 contradições entre os documentos de orige
 | 23 | As durações da troca de página e das entradas | **Registrada:** o Atlas passa dos tokens propostos; a decidir (`09-movimento.md`, seção 2) |
 | 24 | O Spell UI no título × o método anti-IA | Nunca no título num site de cliente; no Atlas, na linha de base para decisão |
 | 25 | Cantos arredondados × "kit de SaaS" | Raio por hierarquia, nunca um raio só |
-| 26 | A regra 60-30-10 | Conferência de área nos sites de marca; no Atlas, vale a ata |
+| 26 | A regra 60-30-10 | Desde 08.11.2026, a proporção por papel, medida na página inteira por `conferir-cor` (`06-cor-forma-e-superficie.md`; `../qualidade/02-regua.md`, seção 14; estudo `../estudos/2026-11-08-cor-e-harmonia.md`); no Atlas, vale a ata |
 | 27 | O hexadecimal do Navy Sombra | Fora: é do manual da marca |
 | 28 | Onde está o código (organização × conta pessoal) | A conta pessoal `gabriel-yida`; não há organização |
 | 29 | A régua como gancho | A régua roda à mão e na integração contínua; os ganchos são RATIFICADO |
@@ -507,4 +514,483 @@ Um crítico de fora da frente revisou o que está acima e achou sete defeitos. C
 | O nicho na capa e o desenho no Figma no Bloco 6, no formulário e no modelo; o CSV de formulário digital, com o número do bloco em cada pergunta e em UTF-8 | `modelos/formulario-de-briefing.html`; `modelos/briefing.md`; `../exemplo/briefing.md` |
 
 **Conferido:** o `novo-site` gera o site de exemplo com e sem briefing, sem erro.
+
+## 16. Registro de 04.11.2026, à tarde: a direção de marca do cliente e a imagem ilustrativa
+
+**A origem.** Pedido do condutor, Matheus Castro Oliveira de Luna Garcia, no site da Andreia Meireles: refazer o site considerando a direção de marca que a cliente usa (o kit do Canva "Coleção Nutri") e o logotipo dela; analisar a fundo antes de construir; ao fim, atualizar o Canva com o principal; "Você pode alterar e criar imagens, mas deixe indicado dentro dela, inclusive, você tem minha permissão para adicionar isso dentro da esteira de produção".
+
+| O que mudou | Onde |
+|---|---|
+| O passo da direção de marca que o cliente já tem: separar o que é dele do que é do modelo; ler o kit inteiro; conferir contra a norma; o logotipo como fonte da peça-assinatura; o relatório; devolver ao Canva o principal, depois da aprovação | `04-direcao-de-arte.md`, seção 3, passo 3.1 |
+| A exceção à imagem de IA: a imagem ilustrativa marcada dentro dos pixels, só natureza-morta, nunca pessoa, corpo, resultado ou o lugar, registrada, e trocada pela foto real | `08-imagem-e-fotografia.md`, seção 2.1 |
+
+**Conferido:** a CFN 856/2026, art. 69, §§ 2º e 4º, lida no DOU de 28.04.2026 (o texto salvo no projeto da cliente): veda resultado "gerado por IA" e "imagens de pessoas geradas por IA"; a natureza-morta marcada fica fora dos dois. A regra de 12.09.2026 continua valendo para o site de exemplo e para tudo o que não cumpre as cinco condições.
+
+## 17. Registro de 08.11.2026: a reforma da esteira
+
+**A origem.** O site de Andreia Meireles, feito com este kit, saiu "liso, enxuto, sem atrativo" e foi reprovado (`../estudos/2026-11-08-por-que-o-site-saiu-simples.md`). Em 08.11.2026, o condutor, Matheus Castro Oliveira de Luna Garcia, mandou reformar a esteira, com diretrizes que mandam sobre qualquer regra antiga do kit:
+- a esteira não pode ser limitante; tem de ser criativa;
+- o catálogo anti-IA muda de função: "Não se pode apenas retirar, mas melhorar";
+- os críticos ficam o mais justos possível;
+- as referências são fonte da direção ("Está errado dizer que as referências não são fonte de direção"); a Apple deixa de ser referência ("não se inspire na Apple, e sim nos melhores sites dentro do Awwwards, sempre"); o repertório vai além do Awwwards; o júri do Awwwards continua sendo a régua das avaliações; o "menos é mais" se faz bem-feito;
+- a direção de arte visual é a etapa primordial;
+- ficam a lei (a norma do conselho, a LGPD, as licenças, a acessibilidade) e a privacidade.
+
+**Os estudos** estão em `../estudos/`: o diagnóstico (`2026-11-08-por-que-o-site-saiu-simples.md`), os sete estudos da reforma (o anti-IA e os críticos; as referências e o "menos é mais"; a cor e a harmonia; a imagem e a qualidade; a direção de arte e a tipografia; os limitadores e a condução; o repertório de ícones e de ilustrações) e a matriz de maturidade, fixada antes das mudanças para medir a melhora (`2026-11-08-matriz-de-maturidade.md`).
+
+**As seis integrações,** cada uma com o seu registro (cada mudança, o arquivo e a seção, o antes e o depois, o item do estudo, o que não se aplicou e por quê):
+
+| Integração | A frente | Os arquivos | O registro |
+|---|---|---|---|
+| 1 | O processo e a direção de arte: a direção como a etapa principal, desenhada em telas-chave e aprovada num caderno antes do código; o roteiro novo (as sub-etapas N1 a N9); a escala fixa; a ponte da identidade ao código | `00-principios.md`, `01-processo.md`, `02-briefing.md`, `03-planos.md`, `04-direcao-de-arte.md`, `05-tipografia.md`, `07-composicao.md`, `10-texto-e-conteudo.md`, os modelos da esteira; `../00` a `../04`; `../claude/`; o `README.md` e o `CLAUDE.md` do kit | `../estudos/2026-11-08-integracao-1-processo.md` |
+| 2 | A cor, a imagem, o movimento e a tecnologia: o método da paleta e as emendas; o banco como repertório e a ampliação por IA; o movimento e o 3D como material da direção, com as receitas; a lista aprovada única | `06`, `08`, `09`, `13`, `14-funcionalidades/`, `15`, `16`, `17`, `18`, `21`, `nichos/`; `../componentes/`, `../gestos/`; ferramentas da base | `../estudos/2026-11-08-integracao-2-cor-imagem-movimento.md` |
+| 3 | A avaliação: o anti-IA que troca, os três críticos e a régua do júri, as referências como fonte da direção, as três réguas novas | `11`, `12`, `19`, `20`, `99`, `README.md`; `../qualidade/` (a régua incluída); `../referencias/` | `../estudos/2026-11-08-integracao-3-avaliacao.md` |
+| 4 | O repertório: o arquivo novo **`22-repertorio.md`**, livre para consulta, em dez temas (ícones, paletas, movimento e animação, fotos e vídeos de banco, ilustrações, fontes, ferramentas de UI e UX, inspiração além do Awwwards, mockups e 3D), com a licença, a conta, o pacote, o uso e o cuidado para não parecer genérico | `22-repertorio.md` | `../estudos/2026-11-08-integracao-4-repertorio.md` |
+| 5 | O código que sobrou: a escala gerada da direção (`app/escala.ts` → `npm run escala` → `app/escala.css`), o h1 único e a grade de 12 colunas na base; o `sharp` em `devDependencies`; o `exportar-direcao.mjs` do caderno e o `fotografar.mjs` a dpr 2 e 3; a conferência do ambiente com o Figma opcional e a lista de instalação; o `novo-site` com os dois marcos do rascunho e o registro de licenças; o `portar-regua` com as três réguas novas; o modelo de licenças; o Real-ESRGAN e o SSIMULACRA 2 na lista de instalação; o "Reduzir movimento" na ilha de pausa; e, depois das outras integrações, os documentos que o código deixou desatualizados e os módulos | `../base/`, `../ferramentas/`, `../gestos/`, `../modulos/`, `modelos/licencas-de-imagem.md`, `../claude/ferramental.md`; depois, `../03-da-identidade-ao-codigo.md`, `../01-roteiro-da-sessao.md`, `../02-ordem-de-producao.md`, `05`, `07`, `11`, `13`, `../qualidade/02-regua.md`, `../qualidade/11-design-e-anti-ia.md`, `../qualidade/regua/` (a conferência da escala), `../claude/` | `../estudos/2026-11-08-integracao-5-codigo.md` |
+| 6 | A voz e a fidelidade, depois dos dois avaliadores independentes do kit novo: a voz do site de cliente é a do cliente, fixada na folha de voz do caderno (o tom, os eixos, as frases dele, a pessoa, o que nunca se diz), dentro da norma, sem superlativo sem prova, em linguagem clara, com a LGPD e o CDC, e o crítico de direção de arte a confere contra a folha; o registro impessoal fica no site do Atlas. A conferência de fidelidade das âncoras, do esboço [NV] à ferramenta `conferir-fidelidade.mjs`, com autoteste (24 de 24). O teste com o público, sem acesso, com o motivo e o substituto, e o júri simulado que não o substitui por inteiro | `00-principios.md` (seção 8), `01-processo.md`, `04-direcao-de-arte.md` (passos 1.1, 6.1, 6.3, 6.4, 10 e seção 7), `10-texto-e-conteudo.md` (seções 1, 4, 7 e 13), `14-funcionalidades/` (README, `01`, `06`), `nichos/` (os doze e a seção 3.10 do README), `modelos/identidade.md` (seção 1.2, nova), `modelos/claude-do-projeto.md`, `modelos/conteudo.md`; `../qualidade/02-regua.md`, `10`, `11`, `modelos/relatorio-de-qa.md`, `regua/sondas.mjs` (o comentário); `../01-roteiro-da-sessao.md`, `../03-da-identidade-ao-codigo.md`, `../04-construcao.md`; `../base/ferramentas/conferir-fidelidade.mjs` (nova), o `README.md` dela, `../base/README.md`, `../base/package.json` (`npm run fidelidade`); `../claude/commands/` (`conteudo`, `construir`, `direcao-de-arte`); `../modulos/README.md`; `../exemplo/` | `../estudos/2026-11-08-integracao-6-voz-e-fidelidade.md` |
+
+### 17.1 · A avaliação (a integração 3)
+
+| O que mudou | Onde |
+|---|---|
+| O catálogo anti-IA como sinal que se diagnostica e se troca: o princípio 9, a ficha da troca (o diagnóstico e a função, duas ou três substituições, a escolhida pelos quatro filtros), a proibição de retirar sem substituir, salvo com a prova de elevação, e o catálogo de substituições das 102 marcas | `11-anti-ia.md`, seções 2, 4 (passo 6), 5 e 5.11 |
+| As marcas revistas: T2, T5, T7, T8 (a marca é a omissão, e não o recurso), C9, C12, C14 e C15 (a fonte corrigida, a caixa fria sobre a pele, a névoa medida), C1, C2, C3 e C7 (a origem material libera), a cor do logotipo do cliente nunca conta como marca, M8 (só o sequestro da rolagem), I1 (a foto de banco crua; as exceções do repertório e da ilustração transformada), D4 (o traço acertado ao texto), P7 (o piso do júri) | `11-anti-ia.md`, seções 5 e 6 |
+| As referências premiadas como fonte da direção; o quadro de referências e a ficha; da referência à decisão própria, sem cópia (a Lei 9.610/1998); as plataformas, apontadas para o repertório | `12-inspiracao-e-referencias.md`, seções 1, 2, 6.1 e 6.2; `22-repertorio.md`, seção 9 |
+| O "menos é mais" premiado (a redução com elevação, os seis princípios) e o júri como gabarito, com as faixas e a calibração: os Sites do Dia de saúde de ~7,1 a ~7,7; 8 em tudo é nível de Site do Ano; o piso de 6,5; a meta do rascunho de 7,5 | `12-inspiracao-e-referencias.md`, seções 3.6 e 3.7; `../qualidade/11-design-e-anti-ia.md`, seção 11.2; `../qualidade/14-ciclo-de-qa.md`, seção 3 |
+| O alvo nos premiados e o piso no Atlas; a Apple fora como modelo; o mapa de valor no lugar das três estratégias fechadas; os três críticos de fora, sem o "Não elogie"; o plano decide a quantidade, nunca a técnica | `19-o-padrao-atlas.md`, seções 1, 4, 4.2, 5, 8.4 a 8.6 e 9 |
+| A série corrigida com o momento de cada cena, nunca com o vazio; a cota do gesto de marca fora | `20-repeticao-dentro-do-site.md`, seções 2.1, 3 e 6 |
+| Os três críticos (o de IA e o de qualidade, em duas instâncias; o painel de direção de arte, em três, às cegas e calibrado), a rubrica ancorada nas notas reais, o protocolo das capturas a densidade 2, os recortes 1:1 e a tira de quadros, a direção aprovada (o caderno) e a lista "Decidido" como referência fixa, os textos prontos | `../qualidade/11-design-e-anti-ia.md`, seção 11 |
+| O Impeccable 4.8.0, com o pacote conferido por SHA-256 (a instalar); o que ele cobre e o que não cobre; o uso ao lado dos críticos | `../qualidade/15-revisao-do-impeccable.md`, seções 1.1 a 1.3, 2 e 7 |
+| Três réguas novas, com autoteste: a da imagem (falha acima de 1,25× a densidade 2), a da cor (só aviso) e a da escala (falha fora da escala) | `../qualidade/02-regua.md`, seções 13 a 15; `../qualidade/regua/` |
+| A nota do júri e as réguas novas na porta do rascunho e no aceite | `../qualidade/14-ciclo-de-qa.md`, seções 3 e 10 |
+| Os modelos: as fichas da troca e a nota do painel no relatório de QA; a lista de publicação | `../qualidade/modelos/` |
+
+**As decisões antigas revistas nesta frente** (REVISTO em 08.11.2026, pelo condutor): o "calibram o ofício, nunca a direção" (08.10.2026); o nível Apple (03.11.2026, agora só no site do Atlas, e nunca como modelo de estilo); a vitrine do Atlas como teto; o crítico de fora único, "duro" e sem elogio (09.10.2026); as três estratégias de cor como cardápio (09.10.2026); a inversão do valor a cada duas ou três cenas; a tabela da técnica por plano (09.10.2026); a cota do gesto de marca.
+
+### 17.2 · Os quadros "DEPENDE DOS SÓCIOS", de toda a reforma
+
+Onde a reforma mexe no que a ata v3.0 decide, a regra nova da esteira vem com o quadro "DEPENDE DOS SÓCIOS", com o texto da ata e a frase "até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso". A esteira não altera a ata (princípio 13); a divergência está registrada em `13-tecnologia-e-estrutura.md`, seção 9.1, na forma da tipografia do site do Atlas.
+
+| Onde | O tema (a ata v3.0) | A integração |
+|---|---|---|
+| `00-principios.md`, seção 9 | A linha "Movimento" de cada plano (IV.2.1) | 1 |
+| `00-principios.md`, seção 14 | A regra 2 das Diretrizes de Design Premium, o espaço (V.1) | 1 |
+| `01-processo.md`, etapa 0, e seção 3 | O rascunho de 24 horas e o relógio (IV.4) | 1 |
+| `04-direcao-de-arte.md`, seção 2 ("O tempo") | O relógio (IV.4) | 1 |
+| `../01-roteiro-da-sessao.md`, seção 3 | O relógio (IV.4) | 1 |
+| `../00-do-pedido-ao-site.md`, seção 6 | A rolagem com inércia (V) | 1 |
+| `modelos/claude-do-projeto.md` (depois da tabela "O projeto"; "Só o escopo do plano"; as Diretrizes) | O relógio (IV.4); o movimento por plano (IV.2.1); a regra 2, o espaço (V.1) | 1 |
+| `02-briefing.md`, seção 1 | O prazo (IV.4) | 1 |
+| `03-planos.md`, depois da tabela da seção 2, e seção 10 | O movimento por plano (IV.2.1) e o prazo (IV.4); as horas e o preço (IV.2 e IV.3) | 1 |
+| `07-composicao.md`, seção 3 | Os tokens de espaço (V.1, regra 2) | 1 |
+| `10-texto-e-conteudo.md`, seção 11 | O slogan e as 24 horas (IV.4) | 1 |
+| `09-movimento.md`, seção 4 | A linha "Movimento" de cada plano (IV.2.1) | 2 |
+| `09-movimento.md`, seção 5, item 8 (e a 15.3) | A rolagem com inércia (V) | 2 |
+| `13-tecnologia-e-estrutura.md`, seção 9.1 | A inércia (V), o movimento por plano (IV.2.1), a regra 2 (V.1) e o rascunho de 24 horas (IV.4), na mesma reunião | 2 |
+| `nichos/README.md`, seção 3.5 | A rolagem com inércia (V) | 2 |
+| `11-anti-ia.md`, seção 5.5, a M8 | A rolagem com inércia (V) | 3 |
+| `12-inspiracao-e-referencias.md`, seção 4, lição 3 | A rolagem com inércia (V) | 3 |
+| `19-o-padrao-atlas.md`, seção 4.2 | A rolagem com inércia (V) | 3 |
+| `19-o-padrao-atlas.md`, seção 9 | A linha "Movimento" de cada plano (IV.2.1) | 3 |
+
+A integração 4 não escreveu quadro: o repertório não toca a ata. **Os itens para a próxima reunião dos três sócios:** o rascunho de 24 horas (IV.4), a linha "Movimento" de cada plano (IV.2.1), a rolagem com inércia (V), a leitura da regra 2 das Diretrizes (V.1), as horas de sócio e o preço (IV.2 e IV.3), o crédito "Site: Atlas Digital" no rodapé; e, fora da ata, as licenças pagas que dispensam o crédito para todos os sites e as assinaturas dos editores (os registros das integrações 1, 2 e 4).
+
+**Conferido, nesta frente:** as três réguas novas passaram nos autotestes (10, 14 e 22 casos) e rodaram, só lendo, no site de Andreia Meireles servido na porta 3100, com os números do diagnóstico (a capa ampliada 2,25× a densidade 2; seis fundos e cinco cortes secos no Início, com um salto duplo; o h1 em cinco tamanhos entre as seis páginas).
+
+### 17.3 · O código (a integração 5)
+
+| O que mudou | Onde |
+|---|---|
+| A escala fixa da direção gerada, e não escrita à mão: a direção escreve o caráter em `app/escala.ts`; `npm run escala` grava `app/escala.css` (os oito papéis em `clamp()`, os ajustes e as recusas da seção 6.0); o `prebuild` e o `pronto` recusam a folha que não confere; 7 testes. O h1, o h2, o h3 e o display na folha global; os tamanhos de fábrica do Tailwind fora; os nomes antigos como apelidos | `../base/app/escala.ts`, `escala.css`, `globals.css`; `../base/lib/escala.ts`; `../base/ferramentas/gerar-escala.mjs`; `05-tipografia.md`, seção 6.0; `../03-da-identidade-ao-codigo.md`, seção 3 |
+| A exceção do título de rótulo (o rodapé: `<h2>` com `text-rotulo`, pela WCAG 1.3.1) | `05-tipografia.md`, seção 6.0, item 4; `../base/components/rodape.tsx` |
+| A grade de 12 colunas (`grade`, `sangria`, `conteudo`, `subgrade`), com as medidas em tokens; a receita anterior deixava 68 px de margem no celular, corrigida | `../base/app/globals.css`, `identidade.css`; `07-composicao.md`, seção 2; `../03-da-identidade-ao-codigo.md`, seção 3 |
+| O caderno exportado pela base (`npm run direcao`), por um servidor local: pelo `file://`, a conferência da escala não lia as folhas e aprovava sem conferir; agora ela reprova (o caso g) | `../base/ferramentas/exportar-direcao.mjs`; `../qualidade/regua/conferir-escala.mjs`; `../qualidade/02-regua.md`, seção 15 |
+| As capturas pelo protocolo da qualidade (dpr 2 e 3, PNG, cenas, quadros, vídeo) | `../base/ferramentas/fotografar.mjs`; `../qualidade/11-design-e-anti-ia.md`, seção 11.3 |
+| O `sharp` 0.35.5 na base; o SSIMULACRA 2 (pelo `jpeg-xl`), o Real-ESRGAN e o ffmpeg do Playwright na lista de instalação, instalados na máquina do Atlas | `../base/package.json`; `13-tecnologia-e-estrutura.md`, seções 4 e 10.0; `../claude/ferramental.md`, seção 1.1 |
+| A conferência do ambiente sem o Figma como bloqueio, com o "falta, instalável"; o `novo-site` com o prazo do caderno e os dois marcos do rascunho (o da regra e o da ata, com o quadro DEPENDE DOS SÓCIOS mantido), o registro de licenças e a escala marcada; o `portar-regua` com as três réguas novas | `../ferramentas/`; `../01-roteiro-da-sessao.md`, etapa 2 e seção 3; `../02-ordem-de-producao.md` |
+| O "Reduzir movimento" na ilha de pausa, só para a visita | `../gestos/`; `09-movimento.md`, seção 15.3, item 7 |
+| Os módulos nos papéis da escala, com o h1 sem classe | `../modulos/agenda/`, `../modulos/formulario/` |
+
+O registro da seção 12 (03.11.2026: o Figma obrigatório e a conferência que o acusa) fica como estava: é registro datado; o Figma opcional e a conferência corrigida estão na linha acima.
+
+## 18. Registro de 10.11.2026: a percepção premium
+
+**A origem.** O estudo de criatividade, usabilidade e percepção premium dos sites da esteira, pedido pelo condutor, Matheus Castro Oliveira de Luna Garcia, com o site da Andreia Meireles em espera e usado só como referência do diagnóstico (`../estudos/2026-11-10-percepcao-premium/`: `00-relatorio.md`, a síntese; `01-conceitos.md`, `02-animacoes.md`, `03-fundos.md`, `04-percepcao-e-lacunas.md`). Em 10.11.2026, o condutor decidiu aplicar as propostas a esta cópia do kit (como na reforma de 08.11.2026), fixar a folha de borda inteira do celular entre 400 e 500 ms e corrigir os três números que divergiam da fonte.
+
+**O que entrou, e onde:**
+
+| O que mudou | Onde |
+|---|---|
+| Os tokens de movimento num lugar só: as 13 curvas, as durações por tipo e por tamanho (mesa e celular), a folha de 450 ms (a faixa de 400 a 500) e a pequena de 200 ms, os gestos da base, as escalas, os deslocamentos, o desfoque, o passo e o movimento reduzido "menos e mais suave, não zero"; as utilidades `ease-mov-*` | `../base/app/movimento.css` (novo), importado em `../base/app/globals.css` |
+| Os mesmos valores para as ilhas: as curvas, as 11 molas no formato do Motion (sem importar o Motion), `escalaDePressao()`, `duracaoPorDistancia()`, `passo()` e `atrasoDoItem()` com o teto pela frequência | `../base/lib/movimento.ts` (novo) |
+| A base sem curva escrita à mão: a revelação, o marca-texto e a troca de página pelos tokens (antes, `cubic-bezier(0.05, 0.7, 0.1, 1)` por extenso em três regras); a troca de página a 300 ms no celular, como manda `09`, seção 11 (antes, 400 ms em toda largura) | `../base/app/globals.css`, seções 1 a 3 do movimento |
+| O teste dos tokens: as curvas do CSS iguais às do TypeScript, a saída entre 0,7 e 0,8 da entrada, a folha, o reduzido, o teto do escalonamento e nenhuma `cubic-bezier(` nos CSS de `app/` fora do `movimento.css` (7 testes; a base, 25 de 25) | `../base/testes/movimento.test.ts` (novo) |
+| As curvas dos gestos pelos tokens da base, com a reserva para os sites anteriores | `../gestos/app/gestos.css` |
+| Os três números corrigidos: a curva `0.2, 0, 0, 1` é a "standard" do Material 3, e não a "emphasized"; as molas do Material 3 são de ζ 0,9 com a rigidez de 1.400, 700 e 300 (o kit citava 0,8 e 380, sem conferência); o escalonamento fica em 40 ms, com o teto pela frequência e só os seis primeiros | `09-movimento.md`, seções 2 e 3; `../claude/skills/review-animations/SKILL.md` |
+| A curva pelo ponto de partida (os conflitos C3 e C4); a seção nova dos tokens por contexto, da coreografia com teto, do reduzido, do gesto 1:1 e do elástico, do `layoutId` com freio e da atualização otimista só no que se desfaz | `09-movimento.md`, seções 3 e 16 (nova) |
+| O tipo de capa, um por rota, entre seis; o fundo com uma tarefa escrita | `04-direcao-de-arte.md`, passo 4 |
+| A capa do celular desenhada na N4; o teste de memória de 5 s; a tira das aberturas; as telas do pico e do fim de cada fluxo; a complexidade da primeira tela; a sessão de fotos planejada pelas telas | `04-direcao-de-arte.md`, passo 6.1 |
+| Os originais como portão da N1 | `08-imagem-e-fotografia.md`, seção 3 |
+| As perguntas práticas do cliente no briefing, como exceção ao "a dor serve à direção, e não ao texto" | `02-briefing.md`, bloco 6 |
+| As perguntas práticas no texto e o teste da troca de nome; a confirmação que não diz "feito" antes da resposta do servidor | `10-texto-e-conteudo.md`, seções 8 e 8.1 (nova) |
+| O fundo com uma tarefa e os oito sistemas, com os acervos abertos | `06-cor-forma-e-superficie.md`, seções 9 e 9.2 (nova) |
+| Os tokens no código e os três recursos de CSS (`text-box-trim`, `sibling-index()`, `position-anchor`), sempre com a reserva | `13-tecnologia-e-estrutura.md`, seção 3.9, itens 6 e 7 |
+| A checagem da percepção premium, 20 itens, como o item 12 da porta do rascunho (o item 3 é aviso até a calibração) | `../qualidade/11-design-e-anti-ia.md`, seção 12 (nova); `../qualidade/14-ciclo-de-qa.md`, seção 3; `../01-roteiro-da-sessao.md`, etapa 7 |
+| Os acréscimos às sub-etapas N1 a N8 | `../01-roteiro-da-sessao.md`, etapas 4 e 6 |
+
+**Conferido:** `npm test` na base, 25 de 25; `npm run build` da base sem erro, com os tokens, a revelação e a troca de página pelas variáveis no CSS compilado e o bloco do movimento reduzido presente. Nenhuma `cubic-bezier(` em `../base/app`, `../base/components` e `../base/lib` fora do `movimento.css`.
+
+**O que ficou de fora, e por quê:**
+- **O repositório do Atlas.** Pelo `../CLAUDE.md`, o kit se mantém lá; esta mudança está só nesta cópia, como a de 08.11.2026, e volta ao Atlas pela troca da pasta.
+- **A matriz das provas permitidas, nicho a nicho** (`nichos/<nicho>.md`): o roteiro pede a matriz na N1 de cada site, mas o conteúdo dos doze nichos não foi escrito (cerca de uma hora por nicho, pelo estudo).
+- **Os conferidores da régua** para os itens 3, 9, 11, 12, 13 e 16 da checagem: até existirem, confere-se pela busca e pela captura (`../qualidade/11-design-e-anti-ia.md`, seção 12, "O que falta").
+- **A tipografia pela altura de x** (`font-size-adjust` na fonte de reserva; o corpo dimensionado pela altura de x): proposta nos tokens de design do estudo, não entrou em `05-tipografia.md`.
+- **Os modelos por fase** (Opus onde se julga, Sonnet onde se executa, Haiku onde se confere): opinião do estudo, sem medida; não entraram no kit.
+- **As durações dos gestos** (`../gestos/app/gestos.css`: 800, 900, 200 e 300 ms) ficaram escritas: são da cena e do gesto, e não da interface; só as curvas passaram aos tokens.
+- **Os modelos da esteira** (`modelos/identidade.md`: a coluna da tarefa do fundo e o tipo de capa no roteiro de cenas) não foram alterados.
+- **Os 22 números que o estudo não conferiu na fonte** continuam marcados nos arquivos do estudo; nenhum deles entrou na norma como especificação.
+- **O site da Andreia Meireles** não foi tocado.
+
+**Corrigido na releitura do mesmo dia** (`../estudos/2026-11-10-limitantes/00-relatorio.md`, seção 1): a reserva com `cubic-bezier(` no `../gestos/app/gestos.css`, que o teste novo reprovaria num site com os gestos (a reserva saiu; o teste, com os gestos copiados para `app/`, 7 de 7); e a dependência circular entre os originais e a sessão planejada pelas telas (a N4 desenha com molduras provisórias, e o portão passa à aprovação do caderno: `08-imagem-e-fotografia.md`, seção 3; `04-direcao-de-arte.md`, passo 6.1; `../01-roteiro-da-sessao.md`, N1). Ficam a decidir ou a fazer os defeitos D3 a D8 da mesma seção.
+
+## 19. Registro de 10.11.2026, à noite: o Next 16.4.5 e as metas da nota
+
+A pedido do usuário ("você pode atualizar para mim o next? Altere as notas para que favoreçam a produção"), sobre os limitantes 2.1 e 2.2 de `../estudos/2026-11-10-limitantes/00-relatorio.md`.
+
+**O Next, da 16.3.8 para a 16.4.5, na base** (`../base/package.json`, `../base/package-lock.json`, com `--save-exact`). A 16.4.1 corrige as duas falhas críticas de execução remota (GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr) e a alta (GHSA-p3m5-59mp-jv5r); a 16.4.5 corrige mais sete moderadas (as notas das versões no GitHub do Next). A 16.4.5 saiu em 03.11.2026 e cumpre a quarentena de 7 dias; a 16.4.6 (09.11.2026) ainda não. As notas da 16.4.0 não trazem mudança que quebre o App Router (a única descontinuação é o React 18 no Pages Router). **Medido na base:** `npm audit` sem nenhuma falha (antes: duas críticas e uma alta); `npm test` 25 de 25; o build estático e o de servidor sem erro; a régua do kit APROVA, com 0 falha e 2 avisos; o `server.js` do `standalone` responde 200 em `/`, `/servicos` e `/onde`. Conferidos de novo na 16.4.5: o `_global-error.html` do próprio Next (`../qualidade/05-ponta-a-ponta.md`) e o anunciador de rotas (`16-acessibilidade.md`). **Documentos:** `13-tecnologia-e-estrutura.md`, seção 1; `modelos/claude-do-projeto.md`; `../qualidade/03-estatica.md`. **O site da Andreia Meireles continua na 16.3.8,** porque está parado; a troca fica para quando ele voltar. **O defeito do `standalone` aninhado continua:** dentro deste repositório, o `server.js` sai em `.next/standalone/producao/base/`, pelo `package-lock.json` da raiz (limitante 2.7).
+
+**As metas da nota, num lugar só** (`../qualidade/11-design-e-anti-ia.md`, seção 11.8, reescrita):
+- uma meta por plano e por porta, com o 9 na nota Atlas mantido para o Completo na publicação e no caderno. No caderno e na publicação, a meta é 7,1 no Essencial e 7,35 no Profissional; no rascunho, 6,9, 7,1 e 7,3. O piso de 6,5 continua em toda porta, e nenhum critério pode ficar abaixo de 6,5;
+- a margem do painel: a meta conta como atingida até 0,1 abaixo, no júri;
+- o teto de rodadas: três no caderno, uma no rascunho e três por passe na construção e na etapa 9. A parada antecipada vem com duas rodadas seguidas de ganho abaixo de 0,1, e o envio com ressalva, no `decisoes.md`, fica entre o piso e a meta;
+- no rascunho, o relógio não espera a nota: acima do piso, o rascunho vai ao cliente;
+- o cegamento: o crítico dá só a nota do júri, e quem conduz a converte. A meta e a nota anterior do site saíram da seção 11.2 e da seção 3.7 de `12-inspiracao-e-referencias.md`, que os críticos leem.
+
+**Documentos que apontavam para o 7,5 e agora apontam para a seção 11.8:** `../01-roteiro-da-sessao.md` (a N4 e a etapa 7); `01-processo.md`; `03-planos.md`; `04-direcao-de-arte.md` (passo 6.3); `12-inspiracao-e-referencias.md` (seção 3.7); `modelos/identidade.md`; `modelos/claude-do-projeto.md`; `../qualidade/14-ciclo-de-qa.md` (o item 11 e a publicação); `../qualidade/11-design-e-anti-ia.md` (a tabela da porta); os modelos do relatório de QA e da lista de publicação; e `../claude/commands/verificar.md`. O que revoga: o 7,5 do rascunho (de 08.11.2026), o 9 para todo plano e o "abaixo de 9, a rodada continua", sem teto (de 09.11.2026).
+
+## 20. Registro de 10.11.2026, à noite: as correções dos limitantes de design
+
+**O pedido do condutor** (Matheus Castro Oliveira de Luna Garcia), sobre o caderno `../estudos/2026-11-10-limitantes-de-design/correcoes-propostas.pdf`: "Você pode implementar todas [as] que envolvem apenas [a mim], o condutor, sem nenhuma restrição, mas [...] a parte que envolve os sócios e [Matheus Azevedo Abreu], quero deixar em stand-by."
+
+**O que entrou.** As 96 correções foram propostas pela leitura da esteira contra o nível dos sites premiados: 61 limitantes e 35 lacunas (`../estudos/2026-11-10-limitantes-de-design/`, arquivos 00 a 03 e `correcoes/01` a `06`). Delas:
+- **66 entraram inteiras;**
+- **20 entraram em parte:** só a parte do condutor;
+- **10 ficaram inteiras em espera,** sem mudança no kit.
+
+A aplicação foi feita em seis lotes, e o registro de cada um, com a tabela do que mudou, os arquivos, as seções e a conferência, fica em `../estudos/2026-11-10-limitantes-de-design/correcoes/aplicacao/`:
+1. a política de conteúdo e as peças de código;
+2. os tokens, a régua e as ferramentas de medir;
+3. o movimento e o desempenho;
+4. a direção e o visual;
+5. o processo e o júri;
+6. as ferramentas e os comandos.
+
+**As peças novas, em resumo:**
+- **A política de conteúdo por técnica:** `base/politica.json`, `base/ferramentas/politica.mjs`, a pista e a autoconferência da régua.
+- **A pasta `tecnicas/`:** as receitas que pedem pacote fora da base, com README e licenças.
+- **A biblioteca da base:** a cena, o arraste, a contagem e o som (`base/lib/cena.ts`, `arraste.ts`, `contar.ts`, `som.ts`, com os testes); a chave do som e o controle do movimento; o pôster assado.
+- **O preparo do vídeo:** `base/ferramentas/preparar-video.mjs`.
+- **O ajuste do título:** `base/ferramentas/ajustar-titulo.mjs`.
+- **O recorte de contorno sem rede:** `base/ferramentas/recortar-contorno.mjs`, com o Vision do macOS; o RMBG da BRIA fica vetado.
+- **O teste de cinco segundos e o resumo dele:** `teste-de-cinco-segundos.html`, `resumir-teste.mjs`.
+- **As réguas novas:** `conferir-zoom`, `conferir-camadas` e `conferir-complexidade`, e a calibração da régua dos quadros (`qualidade/regua/calibracao/`).
+- **Os trechos de shader com licença:** `componentes/glsl/`, com `ferramentas/conferir-glsl.mjs`.
+- **O estudo de referência em movimento:** `ferramentas/estudar-referencia.mjs`.
+- **Os modelos:** a folha de luz, a ficha da ousadia, o briefing anônimo e as miniaturas.
+
+Nenhuma dependência nova em `base/package.json`.
+
+**Medido por quem conduziu, depois dos seis lotes, na base:**
+- `npm test` 59 de 59 (antes: 25 de 25);
+- `npx tsc --noEmit` sem erro;
+- o build estático e o de servidor sem erro;
+- a régua do kit APROVA, com 0 falha e 2 avisos, os mesmos de antes;
+- o `server.js` responde 200;
+- a política de referência continua igual no cabeçalho;
+- `npm audit` sem nenhuma falha.
+
+**O que não se mediu** (as razões estão nos registros dos lotes 2, 1 e 6):
+- a codificação real de vídeo, porque esta máquina não tem o `ffmpeg` completo;
+- o perfil Android, sem aparelho nem `adb`;
+- a calibração da régua dos quadros com os pacotes de técnica: nenhum limite mudou;
+- a autoconferência da política no Firefox e no WebKit;
+- os protocolos do Figma e do Penpot, registrados e não executados.
+
+As duas origens de shader marcadas [NV] (o psrdnoise e o código do W3C) se conferem antes do primeiro uso.
+
+**O que ficou em espera** (30 itens: 13 dos sócios, 10 dos sócios e de Matheus Azevedo Abreu, 7 de Matheus Azevedo Abreu) está em `../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md` e `espera.pdf`. Onde a regra aplicada depende da parte em espera, o kit diz "Pendente de decisão" e o que vale até lá.
+
+**Continua como estava:**
+- o defeito do `standalone` aninhado quando o kit está dentro do repositório de um site (limitante 2.7 de `../estudos/2026-11-10-limitantes/00-relatorio.md`);
+- o site de Andreia Meireles, que não foi tocado.
+
+## 21. Registro de 10.11.2026, à noite: as etapas completas e o aprendizado do kit
+
+**O pedido do condutor,** Matheus Castro Oliveira de Luna Garcia: "deixe completas as etapas, e adicione a parte de aprendizado para o kit. Esqueça a parte de inscrição no prêmio". A origem é a revisão das etapas depois do estudo do minimalismo (`../estudos/2026-11-10-minimalismo.md`). A inscrição em prêmio ficou de fora, por pedido. Cada regra nova mora num lugar só, e os outros documentos apontam para ela.
+
+| Lacuna | O que entrou | Onde mora a regra |
+|---|---|---|
+| A volta do aprendizado ao kit | A etapa 14: a anotação durante o site, o fecho depois da publicação, os 30 dias no ar, as propostas ao condutor; o comando `/aprendizado`; a regra da anotação no `CLAUDE.md` do projeto | `../01-roteiro-da-sessao.md`, etapa 14; `modelos/aprendizado-do-kit.md` |
+| O teste de uso com pessoas no site construído | O teste da tarefa: de três a cinco pessoas de fora, a ação principal, a hesitação repetida como S2 | `../qualidade/14-ciclo-de-qa.md`, seção 4, item 9; `../qualidade/modelos/teste-da-tarefa.md` |
+| O navegador do júri | O item 10 da conferência manual (o Safari do Mac e o Firefox, por pessoa) e, na porta da mesa, a opção `--navegador=webkit\|firefox` do `fotografar.mjs` | `../qualidade/14-ciclo-de-qa.md`, seção 4, item 10; `../claude/ferramental.md`, seção 1.1 |
+| A medida depois do ar | Os 30 dias da etapa 14, só com o que já existe: a régua no domínio, o relatório de acessos, o número dado pela cliente | `modelos/aprendizado-do-kit.md`, seção 3 |
+| A entrega ao dono | O guia do dono, escrito, conferido no site publicado e entregue em PDF | `modelos/guia-do-dono.md`; `../01-roteiro-da-sessao.md`, etapa 12 |
+
+**Os apontadores:**
+- `01-processo.md`, etapas 11, 12 e 14 e seção 5;
+- `../claude/commands/proxima-etapa.md`, `publicar.md` e `README.md`;
+- `modelos/claude-do-projeto.md` e `modelos/README.md`;
+- `../qualidade/modelos/README.md`, `checklist-de-publicacao.md` e `relatorio-de-qa.md`.
+
+**A medida:**
+- o `fotografar.mjs --navegador=webkit` capturou o Início da base a 1440 px e a dpr 2, inteiro e na primeira tela;
+- o `--navegador=safari` recusa com a mensagem;
+- o Firefox 157.0 do Playwright 1.64.0 não abre nesta máquina, nem num script mínimo ("Could not find profile folder"), e por enquanto o Firefox se confere por pessoa;
+- o WebKit e o Firefox do Playwright foram instalados no cache do Playwright, com ~300 MiB cada.
+
+**Em espera,** Pendente de decisão (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E1 a E4):
+- o texto do pedido do titular no guia (Matheus Azevedo Abreu);
+- o número de marcações aos 30 dias (Gabriel Ribeiro Ota Yida);
+- quem apresenta o guia (Gabriel Ribeiro Ota Yida, com os sócios);
+- uma contagem nova no servidor (Matheus Azevedo Abreu e os sócios).
+
+## 22. Registro de 14.11.2026: o kit de 10.11.2026 no repositório do Atlas, e o que o site da Andreia Meireles mostrou
+
+**O pedido** (o usuário, 14.11.2026): trocar a pasta `producao/` do repositório do Atlas pela cópia do site da Andreia Meireles, que é o kit de 10.11.2026 (a do Atlas era a de 04.11.2026), e deixá-la "100% utilizável".
+
+**A troca.** A pasta antiga saiu inteira; a nova é a cópia do site, sem `node_modules`, `.next` e `.DS_Store` (o `npm ci` os refaz). O que só a antiga tinha:
+- as cinco linhas não commitadas do `04-direcao-de-arte.md`, passo 3.1: a versão de 10.11.2026 já as traz, revistas (a imersão no lugar do plano de design, a paleta adaptada e a licença da fonte conferida). As alterações não commitadas foram guardadas, antes de apagar, em `material/trabalho/atlas-producao-nao-commitado--2026-11-14.patch`, no repositório do site da Andreia Meireles;
+- a seção 15 do `09-movimento.md` (o commit `397e0e2`, a rolagem suave e a página que abre no topo, no site do Atlas): reintegrada na seção 15.3, como o bloco "No site do Atlas", porque a seção 15 do kit novo é a das receitas;
+- `gestos/components/ilhas/controle-do-movimento.tsx`: saiu de propósito na versão de 10.11.2026, que o levou para `base/components/ilhas/` (seção 20).
+
+**O que se corrigiu para o kit rodar** (os defeitos medidos no site da Andreia Meireles, `registros/aprendizado-do-kit.md` dele, e os achados da conferência dos caminhos):
+
+| O defeito | A correção |
+|---|---|
+| O `.gitignore` da base sem `/.claude/settings.local.json` e `/.teste/`: as permissões locais iriam ao git no primeiro commit | As duas linhas em `base/.gitignore` |
+| O Turbopack falhou no build do hPanel da Hostinger (o processo do PostCSS saía antes de conectar, no CSS do `next/font/local`) | A base com `next build --webpack` e `experimental.cpus: 1` (`base/package.json`, `base/next.config.ts`); a nota em `13-tecnologia-e-estrutura.md`, seção 1, e em `18-publicacao-e-manutencao.md`, seção 2.2, passo 4; a receita dos módulos acrescenta o `serverActions` ao mesmo `experimental` (`../modulos/README.md`) |
+| A variável `SITE_HOMOLOGACAO` posta no hPanel não chegou ao build: o rascunho ficou sem o `noindex` | O `*.hostingersite.com` leva o `X-Robots-Tag: noindex, nofollow` pelo nome do endereço (`base/next.config.ts`; `18`, seção 2.2, passo 5) |
+| O `nodemailer` 10.0.13 tem três avisos moderados (o `addressparser`), e o `npm audit --omit=dev` da porta não passa | A lista aprovada com o 10.3.1 (29.10.2026), o que o site da Andreia Meireles usa com o `npm audit` em 0 (`../modulos/README.md`, seção 3; `13`, seção 10.0; `14-funcionalidades/02-formulario.md`; `../claude/commands/construir.md`; `../CLAUDE.md`) |
+| A régua reprovava o `noindex` de `/painel` como "site de cliente com noindex", quando o módulo o pede | Na régua portada, as páginas que os módulos marcam com `noindex` (`/painel`, `/cancelar/<código>`, `/agendar/confirmado`, `/contato/enviado`) falham sem ele, e não com ele (`../ferramentas/portar-regua.mjs`) |
+| O `conferir-imagem.mjs --recortes`, rodado página por página, regravava o `recortes.json` com a última página | O arquivo soma as páginas; a mesma página e o mesmo perfil se trocam (`../qualidade/regua/conferir-imagem.mjs`) |
+| O `contar-efeitos.mjs` só existia como texto da seção 3 do `20`, com os argumentos por posição | O arquivo na base (`base/ferramentas/contar-efeitos.mjs`, no índice de `base/ferramentas/README.md`), e a nota dos argumentos no `20` |
+| O `atualizar-referencias.mjs` procurava o site do Atlas em `web/`, e ele está na raiz do repositório | Acha o site em `web/` ou na raiz; o commit do `ORIGEM.md` passa a ser o das pastas copiadas (`../ferramentas/atualizar-referencias.mjs`; `../ferramentas/README.md`) |
+| O `/novo-site` descrevia o repositório do Atlas com `web/` e `ordens/`, e a cópia dele em `.claude/commands/` não existia | O texto com o site na raiz e `ordens/` criada com a primeira ordem (`../claude/novo-site.md`); a cópia em `.claude/commands/novo-site.md` do repositório do Atlas |
+| O modelo da matriz de risco mandava salvá-la em `producao/qualidade/mapa-do-projeto.md`, dentro do kit, que não se edita por cliente | Em `registros/mapa-do-projeto.md`, como manda o `../qualidade/00-entender-o-projeto.md`, seção 9 (`../qualidade/modelos/README.md`) |
+
+**A medida** (14.11.2026, no repositório do Atlas):
+- `node producao/ferramentas/conferir-ambiente.mjs`: nada bloqueia;
+- o `novo-site` com a ordem do exemplo, numa pasta temporária: o site criado, a régua portada; `npm ci` com 0 vulnerabilidade; `npm test` 59 de 59; o build estático (webpack) sem erro, com o `.htaccess`; a régua contra o `servir.mjs`: APROVA, 0 falha em 5 páginas, 2 avisos (os mesmos da base);
+- o build de servidor (`SAIDA=servidor`) sem erro, com o `server.js` do standalone; com o `Host` `*.hostingersite.com`, a resposta leva o `X-Robots-Tag: noindex, nofollow`, e com o domínio, não;
+- a régua portada de novo para um site de cliente (o da Andreia Meireles, no build de produção): `/painel` e `/consulta` APROVAM, 0 falha (antes, `/painel` falhava pelo `noindex`);
+- o `conferir-imagem --recortes` rodado em `/andreia`, `/consulta` e `/andreia` de novo: 3 recortes no arquivo (antes, só os da última página);
+- a conferência dos caminhos citados entre crases nos documentos do kit: fora de `estudos/` e `referencias/` (registros do que foi), só os trechos de código e os históricos apontam para o que não existe.
+
+**O que ficou como estava,** porque é proposta e não defeito: as outras linhas do `registros/aprendizado-do-kit.md` do site da Andreia Meireles (as faltas, as contradições e o pedido do condutor de 13.11.2026 sobre o Lenis como padrão), que a etapa 14 leva ao condutor; e o estado "instalado com a coleta desligada" da Agenda, que o módulo não traz (o site da Andreia Meireles o escreveu em `lib/agenda/estado.ts`).
+
+## 23. Registro de 14.11.2026, à noite: o site do Atlas no kit comum
+
+**Decisão do condutor:** revogar as regras próprias do site do Atlas e mantê-lo no kit atual, com a estrutura, as fontes e as marcas constantes (`19-o-padrao-atlas.md`, seção 12; precedência no `CLAUDE.md` do kit).
+
+**O que entrou no site** (sem mudar a estrutura nem o desenho):
+- **Next 16.4.5** (as duas falhas críticas da 16.3.8; a 16.4.6 tinha 5 dias, fora da quarentena de 7) e todas as versões fixas, sem `^` (`13`, seção 10).
+- **A troca de página por CSS** (`components/ilhas/entrada-da-pagina.tsx`, do kit), no lugar do `<ViewTransition>` em `app/(atlas)/template.tsx` (`13`, seção 3.7, regra 4; `15`, seção 5.15). As demos seguem com o delas.
+- **"Reduzir movimento"** no rodapé (`components/ilhas/reduzir-movimento.tsx`, `lib/menos-movimento.ts`): obrigatório com o Lenis (`14-funcionalidades/01`, seção 15). As ilhas de script (pilha, luz do cursor, esfera, globo, inclinação, escada, montador, simulador, âncoras) leem a mesma preferência.
+- **A régua do kit** em `ferramentas/regua/` (quadros, passivas, imagem, cor, escala, zoom, camadas, complexidade, pista da política); o teto de peso do Atlas saiu (`ORCAMENTOS.atlas = {}`), nas duas cópias, que seguem idênticas.
+- **Os defeitos da seção B de `atlas--pendencias-do-site.md`** que eram do Atlas: recuos da área segura, `decodeURIComponent` protegido, o painel do menu sem `conteudo/site.ts`, os avisos de nova aba, a área de 44 px nas setas do simulador, o simulador sem consulta a cada 400 ms, uma só pausa na esfera, "costumam" fora de Dúvidas, `scrollbar-gutter` e `color-scheme`, a data do mapa do site.
+- **A declaração de acessibilidade** (`/acessibilidade`, com o símbolo no rodapé; modelo do kit), com o que a régua mediu.
+- **O quadro de referências do ramo** (`referencias/agencias-web.md`): a lacuna "nenhuma referência de agência web".
+
+**Medido:** `npm run build` sem erro; a régua nas oito páginas do Atlas, 0 falha e 26 avisos; "Reduzir movimento" e a entrada conferidos no Chrome (o Lenis sai e volta; a página nova entra e abre no topo).
+
+**Para os sócios (ata):** a ratificação, na ata v3.0, da revogação da V.1 e do veto à inércia no site do Atlas.
+
+## 24. Registro de 15.11.2026: o calendário do cliente
+
+**O pedido** (o condutor, 15.11.2026): "a rotina para lidar com os projetos de clientes [passa a ser]: 24 horas -> primeiro mvp/primeiro prototipo -> primeira checagem do cliente -> segunda checagem -> entrega final. Acho que essas etapas ainda não estão claras dentro da esteira". É a decisão dos três sócios de 11.11.2026 (o MVP em 24 horas; 15 dias, com a consulta ao cliente no quinto e no décimo dia), que o kit não trazia: nenhum documento falava em MVP, checagem ou 15 dias, e os quadros DEPENDE DOS SÓCIOS do relógio ainda mandavam seguir a ata (IV.4). O que a decisão deixou em aberto, o condutor fixou no mesmo dia: o relógio começa no **briefing completo**, e os dias são **corridos**.
+
+**A regra, num lugar só:** `01-processo.md`, seção 3 (o calendário, as janelas de trabalho entre os marcos, o que desloca as datas e as mensagens ao cliente); o roteiro executável em `../01-roteiro-da-sessao.md`, seção 3.
+
+**O que mudou, por arquivo:**
+
+| Arquivo | A mudança |
+|---|---|
+| `01-processo.md` | O "Estado"; o método contado ao cliente (etapa 0); a porta da etapa 1 (o D0); a etapa 4 (a direção curta até H+12 e a completa até D+4); a etapa 8 (o MVP e as versões das checagens); a etapa 9 (as duas checagens como as duas rodadas); o prazo da etapa 11 (o D+15); a seção 3, reescrita |
+| `../01-roteiro-da-sessao.md` | A etapa 2 (as cinco datas no `CLAUDE.md`), o prazo da etapa 4, as etapas 8 e 9 e a seção 3, reescrita |
+| `04-direcao-de-arte.md`, `00-principios.md`, `03-planos.md`, `02-briefing.md`, `10-texto-e-conteudo.md`, `13-tecnologia-e-estrutura.md` | Os quadros DEPENDE DOS SÓCIOS do relógio (IV.4) passam a DECIDIDO; o prazo próprio da direção (2, 3 e 5 dias úteis) e a publicação em 7, 10 ou 15 dias úteis saem; o MVP por plano (`03-planos.md`, seções 3.7, 4.7 e 5.7); o slogan |
+| `modelos/claude-do-projeto.md`, `modelos/briefing.md`, `modelos/formulario-de-briefing.html` | As cinco datas no `CLAUDE.md` do site; no Bloco 11, o canal do MVP e a forma das checagens, quem aprova pelo cliente, os dias em que ele não pode e a entrega final; a conferência do vendedor |
+| `../02-ordem-de-producao.md`, `../00-do-pedido-ao-site.md`, `../ferramentas/novo-site.mjs` | O `briefingCompletoEm` como o D0; o `novo-site` escreve as cinco datas (e o nome da linha passa escapado na expressão regular) |
+| `../claude/commands/` (`proxima-etapa`, `direcao-de-arte`, `publicar`, `rodada`) | A ordem no tempo; os dois tempos da direção; o modo `mvp` da publicação; as rodadas contadas por checagem |
+| `14-funcionalidades/` (`README`, `05-agenda`, `08-peca-assinatura`), `../modulos/README.md`, `11-anti-ia.md`, `18-publicacao-e-manutencao.md`, `README.md` (o glossário), `../qualidade/` (`README`, `10`, `11`, `14-ciclo-de-qa`, `modelos/relatorio-de-qa`) | "O rascunho de 24 horas" passa a "o MVP de 24 horas" onde é a entrega das 24 horas, e a "o rascunho da segunda checagem" onde é a porta da etapa 7; a porta do MVP (a régua de acessibilidade e de conformidade) no ciclo de QA; o aceite por marco |
+
+**A medida.** O `novo-site` com uma ordem de cliente de D0 em 15.11.2026, 14:30, escreveu no `CLAUDE.md`: o MVP até 16.11.2026, 14:30; a primeira checagem em 20.11.2026; a segunda em 25.11.2026; a entrega final em 30.11.2026. Com a ordem do exemplo, as linhas saem com "— (site de exemplo)". O calendário não foi cronometrado num cliente desde o D0: mede-se no próximo de cada plano (etapa 14).
+
+**O que fica nos estudos.** `../estudos/` guarda as opções que os sócios tinham (a saída A e a B de 08.11.2026; a espera P9): são o registro do que se decidiu, e não se reescrevem. O índice dos quadros da seção 17.2 deste documento fica como foi escrito; os do relógio (IV.4) estão resolvidos por esta seção.
+
+**Acréscimo do mesmo dia** (o condutor, 15.11.2026: "o MVP vai ser apresentado ao cliente no fim das 24 horas exigidas"): o MVP passa a ser apresentado ao cliente em H+24, numa chamada ou visita, por Gabriel Ribeiro Ota Yida com o condutor, e o vínculo fica com ele depois; o MVP fica publicado até H+23, com o roteiro da apresentação. Mudou em `01-processo.md` (o método, a etapa 8 e a seção 3, com as mensagens), em `../01-roteiro-da-sessao.md` (a etapa 8 e a seção 3), nos modelos (`claude-do-projeto.md`, `briefing.md`, o Bloco 11 do formulário), em `02-briefing.md`, no glossário, no `novo-site` e nos comandos `publicar` e `proxima-etapa`.
+
+**Segundo acréscimo do mesmo dia** (o condutor, 15.11.2026: "não exatamente 24 horas, mas sim um dia inteiro para o desenvolvimento somente do MVP para entrega ao cliente"): o MVP deixa de contar as 24 horas no relógio. O dia seguinte ao briefing completo (D+1) é inteiro do MVP: a manhã, a direção curta e a rota; até o meio do dia, o caderno curto; a tarde, o conteúdo e o MVP; o fim da tarde, a régua, a publicação e o roteiro; o fim do dia, a apresentação ao cliente. A abertura do repositório e as normas ficam no D0, ao receber o material (ou no começo do D+1, se ele chega no fim do dia); a direção completa passa a D+2 a D+4, e a mesa, a D+3 a D+5. As horas (H0 a H+24) saíram de `01-processo.md`, `../01-roteiro-da-sessao.md`, `04-direcao-de-arte.md`, dos comandos e do ciclo de QA; "o MVP de 24 horas" passou a "o MVP", e "o MVP em 24 horas", a "o MVP no D+1", nos documentos de apoio; o slogan "Sua empresa online em 24h" fica, lido como um dia de trabalho (`10-texto-e-conteudo.md`, seção 11). O `novo-site` escreve a data do D+1, com a hora da apresentação a preencher.
+
+## 25. Registro de 15.11.2026: o estudo de referências e a volta ao kit, como comandos
+
+**O pedido** (o condutor, 15.11.2026, sobre as habilidades a criar: "Vejo o estudo-de-referencias e /levar-ao-kit interessantes, pois fazem estudos e atualizam o kit da producao"; e, à pergunta se as criava, "sim"). As outras propostas do mesmo dia (o painel de críticos, o fecho da rodada, o dia do MVP, a checagem, a recepção do briefing) saíram: os comandos das etapas já as cobrem (`/verificar`, item 10; `/construir`, N8; `/rodada`, passos 4 e 5; `/proxima-etapa`, passo 2; `/publicar mvp`; o `novo-site` com o `briefing.mjs`).
+
+**A origem.** O site da Andreia Meireles fez cinco estudos de tema com scripts próprios (`material/trabalho/estudo-saude.mjs`, `estudo-pessoa*.mjs`, `refs-painel-*.sh`, lá), com as pranchas no ImageMagick, fora da lista de instalação; e a troca do kit de 14.11.2026 (seção 22) se fez à mão, com um conferidor de caminhos solto.
+
+| O que | Onde |
+|---|---|
+| O comando `/estudo-de-referencias`: a pergunta, as fontes pela ordem de uso, o `estudar-referencia.mjs`, a pasta do estudo (`recortes/`, `fontes.md`, as pranchas), a leitura de cada referência, as propostas sem cópia e a parada do condutor | `../claude/commands/estudo-de-referencias.md` (novo); `../claude/README.md`; `12-inspiracao-e-referencias.md`, seção 6, "O estudo de um tema" |
+| As pranchas: uma por tema, com a fonte embaixo de cada recorte, e o PDF; reprova o recorte sem arquivo ou sem linha no `fontes.md` | `../ferramentas/montar-pranchas.mjs` (nova); `../ferramentas/README.md` |
+| O comando `/levar-ao-kit`, só no repositório do Atlas: o que entra (só o aceito), o patch antes, a mudança na fonte e a propagação, os caminhos antes e depois, a seção da rastreabilidade, o "Atualizado em", a prova pelo `novo-site` | `.claude/commands/levar-ao-kit.md` do repositório do Atlas (novo); `../claude/README.md`; `../claude/commands/aprendizado.md`, passo 4 |
+| O conferidor de caminhos, com os registros históricos fora (salvo `--tudo`) e o código 1 quando falta caminho | `../ferramentas/conferir-caminhos.mjs` (nova, a partir do script da seção 22); `../ferramentas/README.md` |
+| A numeração: o registro do calendário era a segunda seção 23; passou a 24 | esta página; `../README.md` |
+
+**Medido:** as pranchas montadas com os recortes do estudo de painéis de 14.11.2026 (duas pranchas e o PDF), e reprovado o plano com um recorte inexistente (código 1); o `novo-site` com a ordem do exemplo, numa pasta temporária, levou o comando e as duas ferramentas ao site (apagado depois); os caminhos: 4 ausentes nos documentos vivos, todos de antes (`exemplo/identidade.md`: `producao/exemplo/direcao/`; `../qualidade/08-desempenho.md`: `ferramentas/orcamento-js.mjs`; `../qualidade/10-conteudo-normas-e-texto.md`: `ferramentas/og-distintos.mjs`; `../qualidade/15-revisao-do-impeccable.md`: `ferramentas/regua/medir-metade.mjs`), não corrigidos aqui.
+
+## 26. Registro de 18.11.2026: o estudo do motionsites.ai e a sequência de quadros
+
+**O pedido** (o condutor, 18.11.2026): "Quero que você dirija um estudo sobre sites dentro do motionsites.ai, cujo objetivo é compreender como eles utilizam da movimentação, 3D e derivados para desenvolver os sites que mostram dentro de seu catálogo. Com isso, faça com que o estudo agregue ainda mais a pasta de produção dentro do Atlas, e que seja viável fornecer sites desse mesmo tipo de qualidade premium para nossos clientes."
+
+**O estudo:** `../estudos/2026-11-18-motionsites/00-relatorio.md`. O motionsites.ai é uma biblioteca paga de prompts, com o vídeo de pré-visualização de cada item; a amostra (28 itens, vistos uma vez como visitante, por causa dos termos) e as duas aulas públicas com o prompt inteiro deram seis famílias de técnica; as capturas e as pranchas ficam fora do git, em `material/referencias/motionsites-2026-11-18/` do repositório do Atlas.
+
+| O que | Onde |
+|---|---|
+| A peça da sequência de quadros (a rolagem, o ponteiro, o arraste), com a parte pura e o teste | `../tecnicas/components/ilhas/sequencia-de-quadros.tsx`, `../tecnicas/lib/sequencia.ts`, `../tecnicas/testes/sequencia.test.ts` (novos); `../tecnicas/README.md` (a linha e "O que foi conferido (18.11.2026)") |
+| A altura do quadro no `quadros.json` | `../base/ferramentas/preparar-video.mjs` (`--tipo=rolagem`) |
+| As receitas da sequência de quadros, da profundidade em camadas, das partículas e da galeria no espaço, do filtro estilizado e do cursor que pinta | `09-movimento.md`, seções 15.10 a 15.13 (novas) |
+| Os sinais do molde da biblioteca de prompts | `09-movimento.md`, seção 9 |
+| A peça citada na regra do vídeo ligado à rolagem | `08-imagem-e-fotografia.md`, seção 9.3 |
+| O motionsites.ai como fonte de estudo, com o limite dos termos | `22-repertorio.md`, seção 9 |
+| As capturas de terceiros do Atlas fora do git | `.gitignore` da raiz do repositório do Atlas (`/material/`) |
+
+**Medido:** a peça, num site de exemplo descartável (apagado depois): `npm test` 66 de 66, `tsc` e o build sem erro; no navegador, 13 de 13; a régua dos quadros na rolagem da página de prova, 95,5% em dia no celular 4× e 99,5% na mesa. Dois defeitos achados pela prova e corrigidos antes do registro (a função que não passava do servidor à ilha; o arrastar nativo da imagem que cancelava o gesto). Não medidos: a economia de dados, o Safari, o aparelho real.
+
+**Para os sócios e o condutor** (o estudo, seção 8): o ativo gerado por IA como cena da marca, além da natureza-morta e depois da foto real (muda a regra de 12.09.2026 e a exceção de 04.11.2026, `08-imagem-e-fotografia.md`, seção 2.1); o gerador de vídeo (conta e compra); o motor de física (fora da lista); a compra do acesso ao motionsites.ai (não recomendada); a ordem das próximas peças (a nuvem de pontos, a galeria no espaço, o filtro e o cursor que pinta).
+
+## 27. Registro de 19.11.2026: a criação com IA permitida
+
+**O pedido** (o condutor, 19.11.2026, sobre o estudo do motionsites.ai, seção 8): "Perfeito, sugiro que a criação com IA seja permitida, para criação e melhor formulação dos sites para os clientes. De resto, mantenha suas decisões."
+
+**O que mudou:** a imagem e o vídeo gerados por IA entram como criação da direção de arte (a cena da marca, a paisagem imaginária, a atmosfera, a matéria, o objeto e a natureza-morta), marcados nos pixels e ficando depois da foto real; nunca a pessoa, o lugar do cliente, o produto real como sendo o dele nem o resultado; nenhuma foto do cliente vai à ferramenta de terceiro. Revê a vedação de 12.09.2026 e a exceção da imagem ilustrativa marcada de 04.11.2026. As outras decisões da seção 8 do estudo ficam como estavam: o gerador de vídeo, pelo condutor, no primeiro site que o pedir; o motor de física, fora; o acesso ao motionsites.ai, sem compra; a ordem das próximas peças (a nuvem de pontos, a galeria no espaço, o filtro e o cursor que pinta), com a construção a pedido.
+
+| O que | Onde |
+|---|---|
+| A regra, a razão da revisão e as seis condições | `08-imagem-e-fotografia.md`, "Estado" e seção 2.1 (reescrita); seção 9, a regra do vídeo gerado |
+| O princípio da verdade | `00-principios.md`, princípio 1 |
+| A regra do material visual por nicho | `nichos/README.md` |
+| O recorte na cena gerada | `09-movimento.md`, seção 15.11, item 2 |
+| A frase do formulário ao cliente | `modelos/formulario-de-briefing.html`, o bloco das fotos |
+| As decisões e os trechos que diziam a regra antiga | `../estudos/2026-11-18-motionsites/00-relatorio.md`, seções 5, 6 e 8 |
+
+**O que não mudou, por estar fora do item 1:** a ilustração figurativa, suspensa e só encomendada (`08-imagem-e-fotografia.md`, seção 2.3; `14-funcionalidades/08-peca-assinatura.md`); o perfil da Presença sem imagem gerada (`14-funcionalidades/06-presenca.md`); as fotos do cliente, que quase não se alteram (`08-imagem-e-fotografia.md`, seção 5.1). As demais referências do kit à "exceção marcada" se leem pela seção 2.1 nova, como ela diz.
+
+## 28. Registro de 21.11.2026: mostrar antes de assumir
+
+**O pedido** (o condutor, 21.11.2026, na mesa do site do Atlas): "você pode adicionar esse fator dentro da pasta producao, que seria, antes de assumir um e implementar, mostrar as opções encontradas para o desenvolvedor entender e assumir o que pode e o que não pode ser levado para a criação da página ou feature." No mesmo pedido: "quero que você busque consultar o nosso repertório, e logo depois, me mostre dos sites o que você achou interessante para se inspirar, e o que [você] pode se inspirar a fazer igual."
+
+**O que mudou:** antes de escolher uma direção e implementar uma página, uma cena ou uma funcionalidade, em qualquer etapa, o Claude Code consulta o repertório e as referências de fora e mostra ao condutor as referências (cada uma com o que inspira e o que se pode fazer igual, dentro das seções 6.2 e 7), as opções e a recomendação; só o que ele aceitar se implementa. Ficam fora o conserto que não muda o desenho, a fidelidade à tela aprovada e o que já está decidido por escrito.
+
+| O que | Onde |
+|---|---|
+| A regra, o objetivo e a conferência | `12-inspiracao-e-referencias.md`, seção 6.3 (nova), "Atualizado em" e seção 10, item 8 |
+| O estudo de referências como o caminho da regra, e a parada com as duas linhas | `../claude/commands/estudo-de-referencias.md`, introdução e passo 7 |
+| O que a tela aprovada não desenha, na construção | `../claude/commands/construir.md`, introdução |
+| O quadro mostrado antes do conceito | `../claude/commands/direcao-de-arte.md`, passo do quadro de referências |
+
+**O que não mudou:** a melhoria emergente de detalhe, pela comparação às cegas e confirmada em lote na porta da mesa (`../01-roteiro-da-sessao.md`, etapa 6, N6); nada se copia (seções 6.2 e 7). Nada fica para os sócios.
+
+## 29. Registro de 25.11.2026: o PDF comparativo das decisões pendentes
+
+**O pedido** (o condutor, 25.11.2026, na rodada 2 do celular do site do Atlas, ao devolver marcado o PDF das 40 decisões pendentes): "Defina essa forma dentro da esteira como padrão para esse tipo de situação, com o fornecimento de um pdf comparativo."
+
+**O que mudou:** quando mudanças propostas esperam o condutor, ele recebe um PDF comparativo, e não uma lista em texto. Elas podem vir dos críticos (as adições e as propostas de direção), dos textos novos ou das opções da seção 6.3, quando são várias. O PDF traz:
+- a capa;
+- o índice com as caixas;
+- um grupo por tipo;
+- uma página por item, com o site de hoje ao lado da mudança, quem propôs, o aviso quando desfaz uma decisão, o que pede além do código e a caixa "Aprovo / Não aprovo / Observação".
+
+Também entram a leitura da resposta marcada à mão (os carimbos do iOS, também em tinta branca) e o registro no `decisoes.md`.
+
+| O que | Onde |
+|---|---|
+| A regra, a forma, a verdade do PDF, a leitura da resposta e a conferência | `12-inspiracao-e-referencias.md`, seção 6.4 (nova), "Atualizado em" e seção 10, item 9 |
+| As propostas dos críticos, no PDF | `../qualidade/11-design-e-anti-ia.md`, seção 11.6.5, síntese, item 4 |
+| A ferramenta que monta o PDF | `../ferramentas/montar-decisoes.mjs` (nova) e `../ferramentas/README.md` |
+
+**A prova:**
+- A ferramenta montou as 40 decisões da rodada do Atlas: 47 páginas, com a saída 0.
+- Sem uma imagem, ela reprovou, com a saída 1.
+- Sem a pasta, saiu com a saída 2.
+- O `node --check` passou.
+
+**O que não mudou:** o caderno da direção de arte, com as páginas dele (`04-direcao-de-arte.md`, passo 6.4). Nada fica para os sócios.
+
+## 30. Registro de 25.11.2026: a vitrine só com o repertório, e a régua do contraste sobre mídia
+
+**O pedido** (o condutor, 25.11.2026, depois da parte AI do site do Atlas): "Leve a correção ao kit tambem, e um detalhe, retire do kit o fator comparar com os sites de nicho, deixei direcionado 100% para os sites do repertorio de sites, em principal o awwwards."
+
+**O que mudou, 1: a vitrine só com o repertório.** O teste da vitrine e toda comparação de acabamento passam a ser só com as referências-alvo do quadro do projeto, tiradas do repertório, o Awwwards primeiro. O site do Atlas e os sites de exemplo (a nutrição, o depósito e a barbearia) deixam de ser o piso. O piso passa a ser o do júri: a média 6,5 do painel de direção de arte, a da Menção Honrosa (`../qualidade/11-design-e-anti-ia.md`, seção 11.2), que já era a segunda condição da marca P7. Os sites do Atlas continuam como código de estudo (`../referencias/`), para o método, e nunca como alvo nem como piso.
+
+| O que | Onde |
+|---|---|
+| O piso do acabamento | `00-principios.md`, seção 9 (o teste da vitrine) |
+| A regra, o objetivo e o protocolo | `19-o-padrao-atlas.md`, seções 1, 8.4, 8.5 e 8.6, o quadro dos vícios e a lista de conferência |
+| O quadro de referências, "Só o repertório" | `12-inspiracao-e-referencias.md`, seção 6.1, "De onde" |
+| A marca P7 | `11-anti-ia.md`, seções 5.10 (P7 e "Como conferir") e 10, item 3 (a lista de conferência) |
+| A porta 4b e a calibração da complexidade (só os premiados) | `../qualidade/11-design-e-anti-ia.md`, seções 3 (4b) e 12, item 3 |
+| O plano, a direção, o modelo e o nicho | `03-planos.md` (o acabamento), `04-direcao-de-arte.md` (o quadro do passo), `modelos/identidade.md` (o teste da vitrine), `nichos/odontologia.md` (a lista) |
+| O roteiro, o ciclo e os comandos | `../01-roteiro-da-sessao.md` (N8 e a porta da mesa), `../qualidade/14-ciclo-de-qa.md`, `../claude/commands/construir.md`, `../claude/commands/verificar.md`, `README.md` |
+
+**O que mudou, 2: o contraste sobre mídia em movimento.** A passagem 3b media errado três casos, e dava 43 falhas falsas nos sites de exemplo (a parte AI do site do Atlas, 25.11.2026). Agora ela segue as regras da passagem estática: a letra pintada pelo fundo, o risco e a cópia decorativa vão à conferência à mão; o texto com `mix-blend-mode` se mede pela cor desenhada; e a leitura espera as animações finitas acabarem, até 3 s.
+
+| O que | Onde |
+|---|---|
+| A medida | `../qualidade/regua/contraste.mjs` (`medirContrasteSobreMidia`) |
+| A autoconferência, de seis a oito verificações | `../qualidade/regua/autoconferencia-midia.mjs` e `.html` |
+| A regra e a autoconferência, no texto | `../qualidade/02-regua.md` (a passagem 3b, item 1 e item 5) e `../qualidade/regua/README.md` |
+
+**A prova:** a régua do kit ficou idêntica à do site do Atlas (`diff -rq`, sem diferença); o `node --check` passou; a autoconferência do contraste sobre mídia passou nas 8 verificações, e a de `autoconferencia.html`, nas 23; os caminhos ausentes ficaram os mesmos 5 de antes. A prova de ponta a ponta, no site de exemplo do `novo-site` (o pet shop, numa pasta temporária, apagada depois): o `conferir-ambiente` sem bloqueio; a régua portada idêntica à do kit; `npm ci` com 0 vulnerabilidade; `npm test`, 59 de 59; o build; e a régua sobre o site servido (`npm run estatico`), APROVA, 0 falha em 5 páginas, com 2 avisos de composição já conhecidos (a ação do celular em /acessibilidade e /privacidade).
+
+**O que revoga:** o piso pelo acabamento das referências do Atlas (`19-o-padrao-atlas.md`, seção 1, de 08.11.2026; `00-principios.md`, seção 9). Os registros antigos ficam como estão. Nada fica para os sócios.
+
+## 31. Registro de 26.11.2026: a viagem de câmera ligada à rolagem, a fórmula e as tecnologias dos premiados
+
+**O pedido** (o condutor, 26.11.2026, depois do estudo da parte AP do site do Atlas, a viagem do globo ao balcão): "Uma coisa, no seu estudo para desenvolver a nova animação, voce utilizou de outras tecnologias que foram recorrentes dentro dos sites? caso sim, registre isso dentro da esteira de produção."
+
+**O que mudou:** o kit ganhou uma receita nova com a fórmula da viagem de câmera ligada à rolagem (nove ingredientes) e as tecnologias que se repetem nos sete premiados do estudo. Só entrou o que foi confirmado em pelo menos dois deles, nas páginas do Awwwards ("Technologies & Tools") ou nos estudos de caso dos estúdios. A receita diz também o que se repete e não se adota (o texto desenhado no WebGL e a rolagem própria) e o que não foi confirmado.
+
+| O que | Onde |
+|---|---|
+| A fórmula, as tecnologias recorrentes, o que não se adota, o não confirmado, os limites e a conferência | `09-movimento.md`, seção 15.14 |
+| O apontamento no quadro do que os vencedores destacam | `12-inspiracao-e-referencias.md`, seção 3.4 |
+
+**As fontes conferidas (26.11.2026):**
+- as páginas do Awwwards: `awwwards.com/sites/prometheus-fuels` (WebGL), `/pioneer-corn-revolutionized` (3D), `/igloo-inc` (3D), `/edolus` (WebGL, GSAP, GLSL), `/explore-primland` (WebGL, GSAP, Blender), `/why-zero` (GSAP, Three.js, Blender) e `/usavionix` (WebGL, Next.js);
+- o estudo de caso da abeto (`awwwards.com/igloo-inc-case-study.html`: Three.js, three-mesh-bvh, Svelte, GSAP, Vite, Houdini, Blender);
+- o artigo da Resn no Site do Mês (`awwwards.com/resns-pioneer-corn-revolutionized-wins-site-of-the-month-july-2020.html`: Jelly sobre o THREE.js e o GSAP, texturas comprimidas para a GPU, luz assada, a interface em WebGL);
+- a Outpost no FWA e na Communication Arts (three.js, Nuxt, TresJS, Theatre.js, GSAP, a luz assada no Blender, a instância na GPU), com a análise da Animorio (three r179, Draco, meshopt, KTX2, Lenis 1.3.17, ScrollTrigger);
+- a análise da Animorio do Why Zero (three r160, texturas comprimidas para a GPU, GSAP sem o ScrollTrigger, sem o Lenis, a rolagem própria) e a we hate vanilla (Three.js, GLSL, GSAP, Howler);
+- o fórum do PlayCanvas e a Dokle, do Edolus (PlayCanvas; a rolagem em faixas de compasso);
+- a Dokle, do USAvionix (uma câmera só, a passagem no assunto);
+- o estudo de caso da Active Theory, da Prometheus Fuels (a rota da câmera ajustada no navegador).
+
+**A prova:** a mudança é só de texto. Os caminhos ausentes ficaram os mesmos 5 de antes (`ferramentas/conferir-caminhos.mjs`).
+
+**O que revoga:** nada. A regra de 03.11 do site do Atlas (nada preso na rolagem) não muda. A variante presa da viagem fica como escolha do condutor, e a seção 15.2 continua valendo. Nada fica para os sócios.
+
+## 32. Registro de 26.11.2026: o cabeçalho das notas, para o segundo cérebro
+
+**O pedido** (o condutor, 26.11.2026, sobre o padrão de qualidade do cofre do Obsidian): "Implemente esses fatores encontrados dentro da conferecnai, e transforme os necessarios em CLAUDE.md, sim, o quit deve ganhar o cabeçalho".
+
+**O que mudou:** as notas do kit sem cabeçalho ganharam o cabeçalho YAML (`tipo`, `estado`, `atualizado`, `descricao`). A descrição é a primeira frase do primeiro parágrafo da própria nota, sem nada novo. A data é a da última mudança do arquivo. O texto das notas não mudou.
+
+| O que | Onde |
+|---|---|
+| O cabeçalho em 141 notas: 64 regras, 14 índices, 6 registros, 1 referência e 56 estudos (estes marcados como `historico`) | a raiz (`00` a `04`, `CLAUDE.md`, `README.md`), `esteira/`, `qualidade/`, `estudos/`, `componentes/`, `ferramentas/`, `gestos/`, `modulos/`, `tecnicas/` |
+| A regra do cabeçalho | `CLAUDE.md` |
+| Sem cabeçalho, e por quê | os modelos (`esteira/modelos/`, `qualidade/modelos/`), que o `novo-site` copia para os sites; `claude/`, lido pelo Claude Code como comandos e habilidades; `base/`, `referencias/` e `exemplo/` |
+
+**A prova:** os caminhos ausentes continuaram os mesmos 5 de antes (`ferramentas/conferir-caminhos.mjs`). O site de exemplo foi montado pelo `novo-site` numa pasta temporária, e os modelos copiados saíram sem cabeçalho.
+
+**O que revoga:** nada. Nada fica para os sócios.
 

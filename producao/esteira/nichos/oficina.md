@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-09
+descricao: "Tudo o que o site de uma oficina mecânica de bairro precisa, do briefing à entrega: o Código de Defesa do Consumidor, que aqui decide o texto, as páginas, o \"descreva o problema\" com o diagrama do carro, a direção de arte de partida, o…"
+---
+
 # Oficina mecânica · Profissional
 
 > **Para que serve.** Tudo o que o site de uma oficina mecânica de bairro precisa, do briefing à entrega: o Código de Defesa do Consumidor, que aqui decide o texto, as páginas, o "descreva o problema" com o diagrama do carro, a direção de arte de partida, o texto e a conferência.
@@ -8,7 +15,7 @@
 >
 > **Implementação de referência.** Nenhuma em Next.js. A versão estática de setembro ("Mecânica Fonseca") existe só em pacote, no repositório do Atlas (`nichos/atlas--demo-oficina--2026-09-03.zip`; ler em memória, nunca extrair).
 >
-> **Atualizado em:** 08.10.2026.
+> **Atualizado em:** 08.11.2026, na reforma da esteira (o condutor, Matheus Castro Oliveira de Luna Garcia: "a esteira não pode ser limitante"): o conselho limita o conteúdo, e não a técnica (`README.md`, seção 3.0); o banco só como repertório, nunca como prova; a forma da direção. Antes, 08.10.2026.
 
 ---
 
@@ -17,7 +24,7 @@
 | Campo | Valor |
 |---|---|
 | **Ordem comercial** | **7º de 12.** Razão de 29.08.2026: "lacuna digital enorme, ticket bom". Conferida em 07.10.2026: volume 2, facilidade 3, ticket 4, atrito 5 — 8º com os pesos escritos (3,15), **5º** com os pesos "agora" (3,60). A única troca que os dados sustentam: oficina em 6º, pet shop em 7º |
-| **Plano de referência** | **Profissional** [P]: a confiança vem de foto real e de orçamento por escrito (CDC, art. 40); público de celular médio — nada de 3D |
+| **Plano de referência** | **Profissional** [P]: a confiança vem de foto real e de orçamento por escrito (CDC, art. 40); público de celular médio: o 3D, se entrar, com a reserva em SVG e a barreira do travamento |
 | **Módulos** | **Presença**; **Agenda opcional** (hora marcada para revisão) |
 | **Norma** | Nenhum conselho. CDC, arts. 21, 26, 30, 37, 39, VI, 40 e 50 [V] |
 | **Preço no site** | **Permitido**: a hora técnica, a revisão por faixa; o reparo depende do diagnóstico e vai no orçamento escrito |
@@ -102,7 +109,7 @@ O CDC é a norma do nicho, e o site o transforma em argumento: o que a lei obrig
 | **O diagrama** | O carro em SVG com as zonas nomeadas (motor, freios, suspensão, elétrica, escapamento, pneus), ~10 a 15 KB estimados; cada zona é um botão com nome, operável por teclado; o desenho é decoração do controle |
 | **Sem script** | O diagrama aparece inteiro e legível; a instrução de mandar pelo WhatsApp onde, como, quando e há quanto tempo |
 | **Ressalva obrigatória** | "Esta página organiza a descrição do sintoma; não emite diagnóstico. O que causa o sintoma só se determina com o veículo no elevador, e o resultado sai em relatório escrito." |
-| **Por que não 3D** | Medido em setembro: o showroom em WebGL (Otherlife) trafegava 639 KB de script e 59 KB de decodificador, e sem script não existia; o SVG pesa ~1/50 disso, funciona sem script e é **o carro com as zonas de serviço nomeadas**, não um carro genérico |
+| **Por que o diagrama em SVG é a base** | Medido em setembro: o showroom em WebGL (Otherlife) trafegava 639 KB de script e 59 KB de decodificador, e sem script não existia; o SVG pesa ~1/50 disso, funciona sem script e é **o carro com as zonas de serviço nomeadas**, não um carro genérico |
 | **Especificação** | `../14-funcionalidades/07-funcionalidades-do-oficio.md` |
 
 ### 5.2 · Funcionalidade 2 [C]: a ordem de serviço, ou o plano de revisão
@@ -149,7 +156,7 @@ Aço, o painel perfurado de ferramentas, o bloco de ordem de serviço, o elevado
 
 ### 6.5 · Forma
 
-Cantos arredondados (preferência do usuário). O bloco de ordem de serviço pode ter o picote e a numeração — com raio nos cantos.
+Cantos arredondados (o ponto de partida; a forma é da direção de arte, `../06-cor-forma-e-superficie.md`, seção 6). O bloco de ordem de serviço pode ter o picote e a numeração — com raio nos cantos.
 
 ### 6.6 · O gesto
 
@@ -158,13 +165,13 @@ Cantos arredondados (preferência do usuário). O bloco de ordem de serviço pod
 
 ### 6.7 · A peça-assinatura (só no Completo)
 
-O diagrama do carro desenhado para a marca: uma silhueta de carro de passeio **genérica** (sem desenho de modelo registrado), com as zonas da oficina e o traço da identidade. Desde 09.10.2026, o "sem 3D" saiu: no Completo, a peça pode ganhar o objeto em WebGL quando o objeto é do ofício e passa no teste do desconhecido (`../09-movimento.md`, seção 7), e o desenho em traço fica como reserva sem script.
+O diagrama do carro desenhado para a marca: uma silhueta de carro de passeio **genérica** (sem desenho de modelo registrado), com as zonas da oficina e o traço da identidade. Desde 09.10.2026, o "sem 3D" saiu: a peça pode ganhar o objeto em 3D quando o objeto é do ofício e passa no teste do desconhecido, em todo plano desde 08.11.2026 (`../09-movimento.md`, seção 7), e o desenho em traço fica como reserva sem script.
 
 ### 6.8 · O que não fazer
 
 | Não | Por quê |
 |---|---|
-| Carro em 3D | Peso, nada sem script, carro genérico (medido em setembro) |
+| Carro genérico em 3D | O modelo de carro qualquer não é do ofício; o 3D da oficina mostra as zonas de serviço, com a reserva em SVG |
 | Foto de banco, "modelo de macacão" | Destrói a confiança |
 | Quase-preto com amarelo; faixa zebrada de alerta | Agrupamento de IA; clichê de oficina |
 | Monoespaçada em rótulo ("01 SERVIÇOS") | Fantasia de "técnico" |
@@ -175,7 +182,7 @@ O diagrama do carro desenhado para a marca: uma silhueta de carro de passeio **g
 
 ## 7. Texto
 
-**Registro.** Impessoal, técnico e direto; o vocabulário do balcão, explicado.
+**Registro.** A voz é a do cliente, fixada na folha de voz da direção de arte (`../10-texto-e-conteudo.md`, seção 1.2; REVISTO em 08.11.2026, pelo condutor; antes, "impessoal"). Em qualquer voz, técnico e direto; o vocabulário do balcão, explicado.
 
 **O que dizer:** o orçamento discriminado e por escrito; a validade de 10 dias; nada executado sem autorização; as peças (novas, originais ou equivalentes com autorização); a peça trocada devolvida; o prazo para reclamar; a garantia contratual com termo, se houver; a hora técnica; o tempo médio dos serviços comuns.
 
@@ -247,7 +254,7 @@ Análise de setembro de 2026 (`nichos/analises/atlas--analise-oficina.md`, no re
 - [ ] O prazo de 90 dias aparece como prazo para reclamar; garantia contratual só com termo.
 - [ ] O compositor tem a ressalva de que não emite diagnóstico.
 - [ ] O diagrama funciona por teclado, tem nome em cada zona e aparece inteiro sem script.
-- [ ] Nenhum 3D; nenhuma foto de banco; placas desfocadas.
+- [ ] O 3D, se houver, com a reserva em SVG e a barreira; nenhuma foto de banco como prova (a oficina é a real); placas desfocadas.
 - [ ] Monoespaçada só em dado (quilometragem, código, valor), nunca em rótulo.
 - [ ] Nada de quase-preto com amarelo ácido nem faixa zebrada.
 - [ ] Copiar só confirma se copiou.

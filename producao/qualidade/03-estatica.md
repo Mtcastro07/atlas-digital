@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "Pegar em segundos, sem navegador, o que nunca deveria chegar a ele: erro de tipo e vínculo interno errado; violação das regras da casa; formatação inconsistente; CSS proibido; HTML inválido; dependência vulnerável."
+---
+
 # 03 · Verificação estática
 
 > **Para que serve.** Pegar em segundos, sem navegador, o que nunca deveria chegar a ele:
@@ -48,7 +55,7 @@ const nextConfig: NextConfig = {
 **Objetivo.** As regras do Atlas — nada gravado no aparelho, `cn` fora do navegador, `"use client"` só nas ilhas — hoje estão escritas em `CLAUDE.md`, e "instrução em arquivo é pedido; verificação é garantia". O projeto já viu regra da casa desobedecida sem que nada acusasse. O lint transforma a regra em garantia na hora da edição.
 
 **O que mudou e precisa de cuidado** (pesquisa de 08.10.2026):
-- **O ESLint 9 saiu de suporte em 06.08.2026** (https://eslint.org/version-support/) [V]. Use o 10, com o `eslint-config-next` do mesmo número do Next instalado (16.3.8). O suporte ao ESLint 10 está documentado para a 16.4 (https://nextjs.org/docs/app/api-reference/config/eslint) [V]: confirme-o na 16.3 antes de instalar.
+- **O ESLint 9 saiu de suporte em 06.08.2026** (https://eslint.org/version-support/) [V]. Use o 10, com o `eslint-config-next` do mesmo número do Next instalado (16.4.5, desde 10.11.2026). O suporte ao ESLint 10 está documentado para a 16.4 (https://nextjs.org/docs/app/api-reference/config/eslint) [V], a linha da base desde 10.11.2026.
 - **O Next 16 tirou o `next lint`:** roda-se o `eslint` direto (https://nextjs.org/blog/next-16) [V].
 - **O `eslint-config-next` liga só 6 regras do `jsx-a11y`, e como aviso.** Espalhe as regras do `jsxA11y.flatConfigs.recommended` por cima.
 - **O `jsx-a11y` 6.10.2 ainda declara suporte só ao ESLint 9:** precisa de um `overrides` no `package.json` [V].
@@ -198,7 +205,7 @@ No `package.json`: o `jsx-a11y` 6.10.2 declara suporte só ao ESLint 9, e o `ove
 - **Regra ingênua de cor em hexadecimal.** Dispara nos `themeColor` do `viewport`, que são legítimos (o Next pede cor literal ali). A regra "nenhum hexadecimal em componente" se confere na revisão e na lista de tokens.
 - **Regras com acerto baixo em CSS-in-JS.** Classes do Tailwind se conferem pelo plugin próprio (seção 3).
 
-**Como conferir.** `npx eslint . --max-warnings=0` sai com 0 [NV: o conjunto — ESLint 10, o `eslint-config-next` do número do Next instalado (16.3.8; o suporte ao ESLint 10 está documentado para a 16.4), `typescript-eslint` e o `overrides` do `jsx-a11y` — não foi instalado nem rodado na revisão de código de 08.10.2026]. Na primeira adoção, rode, conte os achados por regra e trie antes de ligar como porta: os achados que já existem recebem uma impressão digital, e só os novos falham (`01-metodologia.md`, seção 3).
+**Como conferir.** `npx eslint . --max-warnings=0` sai com 0 [NV: o conjunto — ESLint 10, o `eslint-config-next` do número do Next instalado (16.4.5; o suporte ao ESLint 10 está documentado para a 16.4), `typescript-eslint` e o `overrides` do `jsx-a11y` — não foi instalado nem rodado na revisão de código de 08.10.2026]. Na primeira adoção, rode, conte os achados por regra e trie antes de ligar como porta: os achados que já existem recebem uma impressão digital, e só os novos falham (`01-metodologia.md`, seção 3).
 
 ---
 

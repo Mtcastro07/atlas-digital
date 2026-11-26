@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-10
+descricao: "DECIDIDO em 16.10.2026, a pedido do usuário, Matheus Castro Oliveira de Luna Garcia, em duas falas do mesmo dia: 1."
+---
+
 # 15 · A revisão do Impeccable no fechamento de cada site
 
 > **DECIDIDO em 16.10.2026**, a pedido do usuário, Matheus Castro Oliveira de Luna Garcia, em duas falas do mesmo dia:
@@ -6,20 +13,83 @@
 >
 > **Onde entra.** É a última porta da produção de um site: depois das portas da mesa e do celular, antes do commit que vai ao rascunho ou à publicação (`14-ciclo-de-qa.md`, seção 3, item 10). Vale para o site do Atlas e para todo site de nicho, inclusive os de exemplo.
 >
+> **Revisto em 08.11.2026,** pelo condutor, Matheus Castro Oliveira de Luna Garcia, na reforma da esteira (`../estudos/2026-11-08-anti-ia-e-criticos.md`, seção 6): a versão passa à 4.8.0, com o pacote conferido por SHA-256 (seção 1.1); a avaliação rigorosa do que ele cobre e do que não cobre (seção 1.2); e o uso ao lado dos três críticos, com os comandos que acrescentam na troca de cada marca e o `new-work` na direção de arte (seções 1.3 e 2).
+>
 > **Leia com:**
-> - `../esteira/11-anti-ia.md`: o catálogo das marcas, que é o "kit anti-IA";
+> - `../esteira/11-anti-ia.md`: o catálogo das marcas, que é o "kit anti-IA", a ficha da troca e o catálogo de substituições;
 > - `../esteira/19-o-padrao-atlas.md` e `../esteira/20-repeticao-dentro-do-site.md`;
-> - `11-design-e-anti-ia.md`, a avaliação como porta.
+> - `11-design-e-anti-ia.md`, a avaliação como porta e os três críticos (seção 11).
 
 ---
 
 ## 1. A ferramenta
 
 O Impeccable foi adotado em 14.10.2026 (`../esteira/11-anti-ia.md`, seção 4; `../claude/ferramental.md`). Há duas partes:
-- **O detector:** o pacote `impeccable@4.1.0`, travado em devDependencies, com o binário `@impeccable/cli-darwin-arm64@0.1.5`. Roda com `.claude/skills/impeccable/scripts/impeccable detect --json`, sobre os arquivos (`.tsx`, `.html`) e sobre os endereços, com `--viewport 1440x900` e `--viewport 390x844`.
-- **A habilidade:** fica em `.claude/skills/impeccable/` (o texto da 4.5.2), sem os ganchos automáticos. Os comandos dela estão descritos em `reference/*.md`.
+- **O detector:** o pacote `impeccable@4.8.0` (desde 08.11.2026; de 14.10 a 08.11.2026, o `impeccable@4.1.0`, com o binário 0.1.5), travado em devDependencies, com o motor `@impeccable/cli-darwin-arm64@0.1.18` (62 regras: 31 de "slop" e 31 de qualidade; SHA-256 do motor darwin-arm64: `543ee2f72036ad185dc9991ac3ba86b74d91f988f3d497776a088b8b65c8a9e1`). Roda com `.claude/skills/impeccable/scripts/impeccable detect --json`, sobre os arquivos (`.tsx`, `.html`) e sobre os endereços, com `--viewport 1440x900` e `--viewport 390x844`.
+- **A habilidade:** fica em `.claude/skills/impeccable/` (o texto da 4.8.0; até 08.11.2026, o da 4.5.2), instalada do pacote `skill-v4.8.0/universal.zip` conferido por SHA-256 (`82e6f6ff3a2b18f46f0f2fc388c1ab7abf3ccc52bbfc522456396d13011d6706`), sem os ganchos automáticos. Os comandos dela estão descritos em `reference/*.md`.
 
-Atualizar a habilidade ou o detector passa pela regra dos 7 dias e pela regra de tecnologia (`../esteira/13-tecnologia-e-estrutura.md`, seção 9).
+Atualizar a habilidade ou o detector passa pela regra dos 7 dias (`../esteira/13-tecnologia-e-estrutura.md`, seção 10) e pela regra de tecnologia (seção 9 do mesmo documento). **A habilidade se instala sempre pelo pacote conferido** (`IMPECCABLE_BUNDLE_PATH`, seção 1.1).
+
+### 1.1 · A atualização para a 4.8.0, com o pacote conferido (DECIDIDO em 08.11.2026)
+
+**A decisão.** A versão do kit passa a ser a **4.8.0**, no detector e na habilidade (`../estudos/2026-11-08-anti-ia-e-criticos.md`, seção 6.5). **Ainda não instalada:** no projeto de Andreia Meireles, o Impeccable não está no `package.json` nem em `.claude/skills/`, e nem a base nem o `novo-site` o instalam; ele entra no fechamento de cada site, pelo comando abaixo.
+
+**Por que a 4.8.0** [V, lido nas tags do GitHub, no npm e em https://impeccable.style em 08.11.2026]:
+- é a mais nova que passa na regra dos 7 dias: a 4.8.1 saiu em 08.11.2026, às 02:55 UTC, e se reavalia a partir de 15.11.2026;
+- alinha o detector e a habilidade no mesmo motor (o 0.1.18), com 62 regras (31 de "slop" e 31 de qualidade). Até então, as versões do kit não batiam: o detector travado, a 4.1.0, tinha 61 regras e o motor 0.1.5; o texto da habilidade, da 4.5.2, correspondia a 59 regras e ao motor 0.1.14;
+- confere o motor por SHA-256 contra uma lista gravada no próprio pacote;
+- mantém a rubrica do `critique` igual à da 4.5.2 (as notas antigas continuam comparáveis);
+- traz o `quieter` que condena o silêncio genérico ("restraint still needs a point of view") e o SKILL.md que pede "full commitment" nas páginas de persuasão.
+
+**O comando,** num terminal, na raiz do projeto. O pacote da habilidade se baixa e se confere antes: **o instalador do npm baixa a habilidade mais nova publicada, qualquer que seja a versão do pacote** (em 08.11.2026, `npx impeccable@4.8.0 install` traria a 4.8.1, publicada no mesmo dia), e só o `IMPECCABLE_BUNDLE_PATH` o trava. As somas foram conferidas contra os digests publicados no GitHub; o comando inteiro não foi rodado [NV]:
+
+```sh
+mkdir -p /tmp/impeccable-4.8.0 && cd /tmp/impeccable-4.8.0
+curl -fsSLO https://github.com/pbakaus/impeccable/releases/download/skill-v4.8.0/universal.zip
+echo "82e6f6ff3a2b18f46f0f2fc388c1ab7abf3ccc52bbfc522456396d13011d6706  universal.zip" | shasum -a 256 -c -
+cd <raiz do projeto>
+IMPECCABLE_BUNDLE_PATH=/tmp/impeccable-4.8.0/universal.zip \
+  npx --yes impeccable@4.8.0 install -y --providers=claude --scope=project --no-hooks
+npm install --save-dev --save-exact impeccable@4.8.0
+npx impeccable@4.8.0 detect --json <alvo>
+```
+
+- **A conferência do motor** (o binário que o lançador baixa na primeira execução): o SHA-256 do motor 0.1.18 para darwin-arm64 é `543ee2f72036ad185dc9991ac3ba86b74d91f988f3d497776a088b8b65c8a9e1`. O que vale é a soma, e não o número que a ferramenta anuncia (seção 7, 16.10.2026).
+- **A alternativa sem o instalador:** extrair do zip conferido `.claude/skills/impeccable/` e `.claude/agents/impeccable-*.md` para dentro do projeto; a cópia manual não instala ganchos.
+- **Ficam (segurança e privacidade):** o `--no-hooks` (os ganchos instalados "run even when you deny the model's own commands"); a regra dos 7 dias; a telemetria desligada. O `new-work` pede direções ao catálogo de impeccable.style mesmo com a telemetria desligada, e o que essa chamada envia não foi verificado: até ser, ela não leva nada do cliente (o nome, o briefing, as fotos), e o `new-work` roda com a descrição do mundo da marca, sem dado pessoal (LGPD).
+- **O comando também vai ao ferramental do projeto** (`../claude/ferramental.md`), que diz como e quando se instala.
+
+### 1.2 · O que o Impeccable cobre, e o que não cobre (a avaliação de 08.11.2026)
+
+**A pergunta:** o Impeccable e o kit bastam para analisar um site no nível dos premiados? **Não bastam, nem um nem outro** [NV, a leitura do estudo]. A tabela, critério a critério do júri do Awwwards [V, lido nos textos da habilidade e do detector, da 4.5.2 à 4.8.1]:
+
+| O que o júri avalia | O kit | O Impeccable | O que falta, e onde entrou |
+|---|---|---|---|
+| **Design (40%)** | O catálogo anti-IA, a página chapada, o teste da vitrine; a régua mede a razão do título | O "Design Specificity Verdict", sem nota; o detector só de defeitos; a heurística 8 do `critique` dá a nota máxima a "Perfectly minimal; every element earns its pixel" | A rubrica ancorada nas notas reais, as capturas a densidade 2, a régua da imagem e o painel de três críticos (`11-design-e-anti-ia.md`, seção 11; `02-regua.md`, seção 13) |
+| **Usabilidade (30%)** | A régua de dez blocos, os 22 itens, os 60 quadros | Nielsen sobre 40 ("Most real interfaces score 20-32 out of 40"), o `audit` sobre 20, as personas | Pouco: a nota de Nielsen entra como insumo da usabilidade do painel, e não como nota de design |
+| **Criatividade (20%)** | Os testes do pedido parecido, da unicidade e do desconhecido: os três dizem o que não está bom | O `new-work`, com o sorteio (`concept-seed`) e os desafiantes, e o `generate`, que o kit não usava | As alternativas antes da escolha (a ficha da troca, `../esteira/11-anti-ia.md`, passo 6) e a pergunta "o que acrescentar" |
+| **Conteúdo (10%)** | O texto e as normas do conselho, que são lei | O `clarify` e as regras de texto | A voz da cliente e a foto real em alta resolução |
+| **Desenvolvimento: semântica e SEO** | A régua, bloco 3; `../esteira/21-busca-e-ias.md` | Nenhuma verificação de SEO | — |
+| **Desenvolvimento: animações e transições** | `../esteira/09-movimento.md`; a régua dos quadros; `conferir-pausa` | Só proibições (`bounce-easing`, `marquee`, `pulsing-dot`, `blinking-cursor`) | A tira de quadros e o vídeo, julgados pelo painel (`11-design-e-anti-ia.md`, seção 11.3) |
+| **Desenvolvimento: acessibilidade, desempenho, responsividade, marcação** | A WCAG 2.2 AA (lei), o Lighthouse, os quadros, o passe do celular, a régua | O `audit`, pela leitura do código, sem Lighthouse | — (o kit vai além dos premiados: a acessibilidade é a nota de desenvolvimento mais baixa, ou empatada, em seis de sete deles) |
+
+**O veredito:**
+1. **Nenhum dos dois dava nota de design ou de criatividade contra uma referência real.** A única nota do Impeccable perto do design é uma heurística de usabilidade que premia o mínimo: um site sem graça pode tirar de 32 a 36 sobre 40 [NV].
+2. **Os dois olhavam a imagem a 1×** e não viam o movimento: o kit, pelo protocolo e pela ferramenta; o Impeccable, porque o texto da habilidade não menciona "dpr", "deviceScaleFactor" nem "retina" [V].
+3. **O kit usava do Impeccable a metade que aponta** (o detector, o `critique`, o `audit`) e não a que gera alternativas (o `new-work`; o `generate` e o `live`, só "oferecidos ao aprovador") nem, salvo quando apontada, a que acrescenta (`bolder`, `delight`, `overdrive`) [V]. É a metade que a troca pede.
+4. **O que o kit faz melhor que o Impeccable:** a régua no navegador, os 60 quadros, a pausa medida, a busca e as IAs, as normas dos conselhos, a acessibilidade como lei.
+5. **O "QUALITY BAR" do `new-work`** é o catálogo de mundos do autor (`impeccable.style/worlds/cards/`), e não sites premiados: a palavra "Awwwards" não aparece no texto da habilidade. Comparar com um premiado, nenhum comando faz.
+
+### 1.3 · O uso ao lado dos três críticos
+
+**Regra.** O Impeccable é um instrumento a mais, complementar aos três críticos de fora (`11-design-e-anti-ia.md`, seção 11), e nunca a nota do site:
+- **o `critique` e o `audit`** continuam no fechamento e entram no crítico de qualidade de cada rodada; a nota de Nielsen vira insumo da usabilidade do painel de direção de arte, e não nota de design;
+- **o detector** roda à parte e só entra na síntese depois que os críticos terminam, como o próprio `critique` faz com as avaliações A e B ("Assessment A must finish before detector findings enter the parent synthesis context") [V];
+- **`bolder`, `delight` e `overdrive`** entram como fontes de alternativas na troca de uma marca (`../esteira/11-anti-ia.md`, passo 6) e no "o que acrescentar", dentro da direção aprovada; a mudança de direção continua indo ao condutor. **Antes da aprovação do caderno, a ousadia tem hora marcada** (desde 10.11.2026, pelo condutor; correção P8): na rodada de elevação (`11-design-e-anti-ia.md`, seção 11.6.6), `bolder` e `overdrive` podem servir de fonte aos protótipos das três mudanças ousadas, que podem mudar a direção e vão ao condutor na página "A elevação"; e, quando o polimento estaciona sem a meta, a volta ao conceito é uma das saídas (a mesma subseção);
+- **`generate`** produz as duas ou três variantes de um elemento na troca de uma marca de peso alto; o condutor escolhe no navegador (`live`), ou o painel compara aos pares (`11-design-e-anti-ia.md`, seção 11.6.4);
+- **`new-work`** entra na etapa de direção de arte como gerador de candidatas (as sete do mundo do público e os desafiantes), com o `identidade.md` acima dele: o que ele escreveria no `DESIGN.md` vai para o `identidade.md`, e o `init` e o `document` continuam fora. Sem dado do cliente na chamada ao catálogo (seção 1.1): a única entrada é o briefing anônimo (`../esteira/modelos/briefing-anonimo.md`), conferido antes da chamada (desde 10.11.2026, pelo condutor; F6). As candidatas entram na N3 como **conceitos candidatos** (`../esteira/04-direcao-de-arte.md`, passo 4, "As peças da divergência"), cada um com a frase e o risco, ao lado dos conceitos do Claude Code, e só se desdobram em rota se o condutor escolher; o que o `new-work` escreveria no `DESIGN.md` vai, se aproveitado, ao `identidade.md`, com a origem.
+
+**Objetivo.** O Impeccable mede bem o defeito e a usabilidade; o júri premia o design e a criatividade. Somados, o detector, as duas avaliações e os três críticos cobrem os quatro critérios, cada um com o instrumento que serve a ele.
 
 ## 2. "A 100%": o que roda de cada funcionalidade
 
@@ -28,15 +98,16 @@ Atualizar a habilidade ou o detector passa pela regra dos 7 dias e pela regra de
 | Comando | No fechamento | Como |
 |---|---|---|
 | `detect` (o detector) | **Sempre** | No código do site e em cada página, a 1440 × 900 e a 390 × 844. O JSON bruto vai para os registros |
-| `critique` | **Sempre** | As avaliações A (o design) e B (o detector e o navegador) **isoladas, em dois subagentes**, como manda o `reference/critique.md`. A avaliação A não lê o detector nem o kit anti-IA, para que a comparação da seção 3 seja independente |
+| `critique` | **Sempre** | As avaliações A (o design) e B (o detector e o navegador) **isoladas, em dois subagentes**, como manda o `reference/critique.md`. A avaliação A não lê o detector nem o kit anti-IA, para que a comparação da seção 3 seja independente. A nota de Nielsen mede a usabilidade e vai ao painel de direção de arte como insumo desse critério; não é nota de design: a heurística 8 dá a nota máxima ao "Perfectly minimal" (seção 1.2) |
 | `audit` | **Sempre** | As cinco dimensões (acessibilidade, desempenho, tema, responsividade e integridade), de 0 a 4. Pode correr junto com a avaliação B |
 | `polish` | **Sempre, na correção** | O passe final, sobre o que o mapa da seção 3 manda corrigir |
 | `harden`, `adapt`, `optimize`, `clarify`, `typeset`, `layout` | **Na correção, quando a crítica ou a auditoria aponta para eles** | Cada achado traz o "comando sugerido". Ele é usado com o piso de ofício (`reference/craft-floor.md`) e com o `identidade.md` acima dele |
 | `quieter`, `distill` | **Na correção, quando apontados** | Conversam com o documento 20 (a série dentro do site) |
-| `animate`, `bolder`, `colorize`, `delight`, `overdrive` | **Só quando apontados e quando a identidade permite** | Mudam o mundo aprovado, então a mudança grande vai antes ao aprovador. "The brief wins" (a habilidade) |
-| `live`, `generate` | **Oferecidos ao aprovador, não rodados sozinhos** | São o modo de variantes: alguém escolhe no navegador |
+| `animate`, `bolder`, `colorize`, `delight`, `overdrive` | **Na troca de cada marca e no "o que acrescentar"**, como fonte de alternativas, dentro da direção aprovada (`../esteira/11-anti-ia.md`, passo 6). REVISTO em 08.11.2026, pelo condutor: antes, "só quando apontados" | A alternativa que muda a direção aprovada vai antes ao condutor. "The brief wins" (a habilidade); o brief é o `identidade.md` |
+| `live`, `generate` | **Na troca de uma marca de peso alto**, para produzir as duas ou três variantes de um elemento. REVISTO em 08.11.2026, pelo condutor: antes, "oferecidos ao aprovador, não rodados sozinhos" | O condutor escolhe no navegador, ou o painel de direção de arte compara aos pares (`11-design-e-anti-ia.md`, seção 11.6.4) |
 | `init` (`teach`), `document`, `extract` | **Fora** | Escrevem o PRODUCT.md, o DESIGN.md e um sistema de design paralelo, que concorrem com o `identidade.md` e com o roteiro do kit. Só entram com o pedido expresso do aprovador |
 | `shape` | **Fora** | É a descoberta de um trabalho novo, não a revisão de um site pronto |
+| `new-work` (as sete candidatas, o `concept-seed` e os desafiantes) | **Na direção de arte** (`../esteira/04-direcao-de-arte.md`), como gerador de candidatas; nunca na revisão de um site pronto (desde 08.11.2026) | O `identidade.md` fica acima: o que o `new-work` escreveria no DESIGN.md vai ao `identidade.md`. A chamada ao catálogo de impeccable.style sai mesmo com a telemetria desligada: nenhum dado do cliente (o nome, o briefing, as fotos) vai nela (LGPD) |
 | `hooks` | **Desligado** | Decisão de 14.10.2026: os ganchos rodariam a cada edição |
 | `doctor`, `pin`, `update` | **Manutenção** | Não fazem parte da revisão. O `update` segue a regra dos 7 dias |
 
@@ -88,7 +159,7 @@ O que contradiz a identidade, ou muda uma cena aprovada, **não se corrige sozin
 ## 6. Como fazer, passo a passo
 
 1. Build de produção, servido localmente.
-2. Para cada site, em paralelo, dois subagentes isolados: A (a crítica de design) e B (o detector, a evidência do navegador e a auditoria). Nenhum dos dois edita arquivos.
+2. Para cada site, em paralelo, dois subagentes isolados: A (a crítica de design) e B (o detector, a evidência do navegador e a auditoria). Nenhum dos dois edita arquivos. Desde 08.11.2026, ao lado deles, os três críticos de fora (`11-design-e-anti-ia.md`, seção 11); o detector só entra na síntese depois que eles terminam.
 3. A síntese por site (o relatório da crítica) e o mapa de convergência contra o kit.
 4. A correção, com os comandos da seção 2, por site, sem tocar no que é de outro site.
 5. A conferência da seção 4.
@@ -217,3 +288,8 @@ Cada fechamento acrescenta aqui o que aprendeu sobre a ferramenta: os falsos pos
   - **A letra a 200%** pela preferência real do Chrome (CDP `Page.setFontSizes`, 32 px) achou o que a régua não vê: o código sem `pre-wrap` e o rodapé em duas colunas (Q16).
 
   **Um limite do processo:** sem subagentes, as avaliações A e B rodam no mesmo contexto, e isso se escreve no alto do relatório: o isolamento vira só de ordem.
+- **08.11.2026, a revisão da ferramenta** (`../estudos/2026-11-08-anti-ia-e-criticos.md`, seção 6; seção 1.1 deste documento).
+  - **As versões não batiam:** o detector `impeccable@4.1.0` tem 61 regras (32 de "slop" e 29 de qualidade) e o motor 0.1.5; o texto da habilidade, da 4.5.2, corresponde a 59 regras e ao motor 0.1.14. O kit dizia "59 padrões" e "`impeccable@4.1.0`" na mesma frase. A versão do kit passa à 4.8.0 (62 regras, motor 0.1.18), a instalar.
+  - **O instalador baixa a habilidade mais nova**, e não a da versão do pacote: instala-se pelo pacote conferido.
+  - **A rubrica do `critique` não mudou da 4.5.2 à 4.8.1:** Nielsen sobre 40, a heurística 8 com "Perfectly minimal". Ela mede a usabilidade; a nota de design é do painel de direção de arte.
+  - **O "QUALITY BAR" do `new-work`** é o catálogo de mundos do autor, e não sites premiados: "Awwwards" não aparece no texto da habilidade.

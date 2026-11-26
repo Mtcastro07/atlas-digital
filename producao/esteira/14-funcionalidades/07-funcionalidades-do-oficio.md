@@ -1,3 +1,10 @@
+---
+tipo: regra
+estado: vigente
+atualizado: 2026-11-08
+descricao: "Especifica as funcionalidades sob medida de cada nicho — uma no Profissional, duas no Completo —: o que cada uma faz, as entradas e saídas, as regras do ofício e da norma, o comportamento sem script, onde termina e como se testa."
+---
+
 # As funcionalidades do ofício
 
 > **Para que serve.** Especifica as funcionalidades sob medida de cada nicho — uma no Profissional, duas no Completo —: o que cada uma faz, as entradas e saídas, as regras do ofício e da norma, o comportamento sem script, onde termina e como se testa. Onde o Atlas já construiu a funcionalidade (nos sites de exemplo), o código de referência está copiado.
@@ -358,7 +365,7 @@ A saída: "Olá. Gostaria de um orçamento. Carro: Onix 2019. Zona: rodas e frei
 
 **As regras.**
 - **O diagrama** é um SVG 2D, desenhado à mão, com as zonas como regiões navegáveis. Os controles de verdade são rádios; o desenho espelha a escolha (como em 4.1).
-- **Sem 3D:** o público é de celular médio (`../nichos/oficina.md`). Foi a proposta de objeto 3D na oficina que levou à medição de 12.09: um showroom em WebGL pesava 639 KB de script, doze vezes um demo inteiro, e sem script a página não existia (registro de decisões, 12.09) [V, medido].
+- **O diagrama em SVG é o controle e a reserva.** O 3D das zonas de serviço entra quando a direção o desenha (desde 08.11.2026, em todo plano: `../09-movimento.md`, seção 7), por cima do diagrama, que continua sendo o controle (os rádios) e a reserva sem WebGL e sem script. O público é de celular médio (`../nichos/oficina.md`): a barreira do travamento e a qualidade adaptativa decidem, e não o veto. A medição de 12.09 (um showroom em WebGL de 639 KB, e a página que não existia sem script) é o que as condições da seção 7 tratam [V, medido].
 - **Sem diagnóstico e sem preço de reparo:** o site não sabe o que o carro tem. A página diz: "O diagnóstico é feito na oficina, com o carro à vista."
 - **O carro:** modelo e ano, nunca a placa (identifica o dono).
 
@@ -496,7 +503,7 @@ export function custoDeEntrada(valor: number, financiado: boolean, p: Parametros
 - **preço:** o da consulta, sim; o de procedimento, não;
 - **especialidade** só com o RQE;
 - **nenhuma promessa;**
-- **movimento sereno**, com a camada do plano inteira e sem sensacionalismo (`../03-planos.md`, seção 5.6; até 08.10.2026, à noite, "contido mesmo no Completo").
+- **movimento sereno**, com a técnica que a direção escolher e sem sensacionalismo (`../03-planos.md`, seção 5.6; `../09-movimento.md`, seção 0; até 08.10.2026, à noite, "contido mesmo no Completo").
 
 ### 9.1 · Agendamento com duração e valor
 

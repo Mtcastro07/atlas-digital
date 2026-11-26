@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { paginaDe, type IdDaPagina } from "@/conteudo/site";
 
 // Os metadados de cada página do site (título, descrição, endereço
-// canônico e compartilhamento). A imagem de compartilhamento é a mesma
-// em todas: o cartão da marca (public/compartilhar.png, gerado por
-// ferramentas/capturar-compartilhamento.mjs). Os sites de exemplo
+// canônico e compartilhamento). A imagem de compartilhamento do início é o
+// cartão da marca (public/compartilhar.png); a de cada página interna, desde
+// a parte AH (25.11.2026; a adição 19), é a abertura dela
+// (public/compartilhar/<id>.jpg). As duas saem de
+// ferramentas/capturar-compartilhamento.mjs. Os sites de exemplo
 // (app/demos/) usam metadadosDoExemplo, abaixo: o cartão deles é a primeira
 // tela do próprio site.
 
@@ -13,11 +15,15 @@ const imagemDeCompartilhamento = {
   url: "/compartilhar.png",
   width: 1200,
   height: 630,
-  alt: "Atlas Digital — sua empresa online em 24h. Sites para o comércio local de Niterói.",
+  alt: "Atlas Digital — o rascunho do seu site em 24h. Sites para o comércio local de Niterói.",
 };
 
 export function metadadosDaPagina(id: IdDaPagina): Metadata {
   const pagina = paginaDe(id);
+  const imagem =
+    id === "inicio"
+      ? imagemDeCompartilhamento
+      : { url: `/compartilhar/${id}.jpg`, width: 1200, height: 630, alt: `${pagina.titulo}: a abertura da página.` };
   return {
     title: pagina.titulo,
     description: pagina.descricao,
@@ -29,13 +35,13 @@ export function metadadosDaPagina(id: IdDaPagina): Metadata {
       url: pagina.caminho,
       title: pagina.titulo,
       description: pagina.descricao,
-      images: [imagemDeCompartilhamento],
+      images: [imagem],
     },
     twitter: {
       card: "summary_large_image",
       title: pagina.titulo,
       description: pagina.descricao,
-      images: [imagemDeCompartilhamento.url],
+      images: [imagem.url],
     },
   };
 }
@@ -46,8 +52,8 @@ type Exemplo = {
   titulo: string;
   descricao: string;
   caminho: string;
-  /** O plano do site de exemplo: dá o cartão, public/simulador/<plano>-compartilhar.jpg. */
-  plano: "essencial" | "profissional" | "completo";
+  /** O nicho do site de exemplo (o id de simulador.sites): dá o cartão, public/simulador/<nicho>-compartilhar.jpg. */
+  nicho: string;
 };
 
 /**
@@ -57,8 +63,8 @@ type Exemplo = {
  * endereço pelo WhatsApp, e sem as marcações og: ele chegava cru (régua,
  * bloco 3; até 07/10, os sites de exemplo não as tinham).
  */
-export function metadadosDoExemplo({ nome, titulo, descricao, caminho, plano }: Exemplo): Metadata {
-  const imagem = { url: `/simulador/${plano}-compartilhar.jpg`, width: 1200, height: 630, alt: `${nome}: a primeira tela do site de exemplo.` };
+export function metadadosDoExemplo({ nome, titulo, descricao, caminho, nicho }: Exemplo): Metadata {
+  const imagem = { url: `/simulador/${nicho}-compartilhar.jpg`, width: 1200, height: 630, alt: `${nome}: a primeira tela do site de exemplo.` };
   return {
     title: titulo,
     description: descricao,

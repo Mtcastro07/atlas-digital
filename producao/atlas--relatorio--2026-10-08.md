@@ -1,3 +1,10 @@
+---
+tipo: estudo
+estado: historico
+atualizado: 2026-11-02
+descricao: "O relatório do que foi feito em 08.10.2026, a pedido do usuário."
+---
+
 # Relatório · a esteira verificada e a pasta de produção · 08.10.2026
 
 > **O que é.** O relatório do que foi feito em 08.10.2026, a pedido do usuário. É o texto entregue no terminal ao fim do trabalho, gravado aqui para quem chegar depois. Cobre três pedidos, nesta ordem:
