@@ -10,7 +10,7 @@ function SemScript() {
   return (
     <noscript>
       <Apoio className="mt-6">{orcamento.semScript}</Apoio>
-      <a href={linkWhatsApp(mensagens.contato)} className={buttonVariants({ className: "mt-4" })}>
+      <a href={linkWhatsApp(mensagens.contato)} rel="noopener noreferrer" className={buttonVariants({ className: "mt-4" })}>
         {falarNoWhatsApp}
       </a>
     </noscript>
@@ -18,24 +18,28 @@ function SemScript() {
 }
 
 /**
- * O montador de orçamento, com o desenho da tabela do site de 28/08, na
- * névoa (o bloco claro de decisão), no início: o texto à esquerda e o
- * painel à direita. O aviso para quem está sem script fica sob o texto.
+ * O montador de orçamento, na névoa (o bloco claro de decisão), no início: o texto à esquerda e o painel à direita. O
+ * aviso para quem está sem script fica sob o texto. Na mesa, desde 19.11.2026, a tela 05 (o contrato da construção,
+ * seção 4.4): o texto deixa de ficar preso, e o painel (a ilha) ocupa a coluna da direita. A rota das etapas saiu na
+ * decisão 45, e a maquete que entrou no lugar dela, na 49; com elas saíram a segunda linha da grade e a altura mínima de
+ * 741 px, que deixavam 222 px vazios sob o painel (a rodada 5, item 5).
  */
 export function Orcamento() {
   return (
-    <Secao id="orcamento" tom="claro">
-      <Envelope className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28">
-          <p className="text-rotulo font-semibold text-accent">{orcamento.rotulo}</p>
+    <Secao id="orcamento" tom="claro" mapa={3}>
+      <Envelope className="grid items-start gap-12 lg:grid-cols-[415px_1fr] lg:gap-x-16 lg:gap-y-0">
+        <div data-ancora="texto">
+          <p className="text-rotulo font-semibold text-accent lg:text-pequeno">{orcamento.rotulo}</p>
           {/* Num parágrafo só, que quebra onde couber: em linhas fixas, a coluna estreita partia cada uma em duas.
               No degrau dos números (24 a 36 px), como era: no dos títulos de seção, quebraria em quatro ou cinco
               linhas ao lado do painel. */}
-          <h2 className="mt-3.5 text-numero">{orcamento.titulo.join(" ")}</h2>
+          <h2 className="mt-3.5 text-numero lg:tracking-titulo">{orcamento.titulo.join(" ")}</h2>
           <Lide className="mt-6">{orcamento.lide}</Lide>
+          {/* a decisão 50 (27.11.2026): a permanência, num rótulo discreto junto à descrição */}
+          <p className="mt-4 text-rotulo font-semibold text-muted-foreground lg:text-pequeno">{orcamento.permanencia}</p>
           <SemScript />
         </div>
-        <Montador privacidade={orcamento.privacidade} />
+        <Montador privacidade={orcamento.privacidade} inicio />
       </Envelope>
     </Secao>
   );

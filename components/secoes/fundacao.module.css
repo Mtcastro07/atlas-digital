@@ -1,0 +1,176 @@
+/* A Fundação no início (components/secoes/fundacao.tsx, o ramo sem `extrato`). Fora da mesa, o bloco de antes, até o
+   N7. Na mesa, a tela 09 (o contrato da construção, seção 4.5). O ponteiro acende a aresta e o orbe em creme, nunca em
+   bronze (D11): as variáveis locais --aresta-acesa e --orbe; .vd-luz e .vd-orbe (app/vidro.css) não mudam. Os dois
+   valores são proposta desta parte (a tela 11 não desenha o ponteiro sobre o quadro): a aresta a 24% e o orbe a 9%. */
+
+@media (width >= 64rem) {
+  .secao {
+    height: 900px;
+    padding: 160px 0 0;
+    letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+  }
+  /* a camada da cena: a mesma luz da tela 04 (os valores literais da tela 09, .cena), sem carta */
+  .cena {
+    position: absolute;
+    inset: 0;
+    background-color: #163a61;
+    background-image:
+      radial-gradient(46% 62% at -4% 30%, rgba(58, 104, 152, 0.42) 0%, rgba(30, 70, 112, 0.22) 42%, rgba(15, 42, 71, 0) 74%),
+      radial-gradient(60% 50% at 100% 100%, rgba(4, 14, 28, 0.5) 0%, rgba(4, 14, 28, 0) 70%),
+      linear-gradient(180deg, #0f2a47 0%, #0f2a47 60%, #0c2644 100%);
+  }
+  .envelope {
+    position: relative;
+  }
+  .quadro {
+    --aresta-acesa: rgb(243 239 236 / 0.24);
+    --orbe: rgb(243 239 236 / 0.09);
+    padding: 44px 40px 46px;
+    border-color: rgb(245 243 240 / 0.09);
+    border-radius: 28px;
+    background:
+      radial-gradient(70% 90% at 0% 0%, rgba(58, 104, 152, 0.16) 0%, rgba(58, 104, 152, 0) 62%),
+      #133050;
+    box-shadow: var(--shadow-quadro);
+  }
+  /* o rótulo em pílula, com o ponto de bronze de 7 px */
+  .rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 16px 0 14px;
+    border-radius: 999px;
+    background: rgb(243 239 236 / 0.07);
+    font-size: var(--text-nota);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .rotulo::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .titulo {
+    margin-top: 20px;
+  }
+  .lide {
+    margin-top: 28px;
+    text-wrap: balance;
+  }
+  /* os termos: sai o filete; o lide em Archivo 500, com os números em semibold, no acento */
+  .termos {
+    margin-top: 40px;
+    max-width: 768px;
+    padding: 0;
+    border: 0;
+    font-size: var(--text-lide);
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+  .acoes {
+    margin-top: 52px;
+    gap: 32px;
+  }
+  .vinculo {
+    gap: 8px;
+  }
+}
+
+/* No celular (N7.2, a parte K; a tela m05, aprovada com o texto à esquerda e sem o cartão): a cena navy de borda a
+   borda (o quadro da mesa, a 390, deixava 16 px de navy em volta: cartão dentro de cena); o rótulo na pílula, com o
+   ponto de bronze; o título numa linha só de texto; os termos numa frase, sem o filete; as duas ações na largura, com o
+   WhatsApp na pílula de contorno, no peso da ação. Sem movimento próprio: no toque, as ações afundam (0,97, o sistema). */
+@media (width < 64rem) {
+  .secao {
+    padding: 88px 0 96px;
+    background:
+      radial-gradient(70% 62% at 44% 46%, #163a61 0%, rgb(22 58 97 / 0) 62%),
+      linear-gradient(180deg, #0f2a47 0%, #0f2a47 58%, #08203b 86%, #061729 100%);
+  }
+  .quadro {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+  }
+  .rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgb(243 239 236 / 0.08);
+    font-size: 13.3px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .rotulo::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .titulo {
+    margin: 20px 0 0;
+  }
+  .titulo > span {
+    display: inline;
+  }
+  .lide {
+    max-width: none;
+    margin: 18px 0 0;
+  }
+  .termos {
+    max-width: none;
+    margin: 24px 0 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: var(--foreground);
+  }
+  .acoes {
+    display: grid;
+    justify-content: stretch;
+    gap: 10px;
+    margin-top: 36px;
+  }
+  .acoes > a {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .vinculo {
+    gap: 10px;
+    border: 1px solid var(--input); /* o contorno de controle do site (3,6:1); a tela tinha 0,34 (2,7:1) */
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+}
+
+/* /planos (o ramo `extrato`): o número só, grande (a adição 10; decisões 28 e 29, 25.11.2026). */
+.numero > span:first-child {
+  display: block;
+  font-size: var(--text-fundacao);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}

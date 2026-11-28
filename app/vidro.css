@@ -295,19 +295,6 @@
     }
   }
 
-  /* ---------- separador da faixa de nichos ----------
-     Um ponto de bronze, num pseudoelemento (secoes/faixa.tsx). Até 16/10,
-     o globo da marca em miniatura, 22 vezes na faixa: a assinatura usada
-     como marcador (o crítico de fora). */
-  .vd-separador::after {
-    content: "";
-    flex: none;
-    width: 0.3em;
-    height: 0.3em;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
   /* ---------- globo ----------
      O globo do logotipo em traço, ampliado (components/marca/globo.tsx),
      atrás do cartão de vidro líquido de "O Atlas". Linhas da marca
@@ -345,6 +332,41 @@
   }
   .vd-globo .vd-meridiano.reticula {
     stroke-width: 1px;
+  }
+  /* O ponto de Niterói (marca/globo.tsx, `ponto`; as telas p6 e 10): no meridiano da marca, a 67,5% do alto do globo e,
+     em repouso, a 18,57% da largura à direita do centro; o invólucro é o contêiner da medida (cqw), e o giro anda nela
+     (app/movimento.css). O anel e o miolo, pelo bronze do tom; a medida, pelas variáveis (o padrão é o da p6). */
+  .vd-globo-com-ponto {
+    container-type: inline-size;
+  }
+  .vd-ponto {
+    position: absolute;
+    left: 50%;
+    top: 67.505%;
+    width: 0;
+    height: 0;
+    transform: translateX(18.572cqw);
+  }
+  .vd-ponto::before,
+  .vd-ponto::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  .vd-ponto::before {
+    left: calc(var(--ponto-anel, 22px) / -2);
+    top: calc(var(--ponto-anel, 22px) / -2);
+    width: var(--ponto-anel, 22px);
+    height: var(--ponto-anel, 22px);
+    border: var(--ponto-traco, 1.4px) solid color-mix(in srgb, var(--accent) 50%, transparent);
+    background: var(--ponto-fundo, rgb(15 42 71 / 0.85));
+  }
+  .vd-ponto::after {
+    left: calc(var(--ponto-miolo, 9.4px) / -2);
+    top: calc(var(--ponto-miolo, 9.4px) / -2);
+    width: var(--ponto-miolo, 9.4px);
+    height: var(--ponto-miolo, 9.4px);
+    background: var(--accent);
   }
 
   /* ---------- aparelho ----------
@@ -526,23 +548,94 @@
   }
 
   /* ---------- esqueleto (regra 4: o estado de carregamento) ----------
-     O lugar do que ainda não chegou: o fundo apagado do tom (--muted),
-     liso, com o raio do contêiner. Vai direto na peça que chega tarde — a
-     <img> das prévias, da tela da vitrine e das fotos dos sócios (a imagem,
-     ao chegar, cobre o fundo) — ou em blocos que desenham a forma do
-     conteúdo (o quadro do simulador enquanto o site abre). Por isso o pulso
-     não mexe na opacidade, que faria pulsar a imagem já carregada: é a cor
-     do fundo que vai do apagado ao fundo do tom e volta (a mesma leitura de
-     uma opacidade de 1 a 0,55), devagar, seis vezes, e para — não repinta
-     para sempre o que já chegou. Com movimento reduzido, não pulsa. É
-     decorativo: o que carrega vai escrito para leitor de tela, fora dele. */
-  .vd-esqueleto {
+     O lugar do que ainda não chegou: o fundo apagado do tom (--muted), com o raio do contêiner. Vai direto na peça que
+     chega tarde — a <img> das prévias, da tela da vitrine e das fotos dos sócios (a imagem, ao chegar, cobre o fundo) — ou
+     em blocos que desenham a forma do conteúdo (o quadro do simulador enquanto o site abre). É decorativo: o que carrega
+     vai escrito para leitor de tela, fora dele.
+     Desde a parte AE (25.11.2026; decisoes.md, item 28, a adição 11): a gravura. O fundo ganha linhas finas, no traço do
+     globo, e deixa de pulsar. Nos blocos (e na camada de baixo da tela do aparelho, .vd-gravura, components/aparelho/
+     celular.tsx), as linhas se desenham de cima para baixo, uma vez só: uma tampa no apagado desce (transform) e
+     descobre as linhas. Na <img>, que não tem ::after, as linhas ficam paradas. Com a pausa ou o movimento reduzido, as
+     linhas aparecem já desenhadas. A tela do aparelho só desenha à vista (data-ambiente: ilhas/controle-do-movimento.tsx
+     marca data-visivel); a imagem chega por cima e a cobre, então quem vê o desenho é só quem espera. */
+  .vd-esqueleto,
+  .vd-gravura {
     border-radius: inherit;
     background-color: var(--muted);
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 5px,
+      color-mix(in srgb, var(--foreground) 11%, transparent) 5px 6px
+    );
+  }
+  .vd-gravura {
+    position: absolute;
+    inset: 0;
+  }
+  .vd-esqueleto:not(img),
+  .vd-gravura {
+    overflow: hidden;
+  }
+  .vd-esqueleto:not(img) {
+    position: relative;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .vd-esqueleto {
-      animation: vd-esqueleto 1.6s ease-in-out 6;
+    .vd-esqueleto:not(img)::after,
+    .vd-gravura::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--muted);
+      animation: vd-gravura 1.1s var(--ease-atlas) 0.15s both;
+    }
+    .vd-gravura:not([data-visivel])::after {
+      animation-play-state: paused;
+    }
+    :root:is(.ambiente-pausado, .movimento-reduzido) :is(.vd-esqueleto, .vd-gravura)::after {
+      display: none;
+    }
+  }
+
+  /* ---------- a mesa da passada quieta (19.11.2026; o contrato da construção, seções 4.2, 4.9 e 4.15) ----------
+     Só a partir de 1024 px e só no Atlas (as demos ficam como estão; o celular, até o N7). Na camada, para o
+     utilitário de cada peça ainda vencer. */
+  @media (width >= 64rem) {
+    /* O vínculo (a tela 11): o sublinhado de 1 px sem transição, 2 px no toque; a seta anda 3 px em 160 ms; o anel
+       do foco em pílula. */
+    html:not(:has([data-demo])) .vd-vinculo {
+      border-radius: 999px;
+      text-decoration-line: none;
+      transition: none;
+    }
+    html:not(:has([data-demo])) .vd-vinculo:is(:hover, :active) {
+      text-decoration-line: underline;
+      text-decoration-color: currentColor;
+    }
+    html:not(:has([data-demo])) .vd-vinculo:active {
+      text-decoration-thickness: 2px;
+    }
+    html:not(:has([data-demo])) .vd-vinculo svg {
+      transition: transform 160ms var(--ease-atlas);
+    }
+    html:not(:has([data-demo])) .vd-vinculo:active svg {
+      transform: translateX(3px);
+    }
+    /* O aparelho: o bisel fica e, das duas sombras de fora, uma (as telas 02 e 07; a regra 2.7). A peça que pede outra
+       sombra a dá pela variável local (o demonstrativo dos Destaques: --sombra-do-aparelho: var(--shadow-cartao)). */
+    html:not(:has([data-demo])) .vd-celular {
+      box-shadow:
+        inset 0 0 0 0.35cqw rgb(255 255 255 / 0.12),
+        inset 0 0 0 1.1cqw #08090b,
+        var(--sombra-do-aparelho, 0 12cqw 24cqw -9cqw var(--sombra));
+    }
+    /* Os marcadores numerados saem do aparelho no palco da vitrine (D12; a tela 07): as notas ficam abaixo do palco. */
+    html:not(:has([data-demo])) [data-palco] .vd-marcador {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) and (prefers-reduced-motion: reduce) {
+    html:not(:has([data-demo])) .vd-vinculo:is(:hover, :active) svg {
+      transform: none;
     }
   }
 }
@@ -590,9 +683,9 @@
   opacity: 0;
 }
 
-@keyframes vd-esqueleto {
-  50% {
-    background-color: color-mix(in srgb, var(--muted) 55%, var(--background));
+@keyframes vd-gravura {
+  to {
+    transform: translateY(101%);
   }
 }
 @keyframes vd-espera {
@@ -625,13 +718,26 @@
     opacity: 0;
   }
 }
+/* No celular, a troca da tela m10-a (a parte G, 23.11.2026): o que entra acende e sobe 8 px. Desde a parte U (24.11.2026;
+   decisoes.md, item 15: "as transições entre a parte de construção e nutrição [...] suaves"), em 380 ms, e não 200. */
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  .vd-troca {
+    animation: vd-troca-celular 380ms var(--ease-atlas);
+  }
+}
+@keyframes vd-troca-celular {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 
 /* ---------- barra adaptativa (fora da camada: precisa vencer os tons de
    app/globals.css, que também estão fora dela) ----------
    O <header> diz o que passa por trás da barra (data-fundo). Sobre o claro,
    os tokens da pílula passam aos do tom claro: o texto vira navy, e o vidro,
    claro. Sobre os dois tons de uma vez, a tinta navy fica densa. */
-header[data-fundo="claro"] .vd-barra {
+header:is([data-fundo="claro"], [data-fundo="branco"]) .vd-barra {
   --foreground: #0f2a47;
   --muted-foreground: #4b5f75; /* 5,9:1 sobre o vidro claro */
   --accent: #8a5a24;
@@ -649,6 +755,107 @@ header[data-fundo="claro"] .vd-barra {
 header[data-fundo="misto"] .vd-barra {
   --vidro-filtro: saturate(170%) brightness(0.45);
   background-color: rgb(15 42 71 / 0.72);
+}
+
+/* ---------- a barra de vidro (a parte L, 23.11.2026; registros/atlas/decisoes.md, 23.11.2026, itens 6 e 7; o estudo
+   construcao-2026-11-19/estudo-vidro-liquido.md, 4.1 e 4.2) ----------
+   Na mesa e no celular, a pílula volta ao vidro, sobre as duas camadas da parte K: o elemento desfoca o que passa por
+   trás (e, no Chromium com ponteiro fino, refrata na borda: ilhas/vidro-liquido.tsx, que soma --vidro-filtro), e as
+   camadas levam a tinta de cada tom, que troca por opacidade (::before, a escura; ::after, a clara), como na parte K.
+   As tintas reforçadas do estudo, para o texto passar de 4,5:1 no pior fundo: a branca a 0,88; a marinha sobre o fundo à
+   metade do brilho (o brightness(0.5) de antes de 19.11), dobrada numa camada só, rgb(11 30 50). A 0,55 do estudo (0,775
+   nesta camada: 0,55 × marinho + 0,225 × fundo) deixava "O trabalho" a 3,67:1 em /planos, na mesa, onde uma prévia clara
+   de nicho passa sob a pílula escura (o tom do nicho segue o da seção, escuro); por isso, 0,85 (0,70 de marinho sobre o
+   fundo à metade). No misto, 0,87 (a marinha de antes, 0,72 sobre o fundo a 0,45).
+   Com o filtro igual nos três tons, a troca de tom só mexe na opacidade das camadas. O desfoque e a refração ficam
+   também durante a rolagem (o condutor, 23.11.2026: "não se preocupe com custo ou processamento"; revoga o limitante de
+   02.11, 2029e99). Até 23.11.2026, desde 19.11 na mesa e desde a parte K no celular, a pílula era sólida (rgb(8 32 59 /
+   .96) e branca). */
+@media all {
+  html:not(:has([data-demo])) .vd-barra {
+    --vidro-filtro: saturate(1);
+    --tinta-escura: 0.85;
+    --tinta-clara: 0.88;
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: blur(16px) var(--vidro-filtro);
+    backdrop-filter: blur(16px) var(--vidro-filtro);
+    box-shadow: none;
+    transition: none;
+  }
+  html:not(:has([data-demo])) .vd-barra::before,
+  html:not(:has([data-demo])) .vd-barra::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* A troca sem buraco (G3, etapa 7): a camada que entra fica por cima e acende em 160 ms; a que sai fica inteira por baixo
+     e só se apaga quando a outra terminou (o atraso de 160 ms). Com as duas a meio caminho, a pílula ficava a 0,74 de
+     cobertura, e o texto da página se lia por baixo dela. O aro do vidro (o reflexo no alto, o fio e a base) vem do
+     vidro de antes de 19.11. */
+  html:not(:has([data-demo])) .vd-barra::before {
+    z-index: -1;
+    border-color: rgb(255 255 255 / 0.08);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0.02) 48%, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / 0.06) 100%),
+      rgb(11 30 50);
+    box-shadow:
+      var(--shadow-perto),
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 -1px 0 rgb(255 255 255 / 0.06);
+    opacity: var(--tinta-escura);
+    transition: opacity 160ms var(--ease-atlas);
+  }
+  html:not(:has([data-demo])) .vd-barra::after {
+    z-index: -2;
+    background: #fff;
+    box-shadow: var(--shadow-barra-clara);
+    opacity: 0;
+    transition: opacity 0s linear 160ms;
+  }
+  /* sobre o claro, o apagado mais fundo do vidro claro de antes (#4b5f75, 5,9:1), e não o #56667b da pílula sólida */
+  html:not(:has([data-demo])) header:is([data-fundo="claro"], [data-fundo="branco"]) .vd-barra {
+    --foreground: #0f2a47;
+    --muted-foreground: #4b5f75;
+    --accent: #8a5a24;
+    --ring: #0f2a47;
+  }
+  html:not(:has([data-demo])) header:is([data-fundo="claro"], [data-fundo="branco"]) .vd-barra::before {
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0s linear 160ms;
+  }
+  html:not(:has([data-demo])) header:is([data-fundo="claro"], [data-fundo="branco"]) .vd-barra::after {
+    z-index: -1;
+    opacity: var(--tinta-clara);
+    transition: opacity 160ms var(--ease-atlas);
+  }
+  html:not(:has([data-demo])) header[data-fundo="branco"] .vd-barra::after {
+    border-color: rgb(15 42 71 / 0.08);
+  }
+  html:not(:has([data-demo])) header[data-fundo="misto"] .vd-barra {
+    --tinta-escura: 0.87;
+  }
+}
+/* A partir de 1280 px, a letra do cabeçalho sem o aperto do corpo, como as telas (a 1024, ela não cabe na pílula). */
+@media (width >= 80rem) {
+  html:not(:has([data-demo])) .vd-barra {
+    letter-spacing: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* o :is() com o atributo iguala a especificidade das regras do tom claro, acima (G3, etapa 7) */
+  html:not(:has([data-demo])) :is(header, header[data-fundo]) .vd-barra::before,
+  html:not(:has([data-demo])) :is(header, header[data-fundo]) .vd-barra::after {
+    transition: none;
+  }
 }
 
 /* ---------- os sites no palco da escada (components/secoes/escada.tsx) ----------
@@ -684,6 +891,12 @@ html:not(.js) [data-palco-sites] > [data-site] + [data-site] {
     backdrop-filter: none !important;
     background: var(--card);
   }
+  /* a pílula do Atlas: as camadas de tinta inteiras, também no misto (a parte L) */
+  html:not(:has([data-demo])) .vd-barra::before,
+  html:not(:has([data-demo])) .vd-barra::after {
+    --tinta-escura: 1 !important;
+    --tinta-clara: 1 !important;
+  }
 }
 
 /* Ligação nota ↔ marcador, de 1 a 4. */
@@ -714,6 +927,26 @@ html:not(.js) [data-palco-sites] > [data-site] + [data-site] {
     background-color: var(--primary);
     border-color: var(--primary);
     color: var(--primary-foreground);
+  }
+}
+
+/* No toque, o par do hover (a tela m10-a; a parte G): enquanto o dedo está na nota, o marcador dela acende. */
+@media (hover: none) {
+  [data-anotacoes]:has([data-nota="1"]:active) [data-marcador="1"],
+  [data-anotacoes]:has([data-nota="2"]:active) [data-marcador="2"],
+  [data-anotacoes]:has([data-nota="3"]:active) [data-marcador="3"],
+  [data-anotacoes]:has([data-nota="4"]:active) [data-marcador="4"] {
+    transform: translate(-50%, -50%) scale(1.25);
+    box-shadow:
+      0 0 0 3px rgb(255 255 255 / 0.9),
+      0 0 0 9px color-mix(in srgb, var(--primary) 35%, transparent);
+    transition-duration: 120ms;
+  }
+  [data-anotacoes] [data-nota]:active [data-numero] {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    transition-duration: 120ms;
   }
 }
 
@@ -795,9 +1028,17 @@ html:not(.js) [data-palco-sites] > [data-site] + [data-site] {
       scrollbar-width: none;
       scroll-timeline: --galeria x;
     }
+    /* Os planos (a parte U, 24.11.2026; decisoes.md, item 15: "centralize 100%"): o cartão no centro da tela, com a
+       mesma folga dos dois lados e o vizinho aparecendo pelas duas bordas (até então, encostado à esquerda, a 24 px, e
+       com 72 de folga à direita a 390). A largura é a de antes (86% da coluna de 24 px, no máximo 24rem). */
+    .vd-galeria-quadro.vd-galeria-lg > .vd-galeria {
+      --galeria-cartao: min(100vw - 2 * var(--galeria-margem) - 0.14 * (100vw - 2 * var(--galeria-margem)), 24rem);
+      padding-inline: calc((100vw - var(--galeria-cartao)) / 2);
+      scroll-padding-inline: 0;
+    }
     .vd-galeria-quadro.vd-galeria-lg > .vd-galeria > * {
-      flex: 0 0 min(86%, 24rem);
-      scroll-snap-align: start;
+      flex: 0 0 var(--galeria-cartao);
+      scroll-snap-align: center;
     }
   }
   .vd-galeria::-webkit-scrollbar {
@@ -858,4 +1099,17 @@ html:not(.js) [data-palco-sites] > [data-site] + [data-site] {
   to {
     translate: calc((1 / var(--galeria-polegar, 0.34) - 1) * 100%) 0;
   }
+}
+
+/* A qualidade baixa (lib/qualidade.ts; a parte BA, 26.11.2026; decisão 44): o aparelho vinha atrasando quadros de forma
+   sustentada. O desfoque dos vidros acima de 8 px cai para 8 px (o custo do desfoque cresce com o raio); a tinta, o aro
+   e o resto do filtro de cada um ficam. Os de 6 px e de 3 px não mudam. Fora de camada, vence as regras dos componentes.
+   Na qualidade cheia e na média, nada muda aqui. */
+html[data-qualidade="0"] .vd-vidro {
+  -webkit-backdrop-filter: blur(8px) saturate(170%);
+  backdrop-filter: blur(8px) saturate(170%);
+}
+html[data-qualidade="0"] :is(.vd-barra, [data-faixa-do-pe]) {
+  -webkit-backdrop-filter: blur(8px) var(--vidro-filtro);
+  backdrop-filter: blur(8px) var(--vidro-filtro);
 }

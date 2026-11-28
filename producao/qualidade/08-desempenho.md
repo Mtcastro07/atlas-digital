@@ -19,7 +19,7 @@ descricao: "Como medir o desempenho de um site do Atlas sem se enganar: o que é
 |---|---|---|---|
 | Script inicial, fontes, peso total | Régua (bloco 5) | **Porta só no site do Atlas**; nos sites de marca, medida (desde 08.10.2026, à noite) | Bytes não variam entre execuções; nos sites de marca, "o tamanho do site não importa, e sim só seu design" (Gabriel Ribeiro Ota Yida) |
 | **A barreira do travamento** no aparelho médio (CPU 4×, 4G lento) | Régua (passagem 2b) | **Porta** nos sites de marca | Só o extremo: uma tarefa acima de 1 s, mais de 3 s de bloqueio somado, mais de 10% de quadros lentos ao rolar ou a primeira tela acima de 10 s. Alta o bastante para não reprovar por sorte (`../esteira/15-desempenho.md`, seção 2.1) |
-| **O ritmo dos quadros** (60 por segundo) na rolagem, no menu, na navegação e na figura | Régua dos quadros (`02-regua.md`, seção 12) | **Porta** em todo site, no celular 4× e na mesa; aviso no celular 6× | Pedido do usuário (22 e 27.10.2026). A porta de 3 batidas fica a uma batida do ruído entre sessões: lê-se pela seção 11, em duas sessões |
+| **O ritmo dos quadros** (60 por segundo) na rolagem, no menu, na navegação e na figura | Régua dos quadros (`02-regua.md`, seção 12) | **Porta** em todo site, no celular 4× e na mesa; aviso no celular 6× e, desde 27.11.2026, na navegação com a CPU a 2× ou mais (`02-regua.md`, seção 12) | Pedido do usuário (22 e 27.10.2026). A porta de 3 batidas fica a uma batida do ruído entre sessões: lê-se pela seção 11, em duas sessões |
 | CLS na carga | Régua (bloco 5) | **Porta** (≤ 0,05) | Medido com movimento normal e sem cache; 0 a 0,002 nas 23 páginas do Atlas |
 | CLS ao rolar | Régua | Aviso | Depende do ritmo da rolagem |
 | Pedido externo, erro de console | Régua | **Porta** | Binário |

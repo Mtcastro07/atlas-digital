@@ -104,7 +104,7 @@ descricao: "O manual de garantia de qualidade dos sites do Atlas — o próprio,
 | **O Claude Code**, ao construir | A régua nas páginas tocadas (`--pagina`, `--rapida`) a cada mudança de interface; a régua inteira antes de dizer "pronto"; a avaliação anti-IA no fim de cada passe de design | Quem constrói prova o que construiu; o usuário não pode ser o primeiro a ver o defeito |
 | **Os três críticos de fora** (subagentes novos, desde 08.11.2026) | O de IA e o de qualidade, em duas instâncias; o painel de direção de arte, em três, calibrado contra as âncoras do júri (`11-design-e-anti-ia.md`, seção 11) | Quem construiu não julga o próprio site sozinho; o painel de três tem menos viés que o juiz único |
 | **Matheus Castro Oliveira de Luna Garcia** (desenvolvimento, CTO a ratificar) | Revê a avaliação anti-IA e o relatório da régua; decide falha × aviso; faz o roteiro do leitor de tela antes da publicação | A decisão de design e a leitura humana são de pessoa |
-| **Matheus Azevedo Abreu** (parte legal) | Confere a porta de conformidade: aviso de privacidade, registro do conselho, contrato de operador | É a parte legal da sociedade (ata v3.0, I.1) |
+| **A definir pelos sócios** (parte legal) | Confere a porta de conformidade: aviso de privacidade, registro do conselho, contrato de operador | Era a parte de Matheus Azevedo Abreu (ata v3.0, I.1), que saiu da sociedade em 28.11.2026 (decisão 55) |
 | **Gabriel Ribeiro Ota Yida** (vendas e briefing) | Confere se o briefing foi atendido: os campos, o tom, o que o cliente pediu | Foi ele quem ouviu o cliente |
 | **O cliente** | O aceite do rascunho e da versão publicada | O site é dele |
 

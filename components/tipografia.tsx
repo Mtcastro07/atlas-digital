@@ -25,11 +25,15 @@ export function Titulo({ linhas, className, ...props }: TituloProps) {
   );
 }
 
-/** Parágrafo de abertura: Archivo Light, text-destaque, 18 a 21 px, cor secundária (o .lide do site de 28/08). */
+/**
+ * Parágrafo de abertura: Archivo Light, text-destaque, 18 a 21 px, cor secundária (o .lide do site de 28/08). Na mesa,
+ * desde 19.11.2026, text-lide (24 px, entrelinha 1,4, -0,005 em; o contrato da construção, seções 4.8 e 6.1). Em lg:,
+ * e não no degrau sem prefixo: o cn tomaria o text-lide por cor e o descartaria ao lado de text-muted-foreground.
+ */
 export function Lide({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn("max-w-[48ch] font-sub text-destaque font-light tracking-sub text-muted-foreground", className)}
+      className={cn("max-w-[48ch] font-sub text-destaque font-light tracking-sub text-muted-foreground max-lg:text-pretty lg:text-lide lg:tracking-lide", className)}
       {...props}
     />
   );

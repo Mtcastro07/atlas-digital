@@ -18,9 +18,9 @@ Etapa 3 do processo (`producao/esteira/01-processo.md`; `producao/01-roteiro-da-
    - o endereço da fonte e a data da leitura.
 4. Leitura que a fonte não resolve:
    - **Se o arquivo do nicho já traz a leitura cautelosa,** aplique-a e registre, sem parar. Exemplo: o valor sóbrio, só na página de valores, da nutrição e da psicologia.
-   - **Se o nicho não resolve:** vale a leitura cautelosa, e a dúvida vai para Matheus Azevedo Abreu (parte legal).
+   - **Se o nicho não resolve:** vale a leitura cautelosa, e a dúvida vai para quem os sócios definirem para a parte legal (decisão 55).
    - **Se for central e sem leitura escrita** (preço, imagem de paciente, antes e depois): **pare** e pergunte.
-   - **Saúde com a Agenda:** registre os dados mínimos e a base legal (`producao/esteira/14-funcionalidades/05-agenda.md`, seção 12). Na psicologia, a caixa de consentimento. Confirme com Matheus Azevedo Abreu antes da etapa 6.
+   - **Saúde com a Agenda:** registre os dados mínimos e a base legal (`producao/esteira/14-funcionalidades/05-agenda.md`, seção 12). Na psicologia, a caixa de consentimento. Confirme com quem os sócios definirem para a parte legal (decisão 55) antes da etapa 6.
 5. Confira se o `briefing.md` tem os campos que a norma exige: o registro, o responsável técnico, o RQE. Campo ● vazio: pare e liste o que pedir.
 6. **A lista de termos:** os cinco nichos regulados (odontologia, advocacia, medicina, psicologia, nutrição) já têm a sua em `ferramentas/verificar-termos.mjs`. Nos outros, ou se a leitura de hoje mudou algo, acrescente ou corrija ali a lista, pela norma lida. O `npm run termos` roda depois do build, na etapa 7.
 

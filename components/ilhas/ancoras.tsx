@@ -1,5 +1,6 @@
 "use client";
 
+import { menosMovimento } from "@/lib/menos-movimento";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -87,7 +88,10 @@ function limparEndereco() {
  * Para onde rolar para mostrar o destino. O conteúdo é a caixa do destino
  * sem o respiro (padding) da seção. Se cabe no espaço abaixo do cabeçalho,
  * fica centrado nele; se não cabe, o início do conteúdo para logo abaixo
- * do cabeçalho, sempre à mesma distância.
+ * do cabeçalho, sempre à mesma distância. O destino que diz a própria
+ * folga (data-folga, em px, desde 19.11.2026: o #vitrine da chegada pela
+ * capa, que a tela 07 põe num lugar exato) para a essa distância da base
+ * do cabeçalho; sem o atributo, nada muda.
  */
 function posicaoDe(alvo: HTMLElement) {
   const caixa = alvo.getBoundingClientRect();
@@ -96,14 +100,15 @@ function posicaoDe(alvo: HTMLElement) {
   const conteudo = caixa.bottom - parseFloat(estilo.paddingBottom) - topo;
   const cabecalho = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
   const livre = window.innerHeight - cabecalho;
-  const acima = conteudo <= livre ? (livre - conteudo) / 2 : FOLGA;
+  const folga = Number(alvo.dataset.folga);
+  const acima = alvo.dataset.folga && Number.isFinite(folga) ? folga : conteudo <= livre ? (livre - conteudo) / 2 : FOLGA;
   const maximo = document.documentElement.scrollHeight - window.innerHeight;
   return Math.max(0, Math.min(window.scrollY + topo - cabecalho - acima, maximo));
 }
 
 /** Rola até o destino, centrado, e leva o foco com ele, como um vínculo de âncora comum. */
 function irPara(id: string, instantaneo = false) {
-  const semMovimento = instantaneo || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const semMovimento = instantaneo || menosMovimento();
   if (!id) {
     rolarAte(0, semMovimento);
     return;
@@ -182,7 +187,13 @@ export function Ancoras() {
       if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
       const vinculo = (evento.target as Element | null)?.closest?.("a[href^='#']");
       if (!vinculo) return;
-      const id = decodeURIComponent(vinculo.getAttribute("href")!.slice(1));
+      // Um href malformado ("#%E0") fica com o navegador, em vez de lançar no clique (14.11.2026).
+      let id: string;
+      try {
+        id = decodeURIComponent(vinculo.getAttribute("href")!.slice(1));
+      } catch {
+        return;
+      }
       if (id && !document.getElementById(id)) return;
 
       evento.preventDefault();

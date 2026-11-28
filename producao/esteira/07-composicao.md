@@ -84,7 +84,7 @@ O texto não passa sobre o rosto de pessoa real: o rosto é a prova.
 
 **Regra.** Todo espaço é **múltiplo de 4 px**, pelos utilitários do Tailwind, **sem colchetes**. Meio degrau (`2.5` = 10 px) só em valores pequenos. Diretrizes de Design Premium, regra 2; decisão do usuário de 03.10.2026, ratificada em 08.10.2026. **Os espaços da direção** (desde 08.11.2026): as três medidas de espaço entre cenas e os espaços fluidos do caderno (`04-direcao-de-arte.md`, passo 6.4, o sistema) entram como tokens com nome no `@theme` (por exemplo, `--spacing-cena: clamp(6rem, …, 9rem)`, com as pontas em múltiplos de 4 px) e se usam pelo utilitário (`py-cena`), nunca escritos à mão em cada componente.
 
-> **DEPENDE DOS SÓCIOS.** A ata v3.0, V.1, regra 2, diz: "Espaçamento Controlado: Utilize estritamente a escala do Tailwind (p-4, p-6, p-8). Evite paddings exagerados ou desalinhados." A regra nova lê o token de espaço da direção, declarado no `@theme`, como parte da escala do Tailwind, e não limita o respiro que a direção desenha (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.3). Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V.1, regra 2, diz: "Espaçamento Controlado: Utilize estritamente a escala do Tailwind (p-4, p-6, p-8). Evite paddings exagerados ou desalinhados." A regra nova lê o token de espaço da direção, declarado no `@theme`, como parte da escala do Tailwind, e não limita o respiro que a direção desenha (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.3). Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.
 
 **Objetivo.** Espaço numa escala só dá ritmo e alinhamento sem medir à mão; o valor solto (22 px, 38 px) desalinha.
 

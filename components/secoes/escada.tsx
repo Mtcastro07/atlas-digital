@@ -5,9 +5,8 @@ import { Simulador } from "@/components/ilhas/simulador";
 import { buttonVariants } from "@/components/ui/button";
 import { BarsSpinner } from "@/components/ui/spell/bars-spinner";
 import { Apoio } from "@/components/tipografia";
-import { TiltCard } from "@/components/ui/spell/tilt-card";
 import { planos } from "@/conteudo/planos";
-import { escada, planosSecao, simulador } from "@/conteudo/site";
+import { escada, simulador } from "@/conteudo/site";
 import { reais } from "@/lib/moeda";
 
 /**
@@ -69,15 +68,15 @@ export function Escada() {
                       {site.resumo}
                     </p>
                     <div data-parte="texto" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      <a href={site.caminho} target="_blank" rel="noopener" data-simulador={i} className={buttonVariants({ size: "lg" })}>
+                      <a href={site.caminho} target="_blank" rel="noopener noreferrer" data-simulador={i} className={buttonVariants({ size: "lg", className: "hv-botao" })}>
                         <span className="vd-espera-rotulo">{abrir}</span>
                         {/* Enquanto o simulador baixa (aria-busy, ilhas/simulador.tsx): as barras no lugar do rótulo. */}
                         <span aria-hidden="true" className="vd-espera">
                           <BarsSpinner tamanho={18} />
                         </span>
                       </a>{" "}
-                      <a href={site.caminho} target="_blank" rel="noopener" className={buttonVariants({ variant: "link", size: "link" })}>
-                        {textos.novaAba}
+                      <a href={site.caminho} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "link", size: "link", className: "hv-vinc" })}>
+                        <span className="hv-tx">{textos.novaAba}</span>
                         <IconeSeta className="size-3.5" />
                       </a>
                     </div>
@@ -87,30 +86,27 @@ export function Escada() {
                   <a
                     href={site.caminho}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     data-simulador={i}
                     data-parte="bloco"
                     aria-label={`${abrir}: ${site.nome}`}
-                    className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="hv-cartao hv-cartao-escada group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
-                    {/* A prévia inclina em 3D sob o ponteiro, com um brilho (Spell UI, Tilt Card; desde 03/10). */}
-                    <TiltCard limite={6} raio="var(--radius-xl)">
-                      <span data-tom={site.tom} className="vd-previa relative block aspect-[16/11] overflow-hidden rounded-xl border border-border">
+                    {/* Com ponteiro fino, a prévia aproxima (os hovers refinados, app/movimento.css; de 03/10 a 22.11.2026,
+                        inclinava em 3D sob o ponteiro, com um brilho: o Tilt Card do Spell UI). O isolate guarda o contexto
+                        de empilhamento que a perspectiva dele dava à espera (o selo "Recomendado" saiu na decisão 49, 27.11.2026). */}
+                      <span data-tom={site.tom} className="vd-previa relative isolate block aspect-[16/11] overflow-hidden rounded-xl border border-border">
                         {/* Enquanto o simulador baixa, as barras num disco, no centro da prévia. */}
                         <span aria-hidden="true" className="vd-espera z-20">
                           <span className="grid size-14 place-items-center rounded-full bg-background/85 text-foreground">
                             <BarsSpinner tamanho={22} />
                           </span>
                         </span>
-                        {plano.destaque && (
-                          <span className="absolute top-3 right-3 z-10 rounded-full bg-primary px-3 py-1 text-rotulo font-semibold text-primary-foreground">
-                            {planosSecao.seloDestaque}
-                          </span>
-                        )}
                         {/* As duas telas flutuam com sombras de 75 e 80% de preto (saíram em 03/10 pela regra 3 das
                             Diretrizes de Design Premium e voltaram no mesmo dia, a pedido do usuário: são parte da
                             identidade do site); enquanto a imagem não chega, o lugar dela pulsa devagar (vd-esqueleto),
                             em vez de ficar vazio. */}
+                        <span className="hv-previa">
                         <span className="absolute top-[9%] left-[6%] w-[80%] overflow-hidden rounded-[10px] bg-deep shadow-[0_24px_50px_-24px_rgb(0_0_0/0.75)] ring-1 ring-foreground/10 transition-transform duration-500 ease-atlas group-hover:-translate-y-1">
                           <span aria-hidden="true" className="flex h-4 items-center gap-1 bg-card px-2">
                             {[0, 1, 2].map((k) => (
@@ -119,6 +115,9 @@ export function Escada() {
                           </span>
                           <img
                             src={`/simulador/${site.id}-computador.webp`}
+                            // a tela a ~413 px na mesa pede 826 na densidade 2: a de 1440 (a parte BJ; a de 720 saía ampliada)
+                            srcSet={`/simulador/${site.id}-computador.webp 720w, /simulador/${site.id}-computador-1440.webp 1440w`}
+                            sizes="(min-width: 1024px) 420px, 60vw" // no celular, a tela tem ~60% da largura: fica na de 720
                             alt=""
                             width={720}
                             height={450}
@@ -138,8 +137,8 @@ export function Escada() {
                             className="vd-esqueleto block w-full rounded-[13px]"
                           />
                         </span>
+                        </span>
                       </span>
-                    </TiltCard>
                   </a>
                 </div>
               );

@@ -59,6 +59,7 @@ export default function PaginaDosMateriais() {
           data-galeria="materiais"
           data-revelar
           aria-labelledby="galeria"
+          data-lenis-prevent-horizontal
           className="dp-galeria dp-trilho mt-8 flex scroll-pl-5 gap-5 overflow-x-auto px-5 pb-6 md:scroll-pl-10 md:px-10 lg:scroll-pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
         >
           {materiais.itens.map((m) => (
@@ -94,7 +95,7 @@ export default function PaginaDosMateriais() {
           </h2>
           <p className="text-[17px] leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-8">{materiais.tabela.lide}</p>
         </div>
-        <div className="mt-10 overflow-x-auto border-2 border-foreground">
+        <div className="mt-10 overflow-x-auto border-2 border-foreground" data-lenis-prevent-horizontal>
           {/* No celular, cada linha vira uma ficha (deposito.css, .dp-tabela); os papéis ARIA guardam a semântica de tabela quando o display muda. */}
           <table role="table" className="dp-tabela w-full min-w-[680px] text-left text-[16px]">
             <thead role="rowgroup" className="bg-foreground text-background">

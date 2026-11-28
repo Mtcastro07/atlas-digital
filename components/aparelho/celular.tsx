@@ -15,6 +15,8 @@ type CelularProps = {
   marcadores?: Marcador[];
   /** Inclina em 3D sob o ponteiro, com o brilho que o acompanha (Spell UI, Tilt Card; desde 03/10). */
   inclina?: boolean;
+  /** A página inteira do site, 390 px de largura e `altura` de alto, que a tela desce e sobe sozinha (app/movimento.css, .vd-rola). */
+  pagina?: { src: string; srcSet: string; altura: number };
   className?: string;
 };
 
@@ -22,14 +24,17 @@ type CelularProps = {
  * Celular com a tela de um demonstrativo. A moldura é CSS puro e escala
  * com a largura do contêiner (.vd-aparelho, app/vidro.css); a tela é uma
  * única imagem — bem mais leve para hidratar do que a tela em HTML.
- * Enquanto a imagem não chega, a tela pulsa devagar (vd-esqueleto; até
- * 03/10, ficava branca). A imagem é preguiçosa: os celulares ficam abaixo
+ * Enquanto a imagem não chega, a tela se desenha em linhas finas, uma vez
+ * (vd-gravura, desde a parte AE; antes, o pulso do vd-esqueleto; até 03/10,
+ * ficava branca). A imagem é preguiçosa: os celulares ficam abaixo
  * da dobra desde que saíram da capa (03/10).
  */
-export function Celular({ src, srcSet, sizes, alt, marcadores = [], inclina, className }: CelularProps) {
+export function Celular({ src, srcSet, sizes, alt, marcadores = [], inclina, pagina, className }: CelularProps) {
   const aparelho = (
     <div className="vd-celular">
       <div className="vd-tela">
+        {/* A espera em gravura (a parte AE; app/vidro.css): por baixo da imagem, que, sem fundo, a deixa à vista até chegar. */}
+        <span aria-hidden="true" data-ambiente="" className="vd-gravura" />
         <img
           src={src}
           srcSet={srcSet}
@@ -40,8 +45,18 @@ export function Celular({ src, srcSet, sizes, alt, marcadores = [], inclina, cla
           loading="lazy"
           fetchPriority="auto"
           decoding="async"
-          className="vd-esqueleto"
+          className="relative"
         />
+        {pagina && (
+          <span
+            aria-hidden="true"
+            data-ambiente=""
+            className="vd-rola"
+            style={{ "--fim": `${(-(1 - 844 / pagina.altura) * 100).toFixed(2)}%` } as React.CSSProperties}
+          >
+            <img src={pagina.src} srcSet={pagina.srcSet} sizes={sizes} alt="" width={390} height={pagina.altura} loading="lazy" decoding="async" />
+          </span>
+        )}
         {marcadores.map((m) => (
           <span
             key={m.numero}

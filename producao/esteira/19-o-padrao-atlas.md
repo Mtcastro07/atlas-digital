@@ -242,7 +242,7 @@ Nove sites premiados no Awwwards entre junho e outubro de 2026, lidos pelo CSS e
 
 **O que não se copia dos premiados:** as omissões. Nos premiados lidos, a acessibilidade é a menor nota, o movimento reduzido quase nunca é declarado e a seleção de texto tem contraste baixo (seção 4.1). O sequestro da rolagem continua vedado (`11-anti-ia.md`, M8); a rolagem com inércia e a cena presa entram nas condições de `09-movimento.md`, seção 15, sempre com o caminho de movimento reduzido (REVISTO em 08.11.2026, pelo condutor: antes, "continuam vedadas").
 
-> **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.**
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). **Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.**
 
 **Como conferir.** O painel de direção de arte (seção 8.5; `../qualidade/11-design-e-anti-ia.md`, seção 11) dá, por página, as quatro notas que o júri do Awwwards daria, contra as âncoras reais e as referências-alvo do quadro do projeto, com o motivo de cada uma; diz qual peça sustenta o conjunto, o que falta para chegar à referência e o que acrescentar; aponta o trecho que parece documento e a capa que continua o molde. A régua (bloco 6) já avisa a capa com o título abaixo de 4× o corpo.
 
@@ -606,7 +606,7 @@ O plano restringe só:
 
 Os números de cenas são um ponto de partida comercial, sem medida, a fixar pelos sócios.
 
-> **DEPENDE DOS SÓCIOS.** A ata v3.0, IV.2.1, "O que cada plano entrega", linha "Movimento", diz: "Revelação e transições" (Essencial); "Galeria, vidro e navegação viva" (Profissional); "Camada completa" (Completo) (RATIFICADO EM 08.10.2026). A tabela acima é a regra da esteira desde 08.11.2026, por decisão do condutor, e vai à próxima reunião dos três sócios, com a proposta de `../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2; a divergência está registrada em `13-tecnologia-e-estrutura.md`, seção 9.1. **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.**
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, IV.2.1, "O que cada plano entrega", linha "Movimento", diz: "Revelação e transições" (Essencial); "Galeria, vidro e navegação viva" (Profissional); "Camada completa" (Completo) (RATIFICADO EM 08.10.2026). A tabela acima é a regra da esteira desde 08.11.2026, por decisão do condutor, e vai à próxima reunião dos sócios, com a proposta de `../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2; a divergência está registrada em `13-tecnologia-e-estrutura.md`, seção 9.1. **Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.**
 
 O material de cada nicho (o azulejo, a louça, o latão, a cerâmica) é de todo plano (`nichos/README.md`). A tabela do movimento está em `09-movimento.md`, seção 4.
 

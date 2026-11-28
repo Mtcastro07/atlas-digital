@@ -154,7 +154,7 @@ São divergências registradas para decisão, não modelo a seguir. Entre 14 e 1
 
 Os números de cenas são ponto de partida comercial, a confirmar pelos sócios (o quadro abaixo); as páginas seguem `03-planos.md`.
 
-> **DEPENDE DOS SÓCIOS.** A ata v3.0, IV.2.1, "O que cada plano entrega", linha "Movimento", diz: "Revelação e transições" (Essencial); "Galeria, vidro e navegação viva" (Profissional); "Camada completa" (Completo) (RATIFICADO em 08.10.2026). A tabela acima é a regra da esteira desde 08.11.2026, por decisão do condutor, e a proposta para a ata está no estudo (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.**
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, IV.2.1, "O que cada plano entrega", linha "Movimento", diz: "Revelação e transições" (Essencial); "Galeria, vidro e navegação viva" (Profissional); "Camada completa" (Completo) (RATIFICADO em 08.10.2026). A tabela acima é a regra da esteira desde 08.11.2026, por decisão do condutor, e a proposta para a ata está no estudo (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2). **Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.**
 
 **Cada plano vem inteiro** (DECIDIDO em 08.10.2026, à noite, pedido do usuário: "senti falta de efeitos e derivados... respeitando a hierarquia"). O toque Atlas e a coluna do plano são o que ele **entrega**, não um teto a evitar: um Completo sem cena coreografada nem peça-assinatura, ou um Essencial sem a assinatura em movimento e a luz da marca, não cumpre o plano. Nos nichos de saúde e de escuta, a camada é a mesma, no tom sereno (`03-planos.md`, seção 5.6).
 
@@ -190,7 +190,7 @@ Os números de cenas são ponto de partida comercial, a confirmar pelos sócios 
    - **Objetivo:** o veto nasceu na ata v2.0, de 28.08.2026, quando o site era um HTML de arquivo único, sem npm, e foi mantido por uma medida de segmento (na pesquisa de setembro, 0 de 5 barbearias e 0 de 6 advocacias a usavam, contra 8 de 11 imobiliárias de luxo), e não por um defeito medido nos sites do Atlas. Entre os seis premiados medidos pelo kit em 07.10.2026, quatro usam o Lenis (`12-inspiracao-e-referencias.md`, seção 4); nos Sites do Dia lidos de 20.10 a 08.11.2026, 14 de 18 [V]. A medida de segmento diz onde ela é esperada; não a veda. **REVISTO em 08.11.2026, pelo condutor.**
    - **Os limites técnicos do Lenis:** respeita o movimento reduzido (a suavização se desliga, por padrão, desde a 1.3.26), mas não tem suporte ao `scroll-snap` do CSS (pede o pacote `lenis/snap`), fica limitado a 60 quadros por segundo no Safari (30 no modo de baixo consumo) e, por padrão, impede as âncoras durante a rolagem (`anchors: true` as libera); a issue 107, aberta desde 2023, relata a rolagem nativa (a barra e o teclado) bloqueada durante a inércia (https://github.com/darkroomengineering/lenis) [V]. Por isso o teste da seção 15.3 decide, site a site.
 
-   > **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO; a linha vem da ata v2.0, de 28.08.2026, e foi copiada na v3.0, de 30.09.2026). A regra acima é a da esteira desde 08.11.2026, por decisão do condutor; a divergência está registrada em `13-tecnologia-e-estrutura.md`, seção 9.1, e a proposta para a ata no estudo (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.1). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.**
+   > **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO; a linha vem da ata v2.0, de 28.08.2026, e foi copiada na v3.0, de 30.09.2026). A regra acima é a da esteira desde 08.11.2026, por decisão do condutor; a divergência está registrada em `13-tecnologia-e-estrutura.md`, seção 9.1, e a proposta para a ata no estudo (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.1). **Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.**
 9. **A resposta do botão é da direção** (cor, luz, reflexo, deslocamento, escala), com duas condições: o alvo nunca sai de baixo do ponteiro, e a resposta não muda o leiaute em volta. Por padrão, a resposta é cor, sombra e brilho (o pedido de 01.10.2026, do site do Atlas, que continua valendo nele). A compressão ao toque (0,97) é resposta, não hover. **REVISTO em 08.11.2026, pelo condutor.**
    - **Detalhe do Tailwind 4:** `translate-*`, `scale-*` e `rotate-*` escrevem as propriedades `translate`, `scale` e `rotate`, não `transform`. Numa transição de lista própria (`transition-[...]`), elas precisam estar na lista, senão a mudança estala sem passagem (`transition-transform` já as inclui).
    - **Exceção registrada:** o botão magnético anda até 7 px (o da capa da barbearia; o do Atlas saiu em 16.10.2026).
@@ -621,7 +621,7 @@ Passa nas cinco perguntas de `11-anti-ia.md`, seção 6. O que continua marca: a
 
 ### 15.3 · A rolagem com inércia
 
-> O quadro "DEPENDE DOS SÓCIOS" da seção 5, item 8, vale aqui: até a revisão da ata pelos três sócios, vale o texto da ata ("descartada em definitivo") nos contratos em curso.
+> O quadro "DEPENDE DOS SÓCIOS" da seção 5, item 8, vale aqui: até a revisão da ata pelos sócios, vale o texto da ata ("descartada em definitivo") nos contratos em curso.
 
 1. **O `lenis`, 1.3.26 ou mais:** ele desliga a suavização com movimento reduzido (`respectReducedMotion: true`, o padrão); nunca desligar essa opção. O `@studio-freight/lenis` está renomeado e obsoleto.
 2. **`anchors: true`** (por padrão, o Lenis impede as âncoras durante a rolagem) e **`data-lenis-prevent`** em toda área de rolagem interna (o menu, o diálogo, a lista).
@@ -711,7 +711,7 @@ A pessoa real (o rosto e o corpo) nunca se deforma, se refrata, se desfoca nem r
 2. **A troca entre dois retratos** pela mesma máscara: cada pixel é de A ou de B, sem deslocamento nem separação de canais; a dissolução simples (`opacity`) entre as duas fotos inteiras, de até 400 ms, vale como passagem.
 3. **O movimento da foto inteira:** o deslocamento (`translate`, o parallax) e a escala uniforme dentro do limite da régua da imagem (nenhuma foto acima de 1,25× a densidade-alvo: `../qualidade/02-regua.md`, seção 13). Nunca a perspectiva que distorce.
 4. **O efeito livre fica no que não é pessoa:** o objeto, o lugar, a textura e o fundo recebem o deslocamento, a lente, a refração, o vidro e a separação de canais. Na foto que tem pessoa e lugar, o efeito só na área fora da **máscara da pessoa**, desenhada à mão sobre a silhueta (no mesmo registro do recorte de cada foto no componente de foto do site, como o `components/foto.tsx` do site de Andreia Meireles), com 16 px de folga; o crítico confere quadro a quadro no protocolo de movimento.
-5. **O termo de autorização de imagem:** pendente de decisão de Matheus Azevedo Abreu (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`), o texto que cita o uso em movimento. Até lá, vale o termo de hoje (`08-imagem-e-fotografia.md`, seção 5: quais imagens, em quais canais, por quanto tempo e como revogar), e o uso em movimento se limita aos itens 1 a 3, que mostram a foto original.
+5. **O termo de autorização de imagem:** pendente de decisão de quem os sócios definirem para a parte legal (era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55) (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`), o texto que cita o uso em movimento. Até lá, vale o termo de hoje (`08-imagem-e-fotografia.md`, seção 5: quais imagens, em quais canais, por quanto tempo e como revogar), e o uso em movimento se limita aos itens 1 a 3, que mostram a foto original.
 6. **Com movimento reduzido:** a foto aparece no estado final, sem a passagem.
 
 **Como conferir:** a conferência quadro a quadro do crítico (nenhum pixel da máscara da pessoa alterado em repouso) e a régua dos quadros na passagem.
@@ -729,7 +729,7 @@ A pessoa real (o rosto e o corpo) nunca se deforma, se refrata, se desfoca nem r
 7. **A origem:** a gravação do próprio ofício, com o cliente (a navalha, a água, a porta), ou o acervo com a licença conferida no dia e registrada como as imagens (`08-imagem-e-fotografia.md`, seção 2.2).
 8. **A medida:** nenhum pedido de áudio na carga (a régua, passagem 1, conta os pedidos); o peso relatado.
 9. **A biblioteca:** nenhuma; a Web Audio basta. Um pacote como o Howler só pela seção 9 de `13-tecnologia-e-estrutura.md`, se a receita nativa não bastar.
-10. **A escolha lembrada** entre as visitas: pendente de decisão dos sócios e de Matheus Azevedo Abreu (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, a regra T9). Até lá, a escolha vale só para a visita: nada se grava no aparelho (`13-tecnologia-e-estrutura.md`, seção 3.8, regra 1).
+10. **A escolha lembrada** entre as visitas: pendente de decisão dos sócios (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, a regra T9). Até lá, a escolha vale só para a visita: nada se grava no aparelho (`13-tecnologia-e-estrutura.md`, seção 3.8, regra 1).
 
 **No roteiro:** a rota da N3 declara se há som e por quê; o protótipo da N5 grava o vídeo com o áudio; a N6, item 5, constrói (`../01-roteiro-da-sessao.md`, etapa 4 e etapa 6). Em que plano o som entra segue a seção 4: a técnica não tem plano.
 
@@ -834,6 +834,75 @@ A pessoa real (o rosto e o corpo) nunca se deforma, se refrata, se desfoca nem r
 - nada de névoa nem de fusão de cor entre as cenas quando a direção de arte do site as recusou (no Atlas, decisões 35 e 36 de 26.11.2026).
 
 **Como conferir:** a régua dos quadros com o gesto "rolagem"; o rastro com Layout e Paint zerados na rolagem; a pausa e o movimento reduzido; a reserva com o WebGL desligado; o teclado (Page Down, Espaço, Home, End) atravessando a viagem inteira.
+
+### 15.15 · A qualidade adaptativa: três níveis, do aparelho e dos quadros (desde 26.11.2026)
+
+> **De onde vem:** a parte BA do site do Atlas (`registros/atlas/construcao-2026-11-19/parte-BA.md` e as medidas em `fluidez-ba/`, no repositório do Atlas), feita pelas decisões 42 e 44. O kit a recebeu pela decisão 45, item G. **Os três níveis, como a BA os construiu, são a regra aprovada pelo condutor na decisão 46** ("aprovo todas as opções no pdf"). Esta técnica cumpre o princípio 15 (`00-principios.md`): a fluidez em primeiro. A peça é `../tecnicas/lib/qualidade.ts`, e o teste dela, `../tecnicas/testes/qualidade.test.ts`.
+
+**Os três níveis.** O nível fica no `<html data-qualidade>`, que não existe no nível cheio:
+
+| Nível | O que muda |
+|---|---|
+| **2, o cheio** | O desenho aprovado. Os canvas e o WebGL usam a densidade da tela, até DPR 2, dentro de um orçamento de pixels por canvas: o de uma janela de 1440 × 900 a DPR 2. Até essa janela, nada muda. Acima dela, a densidade cai, para cerca de 1,6 a 1920 × 1080. O WebGL tem antisserrilhado, e o vidro tem a refração. |
+| **1, o médio** | Sai a refração do vidro, e fica o desfoque do CSS. Os canvas desenham com metade dos pixels do orçamento. |
+| **0, o baixo** | Tudo o que muda no médio. Além disso, os desfoques grandes do vidro (16, 18 e 20 px) caem para 8 px; os de 6 e 3 px não mudam. O WebGL perde o antisserrilhado (que se escolhe na criação do renderizador), e os canvas desenham a DPR 1 numa janela comum, com um quarto do orçamento e nunca abaixo de DPR 1. |
+
+**O começo, pelo aparelho:**
+- com a economia de dados (`navigator.connection.saveData`), o nível começa no baixo;
+- com `deviceMemory` ou `hardwareConcurrency` até 2, no baixo;
+- com qualquer um dos dois até 4, no médio;
+- nos outros casos, no cheio.
+
+Sem a informação, cada medida conta como 8: o Safari e o Firefox não expõem a memória. O tamanho da tela vezes o DPR não muda o nível. Ele entra pelo orçamento de pixels de cada canvas, em `dprPara(largura, altura)`.
+
+**O monitor, ao vivo:**
+- Os laços que já animam marcam o quadro com `marcarQuadro()`. No Atlas, são o globo da capa, a viagem e o Lenis.
+- Enquanto houver marca no último meio segundo, o monitor conta os quadros numa corrente própria de `requestAnimationFrame`. Essa corrente não descansa, então um intervalo longo é atraso, e não laço parado.
+- Se, de 90 intervalos, 30% passam de 25 ms (um quadro perdido a 60 Hz), o nível desce um degrau. Depois vêm 3 s de carência.
+- Um intervalo acima de 1 s é a aba escondida, e não conta.
+- **O nível só desce, nunca sobe na mesma visita,** para não oscilar.
+- O evento `EVENTO_DA_QUALIDADE` avisa quem precisa refazer: o canvas mede de novo, e o vidro tira a refração na hora.
+
+**Nada se grava no aparelho.** O nível vive no módulo e no atributo durante a visita inteira, porque a troca de página do App Router não recarrega. Não há cookie nem armazenamento: a régua exige 0, e com o `sessionStorage` ela reprovou.
+
+**O que acompanha os níveis,** e vale em qualquer nível (as causas que a BA mediu):
+1. **A montagem pesada em pedaços.** O download, a descompressão, as malhas, a compilação e os desenhos de aquecimento não correm numa tarefa só. A montagem cede a vez à linha principal entre cada passo e entre cada desenho de aquecimento, e o que não precisa estar pronto na hora vai para o ocioso (`15-desempenho.md`, seção 5.11). Abortada no meio, ela solta o renderizador.
+   - O caso: a viagem do Atlas montava numa tarefa de 416 ms na mesa larga (CPU 2×) e de 829 ms no celular (CPU 4×). A tarefa se repetia a cada volta a `/`, porque o App Router remonta a ilha: 758 ms a 4×.
+   - Dentro dela, o `computeVertexNormals` do three.js levava 329 ms sozinho. Ele foi trocado pelo mesmo cálculo num laço sobre o `Float32Array`, igual bit a bit.
+2. **O efeito parado fora da tela** e com a aba escondida (seção 5, item 5).
+3. **O mapa da refração do vidro guardado** pela chave (os 8 últimos). A troca de página refaz só o nó SVG, e não o laço por pixel nem o PNG do mapa. Antes, eram de 35 a 40 ms por elemento a 4×.
+
+**O que não cai** (a BA mediu e deixou de fora): o detalhe da malha 3D, porque a malha aprovada não era o custo (o custo estava na montagem); a liberação da memória da GPU fora da seção, porque a volta subiria tudo de novo; e o pulo de quadros do giro no nível baixo, porque mudaria o movimento. Se um site precisar disso, mede-se antes e a mudança vai ao condutor em PDF.
+
+**O perfil obrigatório de medida** (além dos perfis da régua dos quadros, `../qualidade/02-regua.md`, seção 12):
+- a mesa de 1440 × 900;
+- **a tela grande: 1920 × 1080 a DPR 2, com a CPU a 2× e a 4×;**
+- o celular a 4×.
+
+Em cada perfil, mede-se a abertura (a maior tarefa, o TBT e a memória) e o ritmo da rolagem e da navegação. A régua dos quadros ainda não tem o perfil da tela grande. Até tê-lo, ele se mede com os scripts da parte BA (`fluidez-ba/larga.mjs` e `abertura.mjs`, no repositório do Atlas).
+
+**A prova forçada,** a 1920 × 1080 a DPR 2, com 40 s de rolagem:
+- a 6×, o nível desce e não volta a subir, nem na troca de página;
+- a 1×, fica no cheio do começo ao fim;
+- nada se grava.
+
+**O caso real: o Mac mini M2 de 8 GB do condutor,** numa janela de Chromium de cerca de 1.900 px. O site do Atlas travava ali e aprovava a régua na mesa de 1440 × 900 a DPR 1. Os números são da parte BA: mediana de 3 voltas, 60 Hz. Foram medidos no Chrome sem janela, com a CPU estrangulada, e não no próprio aparelho do condutor.
+
+| Medida | Mesa larga (1920 × 1080, DPR 2) | Celular 4× |
+|---|---|---|
+| A maior tarefa na abertura de `/` | 416 → 70 ms (2×) | 829 → 171 ms |
+| O TBT na abertura de `/` | 443 → 56 ms (2×) | 1.075 → 369 ms |
+| A memória do JS | 19,3 → 11,8 MB (2×) | 12,8 → 9,9 MB |
+| A navegação a partir de `/`, quadros em dia / pior intervalo em batidas | 75,7% / 22 → 86,6% / 16 (2×); 60,0% / 41 → 67,1% / 32 (4×) | 64,4% / 40 → 73,9% / 9 |
+
+A navegação melhorou nas oito páginas, nos três perfis. Ainda reprova a porta (95%, p95 em 1 batida, pior em 3). O que sobra é a renderização da página nova pelo React, de cerca de 100 ms a 4×, e o primeiro quadro da capa. Depois, o globo da capa num worker, o pôster até o primeiro quadro dele e a viagem montada perto dela (as partes BF a BH, decisão 47) tiraram da chegada tudo menos o React; e a navegação a 4× passou a aviso (`15-desempenho.md`, seção 2.4). A rolagem aprovou antes e depois em todas as páginas.
+
+**Como conferir:**
+- o teste da peça;
+- a prova forçada;
+- a régua (0 armazenamento);
+- as capturas do nível cheio iguais às do desenho aprovado até 1440 × 900 (na BA, a viagem saiu com 0 pixel diferente acima de 8 níveis);
+- o perfil da tela grande, antes e depois, no relatório de QA.
 
 ---
 

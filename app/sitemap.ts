@@ -7,7 +7,8 @@ import { contato, paginas } from "@/conteudo/site";
 // conteúdo: o Google só aceita datas "consistently and verifiably accurate".
 // Sem changeFrequency e priority, que o Google ignora (build-sitemap).
 // shortcut: uma data para as sete páginas; quando uma mudança tocar só uma página, passar a data para cada entrada de paginas
-const ultimaAlteracao = "2026-10-16";
+// 14.11.2026: a declaração de acessibilidade e o texto de Dúvidas (a data à mão é a regra do kit: 21-busca-e-ias.md, seção 3).
+const ultimaAlteracao = "2026-11-14";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paginas.map((pagina) => ({

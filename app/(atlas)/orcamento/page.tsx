@@ -3,7 +3,13 @@ import { ProximaPagina } from "@/components/paginas/proxima-pagina";
 import { MontadorDaPagina } from "@/components/secoes/orcamento";
 import { metadadosDaPagina } from "@/lib/metadados";
 
+import type { Viewport } from "next";
+
 export const metadata = metadadosDaPagina("orcamento");
+
+// A cor da barra do navegador na página clara (a parte U, 24.11.2026; decisoes.md, item 15): sob a faixa flutuante de
+// "Preparar mensagem", o Safari pintava o marinho do site (o layout raiz, #0f2a47); aqui, a névoa da página.
+export const viewport: Viewport = { themeColor: "#f5f3f0", viewportFit: "cover" };
 
 /**
  * Orçamento: a abertura é o próprio montador, com a tabela completa, logo

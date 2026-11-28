@@ -1,0 +1,72 @@
+/* O canvas e o ponto do motor do início (components/ilhas/carta-viva.tsx), fixos no <body>. Na mesa, e desde a parte E
+   (24.11.2026; a tela c1) também no celular, onde o motor só gira a capa. O canvas fica entre o fundo das cenas e as peças
+   delas (z 2); o ponto, acima das peças; o cabeçalho (z 40), acima de tudo. Os dois nascem apagados: o motor os acende
+   depois do primeiro quadro. */
+
+.canvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+}
+/* o ponto de bronze (o narrador do N5): um anel de 26 px, de 1,6 px a 50%, com o miolo de 4,7 px de raio; a tinta do
+   navy e a da névoa, trocadas por opacidade na fronteira */
+.ponto {
+  position: fixed;
+  left: -13px;
+  top: -13px;
+  z-index: 3;
+  display: block;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 300ms var(--ease-atlas);
+}
+/* No celular (a parte X, 24.11.2026): o canvas (só a caixa do globo) e o ponto ficam na página, sobre a capa, e rolam com
+   ela pela rolagem nativa; o motor só os gira. Fixos, vinham atrás da rolagem de inércia do iOS e travavam. */
+@media (width < 64rem) {
+  .canvas,
+  .ponto {
+    position: absolute;
+  }
+}
+/* na pausa, o ponto sai de uma vez (R7, etapa 7) */
+:global(html.ambiente-pausado) .ponto {
+  transition: none;
+}
+.corpo,
+.escuro,
+.claro {
+  position: absolute;
+  inset: 0;
+}
+.escuro,
+.claro {
+  border-radius: 50%;
+}
+/* O acender a cada volta (a parte AA, 25.11.2026): o halo de bronze atrás do anel, que o motor acende por opacidade quando
+   Niterói passa pela frente, com o corpo do ponto a até 1,3 (escala). Parado, apagado. */
+.brilho {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(217 167 107 / 0.6) 0, rgb(217 167 107 / 0.22) 42%, transparent 70%);
+  opacity: 0;
+}
+:global(html.ambiente-pausado) .brilho {
+  opacity: 0 !important;
+}
+.escuro {
+  border: 1.6px solid rgb(217 167 107 / 0.5);
+  background: radial-gradient(circle, #d9a76b 0 4.7px, transparent 5.2px);
+}
+.claro {
+  border: 1.6px solid rgb(138 90 36 / 0.5);
+  background: radial-gradient(circle, #8a5a24 0 4.7px, transparent 5.2px);
+  opacity: 0;
+}

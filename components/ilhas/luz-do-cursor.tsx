@@ -1,5 +1,6 @@
 "use client";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
 import { useEffect } from "react";
 
 /**
@@ -11,7 +12,11 @@ import { useEffect } from "react";
  *   Diretrizes de Design Premium e voltou no mesmo dia, a pedido do
  *   usuário: é parte da identidade do site;
  * - botão magnético: o que tem [data-magnetico] puxa até 7 px em direção
- *   ao ponteiro, pela propriedade translate, e volta com mola ao sair.
+ *   ao ponteiro, pela propriedade translate, e volta com mola ao sair;
+ * - o traço do vínculo (os hovers refinados, app/movimento.css; desde
+ *   22.11.2026): a origem dele só troca com o traço inteiro ou apagado, no
+ *   fim da transição, nunca no meio. Inteiro, recolhe para a direita;
+ *   interrompido, volta pelo caminho por onde veio.
  * Só com ponteiro fino e sem movimento reduzido. No toque, o equivalente
  * (09-movimento.md, seção 11; desde 14/10): a aresta e o orbe acendem no
  * ponto tocado e se apagam 400 ms depois; na ação principal, a faixa de
@@ -20,10 +25,10 @@ import { useEffect } from "react";
  * movimento reduzido, nada. Não desenha nada.
  */
 export function LuzDoCursor() {
+  const menos = useMenosMovimento();
   useEffect(() => {
     const ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduzir) return;
+    if (menos) return;
     if (!ponteiroFino) {
       let aceso: HTMLElement | null = null;
       let tempo = 0;
@@ -105,16 +110,26 @@ export function LuzDoCursor() {
       if (!quadro) quadro = requestAnimationFrame(mover);
     };
 
+    const aoFimDoTraco = (evento: TransitionEvent) => {
+      const texto = evento.target as Element;
+      if (evento.pseudoElement !== "::after" || evento.propertyName !== "transform" || !texto.classList?.contains("hv-tx")) return;
+      const vinculo = texto.closest(".hv-vinc");
+      vinculo?.toggleAttribute("data-cheio", vinculo.matches(":hover"));
+    };
+
     document.addEventListener("pointermove", aoMover, { passive: true });
+    document.addEventListener("transitionend", aoFimDoTraco);
     raiz.addEventListener("pointerleave", soltar);
     return () => {
       document.removeEventListener("pointermove", aoMover);
+      document.removeEventListener("transitionend", aoFimDoTraco);
+      for (const v of document.querySelectorAll(".hv-vinc[data-cheio]")) v.removeAttribute("data-cheio");
       raiz.removeEventListener("pointerleave", soltar);
       cancelAnimationFrame(quadro);
       soltar();
       raiz.classList.remove("luz-pronta");
     };
-  }, []);
+  }, [menos]);
 
   return null;
 }

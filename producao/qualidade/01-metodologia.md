@@ -178,7 +178,7 @@ O modelo está em `modelos/carta-de-exploracao.md`.
 | Oráculo | Exemplo de uso | Quem decide em caso de dúvida |
 |---|---|---|
 | **A norma do conselho** e a lei (LGPD, CDC, LBI) | Odontologia não pode mostrar preço (Código de Ética, art. 44) | Advogado |
-| **A ata e os documentos da sociedade** | O site não declara CNPJ nem promete nota fiscal enquanto não existirem (ata v3.0, III.2) | Os três sócios |
+| **A ata e os documentos da sociedade** | O site não declara CNPJ nem promete nota fiscal enquanto não existirem (ata v3.0, III.2) | Os sócios |
 | **O briefing** | O horário publicado é o que o cliente informou | O cliente, pelo sócio de vendas |
 | **A identidade registrada** | O bronze é o acento; o depósito tem cantos retos por identidade | Quem fez a direção de arte |
 | **A esteira** (plano, padrão de design, movimento, desempenho) | Gesto de um degrau acima é defeito de escopo | O sócio de desenvolvimento |

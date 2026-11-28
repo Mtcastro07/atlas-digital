@@ -1,0 +1,73 @@
+/* O menu do celular (ilhas/painel-menu.tsx; N7.2, a parte K; a tela m01). Só existe abaixo de 1024 px (o gatilho é
+   lg:hidden). O painel desce 8 px e acende em 300 ms, e fecha em 230 (a entrada e a saída do Sheet desciam 40 px); o
+   "Fechar" no anel de 44 px, dentro da área segura; o ponto da página aberta pousa por último (a escala de 0,4 a 1 e a
+   opacidade); as ações a 52 px. Com movimento reduzido, o ponto já pousado. */
+
+.painel[data-starting-style],
+.painel[data-ending-style] {
+  translate: 0 -8px;
+}
+.painel[data-ending-style] {
+  transition-duration: 230ms;
+}
+/* a rolagem do menu não passa à página (a parte E, 24.11.2026) */
+.painel,
+.painel nav {
+  overscroll-behavior: contain;
+}
+.painel [data-slot="sheet-close"] {
+  top: calc(max(0.5rem, env(safe-area-inset-top)) + 8px);
+  right: calc(13px + env(safe-area-inset-right));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(243 239 236 / 0.16);
+}
+
+.ponto {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 1px solid rgb(217 167 107 / 0.6);
+}
+.ponto::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not(.movimento-reduzido)) .ponto {
+    opacity: 0;
+    transform: scale(0.4);
+    animation: pouso 300ms var(--ease-atlas) 420ms forwards;
+  }
+}
+@keyframes pouso {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.acao {
+  min-height: 52px;
+  padding-inline: 16px;
+  font-size: clamp(14px, 4.1vw, 16px);
+}
+
+/* O contador do percurso ao lado de cada página (a adição 27; decisões 28 e 29, 25.11.2026): o "01 / 06" das aberturas,
+   pequeno, em bronze, na linha de base do nome. */
+.contador {
+  margin-left: 12px;
+  padding-top: 6px;
+  font-size: var(--text-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--accent);
+}

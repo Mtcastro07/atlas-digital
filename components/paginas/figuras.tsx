@@ -4,6 +4,9 @@ import { duvidas } from "@/conteudo/duvidas";
 import { planos } from "@/conteudo/planos";
 import { figuras } from "@/conteudo/site";
 import { reais } from "@/lib/moeda";
+import { cn } from "@/lib/utils";
+
+import estilos from "./figuras.module.css";
 
 // As figuras das aberturas das páginas internas: cada página tem a sua, e
 // é ela que dá a identidade da página (pedido do usuário, 01/10: "design
@@ -26,22 +29,33 @@ import { reais } from "@/lib/moeda";
 export function ParedeDeBairros() {
   const { exemplos, rotulo, nota } = figuras.bairros;
   return (
-    <figure>
+    // Na mesa (a tela p5, 19.11.2026): o ponto de bronze, Niterói, 20 px acima da placa; os filetes entre os bairros
+    // transparentes, com o 1 px (2.2); o nicho em caixa de frase (2.4; T12); o foco no canto de 18 px, sem transição. Desde a
+    // parte G (23.11.2026; a tela m09-p5), o ponto, os filetes e o nicho também no celular, a placa no pé da primeira tela.
+    <figure data-ancora="bairros" data-peca="placa" className="relative mt-[142px] lg:mt-0">
+      <span aria-hidden="true" data-ancora="ponto" className={cn(estilos.ponto, estilos.pontoBairros)} />
       <ul aria-label={rotulo} className="font-display tracking-titulo text-numero">
         {exemplos.map((exemplo) => (
-          <li key={exemplo.bairro} className="border-t border-border first:border-t-0">
+          <li key={exemplo.bairro} className="border-t border-transparent first:border-t-0">
             {/* Vínculo comum, não <Link>: o site de exemplo é outro site, e a pré-busca do Next traria as fontes dele para esta página. */}
             <a
               href={exemplo.caminho}
-              className="flex min-h-11 flex-col py-4 text-foreground no-underline transition-colors duration-300 hover:text-accent active:text-accent active:duration-120"
+              className="flex min-h-11 flex-col py-4 text-foreground no-underline transition-colors duration-300 hover:text-accent active:text-accent active:duration-120 lg:rounded-lg lg:transition-none"
             >
-              <span className="text-rotulo font-semibold tracking-wider text-accent uppercase">{exemplo.nicho}</span>{" "}
-              <span className="mt-1.5">{exemplo.bairro}</span>
+              <span
+                data-peca="nicho"
+                className="font-sans text-pequeno font-semibold tracking-normal text-accent lg:font-medium"
+              >
+                {exemplo.nicho}
+              </span>{" "}
+              <span data-peca="bairro" className="mt-1.5">
+                {exemplo.bairro}
+              </span>
             </a>
           </li>
         ))}
       </ul>
-      <figcaption className="mt-6 text-nota text-muted-foreground">{nota}</figcaption>
+      <figcaption className="mt-6 text-nota text-muted-foreground lg:text-pequeno lg:tracking-normal">{nota}</figcaption>
     </figure>
   );
 }
@@ -72,11 +86,14 @@ export function ParedeDeBairros() {
  * está spamando os mesmos componentes").
  */
 export function EscadaDePrecos() {
-  const alturas = ["h-[46%]", "h-[70%]", "h-full"];
+  // No celular, os degraus da tela m09-p1 (156, 212 e 268 px), no pé da primeira tela (a parte G, 23.11.2026).
+  const alturas = ["h-[58%] lg:h-[46%]", "h-[79%] lg:h-[70%]", "h-full"];
   return (
-    <figure aria-label="Os três planos, do Essencial ao Completo" className="relative h-[clamp(300px,34vw,440px)]">
+    // Na mesa (a tela p1, 19.11.2026): o corrimão em fio cheio a 55%; no ponteiro, só a opacidade, em 160 ms; o nome, o
+    // "R$" e o "por mês" a 13,5 px.
+    <figure data-ancora="escada" aria-label="Os três planos, do Essencial ao Completo" className="relative mt-[128px] h-[268px] lg:mt-0 lg:h-[clamp(300px,34vw,440px)]">
       {/* O chão da escada: os degraus sobem de baixo dele. */}
-      <div className="absolute inset-0 grid grid-cols-3 items-end gap-3 overflow-hidden md:gap-4">
+      <div className="absolute inset-0 grid grid-cols-3 items-end gap-2 overflow-hidden md:gap-4">
         {planos.map((plano, i) => (
           // Um vínculo para o plano, logo abaixo, com o que ele inclui: o degrau acende como peça e leva a ela.
           // O contorno do foco vai para dentro: o chão da figura recortaria o que passa da borda.
@@ -85,18 +102,24 @@ export function EscadaDePrecos() {
             key={plano.id}
             href={`#plano-${plano.id}`}
             style={{ "--i": i } as React.CSSProperties}
-            className={`mov-degrau group vd-luz flex focus-visible:-outline-offset-4 flex-col justify-between rounded-t-xl shadow-[inset_0_2px_0_var(--accent)] bg-gradient-to-b from-foreground/[0.09] to-transparent p-3 text-foreground no-underline after:hidden sm:p-4 md:p-5 ${alturas[i]}`}
+            data-peca="degrau"
+            className={`hv-preco ${estilos.degrau} mov-degrau group vd-luz flex focus-visible:-outline-offset-4 flex-col justify-between rounded-t-xl shadow-[inset_0_2px_0_var(--accent)] bg-gradient-to-b from-foreground/[0.09] to-transparent p-3 text-foreground no-underline after:hidden sm:p-4 md:p-5 ${alturas[i]}`}
           >
+            {/* O piso aceso e a mensalidade na tinta (.hv-forte): os hovers refinados, só com ponteiro fino (app/movimento.css). */}
+            <span aria-hidden="true" className="hv-aceso" />
             <Orbe />
-            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/[0.07] to-transparent opacity-0 transition-opacity duration-500 ease-atlas group-hover:opacity-100" />
-            <p className="text-rotulo font-semibold text-accent">{plano.nome}</p>
-            <p>
-              <span className="block text-rotulo font-semibold text-muted-foreground">R$</span>{" "}
+            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/[0.07] to-transparent opacity-0 transition-opacity duration-500 ease-atlas group-hover:opacity-100 lg:duration-160 lg:motion-reduce:transition-none" />
+            <p className="text-rotulo font-semibold text-accent lg:text-pequeno lg:tracking-normal">{plano.nome}</p>
+            <p className="hv-preco-bloco">
+              <span className="block text-rotulo font-semibold text-muted-foreground lg:text-pequeno lg:tracking-normal">R$</span>{" "}
               <span className="mt-1 block font-display tracking-titulo text-numero tabular-nums">
                 {plano.criacao.toLocaleString("pt-BR")}
               </span>{" "}
-              <span className="mt-2 block text-rotulo text-muted-foreground tabular-nums">
+              <span className="hv-mes mt-2 block text-rotulo text-muted-foreground tabular-nums lg:text-pequeno lg:tracking-[-0.01em] lg:whitespace-nowrap">
                 + {reais(plano.mensal)} <span className="block sm:inline">por mês</span>
+                <span aria-hidden="true" className="hv-forte">
+                  + {reais(plano.mensal)} <span className="block sm:inline">por mês</span>
+                </span>
               </span>
             </p>
           </a>
@@ -104,21 +127,22 @@ export function EscadaDePrecos() {
       </div>
       {/* O corrimão: o traço de bronze que sobe de degrau em degrau, parado (desde 15/10). A caixa passa 2 px da figura,
           como a janela que o revelava até então; o traço, 2 px para dentro dela, fica onde sempre esteve. */}
-      <span aria-hidden="true" className="pointer-events-none absolute -inset-0.5 overflow-hidden">
-        <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute top-0.5 left-0.5 h-[calc(100%-4px)] w-[calc(100%-4px)] overflow-visible">
-          <path d="M0 54H100V30H200V0H300" fill="none" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-0.5 hidden overflow-hidden lg:block">
+        <svg data-peca="corrimao" viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute top-0.5 left-0.5 h-[calc(100%-4px)] w-[calc(100%-4px)] overflow-visible">
+          <path className={estilos.corrimao} d="M0 54H100V30H200V0H300" fill="none" stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
         </svg>
       </span>
     </figure>
   );
 }
 
-/** O traço de cada trecho da régua, também usado na legenda do celular. */
+/** O traço de cada trecho da régua, também usado na legenda do celular. Na mesa, a pílula de cada trecho (figuras.module.css). */
 const TRACO = {
   cheio: "h-2 bg-accent",
   tracejado: "h-px [background:repeating-linear-gradient(90deg,var(--foreground)_0_6px,transparent_6px_11px)]",
   janela: "h-2 border-x border-foreground/60 [background:repeating-linear-gradient(-45deg,color-mix(in_srgb,var(--foreground)_55%,transparent)_0_1px,transparent_1px_7px)]",
 } as const;
+const TRACO_NA_MESA = { cheio: estilos.cheio, tracejado: estilos.tracejado, janela: estilos.janela } as const;
 
 /** Os números sob a trena: o primeiro começa no traço, o último termina nele, os do meio centram nele. */
 function alinhamentoDaEscala(i: number, ultimo: number) {
@@ -150,7 +174,10 @@ export function ReguaDoTrabalho() {
   const pos = (dia: number) => `${(dia / dias) * 100}%`;
   const ultimo = escala.length - 1;
   return (
-    <figure aria-label={descricao} className="pb-2">
+    // Na mesa (a tela p2, 19.11.2026): os trechos em pílula, a trena mais leve, os rótulos a 15 px e a escala a 13,5 px; o
+    // ponto de bronze pousa no dia 0, o balcão (Niterói, na carta da abertura). No celular (a parte G; a tela m09-p2), as
+    // mesmas pílulas, na régua e na legenda.
+    <figure data-ancora="regua" aria-label={descricao} className={cn("relative pt-12 pb-2 lg:pt-0", estilos.regua)}>
       {/* A janela que corre sobre os trechos, no passo dos traços de dia (a técnica da onda e da tarja). */}
       <div className="mov-trena overflow-hidden">
         <ol className="mov-trena-conteudo relative h-6 md:h-18">
@@ -158,27 +185,27 @@ export function ReguaDoTrabalho() {
             <li key={t.rotulo} className="absolute inset-y-0" style={{ left: pos(t.de), width: pos(t.ate - t.de) }}>
               {/* O primeiro rótulo começa na borda; os outros centram no próprio trecho. */}
               <span
-                className={`absolute top-0 hidden text-nota whitespace-nowrap md:block ${i === 0 ? "left-0 font-semibold text-accent" : "-translate-x-1/2 text-foreground"}`}
+                className={`absolute top-0 hidden text-nota whitespace-nowrap md:block lg:text-interface lg:tracking-normal ${i === 0 ? "left-0 font-semibold text-accent" : "-translate-x-1/2 text-foreground"}`}
                 style={i === 0 ? undefined : { left: "50%" }}
               >
                 {t.rotulo}
               </span>
-              <span aria-hidden="true" className={`absolute inset-x-0 bottom-2 ${TRACO[t.tipo]}`} />
+              <span aria-hidden="true" data-peca="trecho" className={cn("absolute inset-x-0 bottom-2", TRACO[t.tipo], estilos.trecho, TRACO_NA_MESA[t.tipo])} />
             </li>
           ))}
         </ol>
       </div>
       {/* A trena: um traço por dia útil, maior a cada cinco. */}
-      <div aria-hidden="true" className="relative h-5 border-t border-foreground">
+      <div aria-hidden="true" className={cn("relative h-5 border-t border-foreground", estilos.trena)}>
         {Array.from({ length: dias + 1 }, (_, d) => (
           <span
             key={d}
-            className={`mov-risca absolute top-0 w-px -translate-x-1/2 bg-foreground ${d % 5 === 0 ? "h-5" : "h-2.5 opacity-55"}`}
+            className={`mov-risca absolute top-0 w-px -translate-x-1/2 bg-foreground ${d % 5 === 0 ? `h-5 ${estilos.diaMaior}` : `h-2.5 opacity-55 ${estilos.dia}`}`}
             style={{ left: pos(d), "--d": d } as React.CSSProperties}
           />
         ))}
       </div>
-      <p className="relative mt-2 h-5 text-rotulo text-muted-foreground tabular-nums">
+      <p className="relative mt-2 h-5 text-rotulo text-muted-foreground tabular-nums lg:text-pequeno lg:leading-5 lg:tracking-normal">
         {escala.map((d, i) => (
           <span
             key={d}
@@ -189,12 +216,14 @@ export function ReguaDoTrabalho() {
           </span>
         ))}
       </p>
-      {/* No celular, a legenda: o traço de cada trecho e o nome dele. */}
-      <ul aria-hidden="true" className="mt-6 grid gap-3 md:hidden">
+      <span aria-hidden="true" data-ancora="ponto" className={cn("hidden lg:block", estilos.ponto, estilos.pontoTrabalho)} />
+      {/* No celular, a legenda: o traço de cada trecho e o nome dele. Lida também pelo leitor de tela, que no celular
+          não tinha os nomes (os rótulos de cima somem abaixo de 768 px; 16-acessibilidade, seção 5; 14.11.2026). */}
+      <ul className="mt-6 grid gap-3 md:hidden">
         {trechos.map((t, i) => (
           <li key={t.rotulo} className="flex items-center gap-3 text-nota">
-            <span className="relative block w-8 flex-none">
-              <span className={`block ${TRACO[t.tipo]}`} />
+            <span aria-hidden="true" className="relative block w-8 flex-none">
+              <span className={cn("block", TRACO[t.tipo], estilos.trecho, TRACO_NA_MESA[t.tipo])} />
             </span>
             <span className={i === 0 ? "font-semibold text-accent" : "text-foreground"}>{t.rotulo}</span>
           </li>
@@ -213,13 +242,16 @@ export function ReguaDoTrabalho() {
 export function GloboDeNiteroi() {
   const { lugar, latitude, longitude } = figuras.coordenadas;
   return (
-    <figure className="mx-auto w-full max-w-[440px]">
-      <div data-ambiente className="relative aspect-square">
-        <Globo girando className="absolute inset-0 h-full w-full" />
+    // O ponto de Niterói gira com o meridiano da marca (globo.tsx, da parte S; a tela p6, 19.11.2026). O quadro é a
+    // passiva (conferir-passivas.mjs): o giro dos meridianos é dentro do <svg>, a exceção declarada. No celular, 208 px no pé
+    // da primeira tela (a parte G; a tela m09-p6).
+    <figure data-ancora="globo" data-acao="" className="mx-auto mt-24 w-full max-w-[208px] max-lg:[--ponto-anel:16px] max-lg:[--ponto-miolo:6px] lg:mt-0 lg:max-w-[440px]">
+      <div data-ambiente data-passiva="globo-de-niteroi" data-passiva-svg className="relative aspect-square">
+        <Globo girando ponto ancoraDoPonto="ponto" className="absolute inset-0 h-full w-full" />
       </div>
       <figcaption className="mt-6 text-center">
         <span className="block font-display tracking-titulo text-numero">{lugar}</span>{" "}
-        <span className="mt-2 block text-nota text-muted-foreground tabular-nums">
+        <span data-peca="coordenadas" className="mt-2 block text-nota text-muted-foreground tabular-nums lg:text-pequeno lg:tracking-normal">
           {latitude} · {longitude}
         </span>
       </figcaption>
@@ -243,18 +275,21 @@ export function GloboDeNiteroi() {
  */
 export function MapaDasDuvidas() {
   return (
-    <nav aria-label="As perguntas, pelo momento em que aparecem">
-      <ol className="grid grid-cols-2 gap-x-4 gap-y-10 border-t border-border pt-8 sm:gap-x-10 lg:grid-cols-4">
+    // Na mesa (a tela p3, 19.11.2026): o filete do mapa a 9% (o --border da mesa), os momentos a 13,5 px e o foco em
+    // pílula, sem transição. A 11ª e a 12ª dúvidas entram nos momentos (T20; D2 e D24).
+    <nav data-ancora="mapa" aria-label="As perguntas, pelo momento em que aparecem">
+      <ol className="grid grid-cols-2 gap-x-4 max-sm:grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-y-10 border-t border-border pt-8 sm:gap-x-10 lg:grid-cols-4">
         {figuras.momentos.map((m) => (
           <li key={m.momento}>
-            <p className="text-rotulo font-semibold text-accent">{m.momento}</p>
+            <p className="text-rotulo font-semibold text-accent lg:text-pequeno lg:tracking-normal">{m.momento}</p>
             <ul className="mt-3">
               {m.itens.map((item) => (
                 <li key={item.duvida}>
                   <a
                     href={`#duvida-${item.duvida}`}
                     aria-label={`${item.rotulo}: ${duvidas[item.duvida - 1].pergunta}`}
-                    className="inline-flex min-h-11 items-baseline py-1.5 text-corpo font-semibold no-underline sm:text-destaque transition-colors duration-300 hover:text-accent active:text-accent active:duration-120"
+                    data-peca="palavra"
+                    className="inline-flex min-h-11 items-baseline py-1.5 text-corpo font-semibold no-underline sm:text-destaque transition-colors duration-300 hover:text-accent active:text-accent active:duration-120 lg:rounded-full lg:tracking-[-0.005em] lg:transition-none"
                   >
                     {item.rotulo}
                   </a>

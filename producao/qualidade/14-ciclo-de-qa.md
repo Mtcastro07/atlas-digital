@@ -30,11 +30,11 @@ descricao: "Quando rodar o quê, do primeiro commit ao fim do contrato: o que pr
 | **Antes do MVP** (o fim da tarde do D+1) | 8 · O MVP | A régua: os blocos de acessibilidade e de conformidade sem falha; o `noindex` no endereço | Claude Code; Matheus Castro Oliveira de Luna Garcia confere | Sem falha nesses blocos |
 | **Antes do rascunho** (o site da segunda checagem, até D+9) | 7 · Verificação | Seção 3 | Claude Code; Matheus Castro Oliveira de Luna Garcia confere | Régua sem falha e anti-IA sem marca de peso alto |
 | Cada checagem (D+5 e D+10) e a rodada que ela abre | 9 · As checagens | A régua nas páginas tocadas; os testes da funcionalidade tocada | Claude Code | Régua sem falha; o cliente aprova por escrito |
-| **Antes da publicação** | 10 · Conformidade e 11 · Publicação | Seções 4 e 5 | Os três sócios, cada um na sua parte | A lista de publicação inteira (`modelos/checklist-de-publicacao.md`) |
+| **Antes da publicação** | 10 · Conformidade e 11 · Publicação | Seções 4 e 5 | Os sócios, cada um na sua parte | A lista de publicação inteira (`modelos/checklist-de-publicacao.md`) |
 | Até 15 min depois da publicação | 11 · Publicação | Seção 6 | Sócio de desenvolvimento | A conferência pós-publicação sem falha |
-| Todo mês | 13 · Manutenção | Seção 7 | Sócio de desenvolvimento; Matheus Azevedo Abreu no suporte | Toda mudança passa pela régua antes de ir ao ar |
+| Todo mês | 13 · Manutenção | Seção 7 | Sócio de desenvolvimento; o suporte, a definir pelos sócios (decisão 55) | Toda mudança passa pela régua antes de ir ao ar |
 | Atualização em vários sites, ou falha crítica na pilha | 13 · Manutenção | Seção 8 | Sócio de desenvolvimento | Cada onda verde antes da próxima |
-| Fim do contrato | — | Seção 9 | Matheus Azevedo Abreu e o sócio de desenvolvimento | A eliminação conferida |
+| Fim do contrato | — | Seção 9 | Quem os sócios definirem para a parte legal (decisão 55) e o sócio de desenvolvimento | A eliminação conferida |
 
 ---
 
@@ -107,7 +107,7 @@ descricao: "Quando rodar o quê, do primeiro commit ao fim do contrato: o que pr
 ## 5. A lista de publicação
 
 **Regra.** Nenhum site vai ao ar sem a lista de publicação inteira marcada (`modelos/checklist-de-publicacao.md`). Ela reúne:
-- **a porta de publicação** (a conformidade) de `../esteira/17-conformidade-e-normas.md`, seção 9 (etapa 10, Matheus Azevedo Abreu);
+- **a porta de publicação** (a conformidade) de `../esteira/17-conformidade-e-normas.md`, seção 9 (etapa 10, a definir pelos sócios; decisão 55);
 - **as verificações técnicas** desta pasta (etapa 11, o sócio de desenvolvimento), com **o aparelho real**: um Android intermediário e um iPhone, em todo plano (`08-desempenho.md`, seção 8);
 - **aparece nas buscas e nas IAs,** em todo plano (DECIDIDO em 16.10.2026; `../esteira/21-busca-e-ias.md`, seção 11): o `robots.txt` (`curl -s <endereço>/robots.txt`: no cliente, só o `*` liberado; no exemplo, mais os 11 robôs de IA com `Disallow: /`), o mapa do site (`curl -s <endereço>/sitemap.xml`: os canônicos, a data verdadeira), o `llms.txt` (`curl -s <endereço>/llms.txt`: o nome no H1; no cliente, as páginas pelo canônico, nenhuma `noindex`, e nenhum `x-robots-tag` no ar; no exemplo, só o nome e o selo), o JSON-LD válido e o texto do robô sem palavra colada (`node ferramentas/texto-do-robo.mjs <endereço>`, que sai com 0); antes do rascunho contra o build local, e de novo no domínio;
 - **nenhum defeito S1 aberto** (`01-metodologia.md`, seção 8);
@@ -239,7 +239,7 @@ O quadro de `../esteira/03-planos.md`, seção 9, com o lugar de cada verificaç
 | Assinatura | Quem | O que atesta |
 |---|---|---|
 | O relatório de QA do rascunho | Matheus Castro Oliveira de Luna Garcia | A régua, a avaliação anti-IA (as fichas da troca e a nota do painel), os 22 itens, a leitura |
-| A conformidade | Matheus Azevedo Abreu | A porta de `../esteira/17-conformidade-e-normas.md`, seção 9 |
+| A conformidade | A definir pelos sócios (a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55) | A porta de `../esteira/17-conformidade-e-normas.md`, seção 9 |
 | O briefing atendido | Gabriel Ribeiro Ota Yida | O que o cliente pediu está no site, no tom combinado |
 | A publicação | Matheus Castro Oliveira de Luna Garcia | A lista de publicação e a conferência pós-publicação |
 | O aceite | O cliente, por escrito (mensagem basta) | A direção, na primeira checagem; o que vai ao ar, na segunda; a versão publicada, na entrega final |

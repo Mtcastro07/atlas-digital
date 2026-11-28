@@ -152,7 +152,7 @@ export function Montador({
           </div>
           {/* Na mesa, a comanda presa cabe na tela: o rolo (os itens e as escolhas) rola por dentro, e o pé (as contas, o
               total e o envio) fica à vista embaixo. */}
-          <div className="rs-comanda-rolo">
+          <div className="rs-comanda-rolo" data-lenis-prevent>
             {resumo.vazio ? (
               <p className="rs-comanda-vazio">{textos.vazio}</p>
             ) : (

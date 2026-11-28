@@ -2,7 +2,7 @@
 // tecnicas/components/ilhas/inercia.tsx — a rolagem com inércia, pelo Lenis (producao/esteira/09-movimento.md, seção 15.3;
 // producao/tecnicas/README.md). Desde 10.11.2026. Pede o `lenis` da lista aprovada (13-tecnologia-e-estrutura.md, seção
 // 10.0), instalado no site, e a folha tecnicas/app/inercia.css. O quadro "DEPENDE DOS SÓCIOS" de 09-movimento.md, seção
-// 15.3, vale: até a revisão da ata pelos três sócios, nos contratos em curso, a inércia fica fora.
+// 15.3, vale: até a revisão da ata pelos sócios, nos contratos em curso, a inércia fica fora.
 //
 // O que faz:
 // - liga o Lenis só com (pointer: fine) e (prefers-reduced-motion: no-preference), e sem o "Reduzir movimento" do

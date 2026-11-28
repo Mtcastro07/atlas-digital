@@ -110,6 +110,8 @@ export function geometria(comAlvos) {
     escapam.push(descrever(el));
   }
   const pequenos = [];
+  const invasoes = [];
+  const candidatos = [];
   if (comAlvos) {
     for (const el of interativos()) {
       if (naoDesenhado(el) || decorativo(el)) continue;
@@ -121,8 +123,59 @@ export function geometria(comAlvos) {
         if (bloco && bloco.textContent.trim().length > el.textContent.trim().length + 3) continue;
       }
       const r = el.getBoundingClientRect();
-      if (r.height < 43.5) pequenos.push(descrever(el) + ' (' + Math.round(r.width) + '×' + Math.round(r.height) + ')');
+      if (r.height < 43.5 || r.width < 43.5) candidatos.push(el);
     }
+  }
+  // A área de acerto, e não a caixa (desde 10.11.2026; 16-acessibilidade.md, seção 3.6): no alvo cuja caixa tem menos
+  // de 43,5 px num dos lados, uma grade de pontos a cada 4 px na caixa estendida 24 px para cada lado; o ponto conta
+  // quando document.elementFromPoint é o alvo ou um descendente dele (o pseudoelemento é do elemento no teste de acerto).
+  // Cada ponto é o centro de uma célula de 4 px; aprova quando as células de acerto cobrem um quadrado de 44 × 44 px
+  // (11 × 11 células). O ponto do alvo que cai na
+  // caixa de outro alvo não conta, e vira a falha "a área de A invade a de B".
+  if (candidatos.length) {
+    const x0 = scrollX;
+    const y0 = scrollY;
+    const PASSO = 4;
+    const FOLGA = 24;
+    const LADO = 11; // 11 células de 4 px = 44 px
+    const todos = interativos().filter((o) => !naoDesenhado(o) && !decorativo(o));
+    for (const el of candidatos) {
+      el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      const r = el.getBoundingClientRect();
+      const outros = todos
+        .filter((o) => o !== el && !o.contains(el) && !el.contains(o))
+        .map((o) => [o, o.getBoundingClientRect()]);
+      const nx = Math.floor((r.width + 2 * FOLGA) / PASSO);
+      const ny = Math.floor((r.height + 2 * FOLGA) / PASSO);
+      const grade = new Uint8Array(nx * ny);
+      const invadidos = new Set();
+      for (let j = 0; j < ny; j++) {
+        for (let i = 0; i < nx; i++) {
+          const x = r.left - FOLGA + PASSO / 2 + i * PASSO;
+          const y = r.top - FOLGA + PASSO / 2 + j * PASSO;
+          if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+          const acerto = document.elementFromPoint(x, y);
+          if (!acerto || !(acerto === el || el.contains(acerto))) continue;
+          const sob = outros.find(([, q]) => x >= q.left && x < q.right && y >= q.top && y < q.bottom);
+          if (sob) { invadidos.add(sob[0]); continue; }
+          grade[j * nx + i] = 1;
+        }
+      }
+      // Existe uma janela de 11 × 11 células toda de acerto? Pela soma acumulada da grade.
+      const soma = new Uint32Array((nx + 1) * (ny + 1));
+      for (let j = 0; j < ny; j++)
+        for (let i = 0; i < nx; i++)
+          soma[(j + 1) * (nx + 1) + i + 1] = grade[j * nx + i] + soma[j * (nx + 1) + i + 1] + soma[(j + 1) * (nx + 1) + i] - soma[j * (nx + 1) + i];
+      let cobre = false;
+      for (let j = 0; j + LADO <= ny && !cobre; j++)
+        for (let i = 0; i + LADO <= nx && !cobre; i++) {
+          const n = soma[(j + LADO) * (nx + 1) + i + LADO] - soma[j * (nx + 1) + i + LADO] - soma[(j + LADO) * (nx + 1) + i] + soma[j * (nx + 1) + i];
+          if (n === LADO * LADO) cobre = true;
+        }
+      if (!cobre) pequenos.push(descrever(el) + ' (' + Math.round(r.width) + '×' + Math.round(r.height) + '; a área de acerto não cobre 44 × 44 px)');
+      for (const o of invadidos) invasoes.push('a área de ' + descrever(el) + ' invade a de ' + descrever(o));
+    }
+    window.scrollTo({ left: x0, top: y0, behavior: 'instant' });
   }
   // O rótulo curto de um controle partido em duas linhas (a ação do cabeçalho numa fonte mais larga, achada só
   // na captura no teste de 08.10.2026): fora do texto corrido, até 40 caracteres, desenhado em mais de uma linha.
@@ -144,7 +197,7 @@ export function geometria(comAlvos) {
     for (let i = 1; i < topos.length; i++) if (topos[i][0] - topos[i - 1][0] > Math.min(topos[i][1], topos[i - 1][1]) / 2) linhas += 1;
     if (linhas > 1) quebrados.push(descrever(el));
   }
-  return { lateral, escapam: [...new Set(escapam)].slice(0, 8), pequenos: [...new Set(pequenos)].slice(0, 12), quebrados: [...new Set(quebrados)].slice(0, 8) };
+  return { lateral, escapam: [...new Set(escapam)].slice(0, 8), pequenos: [...new Set(pequenos)].slice(0, 12), invasoes: [...new Set(invasoes)].slice(0, 8), quebrados: [...new Set(quebrados)].slice(0, 8) };
 }
 
 /** Bloco 2 · degradação: o texto que ficou invisível (sem script ou com movimento reduzido). */
@@ -240,6 +293,9 @@ export function composicao() {
     nomeDaAcao: primeira ? descrever(primeira.el) : null,
     telas: document.documentElement.scrollHeight / alturaTela,
     razaoDoTitulo: h1 ? parseFloat(getComputedStyle(h1).fontSize) / corpo : null,
+    // O tipo de capa declarado na primeira seção (`esteira/05-tipografia.md`, seção 6.3): o aviso da razão abaixo de 4
+    // só vale na capa tipográfica ou sem a declaração (desde 10.11.2026).
+    tipoDeCapa: document.querySelector('main [data-capa], [data-capa]')?.getAttribute('data-capa') || null,
   };
 }
 
@@ -360,7 +416,8 @@ export function registro() {
   const palavras = periodos.map((s) => s.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length).sort((a, b) => a - b);
   const mediana = palavras.length ? palavras[Math.floor(palavras.length / 2)] : 0;
   const longos = periodos.filter((s) => s.split(/\s+/).length > 28).map((s) => s.slice(0, 70) + '…').slice(0, 4);
-  // Vocabulário vedado pela ata (IV.1: nunca preço baixo) e pelo registro impessoal, sem superlativo sem prova.
+  // Vocabulário vedado pela ata (IV.1: nunca preço baixo) e o superlativo sem prova, em qualquer voz (a voz do site de
+  // cliente é a da folha de voz, que a régua não lê; revisto em 08.11.2026).
   const vedado = /\b(barat[oa]s?|imbat[íi]ve(l|is)|menor pre[çc]o|pre[çc]o baixo|o melhor|a melhor|os melhores|as melhores|n[úu]mero 1|l[íi]der)\b/gi;
   return {
     periodos: periodos.length,

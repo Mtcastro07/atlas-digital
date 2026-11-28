@@ -1,0 +1,137 @@
+/* A viagem do globo ao balcão (components/secoes/viagem.tsx; o motor em ilhas/viagem-motor.ts). Sem o atributo
+   data-viva, a reserva: a capa como sempre e o balcão parado numa tela, logo abaixo. Com ele (a ilha o põe com a viagem
+   pronta e a página no alto), a viagem: o palco preso ao alto da tela, atrás da capa, e a capa por cima, sem o fundo
+   (o marinho do palco é o mesmo). A altura vem do motor (--altura-da-viagem: a passagem, as 3,75 telas da rota, com as três paradas e a tela
+   do balcão). */
+
+.jornada {
+  position: relative;
+}
+.palco {
+  display: none;
+}
+.reserva {
+  display: block;
+}
+.reserva img {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+
+.jornada[data-viva="1"] {
+  height: var(--altura-da-viagem, auto);
+  margin-top: -4.5rem; /* os 72 px do cabeçalho: começa no alto, como a capa */
+  background: #0f2a47;
+}
+/* o palco leva o fundo da capa, do mesmo tamanho e no mesmo lugar dela no alto (a capa fica sem ele): a primeira tela não
+   muda; o canvas o cobre com o marinho quando a câmera parte */
+.jornada[data-viva="1"] .palco {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fundo-da-capa) top / 100% var(--altura-da-capa, 100%) no-repeat, #061729;
+}
+.jornada[data-viva="1"] .reserva {
+  display: none;
+}
+/* a capa por cima do palco, no alto da viagem, sem o fundo e sem a margem do cabeçalho (a viagem já a tem) */
+.jornada[data-viva="1"] .sobre {
+  position: absolute; /* depois do palco no DOM: pinta por cima dele, sem contexto de empilhamento (o texto da capa segue
+                         acima do canvas do motor da carta, como antes) */
+  inset: 0 0 auto;
+}
+.jornada[data-viva="1"] .sobre > section {
+  margin-top: 0;
+  background: none;
+}
+/* parada (a pausa, o movimento reduzido): a capa volta a ter o fundo e sobe, como uma cortina, sobre o balcão parado */
+.jornada[data-viva="1"][data-parada] .sobre > section {
+  background-image: var(--fundo-da-capa);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* o ponto de Niterói: o mesmo desenho do ponto do motor da carta (ilhas/carta-viva.module.css, .escuro), que ele substitui
+   na passagem */
+.ponto,
+.rotulo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.ponto::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 1.6px solid rgb(217 167 107 / 0.5);
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9a76b 0 4.7px, transparent 5.2px);
+}
+/* "Niterói", como o rótulo da capa (capa.module.css, .rotulo), com o véu do celular: as linhas passam por baixo dele */
+.rotulo {
+  margin-top: -0.5em;
+  font-size: var(--text-pequeno);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  isolation: isolate;
+}
+.rotulo::after {
+  content: attr(data-texto);
+}
+.rotulo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8px -10px;
+  border-radius: 12px;
+  background: rgb(15 42 71 / 0.94);
+  filter: blur(6px);
+}
+
+/* O fim da viagem (a decisão 52, 27.11.2026; desfaz o degradê da decisão 49): o celular dos Destaques, em pé no balcão
+   (o motor o põe no tampo, projetado como o ponto), voa com a rolagem até o lugar dele na página e lá o entrega. Fixo, fora
+   do palco (que o recortaria ao sair da tela), acima dos Destaques (o envelope, z 2) e abaixo do cabeçalho (z 40). Só com
+   a viagem viva e andando: parada, e na reserva, o celular fica nos Destaques, e a reserva é o balcão sem ele. */
+.voo {
+  display: none;
+}
+.jornada[data-viva="1"]:not([data-parada]) .voo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  display: block;
+  width: var(--largura-do-voo, 256px);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+/* a sombra do aparelho dos Destaques na mesa (destaques.module.css, .demonstrativo) */
+@media (width >= 64rem) {
+  .voo {
+    --sombra-do-aparelho: var(--shadow-cartao);
+  }
+}
+/* a página na tela, parada no alto (a do Destaques volta a rolar do começo na entrega) */
+.voo :global(.vd-rola > img) {
+  animation: none;
+}

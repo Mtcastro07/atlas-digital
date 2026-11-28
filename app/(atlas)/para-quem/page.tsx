@@ -1,4 +1,5 @@
 import { AberturaDePagina } from "@/components/paginas/abertura-de-pagina";
+import { ContornoDeNiteroi } from "@/components/marca/contorno-de-niteroi";
 import { ParedeDeBairros } from "@/components/paginas/figuras";
 import { ProximaPagina } from "@/components/paginas/proxima-pagina";
 import { ParaQuem } from "@/components/secoes/para-quem";
@@ -17,7 +18,18 @@ export const metadata = metadadosDaPagina("para-quem");
 export default function PaginaParaQuem() {
   return (
     <>
-      <AberturaDePagina pagina="para-quem" colunasDaFigura={4} figura={<ParedeDeBairros />} />
+      <AberturaDePagina
+        pagina="para-quem"
+        colunasDaFigura={4}
+        figura={
+          // O contorno de Niterói (IBGE) com os três bairros em bronze, ao lado da lista (a parte AF, 25.11.2026; decisoes.md,
+          // itens 28 e 29: a adição 13): só desenho, atrás da lista, que continua a peça (os vínculos e os nomes).
+          <div className="relative">
+            <ContornoDeNiteroi pontos={["Icaraí", "Engenhoca", "Santa Rosa"]} className="pointer-events-none absolute top-[196px] right-0 w-[46%] text-[#f3efec] lg:top-12 lg:w-[44%]" />
+            <ParedeDeBairros />
+          </div>
+        }
+      />
       <ParaQuem />
       <Vitrine />
       <ProximaPagina atual="para-quem" />

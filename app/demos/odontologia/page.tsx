@@ -187,7 +187,7 @@ export default function InicioDaClinica() {
             <SetasDaGaleria alvo="cartoes-de-retorno" rotulos={[cartoesDeRetorno.setas.anterior, cartoesDeRetorno.setas.proximo]} />
           </div>
         </div>
-        <ol data-galeria="cartoes-de-retorno" aria-label={cartoesDeRetorno.rotuloDaFila} className="od-fila" tabIndex={0}>
+        <ol data-galeria="cartoes-de-retorno" aria-label={cartoesDeRetorno.rotuloDaFila} className="od-fila" tabIndex={0} data-lenis-prevent-horizontal>
           {tratamentos.map((t) => (
             <li key={t.id} className="od-cartao">
               <h3 className="od-cartao-nome">{t.nome}</h3>

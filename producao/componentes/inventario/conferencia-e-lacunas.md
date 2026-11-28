@@ -39,7 +39,7 @@ Resumo dos vereditos:
 | 2 | Skiper UI | **VETADO**: no melhor texto do próprio site, a versão gratuita exige crédito (excluído pela política) e o FAQ veda o uso «as-is» em projeto comercial |
 | 3 | Animate.css | **LIBERADO** para quem instala do npm: o 4.1.1 traz LICENSE MIT. A Hippocratic só vale para o código tirado do GitHub depois de 13/09/2021. Fixar a versão |
 | 4 | Arquivos gratuitos do LottieFiles | **CONDICIONAL, arquivo a arquivo**: rege a Lottie Simple License, que os Termos de Uso incorporam e que a página de cada arquivo exibe. Uso comercial sem crédito; fora do kit |
-| 5 | Pacotes do Motion+ no npm | **Não viola os Termos** (eles só obrigam quem compra) e a letra do MIT permite; mas o fabricante vende o produto como exclusivo de membros. **VETADO sem compra**; com compra (Team, por serem três sócios), serve ao site e não vai ao kit |
+| 5 | Pacotes do Motion+ no npm | **Não viola os Termos** (eles só obrigam quem compra) e a letra do MIT permite; mas o fabricante vende o produto como exclusivo de membros. **VETADO sem compra**; com compra (Team, por serem dois sócios desde 28.11.2026; eram três), serve ao site e não vai ao kit |
 | 6 | Codrops, cláusula antiga | **CONDICIONAL**: a cláusula permite expressamente «websites … intended for sale»; veda só entregar ou revender o demo «as-is», redistribuir e «pluginizar». Serve ao site de cliente, integrado; não vai ao kit |
 | 7 | React Bits copiado em repositórios MIT | **O argumento não se aplica** a nenhum dos casos achados: o LightRays (21/07/2025) e o Grainient (03/02/2026) nasceram depois da restrição, que existe desde 08/02/2025, e as cópias são de 2026. Esses arquivos seguem a licença atual do React Bits (CONDICIONAL) |
 
@@ -199,7 +199,7 @@ O veredito da frente 1 fica; o motivo operante é o da frente 2.
 - **Para o Atlas: VETADO sem compra,** pela regra do «pago» e pelo risco.
 - **Com compra:**
   - o Solo cobre uma pessoa;
-  - com três sócios, o certo é o Team, por assento;
+  - com dois sócios desde 28.11.2026 (eram três), o certo continua o Team, por assento (A CONFIRMAR no preço do Motion+ para dois assentos);
   - o uso em site de cliente é «commercial project» permitido;
   - a Builder's Licence só se aplicaria a quem revende a capacidade do Motion+;
   - o código não vai ao kit (Termos, 4.2).

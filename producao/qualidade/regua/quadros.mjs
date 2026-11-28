@@ -27,7 +27,9 @@
 //   p95    o 95º percentil do intervalo entre quadros inteiros: 1 batida (16,7 ms)
 //   pior   o maior intervalo: até 3 batidas (50 ms, o limiar da tarefa longa e do long-animation-frame)
 // Porta no celular 4× e na mesa; no celular 6×, aviso, com a régua de 90%, 2 batidas e 6 batidas (100 ms, a barreira
-// de hoje). A ocupação da linha principal durante o gesto se relata (a folga do aparelho), sem reprovar.
+// de hoje). Desde a decisão 47 (27.11.2026), a navegação a 4× ou mais sai como aviso, medida na régua da porta (soAviso);
+// desde a decisão 49 (27.11.2026, o item 2 do fechamento), também a 2×.
+// A ocupação da linha principal durante o gesto se relata (a folga do aparelho), sem reprovar.
 //
 // Desde 10.11.2026 (T4 e L4 de producao/estudos/2026-11-10-limitantes-de-design/correcoes/):
 //   o pé da tela  no perfil de celular, o quadro parcial cujo intervalo traz `Swap skipped.` (categoria viz: o que muda
@@ -482,7 +484,14 @@ export async function medir(navegador, url, perfil, gesto, extras = {}) {
   }
 }
 
-export function veredito(m, perfil) {
+// A navegação com a CPU estrangulada (a decisão 47, 27.11.2026, a 4× ou mais; a decisão 49, 27.11.2026, também a 2×: o
+// pior quadro de 4 a 6 batidas nas 8 páginas, a parte BI): a montagem da página nova pelo React (53 a 66 ms a 4×) não se
+// divide sem reescrever as páginas; o número se mede na régua da porta, mas sai como aviso. A rolagem, em todo perfil, e
+// a navegação sem estrangulamento seguem na porta.
+export const soAviso = (perfil, gesto) => gesto === "navegacao" && perfil.cpu >= 2;
+
+export function veredito(m, perfil, gesto) {
+  const porta = perfil.porta && !soAviso(perfil, gesto);
   const regua = perfil.porta ? CRITERIO.porta : CRITERIO.aviso;
   const acima = [
     m.emDia != null && m.emDia < regua.emDia && `em dia ${(m.emDia * 100).toFixed(1)}% (< ${regua.emDia * 100}%)`,
@@ -495,7 +504,7 @@ export function veredito(m, perfil) {
     perfil.gpuMs && m.gpuP95Ms != null && m.gpuP95Ms > perfil.gpuMs && `GPU p95 de ${m.gpuP95Ms} ms por quadro (> ${perfil.gpuMs} ms)`,
     m.software && "medida em desenho por software (o WebGL no SwiftShader): o número não vale como prova",
   ].filter(Boolean);
-  const resultado = acima.length ? (perfil.porta ? "reprova" : "aviso") : avisos.length ? "aviso" : "aprova";
+  const resultado = acima.length ? (porta ? "reprova" : "aviso") : avisos.length ? "aviso" : "aprova";
   return { acima, avisos, resultado };
 }
 
@@ -560,6 +569,16 @@ function autoteste() {
   certo(veredito({ emDia: 1, p95: 1, pior: 1, gpuP95Ms: 10 }, PERFIS.mesa).resultado, "aviso", "GPU: acima de 8 ms na mesa, aviso");
   certo(veredito({ emDia: 1, p95: 1, pior: 1, gpuP95Ms: 6 }, PERFIS.mesa).resultado, "aprova", "GPU: 6 ms na mesa aprova");
   certo(veredito({ emDia: 1, p95: 1, pior: 1, software: true }, PERFIS.mesa).resultado, "aviso", "o desenho por software, aviso");
+  // A decisão 47: a navegação a 4× acima da porta é aviso, com o número; a rolagem a 4× e a navegação na mesa (1×) reprovam.
+  const lento = { emDia: 0.9, p95: 1, pior: 6 };
+  const nav4 = veredito(lento, PERFIS.celular4, "navegacao");
+  certo(nav4.resultado, "aviso", "navegação a 4×: aviso");
+  certo(nav4.acima.length, 2, "navegação a 4×: o número na régua da porta");
+  certo(veredito(lento, PERFIS.celular4, "rolagem").resultado, "reprova", "rolagem a 4×: reprova");
+  certo(veredito(lento, PERFIS.mesa, "navegacao").resultado, "reprova", "navegação na mesa: reprova");
+  // A decisão 49: a navegação a 2× também é aviso; a rolagem a 2× segue na porta.
+  certo(veredito(lento, { ...PERFIS.mesa, cpu: 2 }, "navegacao").resultado, "aviso", "navegação a 2×: aviso");
+  certo(veredito(lento, { ...PERFIS.mesa, cpu: 2 }, "rolagem").resultado, "reprova", "rolagem a 2×: reprova");
   console.log("autoteste: a conta dos quadros confere (com o pé da tela e o tempo de GPU)");
 }
 
@@ -655,7 +674,7 @@ if (!direto) {
           ocupacao: mediana(validas.map((m) => m.pesos?.ocupacao)),
           vsync: mediana(validas.map((m) => m.vsync)),
         };
-        const v = validas.length ? veredito(med, perfil) : { acima: ["sem medida válida"], resultado: perfil.porta ? "reprova" : "aviso" };
+        const v = validas.length ? veredito(med, perfil, gesto) : { acima: ["sem medida válida"], resultado: perfil.porta && !soAviso(perfil, gesto) ? "reprova" : "aviso" };
         if (v.resultado === "reprova") reprovadas++;
         // O que pesou: o da vez mediana pelo "em dia".
         const tipica = [...validas].sort((a, b) => a.emDia - b.emDia)[Math.floor((validas.length - 1) / 2)];

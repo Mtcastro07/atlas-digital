@@ -36,7 +36,7 @@ export default function ACozinha() {
             <SetasDaGaleria alvo="lousas-da-semana" rotulos={[textos.setas.anterior, textos.setas.proximo]} />
           </div>
         </div>
-        <ol data-galeria="lousas-da-semana" data-ate-hoje data-cena="fila" aria-label={textos.rotuloDaFila} className="rs-fila-de-lousas" tabIndex={0}>
+        <ol data-galeria="lousas-da-semana" data-ate-hoje data-cena="fila" aria-label={textos.rotuloDaFila} className="rs-fila-de-lousas" tabIndex={0} data-lenis-prevent-horizontal>
           {DE_SEGUNDA_A_SABADO.map((d, ordem) => {
             const prato = pratosDoDia[d]!;
             return (

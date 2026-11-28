@@ -46,13 +46,16 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  keepMounted,
   ...props
 }: SheetPrimitive.Popup.Props & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
+  /** O painel fica montado e oculto quando fechado (o menu do celular: a primeira abertura sem o desenho inicial). */
+  keepMounted?: boolean
 }) {
   return (
-    <SheetPortal>
+    <SheetPortal keepMounted={keepMounted}>
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
@@ -63,7 +66,7 @@ function SheetContent({
         )}
         {...props}
       >
-        {children}
+        {/* O "Fechar" vem antes do conteúdo: é o primeiro do Tab, como está no alto (a parte E, 24.11.2026). */}
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
@@ -82,6 +85,7 @@ function SheetContent({
             <span className="sr-only">Fechar</span>
           </SheetPrimitive.Close>
         )}
+        {children}
       </SheetPrimitive.Popup>
     </SheetPortal>
   )

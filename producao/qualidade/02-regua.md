@@ -526,6 +526,7 @@ node ferramentas/regua/quadros.mjs --autoteste
 - **p95:** o 95º percentil do intervalo entre quadros inteiros.
 - **Pior:** o maior intervalo entre quadros inteiros.
 - **A ocupação da linha principal** durante o gesto se relata, sem reprovar: é a folga que sobra ao aparelho.
+- **A navegação com a CPU a 2× ou mais é aviso** (a 4× desde 27.11.2026, o condutor, decisão 47 do site do Atlas; a 2× desde o mesmo dia, decisão 49, com o pior quadro de 4 a 6 batidas nas 8 páginas do Atlas na mesa larga a 2×): no gesto `navegacao` dos perfis com a CPU a 2× ou mais, o número se mede na régua da classe do perfil, mas o resultado sai como aviso, e não reprova (`soAviso` em `regua/quadros.mjs`). O motivo medido: a montagem da página nova pelo React leva de 53 a 66 ms a 4× e não se divide sem reescrever as páginas. A rolagem, o menu e a figura, em todo perfil, e a navegação sem estrangulamento (a mesa a 1×) seguem na porta.
 - **Por que estes números:**
   - 16,7 ms é o quadro a 60 Hz;
   - 50 ms é o limiar da tarefa longa e do `long-animation-frame` (https://web.dev/articles/long-animation-frames) [FU]: três batidas perdidas seguidas são um tropeço visível;

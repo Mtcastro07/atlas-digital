@@ -550,6 +550,16 @@ html[data-tinta] .od-pasta :focus-visible {
   font-weight: 600;
   transition: background-size 360ms var(--od-saida);
 }
+/* A área de toque de 44 px também na palavra curta ("Onde", "Guias", "Coroa": de 38 a 42 px de largura), sem mudar o
+   desenho: uma margem invisível de 4 px de cada lado (a parte AI, 25.11.2026; WCAG 2.5.8). */
+:is(.od-lapis, .od-lapis-claro) {
+  position: relative;
+}
+:is(.od-lapis, .od-lapis-claro)::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.25rem;
+}
 /* No escuro e no vermelho: a letra no papel, o traço claro. */
 .od-lapis-claro {
   background:

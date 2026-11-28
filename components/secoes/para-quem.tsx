@@ -20,9 +20,10 @@ import { paraQuem, simulador } from "@/conteudo/site";
  */
 export function ParaQuem() {
   return (
-    <Secao id="quem" tom="claro">
+    // As âncoras da tela p5, que corta a seção pela dobra: o começo dela e o título (19.11.2026).
+    <Secao id="quem" tom="claro" data-ancora="secao-seguinte">
       <Envelope>
-        <Titulo linhas={paraQuem.titulo} />
+        <Titulo data-ancora="titulo-seguinte" linhas={paraQuem.titulo} />
         <ul className="mt-14 border-t border-border md:mt-16">
           {paraQuem.publicos.map((publico) => {
             const site = simulador.sites.find((s) => s.plano === publico.plano);
@@ -34,7 +35,7 @@ export function ParaQuem() {
                   <a
                     href={site.caminho}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     className="group/exemplo flex min-h-11 items-center gap-2.5 text-nota no-underline lg:col-span-3"
                   >
                     {/* A cor da marca do site: o ponto no tom do nicho (app/nichos.css). */}
@@ -46,6 +47,8 @@ export function ParaQuem() {
                       </span>
                     </span>
                     <IconeSeta className="ml-auto size-3.5 flex-none text-accent transition-transform duration-300 group-hover/exemplo:translate-x-0.5" />
+                    {/* O aviso da aba nova, só para o leitor de tela (16-acessibilidade, seção 5; 14.11.2026). */}
+                    <span className="sr-only">, abre em nova aba</span>
                   </a>
                 )}
               </li>

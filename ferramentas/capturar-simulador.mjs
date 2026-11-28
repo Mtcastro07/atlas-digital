@@ -42,6 +42,9 @@ if (desconhecidos.length) {
 const SITES = (pedidos.length ? pedidos : TODOS).map((id) => ({ id, caminho: `/demos/${id}` }));
 const APARELHOS = [
   { nome: "computador", largura: 1440, altura: 900, densidade: 0.5, celular: false },
+  // a parte BJ (27.11.2026): a escada de /planos e a miniatura das Portas mostram a tela a ~413 px, que na densidade 2 pede
+  // 826 px; a de 720 saía ampliada 1,147× (a rodada 4 dos críticos)
+  { nome: "computador-1440", largura: 1440, altura: 900, densidade: 1, celular: false },
   { nome: "computador-360", largura: 1440, altura: 900, densidade: 0.25, celular: false },
   { nome: "celular", largura: 390, altura: 844, densidade: 0.75, celular: true },
   { nome: "compartilhar", largura: 1200, altura: 630, densidade: 1, celular: false, formato: "jpeg" },

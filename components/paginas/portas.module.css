@@ -1,0 +1,523 @@
+/* As Portas do início (components/paginas/portas.tsx). Fora da mesa, a galeria de antes, até o N7. Na mesa, a tela 10
+   (o contrato da construção, seção 4.6) e o estado da porta da tela 11 (seção 4.15): o título em (200, 100), o lide logo
+   abaixo, em (200, 243), com 640 px; a grade de quatro colunas a partir de 324, com 24 px de vão; as portas brancas, com
+   a borda a 8% e sem sombra; Para quem e O Atlas grandes (28 px, 32 de respiro, 1fr e 224 px), as outras compactas
+   (18 px, 24 de respiro). No ponteiro, a borda de 8 a 16% e a seta que vira o ponto de bronze, em 160 ms; no toque,
+   0,985; com movimento reduzido, a cor e o ponto mudam sem transform nem transição. .vd-bloco não muda (regra 1.2.7):
+   o fundo branco e a resposta da tela 11 se sobrepõem aqui. */
+
+@media (width >= 64rem) {
+  .secao {
+    height: 900px; /* a janela da tela 10 (o conteúdo vai até 802,6) */
+    padding: 100px 0 0;
+    letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+  }
+  /* o título termina em 218,7 (2 × 59,36 a partir de 100): o lide em 243 */
+  .lide {
+    width: 640px;
+    max-width: 640px;
+    margin-top: 24.28px;
+    text-wrap: balance;
+  }
+  /* o lide termina em 276,6 (24 × 1,4): a grade em 324 */
+  .quadro {
+    margin-top: 47.4px;
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .grandeLi {
+    grid-column: span 2;
+  }
+  .porta,
+  .porta:is(:hover, :focus-visible, :active) {
+    background-color: #fff;
+  }
+  .porta {
+    padding: 24px;
+    border: 1px solid rgb(15 42 71 / 0.08);
+    border-radius: 18px;
+    box-shadow: none;
+    transition: transform 160ms var(--ease-atlas);
+  }
+  .porta:is(:hover, :active) {
+    border-color: rgb(15 42 71 / 0.16);
+  }
+  .porta:active {
+    transform: scale(0.985);
+  }
+  .grande {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 224px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "nome nome" "resumo mini"; /* sem o dado desde a adição 28 (decisões 28 e 29, 25.11.2026) */
+    column-gap: 28px;
+    padding: 32px;
+    border-radius: 28px;
+  }
+  .nome {
+    gap: 16px;
+    font-size: var(--text-interface);
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .grande .nome {
+    grid-area: nome;
+  }
+  .nome > svg {
+    width: 14px;
+    height: 14px;
+    translate: none; /* o group-hover:translate-x-1.5 do celular escreve a propriedade translate */
+    transform: none;
+    transition:
+      transform 160ms var(--ease-atlas),
+      opacity 160ms var(--ease-atlas);
+  }
+  /* o ponto de bronze, o narrador, no lugar da seta */
+  .nome::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      transform 160ms var(--ease-atlas),
+      opacity 160ms var(--ease-atlas);
+    pointer-events: none;
+  }
+  .porta:is(:hover, :focus-visible, :active) .nome > svg {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  .porta:is(:hover, :focus-visible, :active) .nome::after {
+    opacity: 1;
+    transform: none;
+  }
+  .resumo {
+    margin-top: 20px;
+    max-width: 32ch;
+    font-size: var(--text-interface);
+    line-height: 1.45;
+  }
+  .grande .resumo {
+    grid-area: resumo;
+    margin-top: 24px;
+    font-size: var(--text-controle);
+    line-height: 1.5;
+  }
+  /* a miniatura: ocupa a altura do texto e não a dita (contain: size) */
+  .miniatura {
+    grid-area: mini;
+    margin-top: 24px;
+    gap: 4px;
+    overflow: hidden;
+    contain: size;
+    border-radius: 18px;
+    background: var(--background);
+  }
+  .atlas .miniatura {
+    position: relative;
+  }
+  /* só os retratos dos sócios (dois desde 28.11.2026, a decisão 55), centrados na miniatura (a parte AK; decisoes.md, item 33): com o globo em cima, a porta mais
+     baixa da adição 28 os cortava embaixo */
+  .retratos {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .retratos > img {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+/* A prévia da Nutrição (a parte U: "a versão que copia a página planos"), na mesa e no celular: a caixa enche a
+   miniatura no tom do site (.vd-previa, app/nichos.css), e a tela da mesa entra a 14% do alto e 7% de lado, com 86% da
+   largura, os cantos de cima e a sombra, como em secoes/planos.tsx. */
+.previa {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.demo {
+  position: absolute;
+  top: 14%;
+  left: 7%;
+  width: 86%;
+  max-width: none;
+  height: auto;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.7);
+  outline: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: reduce) {
+  .porta,
+  .nome > svg,
+  .nome::after {
+    transition: none;
+  }
+  .porta:active,
+  .porta:is(:hover, :focus-visible, :active) .nome > svg,
+  .porta:is(:hover, :focus-visible, :active) .nome::after {
+    transform: none;
+  }
+}
+
+/* Os hovers refinados (22.11.2026; app/movimento.css, "os hovers refinados"): com ponteiro fino, a porta leva o ponto.
+   A borda de repouso (8%) fica; a acesa vem numa camada de 1 px a 8,7% por cima, que soma os 16% de antes só por
+   opacidade. O ponto parado no lugar da seta sai: agora ele viaja no trilho, na base da porta, entre os respiros (24
+   px nas compactas, 32 nas grandes), a 12 e a 16 px da borda. No toque, a porta fica como era. */
+@media (width >= 64rem) and (hover: hover) and (pointer: fine) {
+  .porta {
+    overflow: visible;
+  }
+  .porta:is(:hover, :active) {
+    border-color: rgb(15 42 71 / 0.08);
+  }
+  .porta::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid rgb(15 42 71 / 0.087);
+    opacity: 0;
+    transition: opacity var(--hover-luz-sai) var(--hover-luz);
+    pointer-events: none;
+  }
+  .porta:hover::after {
+    opacity: 1;
+    transition: opacity var(--hover-luz-entra) var(--hover-luz);
+  }
+  .porta:focus-visible::after {
+    opacity: 1;
+    transition: none;
+  }
+  .nome::after {
+    display: none;
+  }
+  .nome > svg {
+    transition:
+      transform var(--hover-porta-seta-sai) var(--hover-volta),
+      opacity var(--hover-porta-seta-sai) var(--hover-luz);
+  }
+  .porta:hover .nome > svg {
+    transition:
+      transform var(--hover-porta-seta-entra) var(--hover-entra),
+      opacity var(--hover-porta-seta-entra) var(--hover-luz);
+  }
+  .porta:focus-visible .nome > svg {
+    transition: none;
+  }
+  .porta :global(.hv-trilho),
+  .porta :global(.hv-leva) {
+    left: 24px;
+    right: 24px;
+  }
+  .porta :global(.hv-trilho) {
+    bottom: 12px;
+  }
+  .porta :global(.hv-leva) {
+    bottom: 8px;
+  }
+  .grande :global(.hv-trilho),
+  .grande :global(.hv-leva) {
+    left: 32px;
+    right: 32px;
+  }
+  .grande :global(.hv-trilho) {
+    bottom: 16px;
+  }
+  .grande :global(.hv-leva) {
+    bottom: 12px;
+  }
+  :global(.ambiente-pausado) .nome > svg,
+  :global(.movimento-reduzido) .nome > svg {
+    transform: none !important;
+  }
+}
+@media (width >= 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .nome > svg {
+    transform: none !important;
+  }
+}
+
+/* No celular, abaixo de 768 px (N7.2, a parte K; a tela m06-a): a galeria centrada e encaixada, com a folga de cada lado
+   que centra a porta de 300 px em qualquer largura (50vw: o padding em % se mediria pelo quadro, e não pela fila que
+   sangra até a borda); a porta na pele do cartão; as duas grandes com a miniatura entre o dado e o resumo (order); o
+   resumo no pé; o trilho em seis traços de 28 px, com a vez em bronze andando com a rolagem da galeria
+   (animation-timeline, como o polegar de vidro.css). No toque, a porta afunda (0,985) e a seta vira o ponto (a tela 11). */
+@media (width < 48rem) {
+  .secao {
+    padding-top: 88px;
+  }
+  .cabeca {
+    gap: 16px;
+  }
+  .quadro {
+    margin-top: 36px;
+  }
+  .grade {
+    gap: 12px;
+    padding: 8px calc(50vw - 150px) 28px;
+    scroll-padding-inline: calc(50vw - 150px);
+  }
+  .grade > li {
+    flex: 0 0 min(300px, calc(100vw - 60px));
+    scroll-snap-align: center;
+  }
+  .porta {
+    min-height: 372px;
+    padding: 22px 22px 24px;
+    border: 0;
+    border-radius: 28px;
+    background-color: #fff;
+    box-shadow: 0 20px 40px -24px rgb(15 42 71 / 0.22);
+    transition: transform 120ms var(--ease-atlas);
+  }
+  .porta:active {
+    transform: scale(0.985);
+  }
+  .nome {
+    min-height: 24px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  /* a seta vira o ponto de bronze no toque */
+  .nome::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .porta:active .nome > svg {
+    opacity: 0;
+  }
+  .porta:active .nome::after {
+    opacity: 1;
+  }
+  .resumo {
+    order: 1;
+    max-width: none;
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .miniatura {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 120px;
+    margin-top: 16px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--background);
+  }
+  .previa {
+    position: absolute;
+    inset: 0;
+  }
+  .retratos {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .retratos > img {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border: 3px solid var(--background);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .retratos > img + img {
+    margin-left: -10px;
+  }
+  .trilho {
+    width: 198px;
+    margin: 0 auto;
+    border-radius: 0;
+    overflow: visible;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--foreground) 14%, transparent) 0 28px, transparent 28px 34px);
+  }
+  .trilho::after {
+    width: 28px;
+    border-radius: 1px;
+    animation-name: avanco;
+  }
+}
+/* Os desenhos das portas compactas no celular e, desde a decisão 49 (27.11.2026, o item 7 da rodada 4), também na mesa,
+   na caixa da miniatura, abaixo do resumo. */
+@media (width < 48rem), (width >= 64rem) {
+  /* Os desenhos das portas compactas (a parte U), na caixa da miniatura, sem texto: o que a página tem. A tinta é o
+     marinho a 18% e o bronze só numa peça; nada se move. */
+  .desenho > i {
+    position: absolute;
+    display: block;
+  }
+  /* O trabalho: o itinerário dos Passos, uma linha com as quatro estações, a primeira em bronze */
+  .desenho[data-desenho="trabalho"]::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: 50%;
+    border-top: 1px solid rgb(15 42 71 / 0.28);
+  }
+  .desenho[data-desenho="trabalho"] > i {
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--background);
+    box-shadow: inset 0 0 0 1.5px rgb(15 42 71 / 0.45);
+  }
+  .desenho[data-desenho="trabalho"] > i:nth-child(1) {
+    left: 14%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .desenho[data-desenho="trabalho"] > i:nth-child(2) {
+    left: 38%;
+  }
+  .desenho[data-desenho="trabalho"] > i:nth-child(3) {
+    left: 62%;
+  }
+  .desenho[data-desenho="trabalho"] > i:nth-child(4) {
+    left: 86%;
+  }
+  /* Planos: os três degraus da escada de preços, o do meio em bronze (o mais escolhido) */
+  .desenho[data-desenho="planos"] > i {
+    bottom: 0;
+    width: 22%;
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(15 42 71 / 0.18);
+  }
+  .desenho[data-desenho="planos"] > i:nth-child(1) {
+    left: 14%;
+    height: 38%;
+  }
+  .desenho[data-desenho="planos"] > i:nth-child(2) {
+    left: 39%;
+    height: 56%;
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .desenho[data-desenho="planos"] > i:nth-child(3) {
+    left: 64%;
+    height: 74%;
+  }
+  .desenho[data-desenho="planos"] > i:nth-child(4) {
+    display: none;
+  }
+  /* Orçamento: as chapas da maquete do montador (a parte Q), a da frente com a Agenda marcada em bronze */
+  .desenho[data-desenho="orcamento"] > i {
+    left: calc(50% - 64px);
+    top: calc(50% - 30px);
+    width: 104px;
+    height: 66px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(15 42 71 / 0.5), 0 10px 18px -14px rgb(15 42 71 / 0.6);
+  }
+  .desenho[data-desenho="orcamento"] > i:nth-child(1) {
+    transform: translate(36px, -27px);
+  }
+  .desenho[data-desenho="orcamento"] > i:nth-child(2) {
+    transform: translate(24px, -18px);
+  }
+  .desenho[data-desenho="orcamento"] > i:nth-child(3) {
+    transform: translate(12px, -9px);
+  }
+  .desenho[data-desenho="orcamento"] > i:nth-child(4) {
+    background:
+      linear-gradient(var(--accent), var(--accent)) 30% 58% / 14px 9px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 62% 82% / 14px 9px no-repeat,
+      repeating-linear-gradient(90deg, rgb(15 42 71 / 0.1) 0 14px, transparent 14px 18px) 10px 26px / 84px 9px no-repeat,
+      repeating-linear-gradient(90deg, rgb(15 42 71 / 0.1) 0 14px, transparent 14px 18px) 10px 39px / 84px 9px no-repeat,
+      repeating-linear-gradient(90deg, rgb(15 42 71 / 0.1) 0 14px, transparent 14px 18px) 10px 52px / 84px 9px no-repeat,
+      linear-gradient(rgb(15 42 71 / 0.16), rgb(15 42 71 / 0.16)) 10px 11px / 36px 4px no-repeat,
+      #fff;
+  }
+  /* Dúvidas: as perguntas fechadas, uma sob a outra, cada uma com o "+"; a primeira aberta, com o bronze */
+  .desenho[data-desenho="duvidas"] > i {
+    left: 10%;
+    right: 10%;
+    height: 22px;
+    border-bottom: 1px solid rgb(15 42 71 / 0.14);
+    background:
+      linear-gradient(rgb(15 42 71 / 0.45), rgb(15 42 71 / 0.45)) right 2px top 7px / 9px 1.5px no-repeat,
+      linear-gradient(rgb(15 42 71 / 0.45), rgb(15 42 71 / 0.45)) right 5.75px top 3.25px / 1.5px 9px no-repeat,
+      linear-gradient(rgb(15 42 71 / 0.18), rgb(15 42 71 / 0.18)) left 0 top 5px / 58% 5px no-repeat;
+  }
+  .desenho[data-desenho="duvidas"] > i:nth-child(1) {
+    top: 16%;
+    background:
+      linear-gradient(var(--accent), var(--accent)) right 2px top 7px / 9px 1.5px no-repeat,
+      linear-gradient(rgb(15 42 71 / 0.18), rgb(15 42 71 / 0.18)) left 0 top 5px / 64% 5px no-repeat;
+  }
+  .desenho[data-desenho="duvidas"] > i:nth-child(2) {
+    top: 36%;
+  }
+  .desenho[data-desenho="duvidas"] > i:nth-child(3) {
+    top: 56%;
+  }
+  .desenho[data-desenho="duvidas"] > i:nth-child(4) {
+    top: 76%;
+  }
+}
+@media (width >= 64rem) {
+  /* no pé da porta, e não logo abaixo do resumo: com o resumo de Dúvidas em duas linhas, o desenho dela subia ~37 px em
+     relação aos outros três (a rodada 5, item 13) */
+  .compacta .resumo {
+    margin-bottom: 20px;
+  }
+  .compacta .desenho {
+    position: relative;
+    display: block;
+    height: 120px;
+    margin-top: auto;
+    contain: none;
+  }
+}
+@media (width < 48rem) and (prefers-reduced-motion: reduce) {
+  .porta {
+    transition: none;
+  }
+  .porta:active {
+    transform: none;
+  }
+}
+@keyframes avanco {
+  to {
+    translate: 170px 0;
+  }
+}

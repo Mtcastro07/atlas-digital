@@ -24,6 +24,16 @@ export type Modulo = {
   porPagina?: boolean;
 };
 
+/**
+ * A condição de fundação na conta e na mensagem do montador (a parte AC, 25.11.2026; decisoes.md, item 26): metade da
+ * criação do plano, nunca dos módulos nem da mensalidade (a ata, IV.3). Os valores (R$ 450, R$ 750 e R$ 1.200) foram
+ * confirmados pelo condutor em 25.11.2026 e saem daqui, do preço do plano, sem número gravado à parte.
+ */
+export const fundacaoNaConta = { rotulo: "Condição de fundação", vaga: "se ainda houver vaga" };
+// a decisão 50 (27.11.2026): o início da mensalidade e a permanência, na mensagem do WhatsApp
+export const mensalidadeNaMensagem = "só a partir do primeiro cliente que chegar pelo site (o primeiro pedido ou agendamento feito pelo WhatsApp ou pelo formulário dele), com permanência mínima de 6 meses";
+export const criacaoNaFundacao = (plano: Pick<Plano, "criacao">) => plano.criacao / 2;
+
 export const planos: Plano[] = [
   {
     id: "essencial",
@@ -34,7 +44,8 @@ export const planos: Plano[] = [
       "Até três páginas",
       "Redação dos textos incluída",
       "Botão de WhatsApp e mapa",
-      "Otimização para a busca local",
+      // Desde 19.11.2026, no lugar de "Otimização para a busca local" (a T5 do contrato da construção; N2, seção 9).
+      "Pronto para o Google e para as respostas de IA.",
       // Até 16/10, "Movimento: revelação e transições" (o jargão da agência; Impeccable, heurística 2). O mesmo fato.
       "Conteúdo que aparece ao rolar e troca suave de página",
     ],
@@ -51,7 +62,9 @@ export const planos: Plano[] = [
       "Uma funcionalidade sob medida",
       "Relatório mensal de acessos",
       // Até 16/10, "Movimento: galeria, vidro e navegação viva". A navegação viva é o menu que marca a página aberta.
-      "Galeria de fotos que se passa com o dedo, cabeçalho de vidro e menu que marca a página aberta",
+      "Galeria de fotos que se passa com o dedo e menu que marca a página aberta",
+      // Nos três planos, desde 19.11.2026 (a T5; N2, seção 9): aqui e no Completo, como último item.
+      "Pronto para o Google e para as respostas de IA.",
     ],
   },
   {
@@ -66,6 +79,7 @@ export const planos: Plano[] = [
       "Atendimento prioritário",
       // Até 16/10, "Movimento: camada completa".
       "Todos os efeitos de movimento",
+      "Pronto para o Google e para as respostas de IA.",
     ],
   },
 ];
@@ -110,4 +124,10 @@ export const modulosDoMontador = modulos.filter((m) => !m.porPagina);
 export const faixaDePreco = {
   minimo: Math.min(...planos.map((p) => p.criacao)),
   maximo: Math.max(...planos.map((p) => p.criacao)),
+};
+
+/** A mensalidade, do menor ao maior plano (o rodapé e a descrição do negócio; a T7 do contrato da construção). */
+export const faixaDeMensalidade = {
+  minimo: Math.min(...planos.map((p) => p.mensal)),
+  maximo: Math.max(...planos.map((p) => p.mensal)),
 };

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- A autoconferência do contraste sobre mídia em movimento (contraste.mjs, medirContrasteSobreMidia; desde 10.11.2026):
+     o texto branco sobre um vídeo que alterna o preto e o branco (tem de reprovar) e sobre um vídeo escuro constante (tem
+     de aprovar). Os dois vídeos são sintéticos, de 2 s, feitos com o ffmpeg do Playwright a partir de quadros chapados. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoconferência do contraste sobre mídia</title>
+<style>
+  body { margin: 0; font: 32px/1.2 system-ui, sans-serif; background: #fff; }
+  .cena { position: relative; height: 360px; margin-bottom: 40px; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  p { position: relative; margin: 0; padding: 140px 24px 0; color: #fff; font-size: 16px; }
+</style>
+<body>
+  <div class="cena"><video src="autoconferencia-midia-alterna.webm" muted loop autoplay playsinline></video><p id="alterna">Texto sobre o vídeo que alterna</p></div>
+  <div class="cena"><video src="autoconferencia-midia-escuro.webm" muted loop autoplay playsinline></video><p id="escuro">Texto sobre o vídeo escuro</p></div>
+  <!-- A parte AI (25.11.2026): a letra pintada por degradê fica fora (vai à mão, como na passagem estática), e a letra
+       branca misturada por difference sobre o vídeo que alterna se mede pela cor desenhada (preta no branco): aprova. -->
+  <div class="cena"><video src="autoconferencia-midia-alterna.webm" muted loop autoplay playsinline></video><p id="degrade" style="background: linear-gradient(90deg, #fff, #ddd); -webkit-background-clip: text; background-clip: text; color: transparent">Texto em degradê sobre o vídeo</p></div>
+  <div class="cena" style="isolation: isolate"><video src="autoconferencia-midia-alterna.webm" muted loop autoplay playsinline></video><p id="misturado" style="mix-blend-mode: difference">Texto misturado sobre o vídeo</p></div>
+</body>
+</html>

@@ -76,7 +76,7 @@ descricao: "O que cada plano — Essencial, Profissional e Completo — entrega,
 
 *As páginas legais — o aviso de privacidade e a declaração de acessibilidade — não contam no limite de páginas do plano (RATIFICADO): são obrigação, não conteúdo (`17-conformidade-e-normas.md`, seção 4).*
 
-> **DEPENDE DOS SÓCIOS (o movimento por plano).** A ata v3.0, IV.2.1, diz, na linha "Movimento": "Revelação e transições" (Essencial), "Galeria, vidro e navegação viva" (Profissional), "Camada completa" (Completo). A regra nova faz do plano a quantidade de cenas coreografadas (até duas, até quatro, sem limite), e não a técnica; os números são ponto de partida comercial, sem medida, e os sócios os fixam (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2). Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.
+> **DEPENDE DOS SÓCIOS (o movimento por plano).** A ata v3.0, IV.2.1, diz, na linha "Movimento": "Revelação e transições" (Essencial), "Galeria, vidro e navegação viva" (Profissional), "Camada completa" (Completo). A regra nova faz do plano a quantidade de cenas coreografadas (até duas, até quatro, sem limite), e não a técnica; os números são ponto de partida comercial, sem medida, e os sócios os fixam (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.2). Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.
 
 > **DECIDIDO pelos três sócios em 11.11.2026 (o prazo)** (revê a ata v3.0, IV.4; fixado em 15.11.2026): o relógio conta do briefing completo; o dia seguinte (D+1) é inteiro do MVP, apresentado ao cliente no fim dele; as duas checagens no D+5 e no D+10 e a entrega final no D+15, em dias corridos (`01-processo.md`, seção 3). Revoga o prazo próprio da direção de arte (2, 3 e 5 dias úteis) e a publicação em 7, 10 ou 15 dias úteis depois da aprovação do rascunho.
 
@@ -434,7 +434,7 @@ O que precisa estar verde para o rascunho sair e para a publicação; o detalhe 
 | Imersão e direção de arte (a etapa principal: `00-principios.md`, seção 7.1) | Matheus Castro Oliveira de Luna Garcia, com o Claude Code | 6–10 h | 10–16 h | 16–30 h |
 | Construção do rascunho (código e texto), pelas telas aprovadas | **Claude Code**, sob direção | Execução | Execução | Execução, inclusive as funcionalidades |
 | Revisão: régua, anti-IA, texto | Claude Code e Matheus Castro Oliveira de Luna Garcia | 1 h | 2 h | 3–4 h |
-| Conformidade | Matheus Azevedo Abreu | 30 min | 1 h | 1–2 h |
+| Conformidade | A definir pelos sócios (decisão 55) | 30 min | 1 h | 1–2 h |
 | Rodadas e publicação | Claude Code e o sócio de desenvolvimento | 1–2 h | 2–3 h | 4–6 h |
 | **Horas de sócio, estimadas** | | **~9–14 h** | **~17–24 h** | **~27–45 h** |
 
@@ -443,4 +443,4 @@ O que precisa estar verde para o rascunho sair e para a publicação; o detalhe 
 - **Por hora de sócio, contra a criação cheia:** ~R$ 64–100 no Essencial, ~R$ 63–88 no Profissional, ~R$ 53–89 no Completo (a conta: R$ 900, R$ 1.500 e R$ 2.400 divididos pelos totais acima; antes, ~R$ 150–225, ~R$ 115–165 e ~R$ 110–160). Na Condição de Fundação, pela metade. **A DECIDIR** pelos sócios (o quadro abaixo).
 - **Medição:** medir as horas reais no primeiro cliente de cada plano e corrigir esta tabela.
 
-> **DEPENDE DOS SÓCIOS (as horas e o preço).** A ata v3.0, IV.2, fixa a criação em R$ 900 (Essencial), R$ 1.500 (Profissional) e R$ 2.400 (Completo), e IV.3, a metade na Condição de Fundação (seção 2 e seção 7). A regra nova põe a direção de arte como a maior parcela das horas, e o preço por hora de sócio cai para menos da metade. Se o preço muda, ou se os primeiros sites se tratam como investimento de vitrine, decidem os sócios (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.5). Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.
+> **DEPENDE DOS SÓCIOS (as horas e o preço).** A ata v3.0, IV.2, fixa a criação em R$ 900 (Essencial), R$ 1.500 (Profissional) e R$ 2.400 (Completo), e IV.3, a metade na Condição de Fundação (seção 2 e seção 7). A regra nova põe a direção de arte como a maior parcela das horas, e o preço por hora de sócio cai para menos da metade. Se o preço muda, ou se os primeiros sites se tratam como investimento de vitrine, decidem os sócios (`../estudos/2026-11-08-limitadores-e-conducao.md`, seção 7.5). Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.

@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 import { quandoOcioso } from "@/lib/ocioso";
+import { EVENTO_DA_QUALIDADE, nivel } from "@/lib/qualidade";
 
 /** Uniformes do shader de liquid-glass-js, com os valores afinados do plugin. */
 type Configuracao = {
@@ -54,6 +55,9 @@ const DESFOQUE_POR_RAIO = 0.35;
 
 type Filtro = { id: string; no: SVGFilterElement; usos: number };
 const filtros = new Map<string, Filtro>();
+/** Os mapas já assados, pela mesma chave do filtro: a troca de página solta o filtro e o refaz igual; sem isto, cada
+ *  navegação repetia o laço por pixel e o PNG (35 a 40 ms por elemento no perfil largo a 4×; a parte BA). Os 8 últimos. */
+const mapas = new Map<string, { url: string; escala: number }>();
 let definicoes: SVGSVGElement | null = null;
 let proximoId = 0;
 
@@ -67,6 +71,10 @@ function suportaRefracao() {
   if (marcas) return marcas.some((m) => /Chromium|Google Chrome|Microsoft Edge/i.test(m.brand));
   return /Chrome\//.test(navigator.userAgent);
 }
+
+/** Refrata onde o motor pinta o filtro e o sistema não pede menos transparência (em qualquer ponteiro, desde a parte L);
+ *  desde a parte BA, só na qualidade cheia (lib/qualidade.ts): a refração é o filtro mais caro do vidro. */
+const podeRefratar = () => nivel() === 2 && suportaRefracao() && !window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
 
 function raioEmPx(calculado: string, w: number, h: number) {
   const valor = parseFloat(calculado) || 0;
@@ -172,7 +180,13 @@ function obterFiltro(chave: string, w: number, h: number, raio: number, paginaW:
     existente.usos++;
     return existente;
   }
-  const { url, escala } = mapaDeDeslocamento(w, h, raio, paginaW, paginaH, c);
+  let assado = mapas.get(chave);
+  if (!assado) {
+    assado = mapaDeDeslocamento(w, h, raio, paginaW, paginaH, c);
+    mapas.set(chave, assado);
+    if (mapas.size > 8) mapas.delete(mapas.keys().next().value!);
+  }
+  const { url, escala } = assado;
   const id = `vidro-liquido-${proximoId++}`;
 
   // A região do filtro passa da caixa pelo alcance do deslocamento mais o
@@ -270,25 +284,24 @@ function refratar(el: HTMLElement) {
  * - data-vidro-desfoque: o blurRadius do shader (padrão 2, vidro claro).
  * - data-vidro-intensidade: multiplica a dobra da borda (padrão 1).
  * - --vidro-filtro (CSS): funções de filtro somadas depois da refração.
- * Só no Chromium, com ponteiro fino (computador) e sem pedido de menos
- * transparência; nos demais — inclusive no celular, onde assar os mapas
- * custaria processador num aparelho modesto —, fica o backdrop-filter do
- * CSS (vidro fosco). Os mapas são assados com o navegador ocioso, depois
+ * Só no Chromium e sem pedido de menos transparência; nos demais (o
+ * Safari, que não pinta o filtro), fica o backdrop-filter do CSS (vidro
+ * fosco). Até 23.11.2026, só com ponteiro fino: o celular ficava sem, pelo
+ * custo de assar os mapas num aparelho modesto; desde a parte L, também no
+ * toque (o condutor: "não se preocupe com custo ou processamento"). Os mapas são assados com o navegador ocioso, depois
  * da carga, e refeitos quando o elemento ou a janela mudam de tamanho —
  * e a cada troca de página (fica no layout). Não desenha nada.
  */
 export function VidroLiquido() {
   const caminho = usePathname();
   useEffect(() => {
-    if (!suportaRefracao()) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+    if (!podeRefratar()) return;
 
     let desligar: (() => void)[] = [];
     let espera: ReturnType<typeof setTimeout> | undefined;
     const ligar = () => {
       desligar.forEach((f) => f());
-      desligar = [...document.querySelectorAll<HTMLElement>("[data-vidro-liquido]")].map(refratar);
+      desligar = nivel() === 2 ? [...document.querySelectorAll<HTMLElement>("[data-vidro-liquido]")].map(refratar) : [];
     };
     // A janela mudou de tamanho: a refração de todos muda (é proporcional à
     // janela). Espera o arraste terminar para refazer.
@@ -296,13 +309,21 @@ export function VidroLiquido() {
       clearTimeout(espera);
       espera = setTimeout(ligar, 180);
     };
+    // a qualidade desceu (o aparelho atrasava quadros): a refração sai, fica o desfoque do CSS
+    const aoBaixar = () => {
+      clearTimeout(espera);
+      desligar.forEach((f) => f());
+      desligar = [];
+    };
     const cancelarOcioso = quandoOcioso(ligar);
     window.addEventListener("resize", aoRedimensionar, { passive: true });
+    window.addEventListener(EVENTO_DA_QUALIDADE, aoBaixar);
 
     return () => {
       cancelarOcioso();
       clearTimeout(espera);
       window.removeEventListener("resize", aoRedimensionar);
+      window.removeEventListener(EVENTO_DA_QUALIDADE, aoBaixar);
       desligar.forEach((f) => f());
     };
   }, [caminho]);

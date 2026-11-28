@@ -117,7 +117,7 @@ Todos os doze seguem a mesma ordem, para que se encontre a mesma coisa no mesmo 
 
 - **Regra:** a rolagem com inércia é opção da direção em qualquer nicho, nas condições de `../09-movimento.md`, seção 15.3 (desde 08.11.2026, pelo condutor). A medida de setembro (abaixo) diz onde ela é esperada; não a veda. Até 08.11.2026: "sem rolagem com inércia em nenhum dos doze" (ata v3.0, V).
 
-  > **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). **Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso** (`../09-movimento.md`, seção 5, item 8; `../13-tecnologia-e-estrutura.md`, seção 9.1).
+  > **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo" (DECIDIDO). **Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso** (`../09-movimento.md`, seção 5, item 8; `../13-tecnologia-e-estrutura.md`, seção 9.1).
 - **Objetivo:** medido em setembro de 2026 [V]: inércia é assinatura de alto padrão e hospitalidade, e quase não aparece no negócio de bairro. Entra quando a marca pede o peso da rolagem, e não por omissão.
 
 | Segmento | Uso de inércia nas referências |

@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { paginaDe, type IdDaPagina } from "@/conteudo/site";
 
 // Os metadados de cada página do site (título, descrição, endereço
-// canônico e compartilhamento). A imagem de compartilhamento é a mesma
-// em todas: o cartão da marca (public/compartilhar.png, gerado por
-// ferramentas/capturar-compartilhamento.mjs). Os sites de exemplo
+// canônico e compartilhamento). A imagem de compartilhamento do início é o
+// cartão da marca (public/compartilhar.png); a de cada página interna, desde
+// a decisão 55 (28.11.2026), um cartão composto como o do início
+// (public/compartilhar/<id>.jpg; até ali, a foto da abertura). As duas saem de
+// ferramentas/capturar-compartilhamento.mjs. Os sites de exemplo
 // (app/demos/) usam metadadosDoExemplo, abaixo: o cartão deles é a primeira
 // tela do próprio site.
 
@@ -13,11 +15,15 @@ const imagemDeCompartilhamento = {
   url: "/compartilhar.png",
   width: 1200,
   height: 630,
-  alt: "Atlas Digital — sua empresa online em 24h. Sites para o comércio local de Niterói.",
+  alt: "Atlas Digital — o rascunho do seu site em 24h. Sites para o comércio local de Niterói.",
 };
 
 export function metadadosDaPagina(id: IdDaPagina): Metadata {
   const pagina = paginaDe(id);
+  const imagem =
+    id === "inicio"
+      ? imagemDeCompartilhamento
+      : { url: `/compartilhar/${id}.jpg`, width: 1200, height: 630, alt: `${pagina.titulo}: o cartão da página, com a marca do Atlas.` };
   return {
     title: pagina.titulo,
     description: pagina.descricao,
@@ -29,13 +35,13 @@ export function metadadosDaPagina(id: IdDaPagina): Metadata {
       url: pagina.caminho,
       title: pagina.titulo,
       description: pagina.descricao,
-      images: [imagemDeCompartilhamento],
+      images: [imagem],
     },
     twitter: {
       card: "summary_large_image",
       title: pagina.titulo,
       description: pagina.descricao,
-      images: [imagemDeCompartilhamento.url],
+      images: [imagem.url],
     },
   };
 }

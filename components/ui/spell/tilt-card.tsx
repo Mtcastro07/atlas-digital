@@ -37,7 +37,8 @@ export function TiltCard({ children, className = "", limite = 8, raio }: Props) 
     let ponteiro: PointerEvent | null = null;
     const aplicar = () => {
       quadro = 0;
-      if (!ponteiro) return;
+      // "Reduzir movimento" do site do Atlas (ilhas/reduzir-movimento.tsx): a inclinação para.
+      if (!ponteiro || document.documentElement.classList.contains("movimento-reduzido")) return sair();
       const caixa = fora.getBoundingClientRect();
       const x = (ponteiro.clientX - caixa.left) / caixa.width;
       const y = (ponteiro.clientY - caixa.top) / caixa.height;

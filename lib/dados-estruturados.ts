@@ -29,6 +29,13 @@ export const capaDoAtlas = {
       address: { "@type": "PostalAddress", addressLocality: contato.cidade, addressRegion: contato.estado, addressCountry: "BR" },
       priceRange: `${reais(faixaDePreco.minimo)} – ${reais(faixaDePreco.maximo)}`,
       slogan: metadados.slogan,
+      // O horário do atendimento, o mesmo do Fim e da dúvida 12 (N2, seção 7; o contrato da construção, seção 3.2).
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
     },
   ],
 };

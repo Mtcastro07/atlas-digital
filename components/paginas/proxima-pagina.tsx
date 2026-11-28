@@ -29,6 +29,8 @@ function corDoTraco(k: number, atual: number) {
  * identidade do site). O nome em text-display (40 a 80 px);
  * respiro de 64/96 px (até 03/10, 80/112). O tom alterna com o da seção
  * de cima (escuro por padrão; branco depois de seção escura).
+ * Desde 22.11.2026, com ponteiro fino, os hovers refinados (app/movimento.css): a área é uma porta, e o ponto percorre
+ * o traço da página seguinte, que se enche de bronze; a pílula acende por dentro; o nome fica na tinta.
  */
 export function ProximaPagina({ atual, tom = "escuro" }: { atual: IdDaPagina; tom?: "escuro" | "branco" }) {
   const i = paginasInternas.findIndex((p) => p.id === atual);
@@ -42,12 +44,22 @@ export function ProximaPagina({ atual, tom = "escuro" }: { atual: IdDaPagina; to
           href={proxima ? proxima.caminho : "/"}
           // O início não é pré-buscado: a pré-busca traria as imagens da capa a esta página.
           prefetch={proxima ? undefined : false}
-          className="group block py-16 no-underline md:py-24"
+          className="hv-porta hv-porta-proxima group block py-16 no-underline md:py-24 lg:focus-visible:-outline-offset-4"
         >
           {/* A régua do percurso: uma página por traço. */}
           <span aria-hidden="true" className="flex gap-1.5">
             {paginasInternas.map((p, k) => (
-              <span key={p.id} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ease-atlas ${corDoTraco(k, i)}`} />
+              <span key={p.id} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ease-atlas ${corDoTraco(k, i)}${k === i + 1 ? " hv-percurso" : ""}`}>
+                {/* O traço da página seguinte é o trilho da porta: com ponteiro fino, enche-se de bronze levando o ponto. */}
+                {k === i + 1 && (
+                  <>
+                    <span className="hv-trilho" />
+                    <span className="hv-leva">
+                      <i />
+                    </span>
+                  </>
+                )}
+              </span>
             ))}
           </span>
 
@@ -65,7 +77,7 @@ export function ProximaPagina({ atual, tom = "escuro" }: { atual: IdDaPagina; to
               {/* A pílula é desenho: o vínculo é a área inteira. Sem compressão e sem deslocamento. */}
               <span
                 className={buttonVariants({
-                  className: "pointer-events-none w-fit max-w-full whitespace-normal group-hover:bg-primary-hover group-hover:shadow-[0_10px_30px_-10px_var(--primary)]",
+                  className: "hv-pilula pointer-events-none w-fit max-w-full whitespace-normal group-hover:bg-primary-hover group-hover:shadow-[0_10px_30px_-10px_var(--primary)] lg:group-hover:shadow-none",
                 })}
               >
                 {proxima ? proximaPagina.acoes[proxima.id] : proximaPagina.inicio}

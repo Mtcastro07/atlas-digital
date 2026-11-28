@@ -31,7 +31,7 @@ Uma seção por função do painel deste site (`producao/esteira/14-funcionalida
 
 ## 5. Os dados das pessoas
 - O que o site guarda e por quanto tempo: <do aviso de privacidade publicado>.
-- **Pendente de decisão, Matheus Azevedo Abreu** (`producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E1): o texto para o dono responder ao pedido do titular (LGPD, art. 18), achando e apagando os dados de uma pessoa no painel. Até a decisão, esta seção diz só: "Se alguém pedir para ver ou apagar os próprios dados, fale com o suporte do Atlas antes de responder."
+- **Pendente de decisão de quem os sócios definirem para a parte legal (era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55)** (`producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E1): o texto para o dono responder ao pedido do titular (LGPD, art. 18), achando e apagando os dados de uma pessoa no painel. Até a decisão, esta seção diz só: "Se alguém pedir para ver ou apagar os próprios dados, fale com o suporte do Atlas antes de responder."
 
 ## 6. Quando algo não funciona
 - <o canal de suporte, o horário e o prazo do plano>

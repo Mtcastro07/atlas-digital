@@ -1,7 +1,7 @@
 ---
 tipo: regra
 estado: vigente
-atualizado: 2026-11-10
+atualizado: 2026-11-26
 descricao: "Fixar quanto um site do Atlas pode pesar e demorar no aparelho de quem o visita, como se mede sem se enganar, que técnicas cumprem os limites (cada uma com o caso real que a ensinou) e o que ainda está acima da meta."
 ---
 
@@ -101,6 +101,7 @@ Valem para **todo plano e todo site** ([todos]), **no computador e no celular**:
 - **Junto da barreira do travamento (seção 2.1), não no lugar dela.** A barreira barra o extremo, na carga e no aparelho médio; esta régua mede o quadro a quadro dos gestos.
 - **O "sem matar o celular":** a régua relata a ocupação da linha principal durante o gesto, sem reprovar. É a folga que o site deixa ao aparelho.
 - **O pé da tela, a GPU e o aparelho real** (desde 10.11.2026; `../qualidade/02-regua.md`, seção 12, "O que ela não vê"): no celular, o quadro parcial do pé da tela (`Swap skipped.`) sai do em dia e do p95, e o pior com ele fica como aviso; o tempo de GPU por quadro e o desenhador do WebGL se relatam (aviso acima de 8 ms na mesa; a medida em desenho por software não vale como prova); e o perfil `android` (`--aparelho=android`) mede no aparelho, sem estrangulamento, como aviso. A porta no aparelho real para a cena de GPU e o aparelho de referência: pendente de decisão dos sócios (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`); até lá, a porta é a desta tabela.
+- **A navegação com a CPU estrangulada é aviso** (a 4× ou mais desde 27.11.2026, o condutor, decisão 47 do site do Atlas; a 2× também desde o mesmo dia, decisão 49: o pior quadro de 4 a 6 batidas nas 8 páginas do Atlas na mesa larga a 2×, com 94,6 a 97,4% em dia): o número continua medido contra esta tabela, mas a navegação a 2× ou mais não reprova. A troca de página pelo React custa de 53 a 66 ms a 4× e não se divide sem reescrever as páginas; o que se divide (o 3D montado perto dele, o globo da capa num worker) se divide antes (`09-movimento.md`, seção 15.15). A rolagem, o menu e a figura, em todo perfil, e a navegação sem estrangulamento (a mesa a 1×) seguem na porta (`../qualidade/02-regua.md`, seção 12).
 - **A origem dos 95%:** a calibrar com as técnicas da lista aprovada (`../qualidade/regua/calibracao/README.md`; a lacuna L12); até lá, o número de 22.10.2026, sem fonte.
 - **A navegação com a cortina** (a troca com a assinatura, `13-tecnologia-e-estrutura.md`, seção 3.7, regra 4b; desde 10.11.2026): **pendente de decisão dos sócios** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`), a leitura da porta quando a cortina parada cobre o commit. Até lá, ela se mede pelo critério desta tabela, sem regra especial.
 
@@ -475,6 +476,7 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   3. As faces preparadas uma ficha por vez, com o navegador ocioso, as da página aberta primeiro.
   4. Textura num canal só (luminância) quando a peça é monocromática.
   5. Resolução da tela até 2× a do CSS, ajustada contra 60 quadros por segundo: cai 15% se a tela perde quadros, volta a subir com folga e espera 3 s a página assentar.
+  6. **A qualidade adaptativa do site inteiro** (desde 26.11.2026; `09-movimento.md`, seção 15.15): os três níveis, cheio, médio e baixo, aprovados pelo condutor (decisão 46 do site do Atlas). O teto do item 5 é o orçamento de pixels do nível, e a montagem é feita em pedaços. O ajuste fino do item 5 continua dentro da cena. O nível do site só desce na visita, nunca sobe.
 - **Objetivo:** o 3D não pode travar a página que o carrega, nem sair borrado.
 - **Casos reais:**
   - **Bloqueio:** o TBT da barbearia (perfil de computador, desenho em software) começou em 280 ms e caiu para 130 ms com os itens 2 e 3.
@@ -493,7 +495,7 @@ Cada técnica nasceu de uma medição. Valem em todo site; a coluna "Varia por" 
   | O que o premiado busca fora | O equivalente do próprio domínio | A peça do kit |
   |---|---|---|
   | O vídeo no Vimeo, no Mux ou no YouTube | O arquivo preparado (as versões por largura, o pôster) e, para o vídeo longo, o HLS servido do domínio, com o bloco da política de conteúdo para o fluxo | `08-imagem-e-fotografia.md`, seção 9; as lacunas L7 (o preparo) e L1 (a política) do estudo de 10.11.2026 |
-  | A fonte por assinatura (Adobe Fonts e afins, que servem só dos próprios servidores [NV]) | A fonte comprada com a licença de fonte para web **com auto-hospedagem**, recortada e servida em `.woff2` (`05-tipografia.md`); a licença guardada ao lado do arquivo. **Pendente de decisão de Matheus Azevedo Abreu** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`): a leitura de cada licença de fonte para auto-hospedagem, caso a caso. Até lá, vale a regra de hoje: só a fonte cuja licença, lida no arquivo, permite hospedar no site (`05-tipografia.md`, seção 3) | `ferramentas/baixar-fonte.mjs` |
+  | A fonte por assinatura (Adobe Fonts e afins, que servem só dos próprios servidores [NV]) | A fonte comprada com a licença de fonte para web **com auto-hospedagem**, recortada e servida em `.woff2` (`05-tipografia.md`); a licença guardada ao lado do arquivo. **Pendente de decisão de quem os sócios definirem para a parte legal (era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55)** (`../estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`): a leitura de cada licença de fonte para auto-hospedagem, caso a caso. Até lá, vale a regra de hoje: só a fonte cuja licença, lida no arquivo, permite hospedar no site (`05-tipografia.md`, seção 3) | `ferramentas/baixar-fonte.mjs` |
   | A cena hospedada no Spline | O `.glb` do Blender, com o Draco e o KTX2 do domínio | `09-movimento.md`, seção 15.5; a lacuna L1 |
   | O mapa 3D ou o mapa incorporado | O mapa vetorial do bairro, dos dados abertos com a atribuição; o relevo extrudado em three.js, se a direção o pede; o mapa externo só como vínculo | `ferramentas/gerar-mapa.mjs` |
   | A CDN de imagem (o redimensionamento sob demanda) | As versões preparadas no build, em AVIF, WebP e JPEG, por largura | `ferramentas/preparar-fotos.mjs` |

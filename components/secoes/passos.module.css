@@ -1,0 +1,590 @@
+/* Os Passos (components/secoes/passos.tsx). Fora da mesa, a pilha de antes, até o N7. Na mesa, desde 22.11.2026 (a parte
+   R), o esboço A da mesa 5, "o itinerário de traço único" (direcao/prototipos/mesa-5/passos/passos-a.html): a cena de
+   900 px da tela 04 (o fundo e a carta creme a 5%), sem cartões. A geometria, a 1440 px: o traço desce em x = 168 (a
+   vertical da régua dos Destaques), vira um canto de 40 px e vira o paralelo (y = 528, de 208 a 1232), vira de novo e
+   sai pelo pé em x = 1272; quatro colunas de 232 px desde x = 208, com as estações a cada 264 px; o rótulo e o título em
+   (208, 128); o vínculo alinhado à direita da coluna 04, em y = 196. Tudo centrado na seção, por variáveis: abaixo de
+   1200 px, as colunas encolhem (200 px, a cada 224) para o traço caber na janela. As peças ficam acima do canvas do
+   motor (z 1, ilhas/carta-viva.tsx); o ponto único, acima delas (z 3). Parado (sem o motor, na pausa, com movimento
+   reduzido), o quadro inteiro: o traço na tinta apagada, as colunas acesas, o 01 em bronze e o ponto na 01. Com o motor,
+   ele escreve, quadro a quadro, só transform e opacity nas peças de data-carta (o andado, a luz, a tinta, o bronze e a
+   passagem). */
+
+@media (width >= 64rem) {
+  .secao {
+    --x0: calc(50% - 512px); /* a estação 01 */
+    --passo: 264px;
+    --col: 232px;
+    --ly: 528px; /* o paralelo */
+    --largura: calc(3 * var(--passo) + var(--col)); /* da estação 01 ao fim do paralelo */
+    height: 900px;
+    padding: 0;
+    letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+    overflow-x: clip; /* a carta tem 1440 px: abaixo disso, recortada na cena */
+  }
+  /* a camada da cena (a tela 04, .cena): vazia, só o fundo */
+  .cena {
+    position: absolute;
+    inset: 0;
+    /* os valores literais da tela 04 (.cena), a luz que entra pela esquerda e o pé na noite */
+    background-color: #163a61;
+    background-image:
+      radial-gradient(46% 62% at -4% 30%, rgba(58, 104, 152, 0.42) 0%, rgba(30, 70, 112, 0.22) 42%, rgba(15, 42, 71, 0) 74%),
+      radial-gradient(60% 50% at 100% 100%, rgba(4, 14, 28, 0.5) 0%, rgba(4, 14, 28, 0) 70%),
+      linear-gradient(180deg, #0f2a47 0%, #0f2a47 60%, #0c2644 100%);
+  }
+  .carta {
+    position: absolute;
+    left: calc(50% - 720px);
+    top: 0;
+    width: 1440px;
+    max-width: none;
+    height: 900px;
+    pointer-events: none;
+  }
+  :global(html.vivo) .carta,
+  :global(html.vivo) .pontoParado {
+    opacity: 0;
+  }
+
+  /* ---------- o traço ---------- */
+  .traco {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .traco > * {
+    position: absolute;
+    display: block;
+  }
+  /* a linha apagada: 1 px de creme a 22% */
+  .reta {
+    background: rgb(243 239 236 / 0.22);
+  }
+  .reta.v1 {
+    left: calc(var(--x0) - 40.5px);
+    top: 0;
+    width: 1px;
+    height: calc(var(--ly) - 40px);
+  }
+  .reta.h {
+    left: var(--x0);
+    top: calc(var(--ly) - 0.5px);
+    width: var(--largura);
+    height: 1px;
+  }
+  .reta.v2 {
+    left: calc(var(--x0) + var(--largura) + 39.5px);
+    top: calc(var(--ly) + 40px);
+    bottom: 0;
+    width: 1px;
+  }
+  .canto {
+    width: 42px;
+    height: 42px;
+    overflow: visible;
+  }
+  .canto.c1 {
+    left: calc(var(--x0) - 41px);
+    top: calc(var(--ly) - 41px);
+  }
+  .canto.c2 {
+    left: calc(var(--x0) + var(--largura) - 1px);
+    top: calc(var(--ly) - 1px);
+  }
+  /* a graduação do paralelo (a do N5): um traço de 4 px a cada 1/12 do passo, e o da hora, de 8 px, em cada estação */
+  .graduacao {
+    left: var(--x0);
+    top: var(--ly);
+    width: calc(var(--largura) - 11px);
+    height: 8px;
+    background-image:
+      repeating-linear-gradient(90deg, rgb(243 239 236 / 0.14) 0 1px, transparent 1px calc(var(--passo) / 12)),
+      repeating-linear-gradient(90deg, rgb(243 239 236 / 0.14) 0 1px, transparent 1px var(--passo));
+    background-size:
+      100% 4px,
+      100% 4px;
+    background-position:
+      0 0,
+      0 4px;
+    background-repeat: no-repeat;
+  }
+  /* a luz baixa que acompanha o ponto, sobre as marcas, a 5% */
+  .luz {
+    left: calc(var(--x0) - 190px);
+    top: 300px;
+    width: 380px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(243 239 236 / 0.05), rgb(243 239 236 / 0.02) 55%, rgb(243 239 236 / 0));
+    will-change: transform;
+  }
+  /* o trecho andado: as retas por escala, os cantos por opacidade; parado, nada andado */
+  .andado {
+    background: var(--accent);
+    will-change: transform;
+  }
+  .andado.v1 {
+    left: calc(var(--x0) - 40.75px);
+    top: 0;
+    width: 1.5px;
+    height: calc(var(--ly) - 40px);
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+  }
+  .andado.h {
+    left: var(--x0);
+    top: calc(var(--ly) - 0.75px);
+    width: var(--largura);
+    height: 1.5px;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .andado.v2 {
+    left: calc(var(--x0) + var(--largura) + 39.25px);
+    top: calc(var(--ly) + 40px);
+    bottom: 0;
+    width: 1.5px;
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+  }
+  /* a descida final se apaga antes da emenda com o Orçamento, em vez de acabar num corte seco contra o creme (a rodada 5,
+     item 14) */
+  .reta.v2,
+  .andado.v2 {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+  }
+  .cantoAndado {
+    opacity: 0;
+    will-change: opacity;
+  }
+  /* as estações: o marcador de 8 px e o miolo de passagem, de bronze (parado, só o da 01) */
+  .estacao {
+    top: var(--ly);
+    width: 0;
+    height: 0;
+  }
+  .estacao:nth-of-type(1) {
+    left: var(--x0);
+  }
+  .estacao:nth-of-type(2) {
+    left: calc(var(--x0) + var(--passo));
+  }
+  .estacao:nth-of-type(3) {
+    left: calc(var(--x0) + 2 * var(--passo));
+  }
+  .estacao:nth-of-type(4) {
+    left: calc(var(--x0) + 3 * var(--passo));
+  }
+  .estacao::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.2px solid rgb(243 239 236 / 0.75);
+    background: #0f2a47;
+  }
+  .estacao > i {
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    will-change: opacity;
+  }
+  .estacao:nth-of-type(1) > i {
+    opacity: 1;
+  }
+  /* o ponto parado, na 01 (com o motor, o ponto único toma o lugar dele) */
+  .pontoParado {
+    left: calc(var(--x0) - 14px);
+    top: calc(var(--ly) - 14px);
+    width: 28px;
+    height: 28px;
+    overflow: visible;
+  }
+
+  /* ---------- o texto ---------- */
+  .envelope {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 0;
+  }
+  /* o rótulo e o título, à vista na mesa desde o itinerário (como no esboço) */
+  .cabeca {
+    position: absolute;
+    z-index: 2;
+    left: var(--x0);
+    top: 128px;
+    margin: 0;
+    text-align: left;
+  }
+  .cabeca > p {
+    font-size: var(--text-pequeno);
+    line-height: var(--text-pequeno--line-height);
+    letter-spacing: 0.02em;
+  }
+  .cabeca > h2 {
+    margin: 14px 0 0;
+    font-size: var(--text-figura-menor);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+  }
+  .pilha {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    max-width: none;
+    margin: 0;
+  }
+  /* cada etapa, uma coluna sobre a estação dela: sem cartão */
+  .cartao {
+    position: absolute;
+    top: 0;
+    width: var(--col);
+    height: 900px;
+    margin: 0;
+    padding: 0;
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .cartao:nth-child(1) {
+    left: var(--x0);
+  }
+  .cartao:nth-child(2) {
+    left: calc(var(--x0) + var(--passo));
+  }
+  .cartao:nth-child(3) {
+    left: calc(var(--x0) + 2 * var(--passo));
+  }
+  .cartao:nth-child(4) {
+    left: calc(var(--x0) + 3 * var(--passo));
+  }
+  /* o nome no ponto: o número e o título sobre o traço, a 16 px dele; o texto abaixo dele */
+  .bloco {
+    position: absolute;
+    left: 0;
+    top: calc(var(--ly) - 42px);
+    width: var(--col);
+  }
+  .titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-size: var(--text-titulo-passo);
+    line-height: 26px;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+  /* a camada, por opacidade: o creme do título (parado, todos) */
+  .tit {
+    position: relative;
+  }
+  .tit > b {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    font-weight: inherit;
+    color: var(--foreground);
+    white-space: nowrap;
+    will-change: opacity;
+  }
+  .texto {
+    max-width: none;
+    margin-top: 48px;
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  .marca {
+    position: absolute;
+    left: 0;
+    top: 356px;
+    margin: 0;
+    text-align: left;
+  }
+  .marca > span:first-child {
+    font-size: var(--text-figura);
+    line-height: 1;
+    letter-spacing: -0.032em;
+  }
+  .marca > span:last-child {
+    margin-top: 10px;
+    font-size: var(--text-pequeno);
+    line-height: 1.45;
+  }
+  .vinculo {
+    position: absolute;
+    z-index: 2;
+    right: calc(100% - var(--x0) - var(--largura) - 4px);
+    top: 196px;
+    margin: 0;
+    text-align: right;
+  }
+  .vinculo > a {
+    min-height: 0;
+    padding: 10px 4px;
+    gap: 8px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+/* abaixo de 1200 px, as colunas encolhem para o traço inteiro caber na janela (a 1024: de 28 a 980 px) */
+@media (64rem <= width < 75rem) {
+  .secao {
+    --x0: calc(50% - 436px);
+    --passo: 224px;
+    --col: 200px;
+  }
+  .marca > span:first-child {
+    font-size: 56px;
+  }
+  .titulo {
+    font-size: 20px;
+  }
+}
+
+/* No celular (N7.2, a parte K; a tela m03-a, "o meridiano", a variante escolhida pelo condutor em 23.11.2026): o
+   itinerário da mesa em pé. O traço na margem (x = 24, a vertical da régua dos Destaques), com a graduação a cada 22 px;
+   as quatro estações descem por ele, sem cartão e sem nada preso, cada uma com a marca à frente, o número e o nome, e o
+   texto; o ponto e o trecho andado são os do trilho (a parte U: uma linha só, da capa ao pé desta cena, por sticky). Na chegada, a estação fica cheia e o número dela passa a bronze, por
+   opacidade. Parado (a pausa, o movimento reduzido), o ponto e o bronze na 01. A área segura da esquerda empurra o
+   traço e o texto juntos (o celular deitado). */
+@media (width < 64rem) {
+  .secao {
+    padding: 72px 0 96px;
+    overflow-x: clip;
+    background: linear-gradient(180deg, #0f2a47 0%, #0f2a47 70%, #08203b 100%);
+  }
+  /* o recorte da tela (x = -560 a 390 px), centrado, pela mesma razão dos Destaques */
+  .carta {
+    position: absolute;
+    left: calc(50% - 755px);
+    top: 120px;
+    width: 1440px;
+    max-width: none;
+    height: 900px;
+    pointer-events: none;
+  }
+  /* a escala gráfica da linha (a parte Y; app/globals.css, --escala-*), em névoa, na fase do trilho; desde a parte Z,
+     a 40% (3,3:1 no marinho) */
+  .meridiano {
+    position: absolute;
+    left: calc(18px + env(safe-area-inset-left));
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    color: rgb(243 239 236 / 0.4);
+    background-image: var(--escala-imagens);
+    background-size: var(--escala-tamanhos);
+    background-position-x: var(--escala-x);
+    background-position-y: calc(var(--fase, 0px) * -1);
+    background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+    pointer-events: none;
+  }
+  /* O trilho (a parte U, 24.11.2026): de logo abaixo do globo ao pé desta cena (o alto e a altura, do DOM:
+     ilhas/meridiano.tsx), na vertical x = 24. O andado e o ponto são sticky na linha de leitura (55% da tela): a
+     rolagem do navegador os leva, sem script por quadro. O andado é um traço que sobe do ponto, recortado na caixa do
+     trilho; o bronze #b07a3a passa de 3:1 na névoa e no marinho. Parado (a pausa, o movimento reduzido), nada segue a
+     rolagem: o ponto fica no começo, e nada fica andado. */
+  .trilho {
+    position: absolute;
+    z-index: 3;
+    left: calc(24px + env(safe-area-inset-left));
+    top: 0;
+    width: 1px;
+    height: 0;
+    pointer-events: none;
+  }
+  .trilhoAndado {
+    position: absolute;
+    inset: 0 -4px;
+    clip-path: inset(0);
+  }
+  .trilhoAndado > i,
+  .trilhoPonto {
+    position: sticky;
+    top: calc(55svh - 14px);
+    display: block;
+  }
+  .trilhoAndado > i {
+    top: 55svh;
+    height: 0;
+  }
+  /* o andado enche os vazados da escala: o miolo entre os dois filetes, em bronze (x = 23 a 26) */
+  .trilhoAndado > i::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    bottom: 0;
+    width: 3px;
+    height: 100000px;
+    background: #b07a3a;
+  }
+  /* a marca de posição (a parte Y): o anel de bronze com o centro cheio e os quatro rumos (o SVG de secoes/passos.tsx) */
+  .trilhoPonto {
+    position: sticky;
+    margin-left: -13.5px;
+    width: 28px;
+    height: 28px;
+    overflow: visible;
+  }
+  /* a chegada: o marco em cruz no pé da escala, em bronze */
+  .trilho::after {
+    content: "";
+    position: absolute;
+    left: -6.5px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(#b07a3a 0 0) center / 14px 1.5px no-repeat,
+      linear-gradient(#b07a3a 0 0) center / 1.5px 14px no-repeat;
+    transform: rotate(45deg);
+  }
+  :global(html.ambiente-pausado) .trilhoAndado,
+  :global(html.movimento-reduzido) .trilhoAndado {
+    display: none;
+  }
+  :global(html.ambiente-pausado) .trilhoPonto,
+  :global(html.movimento-reduzido) .trilhoPonto {
+    position: relative;
+    top: -14px;
+  }
+  .envelope {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-left: calc(56px + env(safe-area-inset-left));
+  }
+  .cabeca {
+    margin: 0;
+    text-align: left;
+  }
+  .cabeca > p {
+    font-size: 13.3px;
+    line-height: 1.3;
+  }
+  .cabeca > h2 {
+    margin: 12px 0 0;
+    text-wrap: wrap;
+  }
+  .vinculo {
+    order: 1;
+    margin-top: 14px;
+    text-align: left;
+  }
+  .vinculo > a {
+    gap: 6px;
+    font-size: 16px;
+  }
+  .vinculo > a > svg {
+    width: 12px;
+    height: 12px;
+  }
+  .pilha {
+    order: 2;
+    display: grid;
+    gap: 64px;
+    max-width: none;
+    margin: 72px 0 0;
+  }
+  .cartao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  /* a estação no traço, à altura do centro da marca (a parte Y): o traço maior, que cruza a escala, e o mesmo traço em
+     bronze, que acende uma vez na chegada (data-chegou), só por opacidade */
+  .cartao::before,
+  .cartao::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: -39px;
+    width: 15px;
+    height: 1.5px;
+    margin-top: -0.75px;
+  }
+  .cartao::before {
+    background: rgb(243 239 236 / 0.4);
+  }
+  .cartao::after {
+    z-index: 1;
+    background: #b07a3a;
+    opacity: 0;
+    transition: opacity 320ms var(--ease-atlas);
+  }
+  .cartao:has([data-chegou])::after {
+    opacity: 1;
+  }
+  .marca {
+    order: -1;
+    margin: 0;
+    text-align: left;
+  }
+  .marca > span:first-child {
+    font-size: var(--text-figura-menor);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .marca > span:last-child {
+    margin-top: 6px;
+    font-size: 13.3px;
+    line-height: 1.3;
+  }
+  .bloco {
+    margin-top: 20px;
+  }
+  .titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--font-sub);
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--foreground);
+  }
+  .texto {
+    max-width: none;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+@media (width < 64rem) and (prefers-reduced-motion: reduce) {
+  .trilhoAndado {
+    display: none;
+  }
+  .trilhoPonto {
+    position: relative;
+    top: -14px;
+  }
+  .cartao::after {
+    transition: none;
+  }
+}
+@media (width < 64rem) {
+  :global(html:is(.ambiente-pausado, .movimento-reduzido)) .cartao::after {
+    transition: none;
+  }
+}

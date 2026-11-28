@@ -1,0 +1,394 @@
+/* O Fim (components/secoes/fim.tsx). Fora da mesa, a chamada de antes (a cena e o grão de vidro.css), sem o reflexo,
+   com o horário, até o N7. Na mesa, a tela 06 (o contrato da construção, seção 4.7): a cena de 552 px; o relevo, uma
+   chapa de 1440 × 488 a partir de 64, centrada; o ponto em (1246,9; 277), o fio e a pílula das coordenadas em (1146,
+   172); o véu, uma elipse de 500 × 190 em (720, 270); o título em 106, com o degradê fixo de 155°; o lide em (440, 196),
+   com 560 px; as ações em 300; o horário em 382. O relevo crescia uma vez a partir do ponto (ilhas/carta-viva.tsx); desde
+   20.11.2026 (o pedido do condutor: "retire a animação da costa aparecendo"), fica parado e à vista, com o ponto. */
+
+.placa {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--text-nota);
+  color: var(--muted-foreground);
+}
+.placa > b {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.separador {
+  display: none;
+}
+
+@media (width >= 64rem) {
+  .fim {
+    height: 552px;
+    padding: 0;
+    letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+    /* os valores literais da tela 06 (.fim): a luz rasante pela esquerda e o pé na noite */
+    background-color: #163a61;
+    background-image:
+      radial-gradient(52% 78% at 8% 0%, rgba(58, 104, 152, 0.46) 0%, rgba(30, 70, 112, 0.24) 40%, rgba(15, 42, 71, 0) 72%),
+      linear-gradient(180deg, #0f2a47 0%, #0f2a47 46%, #08203b 80%, #061729 100%);
+  }
+  /* o grão (R8): mais fino, a 0,09, em soft-light, sem a máscara das bordas */
+  .fim::before {
+    z-index: auto;
+    opacity: 0.09;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+  /* o relevo e o lugar no quadro de 1440 px da tela, centrado com o conteúdo. Acima de 1440 px, a chapa, o fio e o ponto
+     crescem com a janela (--W), na mesma proporção, de borda a borda: a chapa de 1440 deixava as bordas à vista, e a
+     máscara de 160 px que as apagava ainda lia como recorte (decisoes.md, item 42; a parte AZ). A 1440, a tela 06. */
+  .relevo {
+    --W: max(1440px, 100vw);
+    position: absolute;
+    left: calc(50% - 720px);
+    top: 64px;
+    width: 1440px;
+    height: 488px;
+    pointer-events: none;
+  }
+  .chapa,
+  .chamada {
+    position: absolute;
+    left: calc(720px - var(--W) / 2);
+    top: 0;
+    display: block;
+    width: var(--W);
+    max-width: none;
+    height: calc(var(--W) * 0.338889); /* 488 / 1440 */
+  }
+  .chamada {
+    overflow: visible;
+  }
+  .ponto {
+    position: absolute;
+    left: calc(720px + var(--W) * 0.365903); /* 1246,9 na chapa de 1440 */
+    top: calc(var(--W) * 0.147917); /* 213 */
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .ponto::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgb(217 167 107 / 0.5);
+  }
+  /* a pílula presa à ponta do fio (1176; 129 na chapa de 1440), no mesmo tamanho em qualquer largura */
+  .coordenadas {
+    position: absolute;
+    left: calc(720px + var(--W) * 0.316667 - 30px);
+    top: calc(var(--W) * 0.089583 - 21px);
+    margin: -6px 0 0 -12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #061729;
+    box-shadow: 0 0 0 1px rgb(243 239 236 / 0.1);
+    font-size: var(--text-pequeno);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+  .coordenadas > b {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .veu {
+    position: absolute;
+    left: calc(50% - 720px);
+    top: 0;
+    width: 1440px;
+    height: 552px;
+    pointer-events: none;
+    background: radial-gradient(ellipse 500px 190px at 720px 270px, rgba(6, 23, 41, 0.88) 0%, rgba(6, 23, 41, 0.792) 38%, rgba(6, 23, 41, 0.484) 68%, rgba(6, 23, 41, 0.158) 88%, rgba(6, 23, 41, 0) 100%);
+  }
+  .envelope {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .titulo {
+    position: absolute;
+    left: calc(50% - 720px); /* o invólucro de 1440 px da tela, centrado */
+    top: 106px;
+    width: 1440px;
+    margin: 0;
+  }
+  .titulo > span {
+    display: inline;
+    padding: 0 0.02em 0.1em;
+    color: transparent;
+    background-image: linear-gradient(155deg, var(--foreground) 30%, var(--tinta-na-luz) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .lide {
+    position: absolute;
+    left: calc(50% - 280px);
+    top: 196px;
+    width: 560px;
+    max-width: none;
+    margin: 0;
+  }
+  .acoes {
+    position: absolute;
+    left: calc(50% - 720px); /* o invólucro de 1440 px da tela, centrado */
+    top: 300px;
+    width: 1440px;
+    margin: 0;
+    gap: 32px;
+  }
+  .vinculo {
+    min-height: 54px;
+    padding: 15px 4px;
+    gap: 8px;
+    font-size: var(--text-corpo-mesa);
+    line-height: 24px;
+  }
+  .horario {
+    position: absolute;
+    left: calc(50% - 720px); /* o invólucro de 1440 px da tela, centrado */
+    top: 382px;
+    width: 1440px;
+    margin: 0;
+  }
+  .placa {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 20px;
+    border: 1px solid rgb(243 239 236 / 0.1);
+    border-radius: 999px;
+    background: #0b2340;
+    font-size: var(--text-interface);
+    line-height: 1.4;
+  }
+  .separador {
+    display: block;
+    width: 1px;
+    height: 14px;
+    background: rgb(243 239 236 / 0.1);
+  }
+}
+
+/* No celular (N7.2, a parte K; a tela m07): a cena de uma tela, com a luz pela esquerda e o pé na noite; o texto em cima;
+   o relevo no pé. Desde a parte X (24.11.2026; decisoes.md, item 18: o recorte da chapa de 1440 ficava cortado no pé e
+   nas laterais), uma chapa própria, em retrato (direcao/prototipos/elevacao-3/relevo.mjs, celular): a entrada da baía
+   inteira, o Rio à esquerda e Niterói à direita, com as bordas, o alto e o pé apagados na própria imagem, sem máscara;
+   o ponto em Niterói, o fio e as coordenadas. O ponto pousa uma vez, ao chegar (data-pouso, ilhas/meridiano.tsx:
+   a escala de 0,4 a 1 e a opacidade em 300 ms; o fio e a placa acendem depois, em 200 ms); com movimento reduzido, só a
+   opacidade, em 150 ms; na pausa, tudo já no lugar. */
+@media (width < 64rem) {
+  .fim {
+    padding: 104px 0 400px;
+    background-color: #163a61;
+    background-image:
+      radial-gradient(80% 60% at 0% 0%, rgb(58 104 152 / 0.4) 0%, rgb(30 70 112 / 0.2) 40%, rgb(15 42 71 / 0) 72%),
+      linear-gradient(180deg, #0f2a47 0%, #0f2a47 46%, #08203b 80%, #061729 100%);
+  }
+  .envelope {
+    position: relative;
+    z-index: 1;
+  }
+  /* O título como cartaz (a adição 8; decisões 28 e 29, 25.11.2026): grande, alinhado à esquerda, em três linhas, e o
+     resto da chamada na mesma margem. Na mesa, a tela 06 fica centrada. */
+  .fim {
+    text-align: left;
+  }
+  .titulo {
+    max-width: 6.4em;
+    margin-inline: 0;
+    font-size: var(--text-cartaz);
+    line-height: 0.98;
+  }
+  .horario,
+  .placa {
+    justify-content: flex-start;
+  }
+  .lide {
+    max-width: 330px;
+    margin-top: 16px;
+    margin-inline: 0;
+    /* à esquerda, o lide passa sob a luz do canto: o cinza do lide ficava a 4,36:1 no pior pixel; a tinta na luz, acima */
+    color: var(--tinta-na-luz);
+  }
+  .acoes {
+    display: grid;
+    justify-content: stretch;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .acoes > a {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 28px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .vinculo {
+    gap: 10px;
+    border: 1px solid var(--input); /* o contorno de controle do site (3,6:1); a tela tinha 0,34 (2,7:1) */
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .horario {
+    margin-top: 22px;
+  }
+  .relevoCelular {
+    position: absolute;
+    left: calc(50% - 195px);
+    bottom: 0;
+    width: 390px;
+    height: 380px;
+    pointer-events: none;
+  }
+  .relevoCelular .chapa {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .relevoCelular .chamada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .relevoCelular .ponto {
+    position: absolute;
+    left: 287px;
+    top: 130.3px;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    border: 1px solid rgb(217 167 107 / 0.6);
+  }
+  .relevoCelular .ponto::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .relevoCelular .coordenadas {
+    position: absolute;
+    left: 82.5px;
+    top: 62px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #061729;
+    box-shadow: 0 0 0 1px rgb(243 239 236 / 0.1);
+    font-size: 13.3px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+  .relevoCelular .coordenadas > b {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  /* o pouso: à espera, o ponto pequeno e apagado, o fio e a placa apagados */
+  .relevoCelular .ponto {
+    transition:
+      transform 300ms var(--ease-atlas),
+      opacity 300ms var(--ease-atlas);
+  }
+  .relevoCelular :is(.chamada, .coordenadas) {
+    transition: opacity 200ms var(--ease-atlas) 300ms;
+  }
+  .relevoCelular[data-pouso="espera"] .ponto {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  .relevoCelular[data-pouso="espera"] :is(.chamada, .coordenadas) {
+    opacity: 0;
+  }
+}
+@media (width < 64rem) and (prefers-reduced-motion: reduce) {
+  .relevoCelular .ponto {
+    transition: opacity 150ms var(--ease-atlas);
+  }
+  .relevoCelular[data-pouso="espera"] .ponto {
+    transform: none;
+  }
+  .relevoCelular :is(.chamada, .coordenadas) {
+    transition: opacity 150ms var(--ease-atlas);
+  }
+}
+@media (width < 64rem) {
+  :global(html:is(.ambiente-pausado, .movimento-reduzido)) .relevoCelular :is(.ponto, .chamada, .coordenadas) {
+    transition: none;
+  }
+}
+
+/* O relevo com mais relevo e a luz sobre a baía (a adição 24; decisões 28 e 29, 25.11.2026). As cristas: o contraste e o
+   brilho da chapa, parados. A luz: uma elipse fria e fraca atrás da chapa, que só se vê pela água (a chapa é transparente
+   no mar) e atravessa a baía devagar, por transform, ida e volta em 18 s. Fora de vista (data-fora), na pausa e com o
+   movimento reduzido, fica parada no meio da baía. */
+.chapa {
+  position: relative;
+  filter: contrast(1.28) brightness(1.1);
+}
+.luz {
+  position: absolute;
+  left: 0;
+  top: 16%;
+  width: 55%;
+  height: 58%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(150 188 228 / 0.2), rgb(150 188 228 / 0.07) 55%, transparent);
+  transform: translateX(45%);
+}
+.relevoCelular .luz {
+  top: 28%;
+  width: 70%;
+  height: 52%;
+  transform: translateX(22%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .luz {
+    animation: luzNaBaia 18s ease-in-out infinite alternate;
+  }
+  :global(.js) .relevoCelular .luz {
+    animation-name: luzNaBaiaCelular;
+  }
+  :global(html:is(.ambiente-pausado, .movimento-reduzido)) .luz,
+  .luz[data-fora] {
+    animation-play-state: paused;
+  }
+}
+@keyframes luzNaBaia {
+  from {
+    transform: translateX(10%);
+  }
+  to {
+    transform: translateX(80%);
+  }
+}
+@keyframes luzNaBaiaCelular {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(52%);
+  }
+}

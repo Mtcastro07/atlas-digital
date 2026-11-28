@@ -1,0 +1,64 @@
+/* O fundo de cada abertura (o contrato da construção, seção 4.8; as telas p1 a p6). O degradê é o valor literal da tela
+   (regra 1.2.9), sobre o fundo do tom ([data-tom], app/globals.css). Até a parte G, só na mesa; desde ela (23.11.2026;
+   as telas m09), em toda largura. */
+/* p1-planos.html, .secao */
+.planos {
+  background-image:
+    radial-gradient(44% 58% at 50% 26%, rgba(58, 104, 152, 0.26) 0%, rgba(30, 70, 112, 0.11) 46%, rgba(15, 42, 71, 0) 76%),
+    linear-gradient(180deg, #0f2a47 0%, #0f2a47 60%, #0c2644 100%);
+}
+/* p3-duvidas.html, .secao */
+.duvidas {
+  background-image:
+    radial-gradient(46% 44% at 78% 30%, rgba(58, 104, 152, 0.2) 0%, rgba(30, 70, 112, 0.09) 50%, rgba(15, 42, 71, 0) 80%),
+    linear-gradient(180deg, #0f2a47 0%, #0f2a47 46%, #0b2442 100%);
+}
+/* p5-para-quem.html, .secao (a carta vem por cima, numa <img>) */
+.paraQuem {
+  background-color: transparent; /* o degradê cobre a seção inteira, como na tela */
+  background-image: linear-gradient(180deg, #0f2a47 0%, #0f2a47 64%, #0c2644 100%);
+}
+/* p6-o-atlas.html, .secao */
+.atlas {
+  background-image:
+    radial-gradient(30% 44% at 69% 44%, rgba(58, 104, 152, 0.24) 0%, rgba(30, 70, 112, 0.1) 50%, rgba(15, 42, 71, 0) 80%),
+    linear-gradient(180deg, #0f2a47 0%, #0f2a47 62%, #0c2644 100%);
+}
+
+/* A carta (p2 e p5): 1440 × 900 a partir do alto da seção, centrada; não passa da seção (overflow-hidden). Acima de
+   1440 px, cresce com a janela, na mesma proporção, para não deixar a borda reta à vista (decisoes.md, item 42; a
+   parte AZ). Até 1440, o mesmo enquadramento. */
+.carta {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(1440px, 100vw);
+  max-width: none;
+  height: calc(max(1440px, 100vw) * 0.625);
+  margin-left: calc(max(1440px, 100vw) / -2);
+  pointer-events: none;
+}
+/* A terra descia até o pé da seção (871 px em p2, 685 em p5) e cortava reto: o pé da carta se apaga antes dele. Até a
+   parte BM, só acima de 1440 px; a 1440 e abaixo, o corte seguia à vista (a rodada 5, item 12). */
+.carta {
+  -webkit-mask-image: linear-gradient(180deg, #000 var(--carta-cheia, 540px), transparent var(--carta-fim, 850px));
+  mask-image: linear-gradient(180deg, #000 var(--carta-cheia, 540px), transparent var(--carta-fim, 850px));
+}
+.paraQuem .carta {
+  --carta-cheia: 400px;
+  --carta-fim: 665px;
+}
+
+/* No celular (as telas m09-p2 e m09-p5): a carta no recorte de cada tela, a partir do alto da seção. */
+@media (width < 64rem) {
+  .cartaTrabalho {
+    top: -40px;
+    left: -900px;
+    margin-left: 0;
+  }
+  .cartaParaQuem {
+    top: -30px;
+    left: -470px;
+    margin-left: 0;
+  }
+}

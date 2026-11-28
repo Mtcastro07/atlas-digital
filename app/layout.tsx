@@ -13,7 +13,9 @@ import "./globals.css";
 // Hospedadas junto ao site, só o subconjunto latino, os pesos e os recursos
 // usados: 52,5 KB no total, contra 93 KB do Google Fonts no site antigo
 // (app/fontes/README.md). O next/font exige valores literais em cada
-// chamada: daí a repetição.
+// chamada: daí a repetição. As duas variáveis levam a tabela STAT desde 26.11.2026 (a parte AQ;
+// registros/atlas/construcao-2026-11-19/fechamento/stat.py): sem ela, o WebKit ignora o font-weight e o Safari mostra
+// tudo no peso 400.
 const titulo = localFont({
   src: "./fontes/archivo-black.woff2",
   weight: "400",
@@ -22,9 +24,12 @@ const titulo = localFont({
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
 });
 
+// O 600 (a decisão 38, item 4): o arquivo estático, para "50%", "12 meses" e "3", os únicos textos em Archivo acima de 500.
 const subtitulo = localFont({
-  src: "./fontes/archivo-variavel.woff2",
-  weight: "300 500",
+  src: [
+    { path: "./fontes/archivo-variavel.woff2", weight: "300 500" },
+    { path: "./fontes/archivo-600.woff2", weight: "600" },
+  ],
   variable: "--font-subtitulo",
   display: "swap",
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
@@ -93,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#conteudo"
-          className="fixed top-3 left-3 z-[70] -translate-y-24 rounded-full bg-primary px-5 py-2.5 text-primary-foreground no-underline transition-transform duration-300 focus:translate-y-0"
+          className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-[max(0.75rem,env(safe-area-inset-left))] z-[70] -translate-y-24 rounded-full bg-primary px-5 py-2.5 text-primary-foreground no-underline transition-transform duration-300 focus:translate-y-0"
         >
           Ir para o conteúdo
         </a>

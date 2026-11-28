@@ -1,9 +1,10 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 
-import { Abertura, Envelope, Secao } from "@/components/estrutura";
+import { Envelope, Secao } from "@/components/estrutura";
 import { Globo } from "@/components/marca/globo";
 import { GloboDoLogotipo } from "@/components/marca/logotipo";
+import { Lide, Titulo } from "@/components/tipografia";
 import { quemFaz } from "@/conteudo/site";
 
 // Símbolo do logotipo para a nota sobre o nome: a mesma letra A de
@@ -61,48 +62,60 @@ function avisoDaVaga(nome: string, foto: Foto | null) {
  * marca — o globo solto sobre o ombro da letra, que gira como o do
  * logotipo. No celular, o símbolo abre o bloco, como o ícone dos cartões.
  * Da branchCto: ao fundo do bloco, o globo da marca ampliado, em traço de
- * bronze; o texto fica num cartão de vidro líquido que passa sobre ele —
- * no Chromium com ponteiro fino, os traços se dobram na borda do vidro
- * (ilha VidroLiquido). O cartão nunca tem mais folga por dentro que o
+ * bronze; o texto fica num cartão que passa sobre ele (de vidro líquido
+ * até 24.11.2026; desde a parte D, sólido, no tom do cartão, a pedido do
+ * condutor: o vidro fica só no cabeçalho, na faixa de /orcamento e na
+ * cápsula da capa). O cartão nunca tem mais folga por dentro que o
  * bloco em volta dele (até 03/10, 20 px dentro de 16 px, no celular).
+ * Na mesa, desde 19.11.2026 (a tela 08; o contrato da construção, seção
+ * 4.10): a carta em volta da página de rosto, com a luz por cima; os
+ * filetes transparentes (o ar separa os sócios); o retrato num aro de
+ * névoa, com o anel de 1 px e uma sombra só, sem o anel de bronze no
+ * ponteiro; e, sob os rostos, a fala assinada pelos sócios (a T10; D3). Desde 28.11.2026, dois (decisoes.md, item 55).
  */
 export function QuemFaz() {
   return (
     // No creme da história, de cima (desde 14/10): o branco depois do creme ficava a 0,035 de L, uma emenda, não uma virada.
-    <Secao id="atlas" tom="claro">
-      <Envelope>
-        <Abertura titulo={quemFaz.titulo} lide={quemFaz.lide} />
+    <Secao id="atlas" tom="claro" data-ancora="quem-faz" className="overflow-x-clip">
+      <Envelope className="relative isolate">
+        {/* Sem a carta e sem a luz em volta do título (a parte AB; decisões.md, item 24): a mancha tonal da tela c2 se
+            lia como névoa cinza (os críticos de fora da rodada 2). O fundo fica no creme da seção, num tom só. */}
+        <div data-ancora="quem-faz-abertura" className="text-center">
+          <Titulo linhas={quemFaz.titulo} className="mx-auto" />
+          <Lide className="mx-auto mt-8 lg:max-w-[30em] lg:text-balance">{quemFaz.lide}</Lide>
+        </div>
 
         {/* Direto na névoa, entre dois filetes (até 16/10, num painel branco: mais um cartão na cena; o crítico de fora). */}
-        <ul className="mt-16 grid grid-cols-[minmax(0,1fr)] border-y border-border md:mt-20 lg:grid-cols-3">
+        {/* Dois sócios desde 28.11.2026 (a decisão 55): as duas colunas na medida de duas das três de antes, centradas. */}
+        <ul data-ancora="retratos" className="mt-9 grid grid-cols-[minmax(0,1fr)] border-y border-transparent md:mt-20 lg:mx-auto lg:mt-18 lg:max-w-[46rem] lg:grid-cols-2">
           {quemFaz.socios.map((socio) => {
             const foto = fotoDe(socio.foto);
             const aviso = avisoDaVaga(socio.foto, foto);
             return (
               <li
                 key={socio.nome}
-                className="group flex items-center gap-5 p-6 not-last:border-b md:px-8 lg:flex-col lg:gap-4 lg:py-10 lg:text-center lg:not-last:border-r lg:not-last:border-b-0"
+                data-peca="socio"
+                className="group flex flex-wrap items-center gap-5 border-transparent px-1 py-3.5 not-last:border-b md:px-8 lg:flex-col lg:gap-4.5 lg:pt-9 lg:pb-8.5 lg:text-center lg:not-last:border-r lg:not-last:border-b-0 lg:not-last:border-transparent"
               >
                 {/* O retrato: a foto, ou as iniciais enquanto ela não existe. Decorativo — o nome está ao lado. */}
                 <span
                   aria-hidden="true"
-                  className={`grid size-16 flex-none place-items-center overflow-hidden rounded-full bg-secondary font-display text-destaque text-secondary-foreground shadow-[0_0_0_0_transparent] transition-shadow duration-400 ease-atlas group-hover:shadow-[0_0_0_4px_var(--background),0_0_0_6px_var(--primary)] lg:size-24 ${
+                  data-peca="retrato"
+                  className={`grid size-18 flex-none place-items-center overflow-hidden rounded-full bg-background p-1 font-display text-destaque text-secondary-foreground shadow-[0_0_0_1px_var(--borda-claro),var(--shadow-perto)] lg:size-26 ${
                     aviso && !foto ? "outline-1 outline-offset-4 outline-primary outline-dashed" : ""
                   }`}
                 >
                   {foto ? (
-                    <img src={foto.src} alt="" width={480} height={480} loading="lazy" decoding="async" className="vd-esqueleto size-full object-cover" />
+                    <img src={foto.src} alt="" width={480} height={480} loading="lazy" decoding="async" className="vd-esqueleto size-full rounded-full object-cover" />
                   ) : (
                     socio.iniciais
                   )}
                 </span>
-                <div className="min-w-0">
-                  {/* A função vem acima do nome, na leitura (no HTML, depois dele): as funções ficam na mesma linha nas
-                      três colunas, e só o nome longo desce mais, sem desalinhar os outros. */}
-                  <div className="flex flex-col-reverse">
-                    <h3 className="mt-1.5 text-destaque">{socio.nome}</h3>
-                    <p className="text-rotulo font-semibold text-accent">{socio.funcao}</p>
-                  </div>
+                <div className="min-w-[min(7rem,100%)] flex-1 [overflow-wrap:anywhere] lg:flex-none">
+                  {/* A função acima do nome, também no HTML (a tela 08, 19.11.2026): as funções ficam na mesma linha nas
+                      colunas, e só o nome longo desce mais, sem desalinhar os outros. */}
+                  <p className="text-pequeno font-semibold tracking-[0.01em] text-accent">{socio.funcao}</p>
+                  <h3 className="mt-1.5 text-destaque lg:leading-[1.25]">{socio.nome}</h3>
                   {aviso && (
                     <p className="mt-1.5 font-mono text-rotulo text-accent">
                       {aviso.rotulo}{" "}
@@ -121,13 +134,31 @@ export function QuemFaz() {
           })}
         </ul>
 
+        {/* A fala assinada (a T10; a tela 08; no celular desde a parte E, 24.11.2026, a tela c2: à esquerda, a 22 px, sob os
+            rostos). Só se publica com o aval escrito dos sócios (D3). */}
+        <figure data-ancora="fala-assinada" className="mt-6.5 lg:mx-auto lg:mt-12 lg:max-w-[880px] lg:text-center">
+          <blockquote className="font-sub text-citacao font-light tracking-[-0.012em] text-pretty text-foreground max-lg:text-[1.375rem] max-lg:leading-[1.27] lg:text-balance">
+            <span data-peca="aspa" className="font-display text-aspas leading-0 tracking-normal text-accent">
+              {quemFaz.fala.at(0)}
+            </span>
+            {quemFaz.fala.slice(1, -1)}
+            <span data-peca="aspa" className="font-display text-aspas leading-0 tracking-normal text-accent">
+              {quemFaz.fala.at(-1)}
+            </span>
+          </blockquote>
+          <figcaption className="mt-6.5 text-pequeno leading-normal tracking-normal text-muted-foreground lg:mt-5.5 lg:text-interface lg:leading-(--text-interface--line-height)">{quemFaz.assinatura}</figcaption>
+        </figure>
+
         <div
           data-tom="escuro"
           className="mov-giro relative mt-6 grid items-center gap-8 overflow-hidden rounded-xl bg-background p-4 md:grid-cols-[1fr_auto] md:gap-16 md:p-8"
         >
-          {/* O traço mais apagado (0,45; até 16/10, 0,8): sob o vidro, onde passava sob o texto, o cinza do texto caía a 3,84:1 (Impeccable, Q1). */}
+          {/* O traço mais apagado (0,45; até 16/10, 0,8): sob o vidro de antes, onde passava sob o texto, o cinza do texto caía a 3,84:1 (Impeccable, Q1). */}
           <Globo className="pointer-events-none absolute top-1/2 left-[22%] w-[34rem] -translate-y-1/2 opacity-45 md:left-[34%] md:w-[46rem]" />
-          <div data-vidro-liquido data-vidro-desfoque="6" data-vidro-intensidade="1.8" className="vd-vidro-liquido relative rounded-xl p-4 md:p-7">
+          {/* Sem a caixa de dentro (a parte AA, 25.11.2026; o crítico de IA, F9: o cartão dentro do cartão ficou depois que o
+              vidro saiu, na parte D): no lugar da borda e do fundo, um véu marinho de borda desfeita, que apaga as linhas do
+              globo sob o texto (sem ele, o texto caía a 2,8:1 nos cruzamentos; medido no pixel). */}
+          <div className="relative isolate p-4 before:absolute before:inset-0 before:-z-10 before:rounded-[2rem] before:bg-background/90 before:blur-[18px] md:p-7">
             <h3 className="font-display tracking-titulo text-numero font-normal">{quemFaz.nome.titulo}</h3>
             <p className="mt-4 max-w-[56ch] text-corpo text-muted-foreground">{quemFaz.nome.texto}</p>
           </div>

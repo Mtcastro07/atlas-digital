@@ -79,7 +79,7 @@ export function PortaDoSalao({
           <span className="rs-porta-letreiro">{nome}</span>
           <span className="rs-porta-descricao">{descricao}</span>
         </Link>
-        <nav aria-label={rotuloDasPaginas} className="rs-porta-paginas">
+        <nav aria-label={rotuloDasPaginas} className="rs-porta-paginas" data-lenis-prevent-horizontal>
           {paginas.map((p) => (
             <Link key={p.id} href={p.caminho} aria-current={caminho === p.caminho ? "page" : aqui(p) ? "true" : undefined} className="rs-porta-pagina">
               {p.rotulo}
@@ -125,7 +125,7 @@ export function PortaDoSalao({
             </svg>
             <span className="rs-porta-menu-palavra">{textos.menu}</span>
           </a>
-          <dialog ref={menu} aria-label={rotuloDasPaginas} className="rs-menu" onClose={() => setAberto(false)}>
+          <dialog ref={menu} aria-label={rotuloDasPaginas} className="rs-menu" data-lenis-prevent onClose={() => setAberto(false)}>
             <div className="rs-menu-lousa">
               <div className="rs-menu-cabeca">
                 <Link href={inicio} aria-current={caminho === inicio ? "page" : undefined} onClick={fecharMenu} className="rs-menu-nome">

@@ -23,7 +23,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 
-import { medirContraste } from "./contraste.mjs";
+import { medirContraste, medirContrasteSobreMidia } from "./contraste.mjs";
+import { pistaDaPolitica } from "./pista-da-politica.mjs";
 import { algarismos, avaliar, caracteresPorLinha, composicao, conformidade, geometria, inventario, ocultos, presos, registro, semantica } from "./sondas.mjs";
 import { percorrerTeclado } from "./teclado.mjs";
 
@@ -49,8 +50,10 @@ const LARGURAS_MESA = [1280, 1440, 1920];
 // limites de tamanho, e preze por um site muito bem trabalhado"; de antes, 600 KB de script, 300 de fontes e 5 MB):
 // o peso se mede e se relata em r.medidas.carga. O que reprova é a experiência: o CLS, o erro, o pedido externo; a
 // carga no celular avisa (producao/esteira/15-desempenho.md, seção 2).
+// 14.11.2026: o teto de peso do Atlas também saiu (o condutor revogou as regras próprias do site do Atlas;
+// producao/esteira/19-o-padrao-atlas.md, seção 12): o Atlas mede como os sites de marca, e a barreira do travamento reprova.
 const ORCAMENTOS = {
-  atlas: { script: 180, fontes: 90, total: 1500 },
+  atlas: {},
   marca: {},
 };
 const CLS_MAXIMO = 0.05;
@@ -109,7 +112,8 @@ async function rolarContandoQuadros() {
 // Antes de qualquer script da página: as violações da política de conteúdo e os deslocamentos de leiaute.
 function vigias() {
   window.__reguaCsp = [];
-  document.addEventListener("securitypolicyviolation", (e) => window.__reguaCsp.push(`${e.violatedDirective} ← ${e.blockedURI || "inline"}`));
+  // A diretiva efetiva e o endereço recusado, para a pista do bloco que falta (pista-da-politica.mjs; desde 10.11.2026).
+  document.addEventListener("securitypolicyviolation", (e) => window.__reguaCsp.push([e.effectiveDirective || e.violatedDirective, e.blockedURI || "inline"]));
   window.__reguaCls = 0;
   try {
     new PerformanceObserver((lista) => {
@@ -225,7 +229,10 @@ async function verificar(navegador, caminho) {
       else falha("orçamento", texto);
     }
     for (const e of erros) falha("orçamento", `erro: ${e}`);
-    for (const v of await pagina.evaluate(() => window.__reguaCsp)) falha("orçamento", `política de conteúdo: ${v}`);
+    for (const [diretiva, bloqueado] of await pagina.evaluate(() => window.__reguaCsp)) {
+      const pista = pistaDaPolitica(diretiva, bloqueado);
+      falha("orçamento", `política de conteúdo: ${diretiva} ← ${bloqueado}${pista ? ` (${pista})` : ""}`);
+    }
     // Nada gravado no aparelho (producao/esteira/17-conformidade-e-normas.md, seção 6).
     const gravado = await pagina.evaluate(() => localStorage.length + sessionStorage.length);
     const biscoitos = (await contexto.cookies()).length;
@@ -306,8 +313,10 @@ async function verificar(navegador, caminho) {
     delete r.medidas.mesa;
     if (!RAPIDA) {
       const k = await medirContraste(pagina);
-      r.medidas.contrasteCelular = { medidos: k.medidos, semMedida: k.semMedida, manuais: k.manuais.length, desenhados: k.desenhados };
+      r.medidas.contrasteCelular = { medidos: k.medidos, semMedida: k.semMedida, manuais: k.manuais.length, desenhados: k.desenhados, figuras: k.figuras };
       for (const t of k.falhas) falha("contraste", `390 px · ${t}`);
+      // O texto das figuras (svg, aria-hidden e o meio-tom), desde 17/10: aviso até a calibração (02-regua.md, seção 10).
+      for (const t of k.figuras.abaixo) aviso("contraste", `390 px · texto de figura (svg, aria-hidden ou meio-tom): ${t}`);
       if (k.manuais.length) aviso("contraste", `conferir à mão (cópia decorativa, degradê ou desenho no fundo do texto): ${k.manuais.slice(0, 4).join("; ")}`);
       if (k.aConferir.length) aviso("contraste", `390 px · conferir à mão (texto misturado ao fundo, sem medida nos pixels): ${k.aConferir.join("; ")}`);
     }
@@ -318,6 +327,7 @@ async function verificar(navegador, caminho) {
       if (g.lateral) falha("geometria", `${largura} px · rolagem lateral de ${g.lateral} px`);
       for (const el of g.escapam) falha("geometria", `${largura} px · sai da tela: ${el}`);
       for (const el of g.pequenos) falha("geometria", `${largura} px · alvo de toque menor que 44 px: ${el}`);
+      for (const el of g.invasoes ?? []) falha("geometria", `${largura} px · alvo de toque: ${el}`);
       for (const el of g.quebrados) if (!quebrados.has(el)) quebrados.set(el, largura);
     }
     // O celular deitado (844 × 390; aviso, 08.10.2026): nada a mais que nas larguras de pé, e o que fica preso à tela
@@ -328,6 +338,7 @@ async function verificar(navegador, caminho) {
     if (deitado.lateral) aviso("geometria", `celular deitado (844 × 390) · rolagem lateral de ${deitado.lateral} px`);
     for (const el of deitado.escapam) aviso("geometria", `celular deitado (844 × 390) · sai da tela: ${el}`);
     for (const el of deitado.pequenos) aviso("geometria", `celular deitado (844 × 390) · alvo de toque menor que 44 px: ${el}`);
+    for (const el of deitado.invasoes ?? []) aviso("geometria", `celular deitado (844 × 390) · alvo de toque: ${el}`);
     await pagina.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: "instant" }));
     await pagina.waitForTimeout(400);
     const p = await avaliar(pagina, presos);
@@ -378,10 +389,13 @@ async function verificar(navegador, caminho) {
     await pagina.goto(BASE + caminho, { waitUntil: "load" });
     await pagina.waitForTimeout(1200);
     const comp = await avaliar(pagina, composicao);
-    r.medidas.mesa = { primeiraAcao: comp.primeiraAcao && +comp.primeiraAcao.toFixed(2), acao: comp.nomeDaAcao, razaoDoTitulo: comp.razaoDoTitulo && +comp.razaoDoTitulo.toFixed(2) };
+    r.medidas.mesa = { primeiraAcao: comp.primeiraAcao && +comp.primeiraAcao.toFixed(2), acao: comp.nomeDaAcao, razaoDoTitulo: comp.razaoDoTitulo && +comp.razaoDoTitulo.toFixed(2), tipoDeCapa: comp.tipoDeCapa };
     if (comp.primeiraAcao === null) aviso("composição", "na mesa, nenhuma ação na primeira tela");
     const capa = site === "marca" && (caminho === "/" || /^\/demos\/[^/]+\/?$/.test(caminho));
-    if (capa && comp.razaoDoTitulo && comp.razaoDoTitulo < RAZAO_DA_CAPA) aviso("composição", `a capa sem momento de exibição: o título tem ${comp.razaoDoTitulo.toFixed(1).replace(".", ",")} vezes o corpo, na mesa (mínimo ${RAZAO_DA_CAPA}; P1, a página chapada)`);
+    // A capa cujo dominante não é o texto (data-capa="objeto|foto|interacao|video|cena") pode ter a razão abaixo de 4
+    // (`esteira/05-tipografia.md`, seção 6.3; `esteira/11-anti-ia.md`, T7 e P1; desde 10.11.2026).
+    const dominanteETexto = !comp.tipoDeCapa || comp.tipoDeCapa === "tipografica";
+    if (capa && dominanteETexto && comp.razaoDoTitulo && comp.razaoDoTitulo < RAZAO_DA_CAPA) aviso("composição", `a capa sem momento de exibição: o título tem ${comp.razaoDoTitulo.toFixed(1).replace(".", ",")} vezes o corpo, na mesa (mínimo ${RAZAO_DA_CAPA}; P1, a página chapada)`);
     await rolarAteOFim(pagina);
     for (const largura of LARGURAS_MESA) {
       await pagina.setViewportSize({ width: largura, height: 900 });
@@ -399,8 +413,9 @@ async function verificar(navegador, caminho) {
     if (linha.caracteres > CARACTERES_POR_LINHA) aviso("tipografia", `1440 px · linha de ${linha.caracteres} caracteres (teto ${CARACTERES_POR_LINHA}): ${linha.onde}`);
     if (!RAPIDA) {
       const k = await medirContraste(pagina);
-      r.medidas.contrasteMesa = { medidos: k.medidos, semMedida: k.semMedida, desenhados: k.desenhados };
+      r.medidas.contrasteMesa = { medidos: k.medidos, semMedida: k.semMedida, desenhados: k.desenhados, figuras: k.figuras };
       for (const t of k.falhas) falha("contraste", `1440 px · ${t}`);
+      for (const t of k.figuras.abaixo) aviso("contraste", `1440 px · texto de figura (svg, aria-hidden ou meio-tom): ${t}`);
       if (k.aConferir.length) aviso("contraste", `1440 px · conferir à mão (texto misturado ao fundo, sem medida nos pixels): ${k.aConferir.join("; ")}`);
       const t = await percorrerTeclado(pagina);
       r.medidas.teclado = { paradas: t.paradas };
@@ -408,6 +423,32 @@ async function verificar(navegador, caminho) {
       for (const e of t.encobertos) aviso("teclado", `foco encoberto ao subir com Shift+Tab (falta scroll-padding-top no html): ${e}`);
     }
     await contexto.close();
+  }
+
+  // 3b. O contraste sobre mídia em movimento (desde 10.11.2026; 02-regua.md, bloco 4): com o movimento normal, o texto
+  // sobre o vídeo, o canvas, a cena ligada à rolagem ou o [data-sobre-midia], quadro a quadro. Só na página que os tem.
+  if (!RAPIDA) {
+    for (const [largura, altura, toque] of [[1440, 900, false], [390, 844, true]]) {
+      const contexto = await navegador.newContext({ viewport: { width: largura, height: altura }, isMobile: toque, hasTouch: toque, reducedMotion: "no-preference" });
+      const pagina = await contexto.newPage();
+      await pagina.goto(BASE + caminho, { waitUntil: "load" });
+      await pagina.waitForTimeout(1200);
+      const temMidia = await pagina.evaluate(() => !!document.querySelector("video, canvas, [data-sobre-midia]") || [...document.querySelectorAll("*")].some((n) => { const v = getComputedStyle(n).animationTimeline; return v && v !== "auto" && v !== "none"; }));
+      if (temMidia) {
+        const rotulo = caminho.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "") || "inicio";
+        const k = await medirContrasteSobreMidia(pagina, { rotulo, pasta: ".regua/contraste-midia" });
+        r.medidas[`contrasteMidia${largura}`] = k.textos.map(({ nome, pior, quadro, abaixo }) => ({ nome, pior, quadro, abaixo }));
+        for (const f of k.falhas) {
+          const texto = `${largura} px · sobre mídia em movimento: ${f}`;
+          // O desvio aceito (a decisão 55, o O1 da etapa 7): na capa da odontologia a 390, o "a" de "Primeiro a" cruza a
+          // borda da placa que gira num quadro de 24; mais quadros que isso, ou outro texto, voltam a reprovar.
+          const aceito = caminho === "/demos/odontologia" && largura === 390 && f.startsWith('span.od-palavra "a":') && / 1 de \d+ quadros abaixo/.test(f);
+          if (aceito) aviso("contraste", `${texto} (desvio aceito, decisão 55)`);
+          else falha("contraste", texto);
+        }
+      }
+      await contexto.close();
+    }
   }
 
   // 4. Sem script: todo o conteúdo legível e a navegação alcançável.

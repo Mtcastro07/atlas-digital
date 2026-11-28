@@ -16,7 +16,7 @@
 
 - **As fotografias:** [descrever: "as fotos tiradas em [data], no estabelecimento, durante o atendimento" / "o retrato tirado em [data]"]. Anexo: as miniaturas ou o nome dos arquivos.
 - **Onde:** **só no site** [endereço do site] e no cartão de compartilhamento das páginas dele (a imagem que aparece quando o endereço é enviado por aplicativo de mensagem). Nada além disso: nem redes sociais, nem material impresso, nem outro site, salvo nova autorização por escrito.
-- **[Se a direção de arte for testada com o público antes da publicação:]** também nas telas da apresentação do site, mostradas a até [cinco] pessoas, uma de cada vez, ao vivo ou por chamada, sem cópia que fique com elas e sem envio a serviço de terceiro, só para medir se o site se entende (`producao/esteira/04-direcao-de-arte.md`, passo 6.3). *A CONFIRMAR com Matheus Azevedo Abreu: o item acrescentado em 08.11.2026, com o teste com o público.*
+- **[Se a direção de arte for testada com o público antes da publicação:]** também nas telas da apresentação do site, mostradas a até [cinco] pessoas, uma de cada vez, ao vivo ou por chamada, sem cópia que fique com elas e sem envio a serviço de terceiro, só para medir se o site se entende (`producao/esteira/04-direcao-de-arte.md`, passo 6.3). *A CONFIRMAR com quem os sÃ³cios definirem para a parte legal (decisÃ£o 55): o item acrescentado em 08.11.2026, com o teste com o público.*
 - **Para quê:** apresentar o estabelecimento e a equipe aos visitantes do site.
 
 *Fundamento: a imagem de uma pessoa, usada para fins comerciais, depende da autorização dela (Código Civil, art. 20). A imagem que identifica alguém é dado pessoal, e o consentimento vale para finalidades determinadas: autorização genérica é nula (Lei 13.709/2018, art. 8º, § 4º).*

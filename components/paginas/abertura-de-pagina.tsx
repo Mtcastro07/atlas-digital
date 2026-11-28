@@ -1,6 +1,13 @@
+import Link from "next/link";
+
 import { Envelope, type Tom } from "@/components/estrutura";
+import { IconeSeta } from "@/components/icones";
 import { Lide } from "@/components/tipografia";
-import { paginasInternas, type PaginaInterna } from "@/conteudo/site";
+import { buttonVariants } from "@/components/ui/button";
+import { acaoOrcamento, paginasInternas, type PaginaInterna } from "@/conteudo/site";
+import { cn } from "@/lib/utils";
+
+import estilos from "./abertura-de-pagina.module.css";
 
 type Props = {
   /** O id da página em `paginas` (conteudo/site.ts): de lá vêm o número, o rótulo, o título e o lide. */
@@ -12,6 +19,19 @@ type Props = {
   disposicao?: "lado" | "embaixo";
   /** "lado": quantas das 12 colunas a figura ocupa a partir de 1024 px; o texto fica com o resto. */
   colunasDaFigura?: keyof typeof COLUNAS;
+};
+
+/**
+ * O fundo de cada abertura na mesa (19.11.2026; o contrato da construção, seção 4.8): o degradê da tela de cada página
+ * (abertura-de-pagina.module.css) e a carta, a mancha da costa, onde o título fala do lugar (p2 e p5). Desde a parte G
+ * (23.11.2026; as telas m09), também no celular, com a carta no recorte de cada tela.
+ */
+const FUNDOS: Partial<Record<PaginaInterna["id"], { classe?: string; carta?: string; cartaNoCelular?: string }>> = {
+  planos: { classe: estilos.planos },
+  trabalho: { carta: "/carta/p2-o-trabalho.svg", cartaNoCelular: estilos.cartaTrabalho },
+  duvidas: { classe: estilos.duvidas },
+  "para-quem": { classe: estilos.paraQuem, carta: "/carta/p5-para-quem.svg", cartaNoCelular: estilos.cartaParaQuem },
+  atlas: { classe: estilos.atlas },
 };
 
 /** As colunas do texto e da figura, lado a lado (classes inteiras, para o Tailwind as achar). */
@@ -51,18 +71,29 @@ export function AberturaDePagina({ pagina, tom = "escuro", figura, disposicao = 
   const total = paginasInternas.length;
   const lado = disposicao === "lado";
   const [colunasDoTexto, colunasDaFiguraLg] = COLUNAS[colunasDaFigura];
+  const fundo = FUNDOS[pagina];
   return (
-    <section data-tom={tom} aria-labelledby="titulo-da-pagina" className="relative -mt-18 overflow-hidden pt-38 pb-24 md:pt-46 md:pb-36">
-      <Envelope className={lado ? "grid items-center gap-16 lg:grid-cols-12 lg:gap-14" : undefined}>
-        <div className={lado ? colunasDoTexto : "max-w-[58rem]"}>
-          <p className="flex items-center gap-4 text-rotulo font-semibold text-accent">
+    // data-abertura="objeto": o dispositivo da abertura, como nas telas (a tira das aberturas o lê; fotografar.mjs --aberturas).
+    <section
+      data-tom={tom}
+      data-abertura="objeto"
+      data-ancora="abertura"
+      aria-labelledby="titulo-da-pagina"
+      className={cn("relative -mt-18 overflow-hidden pt-33 pb-24 md:pt-46 md:pb-36", fundo?.classe)}
+    >
+      {fundo?.carta && <img src={fundo.carta} alt="" aria-hidden="true" width={1440} height={900} decoding="async" className={cn(estilos.carta, fundo.cartaNoCelular)} />}
+      <Envelope className={cn("relative", lado && "grid items-center lg:grid-cols-12 lg:gap-14")}>
+        <div data-ancora="texto" className={cn("min-w-0", lado ? colunasDoTexto : "max-w-[58rem]")}>
+          {/* Na mesa, o rótulo a 13,5 px, sem o aperto do corpo, e o traço transparente, com os 40 px (as telas p1 a p6: nada se move).
+              No celular, sem o traço: o número e o rótulo a 16 px (as telas m09). */}
+          <p data-ancora="rotulo" className="flex items-center gap-4 text-pequeno font-semibold tracking-normal text-accent">
             <span className="tabular-nums">
               {String(indice + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>{" "}
-            <span aria-hidden="true" className="h-px w-10 bg-accent/60" />
+            <span aria-hidden="true" data-peca="traco-do-rotulo" className="hidden h-px w-10 lg:block" />
             {abertura.rotulo}
           </p>
-          <h1 id="titulo-da-pagina" className="mt-8 text-display leading-[1.15]">
+          <h1 id="titulo-da-pagina" data-ancora="titulo" className="mt-5 text-display leading-none lg:mt-8 lg:leading-[1.15] lg:tracking-[-0.03em]">
             {/* O espaço no fim da linha some no desenho, mas separa as palavras para quem lê o HTML sem montar a página. */}
             {abertura.titulo.map((linha) => (
               <span key={linha} className="block">
@@ -70,7 +101,19 @@ export function AberturaDePagina({ pagina, tom = "escuro", figura, disposicao = 
               </span>
             ))}
           </h1>
-          <Lide className="mt-8">{abertura.lide}</Lide>
+          <Lide data-ancora="lide" className="mt-4.5 lg:mt-8">
+            {abertura.lide}
+          </Lide>
+          {/* No celular, uma ação na primeira tela (a parte D, 24.11.2026; a proposta dos críticos de fora, aceita pelo
+              condutor): o vínculo do orçamento, com o rótulo de sempre. No Orçamento, a figura já é o montador. */}
+          {pagina !== "orcamento" && (
+            <p className="mt-5 lg:hidden">
+              <Link href={acaoOrcamento.destino} prefetch={false} data-peca="acao-da-abertura" className={buttonVariants({ variant: "link", size: "link" })}>
+                {acaoOrcamento.rotulo}
+                <IconeSeta className="size-3.5" />
+              </Link>
+            </p>
+          )}
         </div>
         <div className={lado ? colunasDaFiguraLg : "mt-20"}>{figura}</div>
       </Envelope>

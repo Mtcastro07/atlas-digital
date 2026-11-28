@@ -16,7 +16,7 @@ export default function ErroNaPagina({ retry }: { error: Error & { digest?: stri
     <main id="conteudo" tabIndex={-1} data-tom="escuro" className="grid min-h-svh items-center text-center">
       <div className="mx-auto w-full max-w-pagina px-6 py-16 md:px-10">
         <p className="text-rotulo font-semibold text-accent">Erro</p>
-        <h1 className="mx-auto mt-3 max-w-[14ch] text-display">Esta página não abriu.</h1>
+        <h1 className="mx-auto mt-3 max-w-[14ch] text-display">Esta página não abriu</h1>
         <p className="mx-auto mt-6 max-w-[44ch] text-destaque text-muted-foreground">
           Um erro interrompeu a página. O restante do site continua no lugar.
         </p>

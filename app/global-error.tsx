@@ -16,7 +16,7 @@ export default function ErroGlobal({ retry }: { error: Error & { digest?: string
     <html lang="pt-BR">
       <body data-tom="escuro" className="grid min-h-svh items-center bg-background text-center text-foreground">
         <main className="mx-auto w-full max-w-pagina px-6 py-16 md:px-10">
-          <h1 className="mx-auto max-w-[14ch] text-display">O site não abriu.</h1>
+          <h1 className="mx-auto max-w-[14ch] text-display">O site não abriu</h1>
           <p className="mx-auto mt-6 max-w-[44ch] text-destaque text-muted-foreground">Um erro interrompeu o carregamento.</p>
           <p className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <button

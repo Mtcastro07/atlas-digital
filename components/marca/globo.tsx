@@ -12,6 +12,20 @@ import { cn } from "@/lib/utils";
 // Cada meridiano é uma elipse do tamanho do globo estreitada por scaleX
 // até a largura aparente da sua longitude (o cosseno; .vd-meridiano,
 // app/vidro.css).
+//
+// Com `ponto` (desde 19.11.2026; as telas p6 e 10; o contrato da construção,
+// seção 4.8): o ponto de bronze em Niterói (22°53′ S), no meridiano da
+// marca, a 0,389 do raio abaixo do equador e, em repouso, a 0,4127 do raio
+// à direita do eixo (0,448 × cos 22°53′). Com `girando`, ele anda com o
+// meridiano (a mesma fase, 36 s), a 35% na metade de trás; para na pausa e
+// fora da tela, e fica parado com movimento reduzido (.mov-ponto,
+// app/movimento.css). O globo e o ponto vão então num invólucro que recebe o
+// `className` (o tamanho e o lugar); sem `ponto`, o desenho é o de antes. Até
+// a parte G (23.11.2026), só na mesa; desde ela, também no celular (as telas
+// m06-a e m09-p6). A medida do
+// anel, do miolo, do traço e do fundo vem das variáveis --ponto-anel,
+// --ponto-miolo, --ponto-traco e --ponto-fundo (o padrão é o da p6;
+// app/vidro.css).
 
 const R = 90;
 const PARALELO = R * 0.345;
@@ -29,11 +43,20 @@ const MERIDIANOS = [0, 1, 2, 3].map((k) => {
   return { fase, escala: Math.cos(2 * Math.PI * fase), atraso: `-${(fase * VOLTA).toFixed(2)}s`, marca: k === 0 };
 });
 
-export function Globo({ className, girando = false }: { className?: string; girando?: boolean }) {
+type GloboProps = {
+  className?: string;
+  girando?: boolean;
+  /** O ponto de Niterói: parado, ou girando com o globo (`girando`). */
+  ponto?: boolean;
+  /** O data-ancora do ponto (a fidelidade às telas; regra 1.2.8 do contrato da construção). */
+  ancoraDoPonto?: string;
+};
+
+export function Globo({ className, girando = false, ponto = false, ancoraDoPonto }: GloboProps) {
   const reticula = R * 0.66;
 
-  return (
-    <svg viewBox="-100 -100 200 200" aria-hidden="true" className={cn("vd-globo", className)}>
+  const globo = (
+    <svg viewBox="-100 -100 200 200" aria-hidden="true" className={cn("vd-globo", ponto ? "absolute inset-0 size-full" : className)}>
       <g className="reticula">
         {[-reticula, reticula].map((y) => (
           <path key={y} d={`M${-corda(y)} ${y}H${corda(y)}`} />
@@ -55,5 +78,12 @@ export function Globo({ className, girando = false }: { className?: string; gira
         ))}
       </g>
     </svg>
+  );
+  if (!ponto) return globo;
+  return (
+    <span className={cn("vd-globo-com-ponto relative block", className)}>
+      {globo}
+      <span aria-hidden="true" data-ancora={ancoraDoPonto} className={cn("vd-ponto", girando && "mov-ponto")} />
+    </span>
   );
 }

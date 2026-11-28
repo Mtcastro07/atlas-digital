@@ -2,7 +2,7 @@
 description: Etapa 10 — a porta de conformidade antes da publicação (privacidade, conselho, CNPJ, fontes, cookies, HTTPS)
 ---
 
-Etapa 10 (`producao/esteira/17-conformidade-e-normas.md`, seção 9; `producao/01-roteiro-da-sessao.md`, etapa 10). Quem confere: Matheus Azevedo Abreu, com o Claude Code.
+Etapa 10 (`producao/esteira/17-conformidade-e-normas.md`, seção 9; `producao/01-roteiro-da-sessao.md`, etapa 10). Quem confere: a definir pelos sócios (a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55), com o Claude Code.
 
 Percorra a lista da seção 9 e marque cada item com a prova (arquivo, captura, comando e saída):
 

@@ -193,10 +193,10 @@ A lista de 22 itens, a unicidade e o teste do desconhecido não foram feitos for
 ## 11 · Decisões pedidas
 | Decisão | A quem | Prazo |
 |---|---|---|
-| As duas marcas de IA de peso alto: corrigir, ou manter como assinatura com o motivo | Os três sócios | Antes da publicação |
-| O botão de agendar da barbearia abaixo de 640 px | Os três sócios | Antes da próxima rodada dos exemplos |
-| A mediana de 16 palavras em O Atlas | Os três sócios | Antes da publicação |
+| As duas marcas de IA de peso alto: corrigir, ou manter como assinatura com o motivo | Os sócios | Antes da publicação |
+| O botão de agendar da barbearia abaixo de 640 px | Os sócios | Antes da próxima rodada dos exemplos |
+| A mediana de 16 palavras em O Atlas | Os sócios | Antes da publicação |
 | O TBT com CPU 20× (a estratégia de hidratação) | O sócio de desenvolvimento | Antes da publicação |
-| O modo de publicação (web app Node.js da Hostinger, recomendado) | Os três sócios | Depois da porta de conformidade |
+| O modo de publicação (web app Node.js da Hostinger, recomendado) | Os sócios | Depois da porta de conformidade |
 
 **Assinatura:** pendente: Matheus Castro Oliveira de Luna Garcia.

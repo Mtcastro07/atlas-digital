@@ -293,3 +293,17 @@ Cada fechamento acrescenta aqui o que aprendeu sobre a ferramenta: os falsos pos
   - **O instalador baixa a habilidade mais nova**, e não a da versão do pacote: instala-se pelo pacote conferido.
   - **A rubrica do `critique` não mudou da 4.5.2 à 4.8.1:** Nielsen sobre 40, a heurística 8 com "Perfectly minimal". Ela mede a usabilidade; a nota de design é do painel de direção de arte.
   - **O "QUALITY BAR" do `new-work`** é o catálogo de mundos do autor, e não sites premiados: "Awwwards" não aparece no texto da habilidade.
+- **28.11.2026, a etapa 7 do site do Atlas, com a 4.8.0 instalada** (a parte BU; o mapa em `registros/atlas/construcao-2026-11-19/impeccable/mapa.md`; origem em `../esteira/99-rastreabilidade.md`, seção 40). Nielsen 30/40; a auditoria, 15/20; o detector, 44 achados a 1440 e 18 a 390. **O que importou veio da avaliação A e da letra a 200%**: a descrição da viagem que não batia com a cena (a Q22, nova), o "Pular a viagem" solto sobre o globo, o preço sem o cheio na faixa do celular e o jargão dos planos.
+
+  **Os falsos positivos (conferir antes de corrigir):**
+  - **`low-contrast` em rótulo do DOM com opacidade 0:** o "Niterói" da capa, 1,7:1, é desenhado no canvas; o rótulo HTML fica invisível e `aria-hidden`.
+  - **`marquee` na luz que corre em laço:** não é letreiro de texto nem de logotipos, e a pausa a para (a K4 não se aplica).
+  - **`heading-rhythm` no nome sob a função:** o `h3` do sócio com 6 px acima, porque o bloco de cima é o sobrescrito do nome, e não um bloco de texto.
+  - **O foco que passa pela sentinela e pelo `body`** no menu do celular, no Playwright: a sentinela da Base UI devolve o foco; o `body` é o foco saindo para a interface do navegador. Conferir no teclado do aparelho, não na sondagem.
+  - **O link pequeno e sem foco** no cartão com link esticado: o `::after` com `inset-0` leva o alvo e o anel.
+  - **O pré-carregamento sem uso** de uma imagem e de uma folha de estilo: é a busca antecipada da página seguinte pelo `Link` do Next, e não um `preload` do site.
+  - **Os `will-change` em repouso** nas peças que o motor move a cada quadro da rolagem: ficam, para não criar a camada no meio da rolagem (`../esteira/15-desempenho.md`; a fluidez em primeiro).
+
+  **A calibração que deixou de valer:** "pela preferência real do Chrome, nada transborda" (18.10.2026) não vale para sempre. A mesma medida, em 28.11, achou três páginas além da tela a 390. A letra a 200% se mede de novo a cada fechamento, e o achado vai à Q16.
+
+  **A sondagem que mede certo:** a régua de transbordo que pula todo elemento dentro de um ancestral com `overflow` recortado deixa passar o que o `body` corta (o número da Fundação). Vale o `scrollWidth` do documento e, quando ele passa da tela, a busca pela peça que, escondida, o devolve à largura da tela.

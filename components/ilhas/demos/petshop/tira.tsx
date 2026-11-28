@@ -230,6 +230,7 @@ function MenuDoCartao({
         id="bt-menu"
         aria-label={rotulo}
         className="bt-menu"
+        data-lenis-prevent
         onCancel={(evento) => {
           // O Esc é teclado: fecha sem animar.
           evento.preventDefault();

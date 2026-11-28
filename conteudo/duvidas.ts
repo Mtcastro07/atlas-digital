@@ -17,7 +17,7 @@ export const duvidas: Duvida[] = [
   {
     pergunta: "O que acontece com o site se o contrato terminar?",
     resposta:
-      "As condições do encerramento — a titularidade do domínio, a entrega dos arquivos e o prazo para a retirada do ar — constam do contrato, por escrito, antes do início do trabalho. Nada é decidido no fim.",
+      "As condições do encerramento — a titularidade do domínio, a entrega dos arquivos e o prazo para a retirada do ar — constam do contrato, por escrito, antes do início do trabalho, e não no encerramento.",
   },
   {
     pergunta: "O perfil no Instagram substitui o site?",
@@ -32,12 +32,13 @@ export const duvidas: Duvida[] = [
   {
     pergunta: "O site funciona bem no celular?",
     resposta:
-      "O site é construído primeiro para o celular e depois adaptado à tela grande.",
+      // A resposta de 03.11 (2029e99), depois da correção do kit de 02.11 (decisoes.md: "em dois passes: primeiro a mesa")
+      "Sim. Cada página é montada também para a tela do celular, sem ser a tela grande encolhida, e passa pelos mesmos testes.",
   },
   {
     pergunta: "Como o pagamento é feito?",
     resposta:
-      "O valor de criação é dividido em duas parcelas: metade no briefing, metade na publicação. A mensalidade tem início no mês seguinte à publicação.",
+      "O valor de criação é dividido em duas parcelas: metade no briefing, metade na publicação. A mensalidade só começa depois do primeiro cliente que chegar pelo site: o primeiro pedido ou agendamento feito pelo WhatsApp ou pelo formulário dele. A partir daí, a permanência mínima é de seis meses.",
   },
   {
     pergunta: "Vale trocar um site que já existe?",
@@ -53,5 +54,15 @@ export const duvidas: Duvida[] = [
     pergunta: "O site coleta dados de quem o visita?",
     resposta:
       "O site é construído sem cookie e sem rastreador de terceiros, com as fontes servidas do próprio endereço: nada é gravado no aparelho de quem visita, e não há banner de consentimento a aceitar. Quando um módulo trata dados pessoais, como a agenda, o tratamento é descrito na política de privacidade, publicada antes de o site ir ao ar.",
+  },
+  // As duas de 19.11.2026 (a D2 do contrato da construção; N2, l. 106–107; identidade.md, ressalva 7): o que fica fora
+  // do serviço e o horário do atendimento, na redação da T6.
+  {
+    pergunta: "O que o Atlas não faz?",
+    resposta: "Loja virtual, aplicativo, tráfego pago e gestão de redes sociais. O Atlas faz o site do negócio local.",
+  },
+  {
+    pergunta: "Quando atendem?",
+    resposta: "Segunda a sexta, das 9h às 18h. Resposta no mesmo dia útil.",
   },
 ];

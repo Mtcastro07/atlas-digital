@@ -9,12 +9,14 @@ export const metadata = metadadosDaPagina("trabalho");
 /**
  * O trabalho: a abertura é a régua do prazo, como uma trena — da visita
  * ao rascunho em 24 horas, às revisões e à publicação —; depois, as
- * quatro etapas, num cronograma em linhas (desde 16/10).
+ * quatro etapas, como estações da escala de carta do início (desde a parte
+ * AE, 25.11.2026). No tom claro das outras páginas (a adição 17; até a parte
+ * AE, no branco puro).
  */
 export default function PaginaDoTrabalho() {
   return (
     <>
-      <AberturaDePagina pagina="trabalho" tom="branco" disposicao="embaixo" figura={<ReguaDoTrabalho />} />
+      <AberturaDePagina pagina="trabalho" tom="claro" disposicao="embaixo" figura={<ReguaDoTrabalho />} />
       <Trabalho />
       <ProximaPagina atual="trabalho" />
     </>

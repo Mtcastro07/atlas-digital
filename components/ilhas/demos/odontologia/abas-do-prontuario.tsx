@@ -102,7 +102,7 @@ export function AbasDoProntuario({
             </span>
           </span>
         </Link>
-        <nav aria-label={rotuloDasAbas} className="od-abas">
+        <nav aria-label={rotuloDasAbas} className="od-abas" data-lenis-prevent-horizontal>
           {abas.map((a) => (
             <Link key={a.id} href={a.caminho} aria-current={estado(a)} className="od-aba">
               {a.rotulo}
@@ -137,7 +137,7 @@ export function AbasDoProntuario({
           >
             {indice}
           </a>
-          <dialog ref={dialogo} aria-label={rotuloDasAbas} className="od-indice" onClose={() => setAberto(false)}>
+          <dialog ref={dialogo} aria-label={rotuloDasAbas} className="od-indice" data-lenis-prevent onClose={() => setAberto(false)}>
             <div className="od-largura od-indice-cabeca">
               <Link href={inicio} aria-current={caminho === inicio ? "page" : undefined} onClick={fecharSeAqui(inicio)} className="od-pasta-nome">
                 <Monograma className="od-pasta-monograma" />

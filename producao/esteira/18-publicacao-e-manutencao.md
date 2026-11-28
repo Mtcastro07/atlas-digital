@@ -437,7 +437,7 @@ Em todos os casos, a conferência da seção 5 é refeita, e o ocorrido vai para
 A alternativa e as opções avaliadas estão em `13-tecnologia-e-estrutura.md`, seção 8.2. Um CMS sobre o Git entra só a pedido do cliente e para campos estreitos (horário, preço, fotos).
 
 **Como fazer:**
-1. **O pedido chega** pelo canal combinado (o WhatsApp do suporte). Matheus Azevedo Abreu, no suporte, responde no prazo do plano (seção 7.1).
+1. **O pedido chega** pelo canal combinado (o WhatsApp do suporte). Quem os sócios definirem para o suporte (decisão 55) responde no prazo do plano (seção 7.1).
 2. **O registro:** o pedido vai para `decisoes.md`, com a data e as palavras do cliente.
 3. **A mudança:** o Claude Code a faz em `conteudo/` (texto, preço, horário) ou em `public/` (foto preparada).
    - A foto nova chega como arquivo original, por canal aceito, e passa pela conferência do recebimento (`node ferramentas/conferir-fotos.mjs`) antes do preparo nos pixels de tela (`node ferramentas/preparar-fotos.mjs`; `08-imagem-e-fotografia.md`, seções 6 e 8); a foto do cliente não recebe filtro nem ampliação por IA.
@@ -467,7 +467,7 @@ Uma semana fixa por mês para cada cliente. O pedido do cliente não espera a ja
 
 **Quem:**
 - **Matheus Castro Oliveira de Luna Garcia:** as atualizações e a conferência técnica;
-- **Matheus Azevedo Abreu:** o suporte e o relatório ao cliente;
+- **A definir pelos sócios** (a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55): o suporte e o relatório ao cliente;
 - **Claude Code:** executa a pedido (`01-processo.md`, etapa 13).
 
 ---

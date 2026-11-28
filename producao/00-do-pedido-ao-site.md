@@ -96,7 +96,7 @@ descricao: "O protocolo de entrada. O usuário diz, no terminal, algo como \"faz
 
 As páginas legais (privacidade, acessibilidade) e as páginas do módulo (a marcação e o painel da Agenda) não contam no limite (`producao/esteira/03-planos.md`, seção 8).
 
-**A coleta de dados e o CNPJ do Atlas.** O formulário [P][C] e a Agenda coletam dados pessoais, e o site com coleta **não vai ao ar** sem o contrato de operador. Esse contrato depende do CNPJ do Atlas, que ainda não existe (`producao/esteira/17-conformidade-e-normas.md`, seção 10, itens 2 e 8).
+**A coleta de dados e o CNPJ do Atlas.** O formulário [P][C] e a Agenda coletam dados pessoais, e o site com coleta **não vai ao ar** sem o contrato de operador. Esse contrato depende do CNPJ do Atlas, que ainda não existe: desde 28.11.2026, o Atlas começa como pessoa física (decisão 55 do site do Atlas; `producao/esteira/17-conformidade-e-normas.md`, seção 10, itens 2 e 8).
 - **Diga isso já na entrada:** o rascunho sai no prazo; a publicação com coleta espera o contrato.
 - **Até o contrato:** o rascunho e a publicação saem com a coleta desligada, e o formulário cede lugar à mensagem composta no aparelho e enviada pelo WhatsApp (`producao/esteira/14-funcionalidades/02-formulario.md`, seção 10). Os testes de envio usam dado fictício.
 
@@ -163,7 +163,7 @@ O pedido abaixo não se recusa em silêncio. Diga a regra, ofereça a alternativ
 
 **A rolagem com inércia** saiu desta lista em 08.11.2026: é opção da direção de arte, nas condições de `producao/esteira/09-movimento.md`, seção 15.3 (REVISTO pelo condutor).
 
-> **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo". A regra nova a trata como opção da direção de arte, nas condições de acessibilidade de `producao/esteira/09-movimento.md`, seção 15.3 (a divergência registrada em `producao/esteira/13-tecnologia-e-estrutura.md`, seção 9.1). Até a revisão da ata pelos três sócios, vale o texto da ata nos contratos em curso.
+> **DEPENDE DOS SÓCIOS.** A ata v3.0, V, diz: "Rolagem com inércia | Descartada em definitivo". A regra nova a trata como opção da direção de arte, nas condições de acessibilidade de `producao/esteira/09-movimento.md`, seção 15.3 (a divergência registrada em `producao/esteira/13-tecnologia-e-estrutura.md`, seção 9.1). Até a revisão da ata pelos sócios, vale o texto da ata nos contratos em curso.
 
 ## 7. Do pedido à ordem, passo a passo
 

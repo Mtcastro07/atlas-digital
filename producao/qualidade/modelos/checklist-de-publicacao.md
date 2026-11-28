@@ -13,7 +13,7 @@
 
 Plano: <E|P|C> · Módulos: <…> · Nicho: <…> · Commit: <hash> · Endereço: <domínio>
 
-## A · Conformidade (etapa 10 · Matheus Azevedo Abreu)
+## A · Conformidade (etapa 10 · a definir pelos sócios; decisão 55)
 **Todo site de cliente**
 - [ ] Rodapé com razão social e CNPJ do cliente (ou nome e registro do conselho), endereço e contato
 - [ ] Registro do conselho no rodapé e no cabeçalho do celular, no corpo exigido (CRECI com no mínimo 25% do nome)
@@ -74,7 +74,7 @@ Plano: <E|P|C> · Módulos: <…> · Nicho: <…> · Commit: <hash> · Endereço
 ## Assinaturas
 | Parte | Quem | Data |
 |---|---|---|
-| Conformidade | Matheus Azevedo Abreu | |
+| Conformidade | A definir pelos sócios (decisão 55) | |
 | Técnica e publicação | Matheus Castro Oliveira de Luna Garcia | |
 | Briefing atendido | Gabriel Ribeiro Ota Yida | |
 | Aceite | O cliente | |

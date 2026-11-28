@@ -55,3 +55,9 @@ next-env.d.ts
 /.claude/settings.local.json
 /.claude/scheduled_tasks.lock
 /.claude/skills/impeccable/scripts/bin/
+
+# capturas de obra de terceiros, só para estudo (producao/esteira/12-inspiracao-e-referencias.md, seção 6, item 7)
+/material/
+
+# protótipos, PDFs de decisão e capturas: material interno, fora do repositório público
+/direcao/

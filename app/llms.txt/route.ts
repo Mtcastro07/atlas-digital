@@ -14,7 +14,8 @@ export function GET() {
     `> ${metadados.descricao}`,
     "",
     `- Contato: WhatsApp ${contato.telefone}, ${contato.email}; ${contato.cidade}, ${contato.estado}.`,
-    ...planos.map((p) => `- Plano ${p.nome}: ${reais(p.criacao)} de criação, e ${reais(p.mensal)} por mês. ${p.itens.join("; ")}.`),
+    // O item que termina em ponto (o da busca e das IAs, 19.11.2026) não dobra o ponto final da linha.
+    ...planos.map((p) => `- Plano ${p.nome}: ${reais(p.criacao)} de criação, e ${reais(p.mensal)} por mês. ${p.itens.map((i) => i.replace(/\.$/, "")).join("; ")}.`),
     ...modulos.map((m) => {
       const preco = precoDoModulo(m);
       return `- Módulo ${m.nome}: ${m.descricao} ${preco.criacao}, ${preco.mensal}.`;

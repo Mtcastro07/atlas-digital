@@ -1,0 +1,131 @@
+/* As figuras das aberturas na mesa (19.11.2026; o contrato da construção, seção 4.8; as telas p1, p2 e p5). Tudo o que
+   é só da mesa fica em @media (width >= 64rem); a régua de p2 vale em toda largura desde a parte G (as telas m09). */
+
+@media (width >= 64rem) {
+  /* p1 · o corrimão em fio cheio, em bronze a 55% (sai o tracejado; regra 2.3). */
+  .corrimao {
+    stroke-dasharray: none;
+    stroke-opacity: 0.55;
+  }
+  /* p1 · no ponteiro, o degrau só clareia, por opacidade, em 160 ms: sem o orbe que segue o ponteiro (a tela p1). */
+  .degrau :global(.vd-orbe) {
+    display: none;
+    transition-duration: 160ms; /* D-3, etapa 7: o orbe fica fora da mesa, mas o tempo do degrau é um só, o de 160 ms */
+  }
+}
+
+/* p2 · os três trechos em pílula de 8 px (regra 1): o rascunho em bronze cheio, as revisões na tinta a 14%, a publicação
+   só no contorno, a 38% (sem o tracejado e sem a hachura; regras 2.3 e 2.1). Desde a parte G (23.11.2026; a tela
+   m09-p2), também no celular, na régua e na legenda. */
+.regua .trecho {
+  left: 1px;
+  right: 1px;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+.regua .cheio {
+  left: 0;
+}
+.regua .tracejado {
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+.regua .janela {
+  right: 0;
+  border: 1px solid color-mix(in srgb, var(--foreground) 38%, transparent);
+  background: none;
+}
+/* No celular, o contraste de não texto (WCAG 1.4.11; os críticos de fora, a parte E, 24.11.2026): as revisões a 60% da
+   tinta e o contorno da publicação a 62%, de 1,5 px, passam de 3:1 sobre a névoa (a 14% e 38%, davam 1,31 e 2,2). */
+@media (width < 64rem) {
+  .regua .tracejado {
+    background: color-mix(in srgb, var(--foreground) 60%, transparent);
+  }
+  .regua .janela {
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 62%, transparent);
+  }
+}
+/* p2 · a trena mais leve: a linha e os traços maiores a 38%, os menores a 22%. */
+.regua .trena {
+  border-top-color: color-mix(in srgb, var(--foreground) 38%, transparent);
+}
+.regua .dia {
+  background-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  opacity: 1;
+}
+.regua .diaMaior {
+  background-color: color-mix(in srgb, var(--foreground) 38%, transparent);
+}
+
+/* O ponto de bronze, o narrador (p2: no dia 0, o balcão; p5: Niterói, 20 px acima da placa). O de p2, só na mesa (hidden
+   lg:block no elemento); o de p5, também no celular desde a parte G (a tela m09-p5). Pousa uma vez, de 0,4 a 1, como o da capa; na pausa e com movimento reduzido, chega pousado. */
+.ponto {
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.ponto::before,
+.ponto::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.ponto::after {
+  background: var(--accent);
+}
+.pontoTrabalho {
+  top: 72.5px;
+}
+.pontoTrabalho::before {
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 1.4px solid rgb(138 90 36 / 0.5);
+  background: var(--background);
+}
+.pontoTrabalho::after {
+  left: -4.5px;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+}
+.pontoBairros {
+  top: -20px;
+}
+.pontoBairros::before {
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border: 1.6px solid rgb(217 167 107 / 0.5);
+}
+.pontoBairros::after {
+  left: -4.7px;
+  top: -4.7px;
+  width: 9.4px;
+  height: 9.4px;
+}
+/* No celular, o ponto sai (a parte U, 24.11.2026; decisoes.md, item 15: "tem um ponto solto"); na mesa, fica (a tela p5). */
+@media (width < 64rem) {
+  .pontoBairros {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not(.ja-aberto)) .pontoTrabalho {
+    animation: pousa 320ms var(--ease-atlas) 200ms backwards;
+  }
+  :global(html:not(.ja-aberto)) .pontoBairros {
+    animation: pousa 320ms var(--ease-atlas) 360ms backwards;
+  }
+}
+:global(html:is(.ambiente-pausado, .movimento-reduzido)) .ponto {
+  animation: none;
+}
+@keyframes pousa {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}

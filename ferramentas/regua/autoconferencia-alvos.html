@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- A autoconferência do alvo de toque (sondas.mjs, geometria; desde 10.11.2026): os casos de qualidade/02-regua.md,
+     bloco 1, e de esteira/16-acessibilidade.md, seção 3.6. Cada caso numa linha própria, longe dos outros. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoconferência dos alvos</title>
+<style>
+  body { margin: 0; padding: 40px 24px; font: 16px/1.5 system-ui, sans-serif; }
+  .caso { position: relative; height: 140px; display: flex; align-items: center; gap: 8px; }
+  button { margin: 0; padding: 0; border: 0; background: #234; color: #fff; font: inherit; }
+  .icone { width: 20px; height: 20px; }
+  .ampliado { position: relative; }
+  .ampliado::after { content: ""; position: absolute; inset: -12px; }
+  .baixo { width: 44px; height: 20px; }
+  .cheio { width: 44px; height: 44px; }
+  .estreito { width: 30px; height: 48px; }
+</style>
+<body>
+  <!-- Aprova: o ícone de 20 px com ::after de inset -12px (a área de 44 × 44). -->
+  <div class="caso"><button id="ampliado" class="icone ampliado" aria-label="Ampliado"></button></div>
+  <!-- Reprova pela sobreposição: o mesmo, com o vizinho a 8 px. -->
+  <div class="caso"><button id="invasor" class="icone ampliado" aria-label="Invasor"></button><button id="vizinho" class="icone" style="margin-left: 0" aria-label="Vizinho"></button></div>
+  <!-- Reprova pela altura, como antes: o botão de 44 × 20 px. -->
+  <div class="caso"><button id="baixo" class="baixo" aria-label="Baixo"></button></div>
+  <!-- Aprova: a caixa de 44 × 44. -->
+  <div class="caso"><button id="cheio" class="cheio" aria-label="Cheio"></button></div>
+  <!-- Reprova pela largura (o lado que a régua não media): 30 × 48 px. -->
+  <div class="caso"><button id="estreito" class="estreito" aria-label="Estreito"></button></div>
+  <div style="height: 1200px"></div>
+</body>
+</html>

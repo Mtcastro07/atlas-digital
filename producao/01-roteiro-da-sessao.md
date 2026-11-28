@@ -93,7 +93,7 @@ O "Estado" do `CLAUDE.md` diz em que etapa o site está. Cada etapa só começa 
 - **Pare e pergunte:**
   - **Dúvida central sem leitura escrita:** preço, imagem de paciente, antes e depois. Se o arquivo do nicho **já traz a leitura cautelosa** (o preço sóbrio da nutrição e da psicologia, por exemplo), aplique-a e registre, sem parar; pare só quando o nicho não resolve.
   - **Briefing incompleto:** o registro ou o responsável técnico ausentes.
-  - **Saúde com a Agenda** (psicologia; e medicina, odontologia ou nutrição, se o nicho pedir): os dados mínimos e a caixa de consentimento (`producao/esteira/14-funcionalidades/05-agenda.md`, seção 12) se confirmam com Matheus Azevedo Abreu antes da construção.
+  - **Saúde com a Agenda** (psicologia; e medicina, odontologia ou nutrição, se o nicho pedir): os dados mínimos e a caixa de consentimento (`producao/esteira/14-funcionalidades/05-agenda.md`, seção 12) se confirmam com quem os sócios definirem para a parte legal (decisão 55) antes da construção.
 
 ### Etapa 4 · Direção de arte — `/direcao-de-arte` (a etapa principal; REVISTO em 08.11.2026, pelo condutor)
 
@@ -256,7 +256,7 @@ A etapa de maior esforço do site, em todo plano (`producao/esteira/00-principio
 ### Etapa 10 · Conformidade — `/conformidade`
 
 - A porta de `producao/esteira/17-conformidade-e-normas.md`, seção 9, item por item, com a prova.
-- Quem confere: Matheus Azevedo Abreu.
+- Quem confere: a definir pelos sócios (a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55).
 - **Porta:** todos os itens marcados; o que depender do advogado fica pendente, com data.
 
 ### Etapa 11 · Publicação — `/publicar site`
@@ -278,10 +278,10 @@ A etapa de maior esforço do site, em todo plano (`producao/esteira/00-principio
 
 ### Etapa 12 · Entrega (comercial)
 
-Gabriel Ribeiro Ota Yida e Matheus Azevedo Abreu. O Claude Code prepara o resumo do que foi entregue, se pedido. Na Condição de Fundação, o estudo de caso começa aqui, com número verificável.
+Gabriel Ribeiro Ota Yida e quem os sócios definirem para o suporte (decisão 55). O Claude Code prepara o resumo do que foi entregue, se pedido. Na Condição de Fundação, o estudo de caso começa aqui, com número verificável.
 
 - **O guia do dono** (desde 10.11.2026), no site com área restrita ou formulário: o Claude Code o escreve pelo modelo (`producao/esteira/modelos/guia-do-dono.md`), com as capturas do painel feitas com dados de teste. Depois, refaz cada tarefa no site publicado seguindo só o guia e exporta o PDF para `material/entrega/`.
-- **Pendente de decisão:** o texto do pedido do titular, com Matheus Azevedo Abreu, e quem apresenta o guia ao cliente, com Gabriel Ribeiro Ota Yida (`producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E1 e E3). Até lá, valem as frases provisórias do modelo.
+- **Pendente de decisão:** o texto do pedido do titular, com quem os sócios definirem para a parte legal (decisão 55), e quem apresenta o guia ao cliente, com Gabriel Ribeiro Ota Yida (`producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E1 e E3). Até lá, valem as frases provisórias do modelo.
 
 ### Etapa 13 · Manutenção — `/manutencao <mudança>`
 
@@ -297,7 +297,7 @@ O que o site ensinou ao kit volta para ele. O registro é `registros/aprendizado
 - **O fecho,** logo depois da porta da etapa 11:
   - a seção 2, com as medidas que já estão nos registros: os prazos, as notas, o tirar e o acrescentar, os pedidos e as ferramentas que mudaram decisão;
   - as propostas da seção 4, com o arquivo e a seção do kit. O corte vale tanto quanto o acréscimo.
-- **Aos 30 dias no ar:** a seção 3, com a régua no domínio, os acessos ([P][C]) e as marcações contadas pelo cliente. A linha das marcações espera o número pedido por Gabriel Ribeiro Ota Yida (Pendente de decisão: `producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E2). Uma contagem nova no servidor também segue Pendente de decisão, com Matheus Azevedo Abreu (`producao/esteira/14-funcionalidades/04-relatorio-de-acessos.md`, seções 7 e 8; `espera.md`, E4).
+- **Aos 30 dias no ar:** a seção 3, com a régua no domínio, os acessos ([P][C]) e as marcações contadas pelo cliente. A linha das marcações espera o número pedido por Gabriel Ribeiro Ota Yida (Pendente de decisão: `producao/estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`, E2). Uma contagem nova no servidor também segue Pendente de decisão, com quem os sócios definirem para a parte legal (decisão 55) (`producao/esteira/14-funcionalidades/04-relatorio-de-acessos.md`, seções 7 e 8; `espera.md`, E4).
 - **Pare e pergunte:** cada proposta ao condutor, no PDF de decisões (`producao/esteira/12-inspiracao-e-referencias.md`, seção 6.4), nunca como pergunta no chat. A aceita entra no kit no repositório do Atlas, e nunca em `producao/` do cliente.
 - **Porta:** toda proposta com a decisão e a data.
 

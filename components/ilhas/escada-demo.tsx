@@ -1,5 +1,6 @@
 "use client";
 
+import { menosMovimento } from "@/lib/menos-movimento";
 import { stagger } from "motion";
 import { useAnimate } from "motion/react-mini";
 import { Children, useState } from "react";
@@ -54,7 +55,7 @@ export function EscadaDemo({ niveis, sites, rotuloDosNichos, children }: Props) 
   const posicaoDoSite = doNivel.findIndex((s) => s.id === emCena);
 
   function encenar(nivelDaCena: string, site: string) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (menosMovimento()) return;
     // Só o site em cena; os outros estão ocultos.
     const no = (seletor: string) => `[data-site="${site}"] :is(${seletor})`;
     animate(no(PALAVRAS), { opacity: 1, transform: "none" }, { duration: 0 });

@@ -1,0 +1,260 @@
+/* Os Destaques (components/secoes/destaques.tsx). Fora da mesa, o leiaute de antes, com os fatos (D8; desde a parte AC, dois: o 10 e o 0). Na mesa,
+   a tela 02 (o contrato da construção, seção 4.2): a cena de 900 px, o envelope de 1040 × 760 em x = 200, as colunas
+   1fr e 256 px com 64 de vão; os fatos na grade de 150 px à direita, com 22 de vão e 24 de respiro, sem filete; a régua
+   de 400 × 790 em (0, 0); a carta de 1440 × 900, centrada (alinha Niterói ao ponto da régua em qualquer largura). As
+   peças ficam acima do canvas do motor (z 1, ilhas/carta-viva.tsx). */
+
+@media (width >= 64rem) {
+  .secao {
+    height: 900px;
+    padding: 0;
+    letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+    overflow: clip; /* a carta e o trilho têm 1440 px: abaixo disso, recortados na cena (e, desde a parte AC, a carta que sobe) */
+  }
+  /* Desde a parte AC (25.11.2026; decisoes.md, item 27), o ponto da régua pousa no "10" (y 242,2, e não 493,9 no "1", que
+     saiu): a carta sobe a mesma diferença, para Niterói seguir sob o ponto, como faz a do motor (ilhas/carta-viva.tsx). */
+  .carta {
+    position: absolute;
+    left: calc(50% - 720px);
+    top: -251.7px;
+    width: 1440px;
+    max-width: none;
+    height: 900px;
+    pointer-events: none;
+  }
+  :global(html.vivo) .carta {
+    opacity: 0;
+  }
+  .envelope {
+    position: relative;
+    z-index: 2;
+    height: 760px;
+    grid-template-columns: minmax(0, 1fr) 256px;
+    column-gap: 64px;
+  }
+  .regua {
+    position: absolute;
+    left: -160px; /* x = 0 a 1440 px: o envelope começa em 160 (o respiro de 40 px fica dentro dele) */
+    top: 0;
+    width: 400px;
+    height: 790px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  :global(html.vivo) .regua [data-carta="ponto-da-regua"] {
+    opacity: 0;
+  }
+  .fatos {
+    max-width: none;
+    font: inherit;
+    letter-spacing: normal;
+  }
+  .fatos > li {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+    margin: 0;
+    padding: 24px 0;
+  }
+  .fatos > li:first-child {
+    padding-top: 0;
+  }
+  .fatos > li:last-child {
+    padding-bottom: 0;
+  }
+  .numero {
+    display: block;
+    margin-top: -5px;
+    font-size: var(--text-exibicao);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: right;
+  }
+  .frase {
+    max-width: 490px;
+    font-family: var(--font-sub);
+    font-size: var(--text-exibicao-frase);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .detalhe {
+    margin-top: 14px;
+    max-width: 44ch;
+    font-size: var(--text-corpo-mesa);
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+  .demonstrativo {
+    gap: 20px;
+    width: 256px;
+    --sombra-do-aparelho: var(--shadow-cartao);
+  }
+  /* a altura do aparelho da tela 02 (8,7 × 2 + 238,6 × 844 / 390 = 533,76): o leiaute arredondava a 533,70, e a
+     legenda, 0,1 px acima, mudava o antisserrilhado do texto inteiro */
+  .aparelho {
+    height: 533.75px;
+  }
+  .legenda {
+    font-size: var(--text-pequeno);
+    line-height: 1.45;
+  }
+  .seta {
+    width: 13px;
+    height: 13px;
+    margin-left: 5px;
+  }
+  .sobre {
+    margin-top: 4px;
+  }
+}
+
+/* No celular (N7.2, a parte K; a tela m02 de direcao/telas-celular/): a régua da margem em x = 24 (o ponto que desce
+   por ela é, desde a parte U, o do trilho de secoes/passos.module.css); o número no degrau de exibição do
+   celular (64 px sobre a frase de 20, a razão do degrau da mesa); a carta, a mancha a 4,5%, recortada; o demonstrativo
+   na coluna dos números, com a legenda ao lado, no pé. A área segura da esquerda empurra a régua e o texto juntos. */
+@media (width < 64rem) {
+  .secao {
+    padding: 64px 0 72px;
+    overflow-x: clip;
+  }
+  /* a escala gráfica da linha (a parte Y; app/globals.css, --escala-*), em marinho, na fase do trilho; desde a parte Z
+     ("um pouco mais discreta"), a 52% (3,1:1 na névoa, o piso de 3:1 dos gráficos) */
+  .secao::before {
+    content: "";
+    position: absolute;
+    left: calc(18px + env(safe-area-inset-left));
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    color: rgb(15 42 71 / 0.52);
+    background-image: var(--escala-imagens);
+    background-size: var(--escala-tamanhos);
+    background-position-x: var(--escala-x);
+    background-position-y: calc(var(--fase, 0px) * -1);
+    background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+    pointer-events: none;
+  }
+  /* a estação de cada número: o traço maior, que cruza a escala à altura do centro do número, e o mesmo traço em
+     bronze, que acende uma vez quando a linha de leitura passa (data-chegou, ilhas/meridiano.tsx), só por opacidade */
+  .fatos > li {
+    position: relative;
+  }
+  .fatos > li::before,
+  .fatos > li::after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: -27px;
+    width: 15px;
+    height: 1.5px;
+    pointer-events: none;
+  }
+  .fatos > li::before {
+    background: rgb(15 42 71 / 0.52);
+  }
+  .fatos > li::after {
+    background: #b07a3a;
+    opacity: 0;
+    transition: opacity 320ms var(--ease-atlas);
+  }
+  .fatos > li:has([data-chegou])::after {
+    opacity: 1;
+  }
+  :global(html:is(.ambiente-pausado, .movimento-reduzido)) .fatos > li::after {
+    transition: none;
+  }
+  /* o recorte da tela (x = -700 a 390 px), centrado: deitado ou no tablet, a borda da mancha não entra na janela */
+  .carta {
+    position: absolute;
+    left: calc(50% - 895px);
+    top: -40px;
+    width: 1440px;
+    max-width: none;
+    height: 900px;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .envelope {
+    position: relative;
+    gap: 56px;
+    padding-left: calc(44px + env(safe-area-inset-left));
+  }
+  .fatos {
+    display: grid;
+    gap: 34px;
+    max-width: none;
+    font: inherit;
+    letter-spacing: normal;
+  }
+  .fatos > li {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    margin: 0;
+  }
+  .numero {
+    font-size: var(--text-figura);
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    text-align: right;
+  }
+  .frase {
+    padding-top: 2px;
+    font-family: var(--font-sub);
+    font-size: 20px;
+    line-height: 1.22;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    text-wrap: wrap;
+  }
+  .detalhe {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
+  .demonstrativo {
+    flex-wrap: nowrap;
+    gap: 20px;
+  }
+  .aparelho {
+    width: 176px;
+  }
+  .legenda {
+    flex-basis: auto;
+    padding-bottom: 6px;
+  }
+  .legenda a {
+    font-size: 15px;
+  }
+  .seta {
+    width: 12px;
+    height: 12px;
+  }
+  .sobre {
+    font-size: 13.3px;
+    line-height: 1.45;
+  }
+}
+@media (width < 64rem) and (prefers-reduced-motion: reduce) {
+  .fatos > li::after {
+    transition: none;
+  }
+}
+
+/* A área segura da tela (a rodada 5, item 8): a página da demo que rola começa abaixo da ilha da câmera (app/vidro.css:
+   2,9 + 8,4 cqw); por cima dela fica a barra de status da tela parada, que já a traz. Sem isso, a ilha cobria o "ÍNDICE"
+   do cabeçalho da demo. */
+.aparelho :global(.vd-tela > .vd-rola) {
+  top: 13cqw;
+}
+/* A decisão 52: enquanto o celular da viagem voa até aqui, este fica escondido (o motor, ilhas/viagem-motor.ts) e a página
+   que rola fica parada no alto, como a do que voa; na entrega, ela volta a rolar do começo */
+.aparelho[data-em-voo] :global(.vd-rola > img) {
+  animation-play-state: paused;
+}

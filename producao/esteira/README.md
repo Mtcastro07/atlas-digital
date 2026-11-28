@@ -149,11 +149,11 @@ Os passos abaixo são o que o `novo-site` faz e o que se faz à mão sem ele (`.
 |---|---|
 | **RATIFICADO** | Regra desta esteira, da qualidade ou da produção ratificada em 08.10.2026, a pedido do usuário. Até então, era PROPOSTA ou DECIDIDO · A RATIFICAR |
 | **DECIDIDO** | Definido e registrado em ata ou no registro de decisões |
-| **DECIDIDO · A RATIFICAR** | Definido, aguardando a reunião dos três sócios. Desde 08.10.2026, só fora da produção: a sociedade, o comércio, o site do Atlas |
+| **DECIDIDO · A RATIFICAR** | Definido, aguardando a reunião dos sócios. Desde 08.10.2026, só fora da produção: a sociedade, o comércio, o site do Atlas |
 | **PROPOSTA** | Recomendação ainda não decidida. Desde 08.10.2026, só fora da produção: as correções do site do Atlas e dos exemplos (`11-anti-ia.md`, seção 7.3) |
 | **A CONFIRMAR** | Depende de um dado externo (o painel da Hostinger, um advogado, um preço) |
 
-**Ratificação.** Em 08.10.2026, a pedido do usuário ("Faça a ratificação completa da esteira de produção"), a esteira, a qualidade e a produção foram ratificadas por inteiro: toda PROPOSTA e todo DECIDIDO · A RATIFICAR que é regra de produzir sites passou a RATIFICADO (ata v3.0, VI, itens 14 a 17, e a pilha, do item 11). O que ficou fora está em `99-rastreabilidade.md`, seção 5. No registro de decisões do Atlas, fora disso, DECIDIDO continua a significar decidido pelo sócio-diretor e registrado, sem a reunião dos três sócios.
+**Ratificação.** Em 08.10.2026, a pedido do usuário ("Faça a ratificação completa da esteira de produção"), a esteira, a qualidade e a produção foram ratificadas por inteiro: toda PROPOSTA e todo DECIDIDO · A RATIFICAR que é regra de produzir sites passou a RATIFICADO (ata v3.0, VI, itens 14 a 17, e a pilha, do item 11). O que ficou fora está em `99-rastreabilidade.md`, seção 5. No registro de decisões do Atlas, fora disso, DECIDIDO continua a significar decidido pelo sócio-diretor e registrado, sem a reunião dos sócios.
 
 **Forma de cada regra.** Sempre que couber:
 - **Regra:** o que fazer.

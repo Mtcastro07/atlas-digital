@@ -22,9 +22,9 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 | Quem | Faz | Nunca faz |
 |---|---|---|
-| **Gabriel Ribeiro Ota Yida** (vendas, direção) | Prospecção, venda, a assinatura do contrato (redigido por Matheus Azevedo Abreu), cobrança, o briefing no estabelecimento, as fotos do protocolo no Profissional e no Completo (no Essencial, o cliente as envia, orientado na visita: decisão do usuário de 08.10.2026), o contato com o cliente durante a produção | Decidir a direção de arte sozinho, prometer o que o plano não inclui |
+| **Gabriel Ribeiro Ota Yida** (vendas, direção) | Prospecção, venda, a assinatura do contrato (redigido pela parte legal, a definir pelos sócios; decisão 55), cobrança, o briefing no estabelecimento, as fotos do protocolo no Profissional e no Completo (no Essencial, o cliente as envia, orientado na visita: decisão do usuário de 08.10.2026), o contato com o cliente durante a produção | Decidir a direção de arte sozinho, prometer o que o plano não inclui |
 | **Matheus Castro Oliveira de Luna Garcia** (desenvolvimento) | A direção de arte (o condutor: decide a rota e aprova o caderno e as telas), a revisão do que o Claude Code constrói, a régua, a avaliação anti-IA, a publicação, a manutenção técnica | Mudar o escopo sem orçamento |
-| **Matheus Azevedo Abreu** (parte legal, suporte) | A redação do contrato, o aviso de privacidade, o contrato de operador (quando houver coleta), a conferência das normas com o advogado, o suporte ao cliente depois da publicação | Aprovar texto de site sem a norma do conselho conferida |
+| **A definir pelos sócios** (parte legal, suporte; a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55) | A redação do contrato, o aviso de privacidade, o contrato de operador (quando houver coleta), a conferência das normas com o advogado, o suporte ao cliente depois da publicação | Aprovar texto de site sem a norma do conselho conferida |
 | **Claude Code** | Ler a esteira e o briefing, propor e desenhar a direção de arte (o caderno e as telas-chave), construir pelas telas aprovadas, verificar com a régua, registrar decisões | Commit, push ou publicação sem pedido; inventar dado; decidir preço, escopo, prazo, nicho ou conselho; programar o site antes da aprovação do caderno |
 
 **Todos os sócios podem atuar no desenvolvimento** (ata v3.0, I.3, cláusula a ratificar). A titularidade é de Matheus Castro Oliveira de Luna Garcia.
@@ -42,7 +42,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 **Briefing incompleto interrompe a produção; não a autoriza a supor.**
 
-**A ordem de trabalho da sociedade** (ata, bloco 09, de 05.08.2026; DECIDIDO): contadora → LTDA → site do Atlas → template de construção → piloto → clientes. A esteira e a base de produção proposta (`13-tecnologia-e-estrutura.md`, seção 8) são a forma atual da etapa do template (RATIFICADO); o piloto é a nutrição (registro de decisões do Atlas, 12.09.2026). **Pendência em aberto:** a consulta ao contador (tipo societário, CNAE, regime tributário e sede) está parada desde a reunião de agosto de 2026, e a LTDA será constituída depois dela (ata, bloco 01). Sem o CNPJ do Atlas, o contrato de operador (etapa 10) e a publicação do site do Atlas (`18-publicacao-e-manutencao.md`, seção 2.2) esperam.
+**A ordem de trabalho da sociedade** (ata, bloco 09, de 05.08.2026; DECIDIDO): contadora → LTDA → site do Atlas → template de construção → piloto → clientes. A esteira e a base de produção proposta (`13-tecnologia-e-estrutura.md`, seção 8) são a forma atual da etapa do template (RATIFICADO); o piloto é a nutrição (registro de decisões do Atlas, 12.09.2026). **Pendência em aberto:** a consulta ao contador (tipo societário, CNAE, regime tributário e sede) está parada desde a reunião de agosto de 2026, e a LTDA será constituída depois dela (ata, bloco 01). Sem o CNPJ do Atlas, o contrato de operador (etapa 10) e a publicação do site do Atlas (`18-publicacao-e-manutencao.md`, seção 2.2) esperam. **Desde 28.11.2026** (decisão 55 do site do Atlas), o Atlas tem dois sócios e começa como pessoa física, sem CNPJ; a LTDA da ordem acima fica para os sócios decidirem.
 
 ---
 
@@ -106,7 +106,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 ### Etapa 3 · Verificação normativa
 
-- **Quem:** Claude Code, conferido por Matheus Azevedo Abreu quando há conselho.
+- **Quem:** Claude Code, conferido pela parte legal (a definir pelos sócios; decisão 55) quando há conselho.
 - **Faz:**
   1. Lê `nichos/<nicho>.md`, seção de normas.
   2. Confere cada vedação e cada obrigação na fonte primária.
@@ -189,7 +189,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 ### Etapa 10 · Conformidade
 
-- **Quem:** Matheus Azevedo Abreu, com o Claude Code.
+- **Quem:** a definir pelos sócios (a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55), com o Claude Code.
 - **Faz:** a porta de publicação (`17-conformidade-e-normas.md`, seção 9):
   - o aviso de privacidade (quando há coleta) e o prazo de guarda;
   - o registro do conselho visível;
@@ -212,7 +212,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 ### Etapa 12 · Entrega
 
-- **Quem:** Gabriel Ribeiro Ota Yida e Matheus Azevedo Abreu.
+- **Quem:** Gabriel Ribeiro Ota Yida e quem os sócios definirem para o suporte (decisão 55).
 - **Faz:**
   1. Envia ao cliente o resumo do que foi entregue e os canais de suporte.
   2. **[cli] Condição de Fundação:** abre o estudo de caso — problema, o que foi feito, o que mudou, com número verificável e a autorização assinada.
@@ -222,7 +222,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 ### Etapa 13 · Manutenção
 
-- **Quem:** Matheus Azevedo Abreu (suporte); Claude Code e o sócio de desenvolvimento (mudanças); Matheus Castro Oliveira de Luna Garcia (atualizações).
+- **Quem:** a definir pelos sócios (suporte; decisão 55); Claude Code e o sócio de desenvolvimento (mudanças); Matheus Castro Oliveira de Luna Garcia (atualizações).
 - **Faz** (`18-publicacao-e-manutencao.md`):
   - as alterações de texto, preço e horário;
   - as atualizações de segurança;
@@ -279,8 +279,8 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 | D+10 | **A segunda checagem**; a lista da segunda rodada; o pedido do domínio, se ainda falta | Gabriel Ribeiro Ota Yida, com o condutor |
 | **D+10 a D+15 · até a entrega final** | | |
 | D+10 a D+12 | A segunda rodada aplicada; o apontamento do domínio (a propagação leva horas); a reavaliação anti-IA com o texto e as fotos finais | Claude Code; sócio de desenvolvimento |
-| D+12 a D+14 | A porta de conformidade (etapa 10); a publicação no domínio e a conferência no ar (etapa 11) | Matheus Azevedo Abreu; Matheus Castro Oliveira de Luna Garcia |
-| D+15 | **A entrega final** (etapa 12): o resumo, o guia do dono, os acessos; o aceite por escrito; a segunda parcela | Gabriel Ribeiro Ota Yida e Matheus Azevedo Abreu |
+| D+12 a D+14 | A porta de conformidade (etapa 10); a publicação no domínio e a conferência no ar (etapa 11) | A definir pelos sócios (decisão 55); Matheus Castro Oliveira de Luna Garcia |
+| D+15 | **A entrega final** (etapa 12): o resumo, o guia do dono, os acessos; o aceite por escrito; a segunda parcela | Gabriel Ribeiro Ota Yida e quem os sócios definirem para o suporte (decisão 55) |
 
 **As mensagens ao cliente,** sempre as mesmas, pelo canal combinado no briefing (Gabriel Ribeiro Ota Yida):
 - **No D0:** "Recebemos tudo hoje, às [hora]. Amanhã é o dia do seu primeiro protótipo: no fim do dia, às [hora], nós o apresentamos ao senhor, por [chamada ou visita]. As duas checagens com o senhor ficam para [D+5] e [D+10], e a entrega do site publicado, para [D+15]."

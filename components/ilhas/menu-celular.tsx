@@ -1,18 +1,21 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { IconeMenu } from "@/components/icones";
 import { BarsSpinner } from "@/components/ui/spell/bars-spinner";
+import { quandoOcioso } from "@/lib/ocioso";
 
 type Item = { id: string; rotulo: string; caminho: string };
 
 // O painel (Sheet do shadcn, sobre o Dialog do Base UI) não entra no
-// script inicial. O código começa a carregar no primeiro sinal de
-// intenção — ponteiro sobre o gatilho, toque começando, foco —, uns
-// 100 ms antes do clique, e o painel monta no clique. Pré-carregar com o
-// navegador ocioso executava o módulo inteiro (tarefa de 160 ms com CPU
-// 20×) mesmo para quem nunca abre o menu.
+// script inicial. No celular, o código carrega com o navegador ocioso e o
+// painel monta fechado; na mesa, onde o gatilho fica oculto, só no primeiro
+// sinal de intenção (ponteiro sobre o gatilho, toque começando, foco), e o
+// painel monta no clique. Até 28.11.2026 (a parte BO), também no celular só
+// na intenção: a avaliação do pedaço (~90 ms com a CPU 4×) e o primeiro
+// desenho do painel (~55 ms) caíam no quadro do toque, e a abertura perdia
+// 4 a 7 batidas (a régua dos quadros, o gesto "menu").
 // O estado de carregamento (regra 4 das diretrizes) fica no gatilho: se o
 // código ainda não chegou no toque (rede lenta), o gatilho espera à vista
 // (aria-busy, com as barras de espera no lugar do ícone) e o painel abre
@@ -38,13 +41,27 @@ const semInscricao = () => () => {};
  * (#indice), não um botão: sem script, ou antes de ele chegar num
  * aparelho lento, o toque leva ao índice; com script, abre o painel.
  */
-export function MenuCelular({ itens, marca }: { itens: Item[]; marca?: React.ReactNode }) {
+export function MenuCelular({
+  itens,
+  marca,
+  acao,
+}: {
+  itens: Item[];
+  marca?: React.ReactNode;
+  acao: { rotulo: string; destino: string };
+}) {
   const [aberto, setAberto] = useState(false);
   const [montado, setMontado] = useState(false);
   const [esperando, setEsperando] = useState(false);
   // Hidratado, o vínculo age como botão (16/10, Impeccable): o papel de botão e a barra de espaço, que antes rolava a
   // página. No servidor e sem script, continua vínculo para o índice do rodapé.
   const hidratado = useSyncExternalStore(semInscricao, () => true, () => false);
+  // No ocioso, o celular carrega o painel e o monta fechado (oculto): o primeiro toque só o abre, sem avaliar o pedaço
+  // nem desenhar o painel pela primeira vez (~55 ms com a CPU 4×). O gatilho é lg:hidden: na mesa, nada a preparar.
+  useEffect(() => {
+    if (!matchMedia("(max-width: 63.999rem)").matches) return;
+    return quandoOcioso(() => void importarPainel().then(() => setMontado(true), () => undefined));
+  }, []);
 
   const abrir = () => {
     setMontado(true);
@@ -82,14 +99,14 @@ export function MenuCelular({ itens, marca }: { itens: Item[]; marca?: React.Rea
             }
           );
         }}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-nota font-semibold text-foreground no-underline transition-colors duration-300 hover:bg-foreground/10 lg:hidden"
+        className="inline-flex min-h-[44px] items-center gap-[6px] rounded-full px-[12px] text-nota font-semibold text-foreground no-underline transition-colors duration-300 hover:bg-foreground/10 lg:hidden"
       >
         {/* Com a letra a 200% a 390 px, o rótulo recolhe e fica para o leitor de tela: a pílula não cabia na tela (16/10). */}
         <span className="@max-[18rem]:sr-only">Menu</span>
         {/* Esperando o painel: as barras do Spell UI no lugar do ícone (03/10). */}
-        {esperando ? <BarsSpinner tamanho={18} className="mx-px" /> : <IconeMenu className="size-5" />}
+        {esperando ? <BarsSpinner tamanho={18} className="mx-px" /> : <IconeMenu className="size-[20px]" />}
       </a>
-      {montado && PainelMenu && <PainelMenu aberto={aberto} aoMudar={setAberto} itens={itens} marca={marca} />}
+      {montado && PainelMenu && <PainelMenu aberto={aberto} aoMudar={setAberto} itens={itens} marca={marca} acao={acao} />}
     </>
   );
 }

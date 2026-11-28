@@ -593,6 +593,13 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
 .rs-pontilhado-claro {
   color: inherit;
 }
+/* A área de toque de 44 px também na palavra curta ("Onde", 42 px de largura), sem mudar o desenho: uma margem
+   invisível de 4 px de cada lado (a parte AI, 25.11.2026; WCAG 2.5.8). */
+.rs-pontilhado-claro::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.25rem;
+}
 .rs-pontilhado::after,
 .rs-pontilhado-claro::after {
   content: "";

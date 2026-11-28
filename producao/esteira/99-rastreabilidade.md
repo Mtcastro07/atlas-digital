@@ -1069,3 +1069,166 @@ O site de teste foi apagado pelo caminho literal. Os caminhos ausentes continuar
 - Os caminhos ausentes: os mesmos 5, antes e depois (`ferramentas/conferir-caminhos.mjs`).
 
 **O que revoga:** nada. A leitura à mão da seção 6.4 continua como a regra que a ferramenta segue. Para os sócios, nada.
+
+## 36. Registro de 26.11.2026: a fluidez em primeiro e a qualidade adaptativa
+
+**O pedido** (o condutor, 26.11.2026; decisões 44, 45 e 46 do `registros/atlas/decisoes.md` do Atlas):
+- Decisão 44: "Uma coisa, antes, disse que o custo não possui limite, mas também busque usar algo que diminua a probabilidade de dispositivos travarem ao utilizar o site, saiba que, o atlas tem prioridade em criar de forma a tornar fluido todas as suas aplicações, em primeiro lugar."
+- Decisão 45, item G: Aprovo. A fluidez em primeiro entra como princípio, e a qualidade adaptativa, como técnica, com a implementação medida da parte BA.
+- Decisão 46, ao PDF da fluidez da parte BA: "aprovo todas as opções no pdf". Os níveis cheio, médio e baixo, como a BA os construiu, são a regra aprovada.
+
+**O que mudou:**
+
+| O que | Onde |
+|---|---|
+| O princípio novo, com a frase do condutor, em três regras. A fluidez vem antes de qualquer efeito, em todo site. Nenhum efeito trava o aparelho: o "custo de processamento não é limite" de 23.11 vale só enquanto nada trava. A qualidade se adapta em três níveis (decisão 46). | `esteira/00-principios.md`, seção 15 (nova); a remissão na seção 5, item 3 |
+| A técnica: os três níveis e o que cada um tira; o começo pelo aparelho; o orçamento de pixels por canvas; o monitor que só desce; nada gravado; a montagem em pedaços; o efeito parado fora da tela; o mapa do vidro guardado; o que não cai. Também o perfil obrigatório (1920 × 1080 a DPR 2, CPU 2× e 4×, mais o celular 4×), a prova forçada e o caso real do Mac mini M2 de 8 GB, com os números da BA antes e depois. | `esteira/09-movimento.md`, seção 15.15 (nova) |
+| A remissão da resolução do 3D à qualidade do site | `esteira/15-desempenho.md`, seção 5.11, item 6 (novo) |
+| A peça: o `lib/qualidade.ts` da BA, igual ao do Atlas, com o evento renomeado (`site-qualidade`). O teste tem 5 casos: o começo pelo aparelho; o orçamento de pixels; o cheio com quadros em dia; a descida com a carência e sem subida; o atraso abaixo de 30% e a aba escondida. | `tecnicas/lib/qualidade.ts` e `tecnicas/testes/qualidade.test.ts` (novos); `tecnicas/README.md` |
+
+**A propagação:** no kit vivo, fora de `estudos/` e desta rastreabilidade, não havia "custo não é limite", "sem limites" de custo nem orçamento de efeitos. O grep achou só a contagem de páginas e de cenas por plano, que não trata de custo. A menção à qualidade adaptativa em `esteira/14-funcionalidades/07-funcionalidades-do-oficio.md` já concorda com a regra. O `CLAUDE.md` do Atlas e `.claude/commands/` não falam disso.
+
+**A prova:**
+- No kit, os testes de `tecnicas/` passam: 14 de 14, com os 5 novos.
+- `ferramentas/conferir-ambiente.mjs`: nada bloqueia.
+- O site de exemplo foi montado pelo `novo-site` numa pasta temporária, e o princípio, a seção 15.15 e a peça chegaram iguais. A peça e o teste foram copiados para `lib/` e `testes/`. Nele:
+  - `npm ci`, com 0 vulnerabilidade;
+  - `tsc` sem erro;
+  - `npm test`, 64 de 64, com os 5 novos.
+- O site foi apagado pelo caminho literal.
+- **O build e a régua, depois:** na primeira montagem, a trava estava com a parte BC, que media quadros nesta máquina. Quando a BC terminou, o site de exemplo foi montado de novo do mesmo jeito. Os resultados:
+  - `tsc` sem erro e `npm test` 64 de 64;
+  - o build estático sem erro;
+  - a régua, com a trava tomada pela parte BD das 21:07:52 às 21:09:26 e o site servido pelo `servir.mjs` na porta 3250, aprova as 5 páginas: 0 falha, 2 avisos de composição.
+  - Nenhuma página do exemplo usa a peça. O build prova que ela compila, e não o comportamento dela no navegador. A peça medida no navegador é a do Atlas, na parte BA: 0 falha na régua e 0 armazenamento.
+- Os caminhos ausentes continuaram os mesmos 5 de antes (`ferramentas/conferir-caminhos.mjs`).
+
+**O que revoga:** a leitura sem teto do "custo de processamento não é limite" (23.11.2026, sobre o vidro do site do Atlas): ela vale só enquanto nada trava. As seções antigas desta rastreabilidade e os `estudos/` ficam como estavam.
+
+**O que fica para os sócios:** nada novo. A porta no aparelho real e o aparelho de referência continuam pendentes (`15-desempenho.md`, seção 2.4).
+
+**O que fica para depois:** o perfil da tela grande dentro da régua dos quadros (`qualidade/regua/quadros.mjs`). Até lá, ele se mede pelos scripts da parte BA.
+
+## 37. Registro de 27.11.2026: a navegação a 4× como aviso na régua dos quadros
+
+**O pedido** (o condutor, 27.11.2026; decisão 47 do `registros/atlas/decisoes.md` do Atlas): "aceito as 3 decisões pendentes", ao PDF da parte BG (`direcao/prototipos/fluidez-r2/decisoes/`). O item 3 é desta seção: "A porta da navegação a 4× como aviso". Os itens 1 e 2 (o pôster até o worker desenhar e a viagem montada perto dela) são do site do Atlas, na parte BH, e entram no kit só como o caso medido.
+
+**O que mudou:**
+
+| O que | Onde |
+|---|---|
+| No gesto `navegacao`, com a CPU a 4× ou mais, o número se mede na régua da classe do perfil, e o resultado sai como aviso, sem reprovar (`soAviso`). O autoteste ganhou 3 casos: a navegação a 4× vira aviso e mantém o número; a rolagem a 4× reprova; a navegação na mesa reprova. | `qualidade/regua/quadros.mjs` (cópia da do site do Atlas, que era igual à do kit antes da mudança) |
+| A regra, com o motivo medido: a montagem da página nova pelo React custa de 53 a 66 ms a 4× e não se divide sem reescrever as páginas | `qualidade/02-regua.md`, seção 12; `esteira/15-desempenho.md`, seção 2.4 |
+| As citações vivas da porta | `esteira/00-principios.md`, a tabela da seção 5; `qualidade/08-desempenho.md`, a tabela do início; `esteira/09-movimento.md`, seção 15.15, o caso do Mac mini M2 |
+
+**A propagação:** o `grep` de "95%" e de "porta" achou as quatro citações acima. O `claude/commands/verificar.md` manda rodar a régua dos quadros "sem falha" e continua certo, porque a navegação a 4× deixou de ser falha. O `CLAUDE.md` do Atlas e `.claude/commands/` não citam o número. As seções antigas desta rastreabilidade e os `estudos/` ficam como estavam.
+
+**A prova:**
+- `node --check` e o `--autoteste` da régua dos quadros passam, com os 3 casos novos.
+- `ferramentas/conferir-ambiente.mjs`: nada bloqueia.
+- O site de exemplo, montado pelo `novo-site` numa pasta temporária:
+  - a régua dos quadros chegou igual (`cmp`), e a regra chegou a `02-regua.md` e a `15-desempenho.md`;
+  - `npm ci`, com 0 vulnerabilidade;
+  - `npm test`, 59 de 59;
+  - o build estático, sem erro;
+  - a régua, com o site servido pelo `servir.mjs` na porta 3251, aprova as 5 páginas: 0 falha e 2 avisos.
+- O site foi apagado pelo caminho literal.
+- Os caminhos ausentes continuaram os mesmos 5 de antes (`ferramentas/conferir-caminhos.mjs`).
+
+**O que revoga:** a reprovação da navegação a 4× (desde 28.10.2026). A navegação na mesa e a rolagem, o menu e a figura em todo perfil seguem na porta.
+
+**O que fica para os sócios:** nada novo. A porta no aparelho real continua pendente (`esteira/15-desempenho.md`, seção 2.4).
+
+**O que fica para depois:** o perfil da tela grande dentro da régua dos quadros. Até lá, ele se mede pelos scripts da parte BA, que passam o gesto ao veredito.
+
+## 38. Registro de 27.11.2026: a navegação a 2× também como aviso na régua dos quadros
+
+**O pedido** (o condutor, 27.11.2026; decisão 49 do `registros/atlas/decisoes.md` do Atlas): "aprovo tudo dos pdfs", sobre o PDF do fechamento da parte BI (`direcao/prototipos/fechamento-r1/decisoes/`). O item 2 é desta seção: "A troca de páginas a 2× também como aviso". O motivo medido na matriz da BI: na mesa larga a 2×, a navegação ficou de 94,6% a 97,4% em dia, com o pior quadro de 4 a 6 batidas, nas 8 páginas. É a montagem da página nova pelo React, a mesma que levou a 4× a aviso na seção 37.
+
+**O que mudou:**
+
+| O que | Onde |
+|---|---|
+| `soAviso` passa de `perfil.cpu >= 4` a `perfil.cpu >= 2`: no gesto `navegacao`, com a CPU a 2× ou mais, o número se mede na régua da classe do perfil, e o resultado sai como aviso. O autoteste ganhou 2 casos: a navegação a 2× vira aviso; a rolagem a 2× reprova. | `qualidade/regua/quadros.mjs` (cópia da do site do Atlas, que era igual à do kit antes da mudança) |
+| A regra, com o motivo medido | `qualidade/02-regua.md`, seção 12; `esteira/15-desempenho.md`, seção 2.4 |
+| As citações vivas da porta | `esteira/00-principios.md`, a tabela da seção 5; `qualidade/08-desempenho.md`, a tabela do início |
+
+**A propagação:** o `grep` de "4× ou mais" e de "navegação a 4×" achou as quatro citações acima. O caso da seção 15.15 de `esteira/09-movimento.md` ("Ainda reprova a porta") é o registro da medida daquele dia e fica como estava. O `claude/commands/verificar.md` continua certo, porque a navegação a 2× deixou de ser falha. O `CLAUDE.md` do Atlas e `.claude/commands/` não citam o número. As seções antigas desta rastreabilidade e os `estudos/` ficam como estavam.
+
+**A prova:**
+- `node --check` e o `--autoteste` da régua dos quadros passam, com os 2 casos novos.
+- `ferramentas/conferir-ambiente.mjs`: nada bloqueia.
+- O site de exemplo, montado pelo `novo-site` numa pasta temporária:
+  - a régua dos quadros chegou igual (`cmp`), e a regra chegou a `02-regua.md` e a `15-desempenho.md`;
+  - `npm ci`, com 0 vulnerabilidade;
+  - `npm test`, 59 de 59;
+  - o build estático, sem erro;
+  - a régua, com o site servido pelo `servir.mjs` na porta 3251, aprova as 5 páginas: 0 falha e 2 avisos.
+- O site foi apagado pelo caminho literal.
+- Os caminhos ausentes continuaram os mesmos 5 de antes (`ferramentas/conferir-caminhos.mjs`).
+
+**O que revoga:** a reprovação da navegação a 2× (desde 28.10.2026). A navegação sem estrangulamento (a mesa a 1×) e a rolagem, o menu e a figura em todo perfil seguem na porta.
+
+**O que fica para os sócios:** nada novo. A porta no aparelho real continua pendente (`esteira/15-desempenho.md`, seção 2.4).
+
+## 39. Registro de 28.11.2026: a saída de Matheus Azevedo Abreu, os dois sócios e a pessoa física
+
+**O pedido** (o condutor, 28.11.2026): "altere esse fator dentro da pasta de produção e no vault do atlas digital, sobre a saída do matheus abreu". Os fatos vêm das decisões 55, 56 e 57 do `registros/atlas/decisoes.md` do Atlas, aceitas por escrito pelo condutor no chat:
+- Matheus Azevedo Abreu saiu da sociedade, e o Atlas fica com dois sócios, Gabriel Ribeiro Ota Yida e Matheus Castro Oliveira de Luna Garcia (decisão 55);
+- não há CNPJ: o Atlas começa como pessoa física, e o próprio site se identifica pela L1 (nome, CPF e endereço do sócio responsável), com os dados postos na publicação (decisões 56 e 57);
+- a mensalidade congelada por doze meses da Condição de Fundação vale. O kit já a dava como DECIDIDA (ata v3.0, IV.3), e nada mudou.
+
+**O que mudou:** só os papéis e as regras daqui em diante. Toda função que era de Matheus Azevedo Abreu passou a "a definir pelos sócios (decisão 55)", porque quem a assume é decisão da sociedade.
+
+| O que | Onde |
+|---|---|
+| O papel da parte legal e do suporte na tabela dos papéis; quem redige o contrato; quem confere a norma (etapa 3), a conformidade (etapa 10), a entrega (etapa 12) e o suporte (etapa 13); o calendário (D+12 a D+15); a ordem de trabalho da sociedade, com a pessoa física e a LTDA para os sócios | `esteira/01-processo.md`, seções 1, 2 e 3 |
+| Os mesmos papéis no roteiro da sessão (as etapas 3, 10, 12 e 14) | `01-roteiro-da-sessao.md` |
+| A conformidade, o suporte e o fim do contrato | `qualidade/14-ciclo-de-qa.md`, a tabela do ciclo e a seção 10; `qualidade/README.md`, a tabela dos papéis; `qualidade/modelos/checklist-de-publicacao.md`; `esteira/03-planos.md`, a tabela das horas; `esteira/18-publicacao-e-manutencao.md`, seção 7; `esteira/modelos/README.md` |
+| Os comandos de normas e de conformidade (chegam aos sites pelo `novo-site`) | `claude/commands/normas.md`; `claude/commands/conformidade.md` |
+| Os responsáveis e a regra do nome completo, agora com "os registros antigos citam dois Matheus" | `CLAUDE.md`; `esteira/modelos/claude-do-projeto.md` |
+| As pendências que esperavam a decisão dele (fontes, shader, `.glb`, termo de imagem, escolha lembrada, texto do titular), agora com quem os sócios definirem para a parte legal | `componentes/README.md`; `esteira/05-tipografia.md`; `esteira/08-imagem-e-fotografia.md`; `esteira/09-movimento.md`, seção 15; `esteira/13-tecnologia-e-estrutura.md`; `esteira/15-desempenho.md`; `esteira/22-repertorio.md`; `esteira/04-direcao-de-arte.md`; `esteira/modelos/autorizacao-de-imagem.md`; `esteira/modelos/guia-do-dono.md` |
+| "Os três sócios" como regra futura passa a "os sócios" (a revisão da ata, a reunião, quem decide) | `esteira/README.md`; `esteira/00-principios.md`; `esteira/09-movimento.md`; `esteira/11-anti-ia.md`; `esteira/12-inspiracao-e-referencias.md`; `esteira/19-o-padrao-atlas.md`; `esteira/nichos/README.md`; `qualidade/01-metodologia.md`; `qualidade/modelos/relatorio-de-qa.md`; `ferramentas/README.md`; `README.md`; `tecnicas/components/ilhas/inercia.tsx` (só o comentário) |
+| A licença Team do Motion+ conta dois sócios | `componentes/inventario/conferencia-e-lacunas.md`, itens 5 e a seção do preço |
+| A pessoa física e o CNPJ: o site do Atlas se identifica como pessoa física; o contrato de operador pela pessoa física fica A CONFIRMAR com advogado | `esteira/17-conformidade-e-normas.md`, seção 10, item 8; `00-do-pedido-ao-site.md`, seção 4 |
+
+**A propagação:** o `grep` de "Azevedo Abreu", "três sócios" e "CNPJ do Atlas" percorreu o kit, o `CLAUDE.md` do Atlas e `.claude/commands/`, que só tem o `novo-site.md` e o `levar-ao-kit.md` e não cita nenhum deles. O `CLAUDE.md` da raiz do Atlas não cita os sócios. Ficam como estavam:
+- os fatos passados: "DECIDIDO pelos três sócios em 11.11.2026", "revista pelos três sócios", o comentário do `ferramentas/novo-site.mjs` e o histórico do `README.md`;
+- `estudos/`, as seções antigas desta rastreabilidade e o `atlas--relatorio--2026-10-08.md`;
+- as cópias datadas de `referencias/` e de `exemplo/`.
+
+**A prova:**
+- `ferramentas/conferir-caminhos.mjs`: os 5 caminhos ausentes de antes, iguais depois.
+- O site de exemplo, montado pelo `novo-site` numa pasta temporária, recebeu:
+  - `.claude/commands/normas.md` e `conformidade.md` novos;
+  - a `producao/esteira/01-processo.md` e a `17-conformidade-e-normas.md` novas;
+  - o `CLAUDE.md` com os responsáveis novos.
+- O site foi apagado pelo caminho literal.
+- Nenhuma ferramenta nem a base mudaram, então não houve `npm ci`, build nem régua.
+
+**O que revoga:** Matheus Azevedo Abreu como responsável por qualquer etapa, conferência ou pendência do kit; "três sócios" como regra futura; a LTDA como pressuposto da ordem de trabalho.
+
+**O que fica para os sócios:**
+- quem assume a parte legal: o contrato, o aviso de privacidade, o contrato de operador, as normas com o advogado, a porta de conformidade (etapa 10) e as pendências da parte legal (`estudos/2026-11-10-limitantes-de-design/correcoes/espera.md`);
+- quem assume o suporte ao cliente e a entrega (etapas 12 e 13);
+- a LTDA e o contador, na ordem de trabalho da sociedade;
+- se o contrato de operador pode ser firmado pela pessoa física (com advogado);
+- a revisão da ata v3.0, I.1 (a composição da sociedade).
+
+## 40. Registro de 28.11.2026: a Q22 e a letra a 200% na revisão do Impeccable da etapa 7
+
+**O pedido** (o condutor, a ordem de fechar a etapa 7 do site do Atlas pelas seções 3 a 6 de `qualidade/15-revisao-do-impeccable.md`): o que só o Impeccable viu e é real dá ao kit uma marca nova, e a calibração vai à seção 7 (o passo 6 da seção 6 do mesmo documento). A revisão é a parte BU (`registros/atlas/construcao-2026-11-19/impeccable/mapa.md`, 31 achados).
+
+| O que | Onde |
+|---|---|
+| A marca nova **Q22, "A descrição que não acompanha a cena"**: o texto alternativo da cena desenhada que descreve outro lugar ou outro negócio que o mostrado (a viagem do Atlas, "um comércio de Icaraí", com o celular da barbearia de Santa Rosa na tela) | `esteira/11-anti-ia.md`, seção 5.9; seção 5.11.9 (o título "Q1 a Q22" e a linha da WCAG) |
+| A **Q16** com as duas causas novas (o botão com `whitespace-nowrap`; o número de exibição com o piso em `rem`) e a correção que nada muda na letra normal (`@media (width < 20em)`; o teto em `vw`) | `esteira/11-anti-ia.md`, seção 5.9, linha Q16 |
+| A calibração da etapa 7: sete falsos positivos, a calibração de 18.10 que deixou de valer e a sondagem do transbordo que mede certo | `qualidade/15-revisao-do-impeccable.md`, seção 7 |
+
+**A propagação:** o `grep` de "Q1 a Q21" achou só o título da seção 5.11.9, mudado. A seção 7 do `15-revisao-do-impeccable.md` cita a Q21 num registro antigo, que fica. Nenhum comando de `claude/` nem do `.claude/commands/` cita a contagem.
+
+**O que revoga:** a calibração de 18.10.2026 de que, pela preferência real do Chrome, nada transbordava no Atlas; vale a medida de cada fechamento.
+
+**Para os sócios:** nada.
+
+**A prova:** só documentos mudaram, sem ferramenta, base, régua nem comando; o `conferir-caminhos.mjs` antes e depois, com os mesmos caminhos ausentes.
