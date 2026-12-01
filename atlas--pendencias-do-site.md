@@ -75,6 +75,14 @@ Na rua da viagem do globo ao balcão, a câmera mergulhava até 5 cm do asfalto 
 
 Grupo A, sem mudança visual, no `devBranch`: o descarte por ladrilhos (relevo, curvas, cidade), as calotas do globo atrás do horizonte, a costa leve do globo, os níveis de qualidade que tiram pixels no celular e o monitor que reconhece o teto de 30 Hz. Na descida, de 4,8 para 1,7 milhão de vértices por quadro na mesa. Grupo B (decisões 72 e 73), aprovado no PDF `direcao/decisoes/2026-12-01-viagem-mais-leve-grupo-b.pdf`, no `devBranch`: a profundidade sem o logaritmo e a densidade 1,5 no celular; descartados pela medida o celular sem antisserrilhado, o vidro sem refração e as curvas finas pela altitude. Falta: a conferência no iPhone 16e em economia de bateria e num PC médio; a decisão sobre a rede de segurança (o balcão parado quando o aparelho segue atrasando no nível 0).
 
+## A viagem sem o balcão parado na carga (01.12.2026; decisões 74 e 75)
+
+No ar, até o motor carregar (cerca de 5 s no 4G), a reserva (o balcão parado embaixo da capa) aparecia, o globo da capa se desdobrava por cima dela, e a rolagem saltava para o fim da viagem quando ela ficava pronta. Corrigido no `devBranch` e aprovado (PDF `direcao/decisoes/2026-12-01-viagem-sem-reserva-na-carga.pdf`). Falta: a publicação, por pedido, e a conferência no iPhone em economia de bateria.
+
+## O texto para robôs com palavras coladas (achado na publicação de 01.12.2026)
+
+`node producao/base/ferramentas/texto-do-robo.mjs https://agenciaatlasdigital.com` sai com 1: palavras coladas no texto que os robôs e as IAs leem, em `/` (56, como "Visita e briefing|Visita e briefing" e "Rascunho|Rascunho" nos Passos), `/para-quem` (4), `/planos` (1), `/orcamento` (81, como "Essencial|R$ 900" no montador) e `/demos/barbearia` (51). O defeito já estava no build de `b77de38` (as mesmas 5 páginas). A causa provável: elementos vizinhos sem espaço entre eles no HTML, e textos repetidos para o desenho (o rótulo duplicado dos Passos). Corrigir e rodar o script de novo até sair com 0 (`producao/esteira/18-publicacao-e-manutencao.md`, seção 5, item 18).
+
 ## Melhorias para depois da versão final
 
 - **O layout raiz próprio das demos** (decisão 66): as três Archivo do Atlas (cerca de 43 KB) pré-carregadas em toda página de demo, sem uso; a Inter e o CSS global as demos usam. Separar os layouts raiz mexe na 404, nas telas de erro e na navegação entre o Atlas e as demos.

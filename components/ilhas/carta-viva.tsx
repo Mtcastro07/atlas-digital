@@ -310,6 +310,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
 
   let geo: GeoPronta | null = null;
   let M: Medidas | null = null;
+  let jornadaDaViagem: HTMLElement | null = null; // a seção da viagem, para ler se ela já desenha (data-pronta)
   let furos: HTMLCanvasElement | null = null;
   let chaveDaMascara = "";
   let dpr = 1;
@@ -403,7 +404,8 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     mascara = mesa.matches ? MASCARA : MASCARA_CELULAR;
     const h1 = q("[data-ancora='capa-titulo']");
     const familia = h1 ? getComputedStyle(h1).fontFamily : '"Archivo Black"';
-    const viva = q("[data-carta-cena='viagem']")?.getAttribute("data-viva") === "1";
+    jornadaDaViagem = q("[data-carta-cena='viagem']");
+    const viva = jornadaDaViagem?.getAttribute("data-viva") === "1";
     const viagem = viva ? { Y0: mesa.matches ? Math.round(156 * K) : 4, fimDaCapa: pagina(capa).y + pagina(capa).h } : null;
     // A máscara só se refaz quando a capa muda (a parte BG): o desfoque dela pesa 50 a 90 ms na GPU, e a página cresce
     // depois do load (a viagem acesa, ~640 ms, empurra os destaques) sem mexer na capa. A altura da folha não muda o
@@ -613,6 +615,9 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     const { T, C0, R, G0, regua, it, H } = M;
     const y = window.scrollY;
     const vg = M.viagem;
+    // a viagem desenhando (data-pronta; ilhas/viagem.tsx): até lá, na viagem provisória (a decisão 74), o globo daqui fica
+    // e não se apaga sobre um canvas ainda vazio
+    const pronta = jornadaDaViagem?.dataset.pronta === "1";
     const f = (vg ? vg.fimDaCapa : T.destaques) / 900; // as faixas do N5 foram medidas numa capa de 900 px
 
     // 1. o giro perpétuo. O tempo só conta com o globo girando à vista: no celular, com a caixa dele na tela; na mesa, no
@@ -632,8 +637,11 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       if (vg && y > 4) {
         // a viagem desenha o globo (ilhas/viagem-motor.ts) de onde este o deixou, por baixo: o último quadro daqui (que rola
         // com a página, como o dela) se apaga por cima em 44 px; "Niterói" da capa, com a subida
-        const fica = 1 - ss(4, 48, y);
+        const fica = pronta ? 1 - ss(4, 48, y) : 1;
         opacidade(String(fica));
+        // com a viagem desenhando, o pôster também sai: quem rolou antes do primeiro giro daqui (a rede lenta, a decisão 74)
+        // ficava com ele à vista, rolando com a capa sobre a viagem
+        if (pronta && poster) poster.style.opacity = "0";
         // o ponto e "Niterói" daqui saem na passagem: a viagem tem os dela, a ~10 px destes, e os dois apareciam juntos (a
         // rodada 5, item 4)
         narrador.style.opacity = "0";
@@ -711,7 +719,8 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       // A viagem: o globo não se desdobra. Ele só se volta para Niterói, parado, até Y0; dali, quem o desenha é ela, e a
       // carta espera os Destaques já aberta, presa à página na régua (fora da tela durante a viagem; ver alfaCarta)
       if (poster) poster.style.opacity = "0";
-      if (y < vg.Y0) {
+      // sem a viagem pronta, o globo segue parado no lugar, de frente para Niterói, também depois de Y0
+      if (y < vg.Y0 || !pronta) {
         const o = orto(NIT.lat, NIT.lon, lonCapa);
         nit = { x: C0.x + R * o.x, y: C0.y - R * o.y };
         est = { y, lon0: lonCapa, t: 0, s: SW, anc: G0, oc: C0, alfaCarta: 0, acesa: null, globo: true, guardar: false };
@@ -748,7 +757,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       nit = anc;
     }
     // com a viagem, na mesa: o globo daqui se apaga sobre o dela nos 120 px antes da passagem (ilhas/viagem-motor.ts, ANTES)
-    if (vg) opacidade(String(y < vg.Y0 ? 1 - ss(vg.Y0 - 120, vg.Y0, y) : 1));
+    if (vg) opacidade(String(pronta && y < vg.Y0 ? 1 - ss(vg.Y0 - 120, vg.Y0, y) : 1));
     if (y < passosFim) {
       // parado no alto, o giro vai ao worker (a parte BF); a rolagem e a carta ficam aqui, presas à rolagem
       if (girando) pintarGiro(est);

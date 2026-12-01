@@ -1,5 +1,6 @@
 import { Celular } from "@/components/aparelho/celular";
 import { IlhaDaViagem } from "@/components/ilhas/viagem";
+import { TELAS, viagemProvisoria } from "@/components/ilhas/viagem-comum";
 import { contato } from "@/conteudo/site";
 
 import { celularDoDemonstrativo } from "./destaques";
@@ -16,12 +17,16 @@ import css from "./viagem.module.css";
  */
 // o nome da viagem para o leitor de tela, no lugar do desenho (o canvas) ou da imagem de reserva: nenhum texto à vista
 // (a parte BU, 28.11.2026: até então, "num comércio de Icaraí", que não batia com o celular da barbearia de Santa Rosa)
+// a viagem provisória (a decisão 74; ilhas/viagem-comum.ts), bloqueante, logo depois da capa (ela mede o pôster e a capa)
+const PROVISORIA = `(${viagemProvisoria.toString()})(document.currentScript.parentElement, ${TELAS})`;
+
 const DESCRICAO =
   "Do globo, a câmera desce até Niterói e entra num comércio da cidade, até o balcão, onde está o celular com o site de exemplo da Barbearia Santa Rosa.";
 
 export function Viagem({ children }: { children: React.ReactNode }) {
   return (
-    <div data-carta-cena="viagem" className={css.jornada}>
+    // suppressHydrationWarning: o script abaixo põe data-viva e as alturas antes de o React hidratar
+    <div data-carta-cena="viagem" className={css.jornada} suppressHydrationWarning>
       <div aria-hidden="true" className={css.palco}>
         <canvas data-viagem="canvas" className={css.canvas} />
         <span data-viagem="ponto" className={css.ponto} />
@@ -33,6 +38,7 @@ export function Viagem({ children }: { children: React.ReactNode }) {
         <Celular {...celularDoDemonstrativo} alt="" className={destaques.aparelho} />
       </div>
       <div className={css.sobre}>{children}</div>
+      <script dangerouslySetInnerHTML={{ __html: PROVISORIA }} />
       {/* para o leitor de tela, a viagem é uma imagem só, lida depois da capa, nos dois modos */}
       <span role="img" aria-label={DESCRICAO} className="sr-only" />
       <picture className={css.reserva}>

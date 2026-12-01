@@ -16,6 +16,7 @@ import { EVENTO_DO_MOVIMENTO, menosMovimento } from "@/lib/menos-movimento";
 import { quandoOcioso } from "@/lib/ocioso";
 
 import { rolagem } from "./rolagem-suave";
+import { dadosDaViagem, TELAS, viagemProvisoria } from "./viagem-comum";
 
 // O teste do WebGL 2 uma vez por visita (a parte BE): cada contexto de teste custava de 17 a 120 ms a 4× a cada volta a /,
 // e os contextos esquecidos contam no limite do navegador até o coletor passar.
@@ -72,9 +73,28 @@ export function IlhaDaViagem() {
     let canvas = jornada?.querySelector<HTMLCanvasElement>("[data-viagem='canvas']");
     const ponto = jornada?.querySelector<HTMLElement>("[data-viagem='ponto']");
     const rotulo = jornada?.querySelector<HTMLElement>("[data-viagem='rotulo']");
-    if (!jornada || !canvas || !ponto || !rotulo || !podeDesenhar()) return;
+    if (!jornada || !canvas || !ponto || !rotulo) return;
 
     const parado = () => menosMovimento() || html.classList.contains("ambiente-pausado");
+    // A viagem provisória (01.12.2026, decisão 74; viagem-comum.ts): o script do HTML já pôs a seção no desenho da viagem,
+    // antes da primeira pintura, para a reserva não aparecer enquanto o motor carrega; na volta a / pela navegação do
+    // cliente, quem a põe é a ilha. Sem WebGL 2 (o teste de verdade, aqui), ou se o motor falhar, a seção recua à reserva.
+    const recuar = () => {
+      delete jornada.dataset.viva;
+      delete jornada.dataset.pronta;
+      jornada.style.removeProperty("--altura-da-viagem");
+      jornada.style.removeProperty("--altura-da-capa");
+    };
+    if (!podeDesenhar()) return void recuar();
+    if (jornada.dataset.viva !== "1" && !parado()) viagemProvisoria(jornada, TELAS);
+    let pronta = false;
+    // o motor desenhando: o motor da carta solta o globo da capa (carta-viva.tsx), e um evento de rolagem acorda os dois
+    // laços para o quadro de agora, sem esperar o próximo gesto
+    const marcarPronta = () => {
+      pronta = true;
+      jornada.dataset.pronta = "1";
+      window.dispatchEvent(new Event("scroll"));
+    };
     const sinal = new AbortController();
     let motor: Motor | null = null;
     let carregando = false;
@@ -86,12 +106,15 @@ export function IlhaDaViagem() {
     // fica preso ao fim da jornada (o último quadro da viagem é o balcão, no mesmo lugar). A página cresce: o motor da carta
     // mede de novo (ResizeObserver). Já à vista, a pausa e o movimento reduzido não a tiram: ela para no balcão (data-parada).
     const entrar = () => {
+      // na viagem provisória, o desenho já é o dela: nada muda de lugar, e a rolagem não salta
+      if (jornada.dataset.viva === "1") return void marcarPronta();
       const capa = jornada.querySelector("[data-carta-cena='capa']") ?? jornada;
       const noFim = (jornada.querySelector(":scope > picture")?.getBoundingClientRect().top ?? 1) <= 0; // a reserva (a capa tem outra)
       const ancora = () => (noFim ? jornada.getBoundingClientRect().bottom : capa.getBoundingClientRect().top);
       const antes = ancora();
       html.style.overflowAnchor = "none"; // a ancoragem do navegador moveria a rolagem por conta própria: o deslocamento é este
       jornada.dataset.viva = "1";
+      marcarPronta();
       const d = Math.round(ancora() - antes);
       // a ancoragem age no leiaute do quadro, depois do requestAnimationFrame: só volta no quadro seguinte ao da troca
       requestAnimationFrame(() => requestAnimationFrame(() => html.style.removeProperty("overflow-anchor")));
@@ -110,13 +133,22 @@ export function IlhaDaViagem() {
       if (parado()) jornada.dataset.parada = "";
       else delete jornada.dataset.parada;
       motor?.acordar();
-      if (jornada.dataset.viva === "1" || parado()) return;
+      if (pronta) return;
+      // parado antes de a viagem entrar: com o motor pronto, ela entra e para no balcão; sem ele, a reserva (o balcão parado)
+      if (parado()) {
+        if (jornada.dataset.viva === "1") {
+          if (motor) marcarPronta();
+          else recuar();
+        }
+        return;
+      }
       if (!motor) carregar();
       else entrar();
     };
     const aoPerder = () => {
       perdida = true;
-      delete jornada.dataset.viva;
+      pronta = false;
+      recuar();
       motor?.desligar();
     };
     const carregar = () => {
@@ -137,7 +169,7 @@ export function IlhaDaViagem() {
         volta.motor.desligar();
       }
       const alvo = canvas!;
-      import("./viagem-motor")
+      import(/* webpackPrefetch: true */ "./viagem-motor")
         .then(({ iniciarViagem }) => iniciarViagem({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal, aoPerder))
         .then((m) => {
           motor = m;
@@ -145,6 +177,7 @@ export function IlhaDaViagem() {
         })
         .catch(() => {
           carregando = false; // sem a viagem, fica a reserva
+          if (!pronta && !sinal.signal.aborted) recuar();
         });
     };
 
@@ -159,6 +192,8 @@ export function IlhaDaViagem() {
       aplicar();
     };
     const aoCarregar = () => {
+      // os dados (2,5 MB) começam a descer já no load, sem montar nada: o motor os pega prontos (viagem-comum.ts)
+      if (jornada.dataset.viva === "1" && !guardado) void dadosDaViagem().catch(() => {});
       // de volta a /, o motor guardado não monta nada (a parte BE): entra como antes, no ocioso
       if (guardado) return void (cancelar = quandoOcioso(aplicar));
       GESTOS.forEach((g) => window.addEventListener(g, perto, { passive: true }));
@@ -190,6 +225,7 @@ export function IlhaDaViagem() {
       sistema.removeEventListener("change", aplicar);
       delete jornada.dataset.viva;
       delete jornada.dataset.parada;
+      delete jornada.dataset.pronta;
       if (motor && !perdida && canvas) {
         motor.dormir();
         guardado?.motor.desligar();

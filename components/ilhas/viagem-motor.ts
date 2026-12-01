@@ -16,6 +16,8 @@ import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js
 import { globoDaCapa, subsolar } from "@/lib/globo-da-capa";
 import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro, nivel } from "@/lib/qualidade";
 
+import { dadosDaViagem, F1, F2, F3, TELAS, TRECHOS } from "./viagem-comum";
+
 export type PecasDaViagem = { jornada: HTMLElement; canvas: HTMLCanvasElement; ponto: HTMLElement; rotulo: HTMLElement };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -66,26 +68,8 @@ const LON_FINAL = -36;
 /** de 1 (Niterói de frente) a 0 (a mais de 32°), como o perto() do motor da carta: o ponto e o rótulo só na frente */
 const perto = (lon: number) => 1 - liso(clamp((Math.abs(norm(lon - LON_FINAL)) - 18) / 14));
 
-// ---- A rota (as fases em p, de 0 a 1) e o ritmo da rolagem -----------------------------------------------------------
-// 0–0,16 o globo vira para Niterói e a câmera se aproxima; 0,16–0,40 a descida (o globo se abre em Niterói, no relevo);
-// 0,40–0,62 o voo baixo sobre o relevo e a cidade; 0,62–0,82 a rua, até a porta; 0,82–1 a porta passa e o balcão.
-const F1 = 0.16;
-const F2 = 0.4;
-const F3 = 0.62;
-// cada trecho: [telas de rolagem, p no começo, p no fim] (o compasso dos premiados: o trânsito rápido, os capítulos devagar).
-// A versão "presa" (a decisão 38, item 1; a variante ?v=presa do protótipo): p parado é a cena segurada, no globo de frente
-// para Niterói, na porta e no balcão. Só nesta seção a regra de 03.11 (nada preso na rolagem) não vale.
-const TRECHOS: [number, number, number][] = [
-  [0.5, 0, F1],
-  [0.3, F1, F1],
-  [0.55, F1, F2],
-  [0.55, F2, F3],
-  [0.6, F3, 0.82],
-  [0.25, 0.82, 0.82],
-  [0.55, 0.82, 1],
-  [0.45, 1, 1],
-];
-export const TELAS = TRECHOS.reduce((s, t) => s + t[0], 0);
+// A rota (F1, F2, F3) e o ritmo da rolagem (TRECHOS, TELAS) moram em viagem-comum.ts (a decisão 74): a viagem provisória
+// do HTML precisa das telas sem o three.js.
 function progresso(u: number) {
   let acc = 0;
   for (const [n, a, b] of TRECHOS) {
@@ -183,15 +167,6 @@ export function normaisIndexadas(pos: Float32Array, idx: ArrayLike<number>) {
   return n;
 }
 
-async function baixar(caminho: string, sinal: AbortSignal) {
-  const r = await fetch(caminho, { signal: sinal });
-  if (!r.ok) throw new Error(`${caminho}: ${r.status}`);
-  const bruto = new Uint8Array(await r.arrayBuffer());
-  // um proxy que já desfez o gzip entrega o binário puro: só descomprime o que começa com a assinatura do gzip
-  if (bruto[0] !== 0x1f || bruto[1] !== 0x8b) return bruto.buffer;
-  return new Response(new Blob([bruto]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-}
-
 /**
  * Monta a viagem nas peças dadas e a liga à rolagem. Resolve depois do primeiro quadro pronto (a ilha só então troca a
  * reserva pela viagem); devolve a função que desliga tudo.
@@ -200,6 +175,9 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // a seção muda a cada volta a / (religar, abaixo); o canvas, não: é o mesmo, recolocado na página nova pela ilha
   let { jornada, ponto, rotulo } = pecas;
   const { canvas } = pecas;
+  // escondido até o primeiro quadro de verdade (o laço o mostra): com a viagem provisória (a decisão 74), o palco já está
+  // à vista enquanto o motor aquece, e os quadros do aquecimento (a rua, a loja, o balcão) passariam pela tela
+  canvas.style.visibility = "hidden";
   let aoPerderAgora = aoPerderContexto;
   let perdido = false;
   const mesa = window.matchMedia("(min-width: 64rem)");
@@ -1590,7 +1568,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   }
 
   // ---- A montagem --------------------------------------------------------------------------------------------------
-  const [bufGlobo, bufRelevo] = await Promise.all([baixar("/viagem/globo.bin.gz", sinal), baixar("/viagem/relevo.bin.gz", sinal)]);
+  // os dados já vêm a caminho desde o load (a ilha começa o download; viagem-comum.ts)
+  const [bufGlobo, bufRelevo] = await dadosDaViagem();
   if (sinal.aborted) {
     renderer.dispose();
     throw new DOMException("desligada", "AbortError");
