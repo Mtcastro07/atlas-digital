@@ -58,16 +58,3 @@
   padding-inline: 16px;
   font-size: clamp(14px, 4.1vw, 16px);
 }
-
-/* O contador do percurso ao lado de cada página (a adição 27; decisões 28 e 29, 25.11.2026): o "01 / 06" das aberturas,
-   pequeno, em bronze, na linha de base do nome. */
-.contador {
-  margin-left: 12px;
-  padding-top: 6px;
-  font-size: var(--text-rotulo);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--accent);
-}

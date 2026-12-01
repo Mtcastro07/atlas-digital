@@ -88,13 +88,8 @@ export default function PainelMenu({ aberto, aoMudar, itens, marca, acao }: Prop
                   <span className="font-sub text-[1.725rem] leading-tight font-medium tracking-[-0.02em] text-foreground transition-colors duration-300 group-hover:text-accent group-aria-[current=page]:text-accent">
                     {item.rotulo}
                   </span>
-                  {/* O número da página no percurso, o mesmo da abertura dela (a adição 27; decisões 28 e 29, 25.11.2026). Só
-                      desenho: o nome do vínculo fica o da página. O início não tem número. */}
-                  {i > 0 && (
-                    <span aria-hidden="true" className={css.contador}>
-                      {String(i).padStart(2, "0")} / {String(itens.length).padStart(2, "0")}
-                    </span>
-                  )}
+                  {/* Sem o contador "01 / 06" ao lado do nome (01.12.2026, decisão 69): saiu das aberturas no lote C, pela
+                      mesma regra (a lista anti-IA, seção 7, item 3), e aqui só repetia a numeração. */}
                 </Link>
               </li>
             ))}

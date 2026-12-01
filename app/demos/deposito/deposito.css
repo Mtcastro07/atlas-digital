@@ -272,13 +272,28 @@ html:has([data-demo="deposito"]) {
 .dp-ficha-sombra {
   filter: drop-shadow(0 24px 24px rgb(0 0 0 / 0.45));
 }
-/* O anel de foco fica por dentro (offset de -5px) nos chanfros que recebem foco (os botões, sem sombra): o recorte
-   corta o contorno de fora, e os dois pseudoelementos dos botões (o véu e a faixa de luz) estão ocupados, então um
-   anel que siga o chanfro por fora ou por pseudoelemento ficaria para uma peça nova; o invólucro da sombra só serve
-   à ficha, que não recebe foco. */
+/* O anel de foco dos botões chanfrados (01.12.2026, decisão 69). O clip-path recorta também o contorno: até aqui, o
+   anel ficava por dentro (offset de -5px) e o chanfro o cortava, com o canto aberto. Onde o navegador tem
+   corner-shape, o botão deixa o clip-path: o canto é um raio de 14 px em bisel, o mesmo desenho, e o contorno, a sombra
+   e o overflow (que recorta o véu e a faixa de luz) seguem o bisel. O anel vai então por fora, a 3 px, como no resto
+   do site, na cor --dp-anel do lugar (o grafite na faixa laranja do fecho) ou no --ring. Sem corner-shape, o anel
+   continua por dentro, mas a 8 px da borda: ali o retângulo dele cabe inteiro dentro do chanfro, sem o canto aberto
+   (o canto dele fica a 8 px de cada lado, e o chanfro só corta o que está a menos de 14 px somados), e na cor da letra
+   do botão, que tem contraste com o fundo dele (até aqui, o --foreground do lugar: o claro sobre o laranja, na capa). */
 .dp-chanfro:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: -5px;
+  outline: 2px solid currentColor;
+  outline-offset: -10px;
+}
+@supports (corner-shape: bevel) {
+  .dp-botao.dp-chanfro {
+    clip-path: none;
+    border-top-right-radius: 14px;
+    corner-shape: bevel;
+  }
+  .dp-botao.dp-chanfro:focus-visible {
+    outline: 2px solid var(--dp-anel, var(--ring));
+    outline-offset: 3px;
+  }
 }
 /* O botão de ação (o laranja e o de grafite): um véu na cor da tinta sobe de
    baixo no hover, só por transform. No toque, que não tem hover, o véu cobre

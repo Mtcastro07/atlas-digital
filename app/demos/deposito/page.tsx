@@ -257,7 +257,8 @@ export default function InicioDoDeposito() {
       </section>
 
       {/* 5 · A faixa do pedido, o fecho, como estava. */}
-      <section aria-labelledby="fecho" className="bg-primary text-primary-foreground">
+      {/* O anel do foco do botão sai por fora, sobre o laranja: no grafite (--dp-anel; deposito.css, .dp-chanfro). */}
+      <section aria-labelledby="fecho" className="bg-primary text-primary-foreground [--dp-anel:#15191e]">
         <div className={`${envelope} flex flex-wrap items-center justify-between gap-8 py-14`}>
           <h2 id="fecho" className="dp-exibicao dp-titulo max-w-[22ch] text-[clamp(32px,4vw,60px)]">
             {fechoDoInicio.titulo}

@@ -61,11 +61,11 @@ Ainda depende de ratificação:
   - o `cn` do `components/ui/sheet.tsx` é o padrão de propósito, documentado no arquivo: a escala pesaria no painel do menu, e nenhum tamanho de texto passa por ele;
   - a data do mapa do site escrita à mão é a regra do kit (`21-busca-e-ias.md`, seção 3). Ela muda na publicação que mudar o conteúdo (`app/sitemap.ts`).
 
-## Lote C (01.12.2026, à espera da aprovação do PDF)
+## Lote C (01.12.2026, aprovado; decisões 68 e 69)
 
-Feito no `devBranch` (decisão 68): sem o contador "04 / 06" das aberturas; a sombra da ficha do depósito; o título de Onde da barbearia; a capa da odontologia sem palavra sobre a placa até 1023 px, e a exceção de contraste fora da régua; as entradas da barbearia em até 600 ms. Ficam como estão, por recomendação: a capa do Atlas centralizada, a grade de três cartões dos planos, a página adicional informativa no montador.
+Feito e aprovado no PDF: sem o contador "04 / 06" das aberturas; a sombra da ficha do depósito; o título de Onde da barbearia; a capa da odontologia sem palavra sobre a placa até 1023 px, e a exceção de contraste fora da régua; as entradas da barbearia em até 600 ms. Ficam como estão, por recomendação: a capa do Atlas centralizada, a grade de três cartões dos planos, a página adicional informativa no montador.
 
-Ainda com o condutor: o contador do menu do celular ("01 / 06", `components/ilhas/painel-menu.tsx:95`) e o do "A seguir — 05 / 06" (`components/paginas/proxima-pagina.tsx`), a mesma marca da lista anti-IA; e o foco dos botões chanfrados do depósito, ainda com o recuo do contorno (`deposito.css`, o `outline-offset: -5px`).
+Depois do PDF (decisão 69): sem o contador "01 / 06" do menu do celular (o do "A seguir" já tinha saído em 16.10); o anel de foco dos botões chanfrados do depósito por fora, seguindo o chanfro (`corner-shape`), e, sem `corner-shape`, por dentro e inteiro.
 
 ## Melhorias para depois da versão final
 
