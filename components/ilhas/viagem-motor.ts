@@ -361,8 +361,17 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
 
   const _t = new THREE.Vector3();
   const sup = (lon: number, lat: number, k: number) => _t.copy(dir(lon, lat, _t)).multiplyScalar(R * k).add(CENTRO);
-  let costaCheia: THREE.Group | null = null;
-  let costaLeve: THREE.Group | null = null;
+  // os níveis de detalhe do globo (a decisão 76): cada um vale até os px por grau dele (o ponto do globo mais perto da câmera)
+  type Nivel = { obj: THREE.Object3D; ate: number };
+  const niveisDasFaixas: Nivel[] = [];
+  const niveisDaCosta: Nivel[] = [];
+  const escolherNivel = (niveis: Nivel[], px: number) => {
+    let de = 0;
+    for (const n of niveis) {
+      n.obj.visible = aquecendo || (px >= de && px < n.ate);
+      de = n.ate;
+    }
+  };
   // As calotas do globo (a decisão 71): as faixas e a costa em 24 pedaços (as seis faces de um cubo em volta do globo, em
   // quatro cada), cada um com o centro e o raio angular dele. O pedaço inteiro atrás do horizonte não vai à GPU: a esfera
   // já o cobria (as linhas testam a profundidade). Medido antes: a metade de trás das 64 mil linhas ia a cada quadro.
@@ -402,21 +411,27 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     const F = new Float32Array(buf, 8, nF * 3);
     const C = new Float32Array(buf, 8 + nF * 12, nC * 4);
     if (parte === 0) {
-    // as faixas (o traço do buril), um ponto a cada 2° de longitude
-    const pf: number[] = [];
-    for (let i = 0; i < nF; i++) {
-      const lat = F[i * 3];
-      const a = F[i * 3 + 1];
-      const b = F[i * 3 + 2];
-      const n = Math.max(1, Math.ceil((b - a) / 2));
-      for (let k = 0; k < n; k++) {
-        sup(a + ((b - a) * k) / n, lat, 1.0002);
-        pf.push(_t.x, _t.y, _t.z);
-        sup(a + ((b - a) * (k + 1)) / n, lat, 1.0002);
-        pf.push(_t.x, _t.y, _t.z);
+    // as faixas (o traço do buril), um ponto a cada 2° de longitude. A decisão 76 tentou cordas de 4° e 6° com o globo
+    // pequeno: a espessura de cada faixa varia com a luz em cada ponta (o tom), e, em cordas longas, a hachura virava
+    // tracinhos à vista. Ficam os 2°
+    for (const [passo, ate] of [[2, Infinity]]) {
+      const pf: number[] = [];
+      for (let i = 0; i < nF; i++) {
+        const lat = F[i * 3];
+        const a = F[i * 3 + 1];
+        const b = F[i * 3 + 2];
+        const n = Math.max(1, Math.ceil((b - a) / passo));
+        for (let k = 0; k < n; k++) {
+          sup(a + ((b - a) * k) / n, lat, 1.0002);
+          pf.push(_t.x, _t.y, _t.z);
+          sup(a + ((b - a) * (k + 1)) / n, lat, 1.0002);
+          pf.push(_t.x, _t.y, _t.z);
+        }
       }
+      const g = linhasNoGlobo(pf, { cor: CREME, largura: 1.66 * escala, modo: 1, tom: true, dia: true, transparente: true, ordem: 2 });
+      niveisDasFaixas.push({ obj: g, ate });
+      globo.add(g);
     }
-    globo.add(linhasNoGlobo(pf, { cor: CREME, largura: 1.66 * escala, modo: 1, tom: true, dia: true, transparente: true, ordem: 2 }));
     return;
     }
     if (parte === 1) {
@@ -427,31 +442,41 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       sup(C[i * 4 + 2], C[i * 4 + 3], 1.0003);
       pc.push(_t.x, _t.y, _t.z);
     }
-    const costa = linhasNoGlobo(pc, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 }, 0.55);
-    globo.add(costa);
-    // a costa leve (a decisão 71): enquanto o globo é pequeno na tela (a capa e o começo da aproximação), a mesma costa
-    // simplificada a 0,04° (Douglas-Peucker em cada trecho contínuo), de 50,6 mil para ~23 mil segmentos. Ela só vale
-    // abaixo de 7 px por grau (desenhar): ali o desvio fica abaixo de 0,3 px, menos que o traço de 0,9 px
-    const pl: number[] = [];
-    let ini = 0;
-    for (let i = 1; i <= nC; i++) {
-      // um trecho contínuo acaba onde o segmento seguinte não começa no fim deste (1 405 trechos)
-      if (i < nC && C[i * 4] === C[i * 4 - 2] && C[i * 4 + 1] === C[i * 4 - 1]) continue;
-      const n = i - ini + 1; // os pontos do trecho: o começo de cada segmento e o fim do último
-      const lon = (k: number) => (k < n - 1 ? C[(ini + k) * 4] : C[(i - 1) * 4 + 2]);
-      const lat = (k: number) => (k < n - 1 ? C[(ini + k) * 4 + 1] : C[(i - 1) * 4 + 3]);
-      const fica = simplificar(n, lon, lat, 0.04);
-      for (let k = 0; k < fica.length - 1; k++) {
-        sup(lon(fica[k]), lat(fica[k]), 1.0003);
-        pl.push(_t.x, _t.y, _t.z);
-        sup(lon(fica[k + 1]), lat(fica[k + 1]), 1.0003);
-        pl.push(_t.x, _t.y, _t.z);
+    // a costa em cinco níveis (as decisões 71 e 76): a mesma costa simplificada (Douglas-Peucker em cada trecho contínuo)
+    // a 0,25°, 0,1°, 0,04° e 0,02°, e a cheia. Cada uma vale enquanto o desvio dela fica abaixo de 0,6 px (px/° ×
+    // tolerância): a de 0,25° até 2,4 px/°, a de 0,1° até 6, a de 0,04° até 15, a de 0,02° até 30; dali, a cheia. Medido
+    // na GPU (Apple M5, DPR 2): a costa era a parte mais pesada do globo, 40% do tempo dele. Segmentos: 6,4 mil, 12,6 mil,
+    // 23,2 mil, 32,7 mil e 50,6 mil. Os 82 quadros da viagem, com e sem os níveis: iguais
+    for (const [tol, ate] of [
+      [0.25, 2.4],
+      [0.1, 6],
+      [0.04, 15],
+      [0.02, 30],
+    ]) {
+      const pl: number[] = [];
+      let ini = 0;
+      for (let i = 1; i <= nC; i++) {
+        // um trecho contínuo acaba onde o segmento seguinte não começa no fim deste (1 405 trechos)
+        if (i < nC && C[i * 4] === C[i * 4 - 2] && C[i * 4 + 1] === C[i * 4 - 1]) continue;
+        const n = i - ini + 1; // os pontos do trecho: o começo de cada segmento e o fim do último
+        const lon = (k: number) => (k < n - 1 ? C[(ini + k) * 4] : C[(i - 1) * 4 + 2]);
+        const lat = (k: number) => (k < n - 1 ? C[(ini + k) * 4 + 1] : C[(i - 1) * 4 + 3]);
+        const fica = simplificar(n, lon, lat, tol);
+        for (let k = 0; k < fica.length - 1; k++) {
+          sup(lon(fica[k]), lat(fica[k]), 1.0003);
+          pl.push(_t.x, _t.y, _t.z);
+          sup(lon(fica[k + 1]), lat(fica[k + 1]), 1.0003);
+          pl.push(_t.x, _t.y, _t.z);
+        }
+        ini = i;
       }
-      ini = i;
+      const g = linhasNoGlobo(pl, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 }, 0.55);
+      niveisDaCosta.push({ obj: g, ate });
+      globo.add(g);
     }
-    costaLeve = linhasNoGlobo(pl, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 }, 0.55);
-    costaCheia = costa;
-    globo.add(costaLeve);
+    const cheia = linhasNoGlobo(pc, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 }, 0.55);
+    niveisDaCosta.push({ obj: cheia, ate: Infinity });
+    globo.add(cheia);
     return;
     }
     // a grade: os 24 meridianos e os paralelos a cada 15°
@@ -1436,10 +1461,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     }
     // a costa leve enquanto o globo é pequeno: os px de um grau no ponto mais perto da câmera
     const pxPorGrau = ((VIEW.H / 2 / Math.tan((fov / 2) * RAD)) * R * RAD) / Math.max(1, z);
-    if (costaLeve && costaCheia) {
-      costaLeve.visible = aquecendo || pxPorGrau < 7;
-      costaCheia.visible = aquecendo || pxPorGrau >= 7;
-    }
+    escolherNivel(niveisDasFaixas, pxPorGrau);
+    escolherNivel(niveisDaCosta, pxPorGrau);
     // a cidade nasce do chão na descida: de longe, os prédios de 1 a 2 px viravam uma mancha de pontos escuros sobre Icaraí
     // (a parte BN; a rodada 5, item 6); até 9 km ela fica sob o relevo, e aos 4 km já está inteira
     const ergue = liso(seg(z, 9000, 4000));

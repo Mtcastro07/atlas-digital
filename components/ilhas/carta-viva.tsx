@@ -310,7 +310,8 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
 
   let geo: GeoPronta | null = null;
   let M: Medidas | null = null;
-  let jornadaDaViagem: HTMLElement | null = null; // a seção da viagem, para ler se ela já desenha (data-pronta)
+  let jornadaDaViagem: HTMLElement | null = null;
+  let ultimoGiro = 0; // o último quadro do giro mandado ao worker (pintarGiro) // a seção da viagem, para ler se ela já desenha (data-pronta)
   let furos: HTMLCanvasElement | null = null;
   let chaveDaMascara = "";
   let dpr = 1;
@@ -590,6 +591,13 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
   function pintarGiro(e: Estado) {
     if (giro && folhaDoGiroLivre && cenaNoGiro && e.alfaCarta <= 0.002) {
       if (desde < 0) desde = nGiro + 1;
+      // O giro a 30 quadros por segundo (01.12.2026, decisão 76: "acho que o globo está muito pesado"). Parado na capa, ele
+      // gastava, por segundo, 223 ms de CPU no worker, 101 no fio principal e 263 no processo da GPU (Apple M5), o tempo
+      // todo. Uma volta a cada 24 s é meio grau por quadro a 30 por segundo: o ângulo segue o relógio (girado), então a
+      // velocidade não muda, só a metade dos quadros deixa de ser pintada.
+      const agora = performance.now();
+      if (agora - ultimoGiro < 30) return void (noWorker && mostrar(true));
+      ultimoGiro = agora;
       giro.w.postMessage({ tipo: "quadro", n: ++nGiro, e } satisfies Pedido);
       if (visto > desde) {
         noWorker = true;
