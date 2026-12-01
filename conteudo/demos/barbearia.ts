@@ -111,7 +111,7 @@ export const barbeariaSite = {
       numero: "06",
       rotulo: "Onde",
       titulo: "Onde",
-      descricao: "O endereço, o horário e o mapa da esquina de sempre, em Santa Rosa.",
+      descricao: "O endereço, o horário e o mapa da casa, em Santa Rosa.",
       resumo: "O endereço, o horário e o mapa do bairro.",
     },
   ],
@@ -290,7 +290,10 @@ export const barbeariaSite = {
 
   // ---------- Onde ----------
   local: {
-    titulo: ["Na esquina", "de sempre."],
+    // Sem "esquina" (01.12.2026): a palavra já é a do título da capa ("Trinta anos na mesma esquina."), e dois títulos
+    // com ela eram o mesmo molde duas vezes. Este é curto, seco e fala da porta, como "O que não se faz aqui.", e o
+    // endereço vem logo abaixo, no corpo da página.
+    titulo: ["A porta", "é esta."],
     // Os dias de cada linha (0 = domingo): a linha de hoje ganha o ponto de latão e o estado ao vivo.
     horarios: [
       { dia: "Terça a sexta", hora: "9h às 20h", dias: [2, 3, 4, 5] },

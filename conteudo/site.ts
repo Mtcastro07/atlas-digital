@@ -138,6 +138,15 @@ export const paginas = [
     titulo: "Acessibilidade do site · Atlas Digital",
     descricao: "O padrão seguido (WCAG 2.2, nível AA), a pausa das animações, o botão Reduzir movimento e o canal para relatar uma barreira.",
   },
+  // A página de privacidade (01.12.2026; decisão 63, item 4), no rodapé, ao lado da acessibilidade. Como ela, sem
+  // `abertura`: fora do menu e do percurso; entra no mapa do site e no llms.txt.
+  {
+    id: "privacidade",
+    caminho: "/privacidade",
+    menu: "Privacidade",
+    titulo: "Privacidade · Atlas Digital",
+    descricao: "Os dados pessoais que o site trata, por quê e por quanto tempo, e como pedir acesso a eles ou a exclusão deles.",
+  },
 ] as const;
 
 export type IdDaPagina = (typeof paginas)[number]["id"];

@@ -439,12 +439,10 @@ async function verificar(navegador, caminho) {
         const k = await medirContrasteSobreMidia(pagina, { rotulo, pasta: ".regua/contraste-midia" });
         r.medidas[`contrasteMidia${largura}`] = k.textos.map(({ nome, pior, quadro, abaixo }) => ({ nome, pior, quadro, abaixo }));
         for (const f of k.falhas) {
-          const texto = `${largura} px · sobre mídia em movimento: ${f}`;
-          // O desvio aceito (a decisão 55, o O1 da etapa 7): na capa da odontologia a 390, o "a" de "Primeiro a" cruza a
-          // borda da placa que gira num quadro de 24; mais quadros que isso, ou outro texto, voltam a reprovar.
-          const aceito = caminho === "/demos/odontologia" && largura === 390 && f.startsWith('span.od-palavra "a":') && / 1 de \d+ quadros abaixo/.test(f);
-          if (aceito) aviso("contraste", `${texto} (desvio aceito, decisão 55)`);
-          else falha("contraste", texto);
+          // Sem desvio aceito (01.12.2026): no tablet e no celular, a capa da odontologia deixou de ter palavra sob a placa
+          // que gira (a placa embaixo do título), e o único desvio da decisão 55 (O1), o "a" de "Primeiro a" a 390 px, saiu
+          // daqui. Na mesa, o título atravessa a placa por diferença, e a régua mede e aprova.
+          falha("contraste", `${largura} px · sobre mídia em movimento: ${f}`);
         }
       }
       await contexto.close();

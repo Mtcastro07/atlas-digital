@@ -118,6 +118,13 @@ export function Rodape() {
             <SimboloDeAcessibilidade className="size-5" />
             {paginaDe("acessibilidade").menu}
           </Link>{" "}
+          {/* A privacidade, ao lado da acessibilidade (01.12.2026; decisão 63, item 4): o mesmo vínculo, sem símbolo. */}
+          <Link
+            href={paginaDe("privacidade").caminho}
+            className="-ml-3 mr-3 inline-flex min-h-11 items-center rounded-full px-3 font-semibold text-muted-foreground no-underline transition-colors duration-300 ease-atlas hover:bg-foreground/10 hover:text-foreground"
+          >
+            {paginaDe("privacidade").menu}
+          </Link>{" "}
           <ReduzirMovimento className="-ml-3 inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 font-semibold text-muted-foreground transition-colors duration-300 ease-atlas hover:bg-foreground/10 hover:text-foreground aria-pressed:bg-foreground/10 aria-pressed:text-foreground" />
           </div>
         </div>

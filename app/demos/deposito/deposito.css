@@ -263,6 +263,19 @@ html:has([data-demo="deposito"]) {
 .dp-chanfro {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
+/* O clip-path recorta tudo o que a peça desenha fora da caixa, o box-shadow inclusive: a ficha da capa declarava
+   0 40px 80px -40px e a sombra nunca aparecia (01.12.2026). A sombra vai a um invólucro com filter: drop-shadow, que
+   recebe a peça já recortada e a acompanha, chanfro e tudo. O drop-shadow não tem espalhamento negativo: 0 24px 24px a
+   45% de preto dá a mesma poça embaixo da ficha, a poucos tons dela (medido lado a lado com o box-shadow antigo, sem o
+   recorte). O invólucro é filho do .dp-ficha-gira, que gira em 3D: o filtro achata só o invólucro, que continua um
+   plano dentro do giro. */
+.dp-ficha-sombra {
+  filter: drop-shadow(0 24px 24px rgb(0 0 0 / 0.45));
+}
+/* O anel de foco fica por dentro (offset de -5px) nos chanfros que recebem foco (os botões, sem sombra): o recorte
+   corta o contorno de fora, e os dois pseudoelementos dos botões (o véu e a faixa de luz) estão ocupados, então um
+   anel que siga o chanfro por fora ou por pseudoelemento ficaria para uma peça nova; o invólucro da sombra só serve
+   à ficha, que não recebe foco. */
 .dp-chanfro:focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: -5px;

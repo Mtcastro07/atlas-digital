@@ -43,7 +43,7 @@ export default function InicioDaClinica() {
   const tratamentosCaminho = paginaDe("tratamentos").caminho;
   return (
     <>
-      {/* 1 · A arcada na luz: o título atravessa a placa; o refletor segue o ponteiro no papel. */}
+      {/* 1 · A arcada na luz: na mesa, o título atravessa a placa; no tablet e no celular, a placa vem embaixo do título, sem palavra sobre ela (01.12.2026); o refletor segue o ponteiro no papel. */}
       <section aria-labelledby="titulo" className="od-cena od-capa" data-refletor data-tinta="escura">
         <div className="od-largura od-capa-grade">
           <Ancora className="od-ancora-da-capa" inclina={-0.04} zoom={0.04} />

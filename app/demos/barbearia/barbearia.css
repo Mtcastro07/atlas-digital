@@ -694,11 +694,26 @@ html:not(.js) .bb-reserva,
    ms (o rótulo, o lide e as ações em 400 ms, com os atrasos comprimidos: o
    último termina em 598 ms) e a troca de página dura até 300 ms (09-
    movimento, seções 2 e 11). */
-@media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
+/* A entrada da capa em até 600 ms também na mesa (01.12.2026; a regra de 600 ms, 11-anti-ia.md, seção 7, e 09-movimento.md):
+   até então, na mesa valiam os tokens de app/movimento.css, 1.100 ms no rótulo, no lide e nas ações (.mov-entra, com
+   atrasos de até 1.100 ms: a última ação assentava em 2,2 s) e 1.050 ms em cada palavra do título (.mov-palavra, de
+   250 a 630 ms de atraso: a última palavra, em 1,7 s). Só a barbearia encurta: o .mov-entra do menu do celular já
+   leva a duração dele (560 ms, ilhas/painel-menu.tsx) e o .mov-palavra só existe aqui; a curva (--ease-atlas) e a
+   ordem (rótulo, título, lide, ações) ficam, e os atrasos entram na mesma proporção do celular (0,18 nas peças; 0,34
+   nas palavras, que são mais longas): a última ação termina em 598 ms e a última palavra, em 594 ms. */
+@media (prefers-reduced-motion: no-preference) {
   [data-demo="barbearia"] .mov-entra {
     animation-duration: 400ms;
     animation-delay: calc(var(--atraso, 0ms) * 0.18);
   }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  [data-demo="barbearia"] .mov-palavra {
+    animation-duration: 380ms;
+    animation-delay: calc(var(--atraso, 0ms) * 0.34);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
   /* A saída termina antes de a entrada começar (correção de 14/10: os dois
      títulos se sobrepunham num quadro): 100 ms e 200 ms depois, 300 ms no total. */
   html:has([data-demo="barbearia"])::view-transition-new(.pagina-entra) {

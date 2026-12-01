@@ -109,23 +109,28 @@ export default function InicioDoDeposito() {
             <div className="dp-ficha-pendura">
               <div className="dp-ficha-balanca" data-ambiente>
                 <div className="dp-ficha-gira">
-                  <div className="dp-cal dp-chanfro relative bg-card px-6 pt-10 pb-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
-                    <span aria-hidden="true" className="dp-furo absolute top-4 left-1/2 -translate-x-1/2" />
-                    <p id="ficha" className="dp-codigo text-center">
-                      {ficha.titulo}
-                    </p>
-                    <dl className="mt-5 border-t-2 border-foreground">
-                      {fatos.map((f) => (
-                        <div key={f.codigo} className="flex items-baseline justify-between gap-4 border-b border-border py-3">
-                          <dt className="text-[14.5px] leading-snug">
-                            <span className="dp-codigo mr-2 text-[11px] text-muted-foreground">{f.codigo}</span>
-                            {f.rotulo}
-                          </dt>
-                          <dd className="dp-exibicao flex-none text-[34px] leading-none font-bold">{f.valor}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <CodigoDeBarras texto={ficha.codigo} className="mx-auto mt-5 w-48" />
+                  {/* A sombra num invólucro (01.12.2026): o clip-path do chanfro corta o box-shadow da própria ficha (a sombra de
+                      0 40px 80px -40px nunca aparecia), e o filtro do invólucro recebe a ficha já recortada, então a sombra
+                      segue o canto chanfrado (.dp-ficha-sombra, deposito.css). */}
+                  <div className="dp-ficha-sombra">
+                    <div className="dp-cal dp-chanfro relative bg-card px-6 pt-10 pb-6">
+                      <span aria-hidden="true" className="dp-furo absolute top-4 left-1/2 -translate-x-1/2" />
+                      <p id="ficha" className="dp-codigo text-center">
+                        {ficha.titulo}
+                      </p>
+                      <dl className="mt-5 border-t-2 border-foreground">
+                        {fatos.map((f) => (
+                          <div key={f.codigo} className="flex items-baseline justify-between gap-4 border-b border-border py-3">
+                            <dt className="text-[14.5px] leading-snug">
+                              <span className="dp-codigo mr-2 text-[11px] text-muted-foreground">{f.codigo}</span>
+                              {f.rotulo}
+                            </dt>
+                            <dd className="dp-exibicao flex-none text-[34px] leading-none font-bold">{f.valor}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <CodigoDeBarras texto={ficha.codigo} className="mx-auto mt-5 w-48" />
+                    </div>
                   </div>
                   <span aria-hidden="true" className="dp-ficha-espessura" />
                 </div>

@@ -3499,3 +3499,63 @@ html .od-indice .od-aba.od-indice-fechar {
     transition-duration: 120ms;
   }
 }
+
+/* A capa no tablet e no celular (até 1023 px; 01.12.2026), em uma coluna: o título em cima, a placa embaixo dele, depois
+   a ação, o lide e o estado. Até então, aqui a frase atravessava a placa por diferença, e a borda da placa que gira, ao
+   cruzar uma letra, a deixava a 1:1 de contraste em alguns quadros (a régua de 30.11.2026, a 390 px: "Primeiro",
+   "avaliação,", "depois", "tratamento."; a decisão 55, O1, aceitava só o "a" em 1 quadro de 24). Agora nenhuma palavra
+   passa sobre a placa, e a exceção saiu da régua. Na mesa (1024 px ou mais), o título continua atravessando a placa por
+   diferença, como foi aprovado: ali a régua sempre passou. O bloco do texto some da árvore de caixas (display: contents)
+   e cada peça tem a sua linha da grade; a ordem no HTML (a placa, o título, o lide, a ação) não muda, e é a que o leitor
+   de tela segue. Vem no fim do arquivo para valer sobre as regras do celular e do tablet acima. */
+@media (max-width: 1023px) {
+  .od-capa-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .od-capa-texto {
+    display: contents;
+  }
+  .od-capa-titulo {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+  }
+  .od-capa-frase {
+    max-width: none;
+  }
+  html[data-palco] .od-capa-titulo,
+  html[data-palco] .od-capa-frase {
+    color: #f3f1ec;
+    mix-blend-mode: normal;
+  }
+  .od-ancora-da-capa {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    width: min(100%, 22rem);
+    height: auto;
+    aspect-ratio: 1.08;
+    translate: none;
+    margin-block: 1.5rem;
+  }
+  .od-capa-acoes {
+    grid-column: 1;
+    grid-row: 3;
+    order: 0;
+  }
+  .od-capa-lide {
+    grid-column: 1;
+    grid-row: 4;
+    order: 0;
+  }
+  .od-capa-estado {
+    grid-column: 1;
+    grid-row: 5;
+    order: 0;
+  }
+}

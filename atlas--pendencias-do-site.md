@@ -8,22 +8,14 @@
 
 | Pendência | Onde | A regra no kit |
 |---|---|---|
-| A página `/privacidade` não existe (404), e Dúvidas promete "política de privacidade publicada antes de o site ir ao ar" | `conteudo/duvidas.ts:56` | `17-conformidade-e-normas.md`, seção 9; decisão 63, item 4 |
 | O menu sobre o `Dialog` do Base UI, e não o `<dialog>` nativo | `components/ui/sheet.tsx:3` | auditoria de 07.10 |
 
-**Dependem do condutor (aparência: PDF com o antes e o depois, decisão 62, item 2):**
-- a linha de base anti-IA que resta no Atlas: os rótulos "01 / 06" (`components/paginas/abertura-de-pagina.tsx:84-86`), a capa centralizada (`components/secoes/capa.tsx:36-37`), as faixas de números que sobraram (`fundacao.tsx:141`, `destaques.tsx:66`) e a grade de três cartões iguais (`components/secoes/planos.tsx:39`); `11-anti-ia.md`, seção 7;
-- a Página adicional mostrada no montador como linha informativa (`components/ilhas/montador.tsx:466-472`), fora da soma, × "nunca no montador": comercial.
+**A linha de base anti-IA e a página adicional:** resolvidas no lote C (abaixo; decisão 68).
 
 ## 2. Demos
 
 | Pendência | Onde | A regra no kit |
 |---|---|---|
-| As demos carregam o `globals.css` e a Inter do Atlas: falta um layout raiz próprio | `app/layout.tsx:5`, `:47-56`, `:94`; `app/demos/layout.tsx:9-10` | auditoria de 07.10 |
-| O contraste sobre mídia em movimento na capa da odontologia a 390 px é **intermitente**. Na régua do site inteiro (30.11.2026, 1919 s, máquina carregada), 4 palavras ficaram a 1:1 no quadro de 1250 ms, fora do desvio aceito (decisão 55, O1). Na segunda rodada, só a página (30.11.2026, 629 s): APROVA, 0 falha; só o "a" do desvio, a 1,7:1 em 1 de 24 quadros. Pode reprovar de novo na régua completa; a correção de raiz é nenhuma palavra cruzar a placa que gira | `app/demos/odontologia/` | `16-acessibilidade.md`; régua, contraste sobre mídia |
-| Entradas de 900 a 1100 ms (acima de 600 ms) | `app/movimento.css:186`, `:196`, `:719`; `app/demos/barbearia/page.tsx:38`, `:44` | `11-anti-ia.md`, seção 7 |
-| Os cantos retos do depósito e as sombras que o chanfro corta | `app/demos/deposito/deposito.css:263-268`, `:421`, `:1117`, `:1260` | `06-cor-forma-e-superficie.md`, seção 6 |
-| A barbearia: "esquina" em dois títulos; o fundo `#0b0908`, o quase-preto tingido da lista | `conteudo/demos/barbearia.ts:143`, `:293`; `barbearia.css:41`, `:67`, `:721`; `layout.tsx:25` | `11-anti-ia.md` |
 
 ## 3. Texto comercial (decisões 63 e 64)
 
@@ -69,7 +61,19 @@ Ainda depende de ratificação:
   - o `cn` do `components/ui/sheet.tsx` é o padrão de propósito, documentado no arquivo: a escala pesaria no painel do menu, e nenhum tamanho de texto passa por ele;
   - a data do mapa do site escrita à mão é a regra do kit (`21-busca-e-ias.md`, seção 3). Ela muda na publicação que mudar o conteúdo (`app/sitemap.ts`).
 
-## Corrigidos em 01.12.2026 (no `devBranch`, sem mudança visual)
+## Lote C (01.12.2026, à espera da aprovação do PDF)
+
+Feito no `devBranch` (decisão 68): sem o contador "04 / 06" das aberturas; a sombra da ficha do depósito; o título de Onde da barbearia; a capa da odontologia sem palavra sobre a placa até 1023 px, e a exceção de contraste fora da régua; as entradas da barbearia em até 600 ms. Ficam como estão, por recomendação: a capa do Atlas centralizada, a grade de três cartões dos planos, a página adicional informativa no montador.
+
+Ainda com o condutor: o contador do menu do celular ("01 / 06", `components/ilhas/painel-menu.tsx:95`) e o do "A seguir — 05 / 06" (`components/paginas/proxima-pagina.tsx`), a mesma marca da lista anti-IA; e o foco dos botões chanfrados do depósito, ainda com o recuo do contorno (`deposito.css`, o `outline-offset: -5px`).
+
+## Melhorias para depois da versão final
+
+- **O layout raiz próprio das demos** (decisão 66): as três Archivo do Atlas (cerca de 43 KB) pré-carregadas em toda página de demo, sem uso; a Inter e o CSS global as demos usam. Separar os layouts raiz mexe na 404, nas telas de erro e na navegação entre o Atlas e as demos.
+
+## Corrigidos em 01.12.2026 (no `devBranch`)
+
+- A página `/privacidade` (decisão 67): o que o site trata (o registro do servidor; a mensagem do orçamento pelo WhatsApp), as bases legais, os prazos de guarda, com quem os dados ficam e o canal do titular; vínculo no rodapé, ao lado da acessibilidade. Gabriel Ribeiro Ota Yida lê antes da publicação.
 
 - O código morto saiu (o histórico do git o guarda): a esfera de arame (`components/marca/esfera.tsx`, `components/ilhas/esfera-viva.tsx` e as classes `mov-esfera-*` de `app/movimento.css`), `components/paginas/costa-da-baia.ts`, `lib/contar.ts` e a dependência `perfect-freehand`; a variante `vidro` de `button.tsx` e o componente `Toggle` (fica o `toggleVariants`, do `toggle-group.tsx`; decisão 65).
 - O cartão de compartilhamento geral é `public/compartilhar.jpg` (1200 × 630, JPEG, `ferramentas/capturar-compartilhamento.mjs` pelo Playwright), no lugar do PNG de 356 KB.

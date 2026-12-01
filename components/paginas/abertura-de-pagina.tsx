@@ -42,9 +42,9 @@ const COLUNAS = {
 
 /**
  * A abertura de cada página interna (desde 01/10 cada assunto tem a sua
- * página): o número da página entre as seis (02 / 06) e o rótulo, em
- * bronze; o título em linhas — o h1 da página —; o lide; e a figura própria
- * da página. O texto chega parado, com a transição de página, que é do
+ * página): o rótulo, em bronze (até 01.12.2026, depois do número da página
+ * entre as seis, "02 / 06"); o título em linhas — o h1 da página —; o lide;
+ * e a figura própria da página. O texto chega parado, com a transição de página, que é do
  * sistema; o momento de cada página é o da sua figura, um por página e
  * diferente de uma para outra (components/paginas/figuras.tsx). Até 14/10,
  * as seis aberturas entravam iguais — o rótulo e o lide que se acendiam, as
@@ -68,7 +68,6 @@ const COLUNAS = {
 export function AberturaDePagina({ pagina, tom = "escuro", figura, disposicao = "lado", colunasDaFigura = 6 }: Props) {
   const indice = paginasInternas.findIndex((p) => p.id === pagina);
   const { abertura } = paginasInternas[indice];
-  const total = paginasInternas.length;
   const lado = disposicao === "lado";
   const [colunasDoTexto, colunasDaFiguraLg] = COLUNAS[colunasDaFigura];
   const fundo = FUNDOS[pagina];
@@ -84,13 +83,11 @@ export function AberturaDePagina({ pagina, tom = "escuro", figura, disposicao = 
       {fundo?.carta && <img src={fundo.carta} alt="" aria-hidden="true" width={1440} height={900} decoding="async" className={cn(estilos.carta, fundo.cartaNoCelular)} />}
       <Envelope className={cn("relative", lado && "grid items-center lg:grid-cols-12 lg:gap-14")}>
         <div data-ancora="texto" className={cn("min-w-0", lado ? colunasDoTexto : "max-w-[58rem]")}>
-          {/* Na mesa, o rótulo a 13,5 px, sem o aperto do corpo, e o traço transparente, com os 40 px (as telas p1 a p6: nada se move).
-              No celular, sem o traço: o número e o rótulo a 16 px (as telas m09). */}
-          <p data-ancora="rotulo" className="flex items-center gap-4 text-pequeno font-semibold tracking-normal text-accent">
-            <span className="tabular-nums">
-              {String(indice + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </span>{" "}
-            <span aria-hidden="true" data-peca="traco-do-rotulo" className="hidden h-px w-10 lg:block" />
+          {/* Sem o contador "04 / 06" (01.12.2026; a lista anti-IA, seção 7, item 3: as páginas não são uma sequência, e o
+              "01 / 06" é marca de interface de IA): o rótulo ocupa o lugar do contador, no mesmo estilo (o bronze, o peso e o
+              tamanho). Saiu também o espaçador transparente de 40 px que, na mesa, empurrava o rótulo para depois do
+              contador (as telas p1 a p6 já não o têm como referência): sem ele, o rótulo encosta na margem do título. */}
+          <p data-ancora="rotulo" className="text-pequeno font-semibold tracking-normal text-accent">
             {abertura.rotulo}
           </p>
           <h1 id="titulo-da-pagina" data-ancora="titulo" className="mt-5 text-display leading-none lg:mt-8 lg:leading-[1.15] lg:tracking-[-0.03em]">
