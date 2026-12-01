@@ -75,6 +75,10 @@ Na rua da viagem do globo ao balcão, a câmera mergulhava até 5 cm do asfalto 
 
 Grupo A, sem mudança visual, no `devBranch`: o descarte por ladrilhos (relevo, curvas, cidade), as calotas do globo atrás do horizonte, a costa leve do globo, os níveis de qualidade que tiram pixels no celular e o monitor que reconhece o teto de 30 Hz. Na descida, de 4,8 para 1,7 milhão de vértices por quadro na mesa. Grupo B (decisões 72 e 73), aprovado no PDF `direcao/decisoes/2026-12-01-viagem-mais-leve-grupo-b.pdf`, no `devBranch`: a profundidade sem o logaritmo e a densidade 1,5 no celular; descartados pela medida o celular sem antisserrilhado, o vidro sem refração e as curvas finas pela altitude. Falta: a conferência no iPhone 16e em economia de bateria e num PC médio; a decisão sobre a rede de segurança (o balcão parado quando o aparelho segue atrasando no nível 0).
 
+## O globo seguro no celular e a viagem mais rápida (01.12.2026; decisões 78 e 79)
+
+No celular, enquanto a viagem carrega, o globo da capa fica no lugar e gira (decisão 78). A viagem em etapas (o globo primeiro) e as curvas compactadas: o download de 2,55 MB para 1,37 MB, e a viagem pronta aos 2,2 s na mesa e aos 2,7 s no celular, em 4G (decisão 79). Publicados em 01.12.2026.
+
 ## O globo mais leve (01.12.2026; decisão 76)
 
 O giro da capa a 30 quadros por segundo e a costa do globo da viagem em cinco níveis (o desenho igual). Publicado em 01.12.2026. Para decidir: o giro parar depois de uma volta sem interação.

@@ -193,7 +193,7 @@ export function IlhaDaViagem() {
     };
     const aoCarregar = () => {
       // os dados (2,5 MB) começam a descer já no load, sem montar nada: o motor os pega prontos (viagem-comum.ts)
-      if (jornada.dataset.viva === "1" && !guardado) void dadosDaViagem().catch(() => {});
+      if (jornada.dataset.viva === "1" && !guardado) dadosDaViagem();
       // de volta a /, o motor guardado não monta nada (a parte BE): entra como antes, no ocioso
       if (guardado) return void (cancelar = quandoOcioso(aplicar));
       GESTOS.forEach((g) => window.addEventListener(g, perto, { passive: true }));

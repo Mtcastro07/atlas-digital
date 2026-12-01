@@ -510,6 +510,14 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     canvas.style.visibility = !doGiro && pintou ? "" : "hidden";
     folhaDoGiro.style.visibility = doGiro ? "" : "hidden";
   };
+  /** no celular, os canvases presos à tela (data-segura; carta-viva.module.css) enquanto a viagem não desenha */
+  let canvasSeguro = false;
+  const segurar = (sim: boolean) => {
+    if (sim === canvasSeguro) return;
+    canvasSeguro = sim;
+    canvas.toggleAttribute("data-segura", sim);
+    folhaDoGiro.toggleAttribute("data-segura", sim);
+  };
   const opacidade = (v: string) => {
     canvas.style.opacity = v;
     folhaDoGiro.style.opacity = v;
@@ -631,7 +639,9 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     // 1. o giro perpétuo. O tempo só conta com o globo girando à vista: no celular, com a caixa dele na tela; na mesa, no
     // alto da página (lá, a rolagem é o desdobrar: a volta espera parada e continua de onde estava na volta ao alto).
     // com a viagem, no celular, ela assume o globo no primeiro gesto: o giro daqui espera no alto
-    const girando = mesa.matches ? y <= 4 : !!caixaCel && y < caixaCel.y + caixaCel.h && !(vg && y > 4);
+    // no celular, enquanto a viagem carrega com a página já rolada (a decisão 78), o globo segue girando no lugar da tela
+    const espera = !mesa.matches && !!vg && y > 4 && !pronta;
+    const girando = mesa.matches ? y <= 4 : !!caixaCel && ((y < caixaCel.y + caixaCel.h && !(vg && y > 4)) || espera);
     const dt = ultimo !== null ? Math.min(agora - ultimo, 100) : 0;
     // o giro só anda solto: sem o dedo, sem a inércia, sem a volta a Niterói e fora do instante em que o ponto fica aceso
     if (!toque?.gira && inercia === 0 && !volta && agora >= segura && (semWorker || noWorker)) girado += dt;
@@ -642,11 +652,29 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     // pede (a rolagem acorda o laço), e o tempo parado não conta: a volta continua de onde estava.
     if (!mesa.matches) {
       const cx = caixaCel;
+      if (espera && cx) {
+        // Sem a viagem pronta (a rede lenta, a decisão 78), o globo fica no lugar da tela, como na mesa, e segue girando: os
+        // canvases passam a fixos (o CSS), sem script por quadro (no iOS, mexidos pelo script, eles vinham atrás da rolagem
+        // de inércia); o pôster sai (ele rolaria com a capa); o ponto e "Niterói", que rolam com a página, saem. A viagem,
+        // quando chega, parte deste globo (viagem-motor.ts, partidaSegura)
+        segurar(true);
+        opacidade("1");
+        narrador.style.opacity = "0";
+        acender(0);
+        if (rotulo) rotulo.style.opacity = "0";
+        if (poster) poster.style.opacity = "0";
+        const lon0 = norm(lonGiro + arrasto);
+        globoDaCapa.lon = lon0;
+        pintarGiro({ y: cx.y, lon0, t: 0, s: R * RAD, anc: { x: G0.x - cx.x, y: G0.y - cx.y }, oc: { x: C0.x - cx.x, y: C0.y - cx.y }, alfaCarta: 0, acesa: null, globo: true, guardar: false });
+        pedir();
+        return;
+      }
       if (vg && y > 4) {
         // a viagem desenha o globo (ilhas/viagem-motor.ts) de onde este o deixou, por baixo: o último quadro daqui (que rola
         // com a página, como o dela) se apaga por cima em 44 px; "Niterói" da capa, com a subida
         const fica = pronta ? 1 - ss(4, 48, y) : 1;
         opacidade(String(fica));
+        segurar(false);
         // com a viagem desenhando, o pôster também sai: quem rolou antes do primeiro giro daqui (a rede lenta, a decisão 74)
         // ficava com ele à vista, rolando com a capa sobre a viagem
         if (pronta && poster) poster.style.opacity = "0";
@@ -658,6 +686,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
         return;
       }
       if (vg) opacidade("1");
+      segurar(false);
       if (!cx || !girando) return; // fora da tela, o último quadro fica no canvas (que rola junto) e o laço descansa
       // o dedo (a adição 12): solto, o globo segue com a inércia, que se apaga em ~0,4 s; parada, ele volta a Niterói pelo
       // caminho mais curto, em 1,1 s, e o ponto fica aceso 1,4 s antes de o giro seguir de lá

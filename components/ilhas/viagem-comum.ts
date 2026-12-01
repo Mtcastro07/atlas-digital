@@ -26,9 +26,12 @@ export const TRECHOS: [number, number, number][] = [
 export const TELAS = TRECHOS.reduce((s, t) => s + t[0], 0);
 
 // ---- O download dos dados, um só na visita -----------------------------------------------------------------------------
-// A ilha o começa no load (a decisão 74), e o motor, quando chega, pega a mesma promessa: os 2,5 MB já vêm a caminho
-// enquanto a pessoa lê a capa. Os arquivos vão em gzip (o servidor não comprime o binário).
-let dados: Promise<[ArrayBuffer, ArrayBuffer]> | null = null;
+// A ilha o começa no load (a decisão 74), e o motor, quando chega, pega as mesmas promessas. Em etapas (a decisão 79): o
+// globo primeiro (378 KB), que é tudo o que a viagem desenha no começo; o relevo (a grade e a máscara, 402 KB) e as curvas
+// (589 KB, no formato compacto de ferramentas/compactar-curvas.mjs) só depois dele, para não dividirem a banda. Antes,
+// um arquivo só de 2,17 MB e o globo, juntos. Os arquivos vão em gzip (o servidor não comprime o binário).
+type Dados = { globo: Promise<ArrayBuffer>; relevo: Promise<ArrayBuffer>; curvas: Promise<ArrayBuffer> };
+let dados: Dados | null = null;
 
 async function baixar(caminho: string) {
   const r = await fetch(caminho);
@@ -39,11 +42,15 @@ async function baixar(caminho: string) {
   return new Response(new Blob([bruto]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
 }
 
-/** O globo e o relevo (o globo primeiro na lista); numa falha, a próxima chamada tenta de novo. */
-export function dadosDaViagem() {
+/** O globo, o relevo e as curvas, cada um na sua promessa; numa falha, a próxima chamada tenta de novo. */
+export function dadosDaViagem(): Dados {
   if (!dados) {
-    dados = Promise.all([baixar("/viagem/globo.bin.gz"), baixar("/viagem/relevo.bin.gz")]);
-    dados.catch(() => (dados = null));
+    const globo = baixar("/viagem/globo.bin.gz");
+    const depois = globo.catch(() => null);
+    const relevo = depois.then(() => baixar("/viagem/relevo-grade.bin.gz"));
+    const curvas = depois.then(() => baixar("/viagem/curvas.bin.gz"));
+    dados = { globo, relevo, curvas };
+    for (const p of [globo, relevo, curvas]) p.catch(() => (dados = null));
   }
   return dados;
 }

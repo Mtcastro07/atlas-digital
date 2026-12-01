@@ -270,6 +270,12 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   /** tudo o que tem o descarte pela vista ligado: o aquecimento o desliga, para todo buffer subir à GPU antes da rolagem */
   const comDescarte: THREE.Object3D[] = [];
   let aquecendo = false;
+  /** o aquecimento da segunda etapa, fora da tela (a decisão 79): desenhar não mexe no DOM */
+  let fora = false;
+  /** a segunda etapa montada: antes dela, a viagem fica na parada do globo (F1) */
+  let completo = false;
+  /** o motor desligado de vez (e não só dormindo fora de /): a segunda etapa para; dormindo, ela segue, para a volta a / */
+  let desligado = false;
   /** a menor distância do centro da abertura (a origem, em x e y) ao retângulo: o ladrilho só aparece se ela for menor que o
    *  raio. Vale também para as linhas: um segmento fica dentro do retângulo das pontas dele. */
   const distanciaAoCentro = (l: Ladrilho) => Math.hypot(Math.max(l.x0, 0, -l.x1), Math.max(l.y0, 0, -l.y1));
@@ -639,18 +645,55 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       montarBorda();
       return;
     }
-    const [w, h, , , , , nCurvas] = new Float32Array(buf, 0, 8);
-    const C = new Float32Array(buf.slice(32 + w * h * 2), 0, nCurvas * 6);
+    // as curvas, do formato compacto (ferramentas/compactar-curvas.mjs; a decisão 79): as linhas encadeadas, em passos de
+    // 0,25 m, cada ponto como a diferença do anterior, em inteiros de tamanho variável (7 bits por byte; os com sinal em
+    // zigue-zague). Antes, 242 716 segmentos em float32 (1,77 MB comprimido); agora, 589 KB
+    const d = new DataView(buf);
+    const nLinhas = d.getUint32(4, true);
+    const passo = d.getFloat32(12, true);
+    const nNiveis = d.getUint8(16);
+    const niveis: number[] = [];
+    for (let i = 0; i < nNiveis; i++) niveis.push(d.getFloat32(17 + i * 4, true));
+    const b = new Uint8Array(buf);
+    let o = 17 + nNiveis * 4;
+    const ler = () => {
+      let v = 0;
+      let m = 1;
+      let c: number;
+      do {
+        c = b[o++];
+        v += (c & 127) * m;
+        m *= 128;
+      } while (c & 128);
+      return v;
+    };
+    const comSinal = () => {
+      const u = ler();
+      return u % 2 ? -(u + 1) / 2 : u / 2;
+    };
     // as curvas: a costa mais forte; a cada 100 m, a mestra; as demais, finas
     const costa: number[] = [];
     const mestra: number[] = [];
     const fina: number[] = [];
-    for (let i = 0; i < nCurvas; i++) {
-      const z = C[i * 6 + 2];
-      if (z > 0 && z < BASE + 10) continue; // dentro da cidade, as curvas baixas são os prédios do DEM
+    let px = 0;
+    let py = 0;
+    for (let l = 0; l < nLinhas; l++) {
+      const z = niveis[ler()];
+      const n = ler();
+      let ax = px + comSinal();
+      let ay = py + comSinal();
+      px = ax;
+      py = ay;
+      const pula = z > 0 && z < BASE + 10; // dentro da cidade, as curvas baixas são os prédios do DEM
       const alvo = z === 0 ? costa : Math.round(z) % 100 === 0 ? mestra : fina;
       const zz = z === 0 ? 0.6 : zDe(z) + 0.6;
-      alvo.push(C[i * 6], C[i * 6 + 1], zz, C[i * 6 + 3], C[i * 6 + 4], zz);
+      for (let j = 1; j < n; j++) {
+        const bx = ax + comSinal();
+        const by = ay + comSinal();
+        if (!pula) alvo.push(ax * passo, ay * passo, zz, bx * passo, by * passo, zz);
+        ax = bx;
+        ay = by;
+      }
     }
     tracos = [costa, mestra, fina];
   }
@@ -1409,9 +1452,14 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     voo.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) scale(${k.toFixed(4)})`;
     voo.style.opacity = (y < Yu ? chegada : 1).toFixed(3);
   }
+  // No celular, a viagem que entra com a página já rolada (o motor chegou depois do primeiro gesto; a decisão 78) parte do
+  // globo da capa segurado no lugar da tela (carta-viva.tsx, segurar), e não do lugar dele na página, que já subiu; volta ao
+  // normal quando a página volta ao alto
+  let partidaSegura = false;
+  let viuOAlto = false;
   function desenhar(p: number, y: number) {
     // no celular, o globo da capa rola com a página até a viagem o centrar; na mesa, ele fica parado na tela
-    const { fov, alvoTela, raio } = cameraEm(p, mesa.matches ? 0 : y);
+    const { fov, alvoTela, raio } = cameraEm(p, mesa.matches || partidaSegura ? 0 : y);
     camera.position.copy(_p);
     camera.up.copy(_up);
     camera.lookAt(_alvo);
@@ -1480,6 +1528,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     if (marDisco) marDisco.scale.setScalar(Math.max(raio, 1));
     // o ponto e o rótulo: presos a Niterói, só na frente do globo; somem quando a câmera chega perto do chão. O rótulo
     // entra depois da passagem (o da capa já se apagou com a subida do texto)
+    // no aquecimento fora da tela (a segunda etapa), o DOM fica como está: só a GPU recebe o quadro
+    if (fora) return void renderer.render(cena, camera);
     _proj.set(0, 0, 0).project(camera);
     const x = (_proj.x * 0.5 + 0.5) * VIEW.W;
     const yy = (-_proj.y * 0.5 + 0.5) * VIEW.H;
@@ -1508,6 +1558,12 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     marcarQuadro();
     const y = window.scrollY;
     if (jornada.dataset.viva !== "1") return;
+    if (!mesa.matches) {
+      if (y <= 4) {
+        viuOAlto = true;
+        partidaSegura = false;
+      } else if (!viuOAlto) partidaSegura = true;
+    }
     // na pausa e com movimento reduzido, o balcão parado: a capa volta a ter o fundo e sobe sobre ele (viagem.module.css)
     if (jornada.dataset.parada !== undefined) {
       if (ultimo !== 1) {
@@ -1539,7 +1595,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       canvas.style.visibility = "";
     }
     if (u <= 0) lonInicio = globoDaCapa.lon; // até a passagem, o motor da carta ainda vira o globo
-    const p = progresso(Math.max(0, u));
+    // antes da segunda etapa (o relevo, a cidade, a rua e a loja), a viagem para no globo de frente para Niterói (a decisão 79)
+    const p = completo ? progresso(Math.max(0, u)) : Math.min(progresso(Math.max(0, u)), F1);
     if (p === ultimo && u > 0) {
       voar(y); // depois da chegada, o palco fica parado e só o celular anda
       return;
@@ -1591,48 +1648,78 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   }
 
   // ---- A montagem --------------------------------------------------------------------------------------------------
-  // os dados já vêm a caminho desde o load (a ilha começa o download; viagem-comum.ts)
-  const [bufGlobo, bufRelevo] = await dadosDaViagem();
+  // os dados já vêm a caminho desde o load (a ilha começa o download; viagem-comum.ts), em etapas: o globo primeiro
+  const dados = dadosDaViagem();
+  const bufGlobo = await dados.globo;
   if (sinal.aborted) {
     renderer.dispose();
     throw new DOMException("desligada", "AbortError");
   }
   medir();
-  const passos = [
-    () => montarGlobo(bufGlobo, VIEW.escala, 0),
-    () => montarGlobo(bufGlobo, VIEW.escala, 1),
-    () => montarGlobo(bufGlobo, VIEW.escala, 2),
-    () => prepararRelevo(bufRelevo),
-    normaisDoRelevo,
-    () => montarRelevo(bufRelevo),
-    ...[0, 1, 2, 3, 4].map((parte) => () => montarCurvas(bufRelevo, parte)),
-    () => montarCidade(-20, 0),
-    () => montarCidade(1, 20),
-    fecharCidade,
-    montarRua,
-    montarLoja,
-  ];
-  for (const montar of passos) {
+  // A montagem em duas etapas (a decisão 79). A primeira, só o globo: a viagem fica pronta com ele (~0,5 MB baixados, com
+  // o three.js e o motor), e a rolagem anda até a parada do globo de frente para Niterói (F1). A segunda, em segundo
+  // plano: o relevo, as curvas, a cidade, a rua e a loja, que só aparecem depois da abertura; até ela terminar, a viagem
+  // fica na parada do globo (desenhar, completo). Antes, tudo esperava os 2,5 MB e a montagem inteira (cerca de 4 s no 4G).
+  for (const montar of [0, 1, 2].map((parte) => () => montarGlobo(bufGlobo, VIEW.escala, parte as 0 | 1 | 2))) {
     montar();
     await ceder();
   }
-  // os shaders em paralelo e o aquecimento: um desenho em cada trecho, antes do primeiro quadro, para que nenhum buffer
-  // suba à GPU durante a rolagem
+  // os shaders do globo em paralelo e o aquecimento dele no canvas, ainda escondido: nenhum buffer sobe à GPU na rolagem
   await renderer.compileAsync(cena, camera);
-  // no aquecimento, sem descarte nenhum (a decisão 71): cada ladrilho e as duas costas sobem à GPU aqui, e não no meio da
-  // rolagem, na primeira vez que entram na vista
   aquecendo = true;
   for (const o of comDescarte) o.frustumCulled = false;
-  for (const q of [0, 0.3, 0.45, 0.6, 0.7, 0.85, 1]) {
-    desenhar(q, 0);
-    await ceder();
-  }
+  desenhar(0, 0);
   aquecendo = false;
   for (const o of comDescarte) o.frustumCulled = true;
   canvas.style.visibility = "hidden";
-  // o aquecimento termina em p = 1 e acenderia o celular atrás da capa (a rodada 5, item 1)
   chegada = 0;
   voar(window.scrollY);
+  // a segunda etapa, sem esperar: o motor volta já com o globo
+  const montarResto = async () => {
+    const [bufRelevo, bufCurvas] = await Promise.all([dados.relevo, dados.curvas]);
+    const passos = [
+      () => prepararRelevo(bufRelevo),
+      normaisDoRelevo,
+      () => montarRelevo(bufRelevo),
+      ...[0, 1, 2, 3, 4].map((parte) => () => montarCurvas(bufCurvas, parte)),
+      () => montarCidade(-20, 0),
+      () => montarCidade(1, 20),
+      fecharCidade,
+      montarRua,
+      montarLoja,
+    ];
+    for (const montar of passos) {
+      if (desligado || perdido) return;
+      montar();
+      await ceder();
+    }
+    await renderer.compileAsync(cena, camera);
+    if (desligado || perdido) return;
+    // o aquecimento do resto fora da tela, num alvo de 64 × 64: o canvas já está à vista com o globo, e os quadros da rua,
+    // da loja e do balcão passariam por ele (fora: desenhar não mexe no DOM)
+    // (cada quadro numa tarefa só: entre eles, a rolagem desenha o globo normalmente)
+    const alvoDoAquecimento = new THREE.WebGLRenderTarget(64, 64);
+    for (const q of [0.3, 0.45, 0.6, 0.7, 0.85, 1]) {
+      aquecendo = fora = true;
+      for (const o of comDescarte) o.frustumCulled = false;
+      renderer.setRenderTarget(alvoDoAquecimento);
+      desenhar(q, 0);
+      renderer.setRenderTarget(null);
+      aquecendo = fora = false;
+      for (const o of comDescarte) o.frustumCulled = true;
+      await ceder();
+      if (desligado || perdido) return void alvoDoAquecimento.dispose();
+    }
+    alvoDoAquecimento.dispose();
+    completo = true;
+    jornada.dataset.completa = "1"; // para a conferência (a régua e os testes esperam a viagem inteira)
+    // o quadro de agora, agora sem o limite da parada do globo
+    ultimo = -1;
+    pedir();
+  };
+  void montarResto().catch(() => {
+    // sem o resto (a rede, a memória), a viagem segue presa à parada do globo
+  });
   if (sinal.aborted) {
     renderer.dispose(); // desligada no meio da montagem (agora em pedaços)
     throw new DOMException("desligada", "AbortError");
@@ -1688,6 +1775,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     religar: (novas: Omit<PecasDaViagem, "canvas">, aoPerderNovo: () => void) => {
       if (perdido || (comAntisserrilhado && nivel() !== 2)) return false;
       ({ jornada, ponto, rotulo } = novas);
+      if (completo) jornada.dataset.completa = "1";
       aoPerderAgora = aoPerderNovo;
       ultimo = -1;
       dentro = false;
@@ -1702,6 +1790,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       pedir();
     },
     desligar: () => {
+    desligado = true;
     calar();
     canvas.removeEventListener("webglcontextlost", aoPerder);
     cena.traverse((o) => {

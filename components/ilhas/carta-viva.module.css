@@ -35,6 +35,13 @@
     position: absolute;
   }
 }
+/* Enquanto a viagem do início carrega e a página já rolou (a decisão 78, 01.12.2026), o globo fica no lugar da tela: o canvas
+   preso, com o mesmo left e top (na página, eles coincidem com a tela no alto), sem script por quadro. */
+@media (width < 64rem) {
+  .canvas[data-segura] {
+    position: fixed;
+  }
+}
 /* na pausa, o ponto sai de uma vez (R7, etapa 7) */
 :global(html.ambiente-pausado) .ponto {
   transition: none;
