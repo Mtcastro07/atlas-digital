@@ -45,7 +45,10 @@ export function SetasDaGaleria({ alvo, rotulos }: { alvo: string; rotulos: [stri
     const peca = faixa?.firstElementChild as HTMLElement | null;
     if (!faixa || !peca) return;
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    faixa.scrollBy({ left: sentido * (peca.offsetWidth + 16), behavior: reduzir ? "auto" : "smooth" });
+    // Uma peça e o vão de verdade da faixa (o `gap` dela). Até 30.11.2026, 16 px fixos, contra o vão de 20 px dos
+    // materiais do depósito: cada clique deixava a fila 4 px atrás (14-funcionalidades/03-galeria.md).
+    const vao = Number.parseFloat(getComputedStyle(faixa).columnGap) || 0;
+    faixa.scrollBy({ left: sentido * (peca.offsetWidth + vao), behavior: reduzir ? "auto" : "smooth" });
   };
 
   return (

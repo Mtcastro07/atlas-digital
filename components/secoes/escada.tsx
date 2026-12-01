@@ -74,6 +74,7 @@ export function Escada() {
                         <span aria-hidden="true" className="vd-espera">
                           <BarsSpinner tamanho={18} />
                         </span>
+                        <span className="sr-only">, abre em nova aba</span>
                       </a>{" "}
                       <a href={site.caminho} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "link", size: "link", className: "hv-vinc" })}>
                         <span className="hv-tx">{textos.novaAba}</span>
@@ -89,7 +90,7 @@ export function Escada() {
                     rel="noopener noreferrer"
                     data-simulador={i}
                     data-parte="bloco"
-                    aria-label={`${abrir}: ${site.nome}`}
+                    aria-label={`${abrir}: ${site.nome}, abre em nova aba`}
                     className="hv-cartao hv-cartao-escada group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
                     {/* Com ponteiro fino, a prévia aproxima (os hovers refinados, app/movimento.css; de 03/10 a 22.11.2026,

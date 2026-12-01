@@ -7,16 +7,20 @@ Next.js (App Router) · React · TypeScript · Tailwind CSS · shadcn/ui · Moti
 ## Páginas
 
 - O site do Atlas: início, Para quem, Planos, Orçamento, O trabalho, O Atlas e Dúvidas (`app/(atlas)/`).
-- Três sites de demonstração, um por plano, de estabelecimentos fictícios (`app/demos/`): Nutrição Icaraí (Essencial), Depósito Engenhoca (Profissional) e Barbearia Santa Rosa (Completo).
+- Seis sites de demonstração, de estabelecimentos fictícios, dois por plano (`app/demos/`): Nutrição Icaraí e Banho e Tosa São Francisco (Essencial), Depósito Engenhoca e Cozinha do Ingá (Profissional), Barbearia Santa Rosa e Odontologia Boa Viagem (Completo). Ficam fora da busca (`noindex`).
 
 ## Como rodar
 
 ```bash
-npm install
-npm run dev     # desenvolvimento, http://localhost:3000
-npm run build   # compilação de produção
-npm start       # serve a compilação
+npm ci
+npm run dev         # desenvolvimento, http://localhost:3000
+npm run build       # compilação de produção
+npm start           # serve a compilação
+npm run typecheck   # o TypeScript, sem compilar
+npm run regua       # a régua de qualidade (veja CLAUDE.md)
 ```
+
+O processo de produção, as regras e o estado do projeto estão em `CLAUDE.md`.
 
 Node 22 ou mais novo.
 

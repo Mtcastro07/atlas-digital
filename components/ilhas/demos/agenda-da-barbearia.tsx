@@ -282,6 +282,7 @@ export function Agendador({
             className="bb-botao flex min-h-14 items-center justify-center rounded-full px-6 text-[15px] font-medium tracking-[0.04em] transition-[filter,translate] duration-300 hover:brightness-110"
           >
             {agendador.acao}
+            <span className="sr-only">, abre em nova aba</span>
           </a>
           {/* O mesmo pedido, para colar onde quiser (Spell UI, Copy Button; desde 03/10): pílula de fio de latão. */}
           <CopyButton

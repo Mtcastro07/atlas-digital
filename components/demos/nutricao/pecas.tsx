@@ -54,6 +54,7 @@ export function AcaoWhatsApp({ grande = false }: { grande?: boolean }) {
     >
       <IconeWhatsApp className={grande ? "size-5" : "size-4"} />
       {site.acao}
+      <span className="sr-only">, abre em nova aba</span>
     </a>
   );
 }

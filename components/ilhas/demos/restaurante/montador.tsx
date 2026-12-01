@@ -4,10 +4,12 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { IconeWhatsApp } from "@/components/icones";
 import { CopyButton } from "@/components/ui/spell/copy-button";
+import { horaDeNiteroi } from "@/lib/demos/relogio";
 import { mensagemDoPedido, real, resumirPedido, vinculoDoWhatsapp, type Entrega, type Rotulos } from "@/lib/demos/restaurante/pedido";
 
 type Item = { id: string; nome: string; porcao: string; preco: number; detalhe: string };
-type Grupo = { id: string; nome: string; itens: readonly Item[] };
+/** `dia`: o grupo é só daquele dia (0 = domingo), e o CSS o mostra no dia de hoje (data-so-dia). */
+type Grupo = { id: string; nome: string; dia?: number; itens: readonly Item[] };
 type Bairro = { id: string; nome: string; frete: number; tempo: string };
 
 export type TextosDoMontador = {
@@ -86,8 +88,10 @@ export function Montador({
   // de privacidade promete que "nenhuma informação é gravada no navegador".
   useEffect(() => {
     const pedido = new URLSearchParams(window.location.search).get("item");
-    if (pedido && itens.some((i) => i.id === pedido)) setEscolha({ [pedido]: 1 });
-  }, [itens]);
+    // O prato de outro dia da semana não se marca: a lista só mostra o de hoje (30.11.2026).
+    const doGrupo = grupos.find((g) => g.itens.some((i) => i.id === pedido));
+    if (pedido && doGrupo && (doGrupo.dia === undefined || doGrupo.dia === horaDeNiteroi().dia)) setEscolha({ [pedido]: 1 });
+  }, [grupos]);
 
   // A tira só aparece enquanto a comanda está abaixo da tela.
   const comanda = useRef<HTMLElement>(null);
@@ -102,7 +106,7 @@ export function Montador({
     <div className="rs-montador">
       <div className="rs-montador-folha">
         {grupos.map((g) => (
-          <section key={g.id} aria-labelledby={`${id}-${g.id}`} className="rs-montador-grupo">
+          <section key={g.id} aria-labelledby={`${id}-${g.id}`} className="rs-montador-grupo" data-so-dia={g.dia}>
             <h2 id={`${id}-${g.id}`}>{g.nome}</h2>
             <ul>
               {g.itens.map((i) => {

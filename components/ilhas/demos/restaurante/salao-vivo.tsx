@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+import { horaDeNiteroi } from "@/lib/demos/relogio";
+
 /** A inclinação máxima das peças, em graus: pouca, para o giz continuar legível. */
 const INCLINACAO = 3;
 /** A cena chega quando entra nos três quartos de cima da tela: na beira de baixo, o momento passaria sem ninguém ver. */
@@ -20,7 +22,11 @@ const CHEGADA = 0.75;
  *   tocado. Os azulejos ([data-peca="luz"]) estão assentados no rejunte: só o brilho do vidrado segue a mão;
  * - **o balanço** ([data-balanca]): a lousa balança devagar no prego (um @keyframes do CSS), só na tela: ela ganha
  *   [data-na-tela], que solta o balanço e o vapor da panela; a pausa (html.ambiente-pausado) os para no CSS;
- * - **a galeria de hoje** ([data-ate-hoje]): a fila das lousas abre no dia de hoje ([data-hoje]);
+ * - **o dia de hoje** (30.11.2026; o dia vinha do servidor com ISR de 10 min: o primeiro visitante depois de um período
+ *   sem visitas via o dia errado): o script do layout grava o dia de Niterói em [data-hoje] do invólucro antes da
+ *   primeira pintura, e o CSS mostra o de hoje. A ilha o refaz a cada página (a navegação pelo cliente não executa o
+ *   script; a aba aberta de um dia para o outro) e põe o aria-current="date" no item de hoje ([data-dia]);
+ * - **a galeria de hoje** ([data-ate-hoje]): a fila das lousas abre no item de hoje;
  * - **o que responde ao toque** ([data-toque]: os itens de lista e o guardanapo): no toque, ganha [data-tocado] por um
  *   instante (o tique no papel, a seta de giz na lousa, o mapa que aproxima no guardanapo).
  * Com movimento reduzido, nada espera, nada inclina, nada balança; o tique do toque fica (é cor, não deslocamento), e o
@@ -34,8 +40,16 @@ export function SalaoVivo() {
     const fino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const desfazer: (() => void)[] = [];
 
+    const dia = String(horaDeNiteroi().dia);
+    const salao = document.querySelector<HTMLElement>(".rs-salao");
+    if (salao && salao.dataset.hoje !== dia) salao.dataset.hoje = dia;
+    for (const item of document.querySelectorAll<HTMLElement>("[data-dia]")) {
+      if (item.dataset.dia === dia) item.setAttribute("aria-current", "date");
+      else item.removeAttribute("aria-current");
+    }
+
     for (const fila of document.querySelectorAll<HTMLElement>("[data-ate-hoje]")) {
-      const hoje = fila.querySelector<HTMLElement>("[data-hoje]");
+      const hoje = fila.querySelector<HTMLElement>(`[data-dia="${dia}"]`);
       if (!hoje) continue;
       const recuo = parseFloat(getComputedStyle(fila).paddingLeft || "0");
       const ate = fila.scrollLeft + hoje.getBoundingClientRect().left - fila.getBoundingClientRect().left - recuo;

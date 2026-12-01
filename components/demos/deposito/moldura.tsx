@@ -48,6 +48,7 @@ export function Moldura({ pagina, children }: { pagina: IdDaPagina; children: Re
               <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" className="dp-vinculo -my-2 ml-auto hidden min-h-11 items-center gap-2 whitespace-nowrap transition-[color] duration-300 hover:text-accent xl:inline-flex">
                 <IconeWhatsApp className="size-3.5" />
                 WhatsApp {whatsappVisivel}
+                <span className="sr-only">, abre em nova aba</span>
               </a>
             </div>
           </div>
@@ -83,7 +84,7 @@ export function Moldura({ pagina, children }: { pagina: IdDaPagina; children: Re
                 href={vinculoWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={site.acao}
+                aria-label={`${site.acao}, abre em nova aba`}
                 className="dp-chanfro dp-botao inline-flex size-11 flex-none items-center justify-center bg-primary text-primary-foreground sm:hidden lg:inline-flex xl:hidden"
               >
                 <IconeWhatsApp className="size-5" />
@@ -135,12 +136,14 @@ export function Moldura({ pagina, children }: { pagina: IdDaPagina; children: Re
                   <a href={mapaDoBairro} target="_blank" rel="noopener noreferrer" className="dp-vinculo dp-vinculo-pe -my-1.5 inline-flex flex-col py-1.5 transition-[color] duration-300 hover:text-accent">
                     <span>{site.endereco},</span>
                     <span>{site.bairro}</span>
+                    <span className="sr-only">, abre em nova aba</span>
                   </a>,
                 ],
                 [
                   "WhatsApp",
                   <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" className="dp-vinculo -my-3 inline-flex min-h-11 items-center transition-[color] duration-300 hover:text-accent">
                     {whatsappVisivel}
+                    <span className="sr-only">, abre em nova aba</span>
                   </a>,
                 ],
                 ["Horário", site.status.semScript],

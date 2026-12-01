@@ -8,14 +8,9 @@
 
 | Pendência | Onde | A regra no kit |
 |---|---|---|
-| O `cn` do menu vem direto do pacote `cn`, sem a escala tipográfica de `lib/utils.ts`: classes como `text-destaque` podem se perder | `components/ui/sheet.tsx:4` (usado por `painel-menu.tsx:9`) | `lib/utils.ts:6-7` |
-| A data do mapa do site escrita à mão (`"2026-11-14"`) | `app/sitemap.ts:11` | `14-funcionalidades/01-base-de-todo-site.md`, seção 12 |
 | A página `/privacidade` não existe (404), e Dúvidas promete "política de privacidade publicada antes de o site ir ao ar" | `conteudo/duvidas.ts:56` | `17-conformidade-e-normas.md`, seção 9; decisão 63, item 4 |
-| Vínculo para outra aba sem aviso: "Abrir no simulador" e a prévia | `components/secoes/escada.tsx:71`, `:88` | `16-acessibilidade.md`, seção 5 |
 | Código morto: a esfera (`esfera.tsx`, `esfera-viva.tsx`), `costa-da-baia.ts`, `lib/contar.ts`; a dependência `perfect-freehand` sem import | `components/marca/esfera.tsx`; `components/ilhas/esfera-viva.tsx`; `components/paginas/costa-da-baia.ts`; `lib/contar.ts`; `package.json` | `13-tecnologia-e-estrutura.md`, seção 3 |
 | A variante `vidro` de `button.tsx` e o `Toggle` de `toggle.tsx` sem uso (arquivos de "Não alterar": só com pedido) | `components/ui/button.tsx:59`; `components/ui/toggle.tsx:44` | `13-tecnologia-e-estrutura.md`, seção 3.5 |
-| O `README.md` e um comentário dizem "três" demos; são seis | `README.md:10`; `app/demos/layout.tsx:9` | — |
-| Comentário velho: a formação dos sócios "deve ser conferida" (confirmada em 30.11.2026) | `conteudo/site.ts:454-456` | — |
 | O cartão de compartilhamento geral é um PNG de 358 KB (os das páginas têm de 40 a 53 KB) | `public/compartilhar.png`; `lib/metadados.ts:15`; `lib/dados-estruturados.ts:25` | `15-desempenho.md`, seção 5 |
 | O cache das imagens de `public/`: só `/marca.svg` tem `Cache-Control` | `next.config.ts:70-73` | `15-desempenho.md`, seção 5.13 |
 | Os tons do cabeçalho lidos por rolagem a cada 80 ms, sem `IntersectionObserver` | `components/ilhas/cabecalho-retratil.tsx:13`, `:76`, `:106-110` | `06-cor-forma-e-superficie.md`, seção 10 |
@@ -34,19 +29,12 @@
 
 | Pendência | Onde | A regra no kit |
 |---|---|---|
-| O restaurante calcula o dia e o prato no servidor, com ISR de 10 min: o primeiro visitante depois de um período sem visitas vê o dia errado (30.11.2026, segunda: "Hoje, sábado"). Calcular no navegador (decisão 62, item 19) | `app/demos/restaurante/layout.tsx:23`, `:27-28`; `page.tsx:79`; `cardapio/page.tsx:53`; `pedido/page.tsx:28`; `a-cozinha/page.tsx:21` | `14-funcionalidades/07-funcionalidades-do-oficio.md`, seção 2.2 |
-| O estado da loja diz "encerrado" antes de a loja abrir (o corte exige o horário já aberto) | `components/ilhas/demos/estado-da-loja.tsx:56`, `:67` | `14-funcionalidades/07-funcionalidades-do-oficio.md`, seção 2.2 |
-| A hora de São Paulo lida de um texto formatado; o método certo (`formatToParts`) já existe | `estado-da-loja.tsx:10` × `lib/demos/relogio.ts:59` | `14-funcionalidades/01-base-de-todo-site.md`, seção 5 |
 | As demos carregam o `globals.css` e a Inter do Atlas: falta um layout raiz próprio | `app/layout.tsx:5`, `:47-56`, `:94`; `app/demos/layout.tsx:9-10` | auditoria de 07.10 |
 | O contraste sobre mídia em movimento na capa da odontologia a 390 px é **intermitente**. Na régua do site inteiro (30.11.2026, 1919 s, máquina carregada), 4 palavras ficaram a 1:1 no quadro de 1250 ms, fora do desvio aceito (decisão 55, O1). Na segunda rodada, só a página (30.11.2026, 629 s): APROVA, 0 falha; só o "a" do desvio, a 1,7:1 em 1 de 24 quadros. Pode reprovar de novo na régua completa; a correção de raiz é nenhuma palavra cruzar a placa que gira | `app/demos/odontologia/` | `16-acessibilidade.md`; régua, contraste sobre mídia |
 | Entradas de 900 a 1100 ms (acima de 600 ms) | `app/movimento.css:186`, `:196`, `:719`; `app/demos/barbearia/page.tsx:38`, `:44` | `11-anti-ia.md`, seção 7 |
 | Os cantos retos do depósito e as sombras que o chanfro corta | `app/demos/deposito/deposito.css:263-268`, `:421`, `:1117`, `:1260` | `06-cor-forma-e-superficie.md`, seção 6 |
 | `viewportFit: "cover"` sem os recuos laterais (`safe-area-inset-left/right`) nas demos | `app/demos/` | `13-tecnologia-e-estrutura.md`, seção 6 |
-| As setas da galeria andam 16 px, e o vão é de 20 px | `setas-da-galeria.tsx:48` × `deposito/materiais/page.tsx:62` | `14-funcionalidades/03-galeria.md` |
-| Campos com `outline-none` sem tratamento de cores forçadas | `pedido-por-mensagem.tsx:14`; `calculadora.tsx:157`; `deposito.css` | `16-acessibilidade.md` |
-| Vínculo para outra aba sem aviso, em 15 arquivos | `nutricao/consultorio`, `restaurante/onde`, `odontologia/onde`, `agenda-da-barbearia`, `pedido-por-mensagem`, `calculadora`, `restaurante/pedido-de-evento`, `restaurante/montador`, `odontologia/pedido-de-avaliacao`, `demos/barbearia/pecas`, `demos/barbearia/rodape`, `demos/deposito/pecas`, `demos/deposito/moldura`, `demos/nutricao/pecas`, `demos/nutricao/moldura` | `16-acessibilidade.md`, seção 5 |
 | O esqueleto das demos (`.dm-esqueleto`) pulsa sem fim; o do Atlas faz uma varredura e para | `app/demos/demos.css:97-99` × `app/vidro.css:582-590` | `09-movimento.md`, seção 5 |
-| A tela de erro do petshop ainda chama `reset` (o Atlas já usa `retry`) | `app/demos/petshop/error.tsx:10`, `:18` | Next 16.3 |
 | A barbearia: "esquina" em dois títulos; o fundo `#0b0908`, o quase-preto tingido da lista | `conteudo/demos/barbearia.ts:143`, `:293`; `barbearia.css:41`, `:67`, `:721`; `layout.tsx:25` | `11-anti-ia.md` |
 
 ## 3. Texto comercial (decisão 63, itens 5 e 6)
@@ -78,6 +66,19 @@ A oferta de 29.11.2026: condição dos 5 primeiros contratos; 50% de desconto s�
 - **O acesso de escrita de Matheus Azevedo Abreu** ao repositório público, que publica na Hostinger a cada push (conferido em 30.11.2026). Só o dono remove.
 - **O ramo `producao`** e a troca no hPanel (decisão 62, item 6).
 - **Divergências de marca:** a tipografia do site × a ata v3.0, V, e o manual v3.1, nos detalhes. No código, o Navy Sombra tem um valor só (`#0f2a47`).
+
+## Corrigidos em 30.11.2026 (no `devBranch`)
+
+- O restaurante decide o dia no navegador: um script bloqueante grava o dia de Niterói no invólucro antes da primeira pintura, as páginas desenham as variantes dos sete dias e o CSS mostra a de hoje. Sem script, nenhum dia é afirmado. Sem o ISR de 10 minutos, as páginas são estáticas (`app/demos/restaurante/`; `restaurante.css`; ilhas `porta`, `salao-vivo`, `montador`; `conteudo/demos/restaurante.ts`). Conferido com o relógio fixo em segunda, sábado e domingo e com o JavaScript desligado; CLS de 0,00001.
+- O estado da loja do depósito: o corte em três estados (antes da abertura, a contagem, o próximo dia útil), sem "encerrado" antes de abrir, e a hora de Niterói pelo relógio comum das demos (`formatToParts`), não por texto formatado (`components/ilhas/demos/estado-da-loja.tsx`; `conteudo/demos/deposito.ts`, `foraDeDiaUtil`).
+- As setas da galeria andam uma peça e o vão real da faixa (`getComputedStyle().columnGap`), não 16 px fixos (`components/ilhas/demos/setas-da-galeria.tsx`).
+- A tela de erro do petshop chama o `retry` (`app/demos/petshop/error.tsx`).
+- O aviso de nova aba para o leitor de tela no "Abrir no simulador", na prévia e nos vínculos das demos que faltavam (17 lugares; `components/secoes/escada.tsx` e as demos).
+- Os campos do depósito com `outline-hidden`, visível em cores forçadas (`pedido-por-mensagem.tsx`, `calculadora.tsx`).
+- O `README.md` com as seis demos, e o comentário da formação dos sócios, confirmada (`conteudo/site.ts`).
+- **Não eram defeitos:**
+  - o `cn` do `components/ui/sheet.tsx` é o padrão de propósito, documentado no arquivo: a escala pesaria no painel do menu, e nenhum tamanho de texto passa por ele;
+  - a data do mapa do site escrita à mão é a regra do kit (`21-busca-e-ias.md`, seção 3). Ela muda na publicação que mudar o conteúdo (`app/sitemap.ts`).
 
 ## Resolvidos (histórico, conferido em 30.11.2026)
 

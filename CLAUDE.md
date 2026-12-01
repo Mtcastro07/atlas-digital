@@ -90,7 +90,8 @@ As etapas 3 a 6 (normas, direção de arte, conteúdo, construção) são anteri
 | PENDENTE | 9 · checagens | Feitas por Matheus Castro Oliveira de Luna Garcia e Gabriel Ribeiro Ota Yida, no papel de cliente. Datas PENDENTES | resposta do condutor, 30.11.2026 |
 | 28.11.2026 | 10 · conformidade (em curso) | "O site do Atlas até a etapa 10" no ar. Itens da porta conferidos até aqui pelo condutor; quais, PENDENTE | `b77de38` |
 | 30.11.2026 | 10 · conformidade (em curso) | `npm ci` e build sem erro (59 páginas). Régua: 0 falha nas 8 páginas do Atlas; 4 falhas em `/demos/odontologia` (contraste sobre mídia a 390 px, quadro de 1250 ms); 219 avisos. Na segunda rodada, só a odontologia: APROVA, 0 falha, só o desvio aceito (falha intermitente, com a máquina carregada). O site no ar é o `b77de38`. Governança fixada (decisões 62 e 63) | régua de 30.11.2026 |
+| 30.11.2026 | 10 · conformidade (em curso) | Correções no `devBranch`: o dia do restaurante no navegador (sem ISR), o corte do depósito, as setas da galeria, o `retry` do petshop, o aviso de nova aba (17 lugares), os campos em cores forçadas. Régua completa: APROVA, 0 falha em 51 páginas, 215 avisos (1910 s) | régua de 30.11.2026 |
 
-**Próximo passo:** o ramo `producao` e a troca no hPanel; depois, as correções da etapa 10, pela ordem da decisão 63.
+**Próximo passo:** o commit do lote de correções de 30.11.2026 no `devBranch`; depois, o site inteiro nos prazos do contrato B (decisão 64), com PDF de antes e depois; o texto comercial e a página `/privacidade`, depois das respostas de Gabriel Ribeiro Ota Yida (`registros/atlas/proposta-*`).
 
 **Gatilho:** no 5º contrato assinado, o texto do site volta à condição e aos prazos do contrato A (decisão 63).

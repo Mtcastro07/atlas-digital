@@ -92,6 +92,7 @@ export const depositoSite = {
     corte: "Pedido até 15h sai hoje",
     faltam: "faltam",
     encerrado: "Corte das 15h encerrado: sai no próximo dia útil",
+    foraDeDiaUtil: "Pedido de hoje sai no próximo dia útil",
     semScript: "Seg. a sex., 7h às 18h · sáb., 8h às 13h",
   },
   /** Horário de funcionamento, em horas cheias, por dia da semana (0 = domingo). */

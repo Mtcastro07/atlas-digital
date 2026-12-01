@@ -207,6 +207,7 @@ export function VinculoDeFio({ href, children, detalhe, externo = false }: { hre
       <span className="bb-vinculo-texto underline decoration-primary decoration-1 underline-offset-[7px]">{children}</span>
       {/* O detalhe só para o leitor de tela (desde 16/10): os quatro "Agendar este serviço" tinham o mesmo nome acessível. */}
       {detalhe && <span className="sr-only">: {detalhe}</span>}
+      {externo && <span className="sr-only">, abre em nova aba</span>}
     </Link>
   );
 }

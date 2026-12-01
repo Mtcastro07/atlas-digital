@@ -233,6 +233,9 @@ export const lousa = {
   hoje: (dia: string) => `Hoje, ${dia.toLowerCase()}`,
   domingo: "Domingo: fechado",
   amanha: "Amanhã tem",
+  /** Sem script, a página não sabe que dia é: a capa não afirma o dia e leva à semana (30.11.2026). */
+  semDia: "O prato muda a cada dia.",
+  verASemana: "Ver a semana no quadro",
 };
 
 export const capa = {
@@ -297,6 +300,9 @@ export const cardapioPagina = {
   cabecalho: "Almoço de segunda a sábado",
   lide: "A porção e o preço de cada prato, e os alérgenos que a casa declara.",
   pratoDoDia: "O prato do dia",
+  /** Sem script, a folha não afirma o dia: diz que o prato muda e leva ao quadro da semana (30.11.2026). */
+  semDia: "O prato muda a cada dia, de segunda a sábado.",
+  verOsDias: "Ver o prato de cada dia",
   trigo: "A cozinha manipula trigo, no salão e nas panelas. Quem tem doença celíaca pergunta antes de pedir.",
   pedir: "Fazer o pedido",
 };
@@ -346,6 +352,8 @@ export const cozinhaPagina = {
   lide: "O prato do dia de cada dia da semana, como fica escrito no quadro. A feira da manhã decide, e o quadro pode mudar.",
   setas: { anterior: "Dia anterior", proximo: "Próximo dia" },
   rotuloDaFila: "O prato do dia de segunda a sábado",
+  /** O título do pé, sem script: a página não afirma o dia (30.11.2026). */
+  semDia: "O almoço de cada dia está no quadro",
 };
 
 export const encomendasPagina = {
@@ -396,6 +404,8 @@ export const porta = {
   descricao: "Restaurante de almoço no Ingá",
   /** A linha curta do estado, embaixo da plaquinha: o que vem depois de "Aberto agora, ". */
   hoje: "Hoje:",
+  /** A plaquinha antes de a página saber a hora: o que vale em qualquer dia, sem dizer se está aberto (30.11.2026). */
+  semEstado: { face: "Almoço", linha: "de segunda a sábado", leitor: "Almoço de segunda a sábado, a partir das 11h." },
   /** O gatilho do menu de tela cheia, no celular, e o botão que o fecha. */
   menu: "Menu",
   fechar: "Fechar o menu",

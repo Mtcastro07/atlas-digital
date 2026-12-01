@@ -4,7 +4,7 @@ import { Agata, daCasa, metadadosDaCasa } from "@/components/demos/restaurante/c
 import { Montador } from "@/components/ilhas/demos/restaurante/montador";
 import { whatsappFicticio } from "@/conteudo/demos/comum";
 import { alergenosEmTexto, bairros, cardapio, entrega, nomeDoDia, pedidoPagina as textos, pratosDoDia, restauranteSite as casa, type Item } from "@/conteudo/demos/restaurante";
-import { horaDeNiteroi } from "@/lib/demos/relogio";
+import type { Dia } from "@/lib/demos/relogio";
 
 export const metadata = metadadosDaCasa("pedido");
 
@@ -17,18 +17,23 @@ const naComanda = (i: Item) => ({
   detalhe: [i.descricao && `${i.descricao}.`, `${i.porcao}.`, alergenosEmTexto(i.alergenos)].filter(Boolean).join(" "),
 });
 
+/** Os dias com prato do dia, de segunda a sábado: a lista leva o de cada um, e o CSS mostra o de hoje (30.11.2026). */
+const DE_SEGUNDA_A_SABADO: readonly Dia[] = [1, 2, 3, 4, 5, 6];
+
 /**
  * Fazer o pedido (a funcionalidade do Profissional, nichos/restaurante.md, seção 5.1), no balcão de azulejo verde: a
  * folha de pedido, com o título escrito a caneta no alto e a lista embaixo (o prato de hoje primeiro), e a comanda do
  * bloco por cima da borda dela, que se destaca ao abrir a página. O frete de cada bairro e as formas de pagamento
  * estão nas escolhas da comanda (e os bairros, na página Onde). Sem script, o montador some e fica o pedido por
  * mensagem.
+ *
+ * O prato de hoje vem do navegador (30.11.2026; o dia vinha do servidor com ISR de 10 min: o primeiro visitante depois
+ * de um período sem visitas via o dia errado): a lista leva o grupo "do dia" de cada dia (dia, que o montador escreve
+ * como data-so-dia) e o CSS mostra o de hoje; sem o dia, o grupo não aparece e o resto da lista segue inteiro.
  */
 export default function Pedido() {
-  const hoje = horaDeNiteroi().dia;
-  const prato = pratosDoDia[hoje];
   const grupos = [
-    ...(prato ? [{ id: "do-dia", nome: textos.hoje(nomeDoDia[hoje]), itens: [naComanda(prato)] }] : []),
+    ...DE_SEGUNDA_A_SABADO.map((d) => ({ id: `do-dia-${d}`, dia: d, nome: textos.hoje(nomeDoDia[d]), itens: [naComanda(pratosDoDia[d]!)] })),
     ...cardapio.map((g) => ({ id: g.id, nome: g.nome, itens: g.itens.map(naComanda) })),
   ];
   return (

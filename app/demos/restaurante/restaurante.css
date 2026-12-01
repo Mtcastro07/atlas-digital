@@ -706,7 +706,7 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
   .rs-prato-cartaz:hover .rs-prato-cartaz-preco {
     color: var(--rs-verde);
   }
-  .rs-dia:not([data-hoje]):hover .rs-dia-nome {
+  .rs-dia:not(:is(.rs-salao[data-hoje="1"] [data-dia="1"], .rs-salao[data-hoje="2"] [data-dia="2"], .rs-salao[data-hoje="3"] [data-dia="3"], .rs-salao[data-hoje="4"] [data-dia="4"], .rs-salao[data-hoje="5"] [data-dia="5"], .rs-salao[data-hoje="6"] [data-dia="6"])):hover .rs-dia-nome {
     color: var(--rs-giz);
   }
   :is(.rs-dia, .rs-fila-de-lousas > li):hover .rs-seta-de-giz {
@@ -1389,7 +1389,7 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
   font-style: italic;
   color: var(--rs-giz-apagado);
 }
-.rs-dia[data-hoje] .rs-dia-nome {
+.rs-dia:is(.rs-salao[data-hoje="1"] [data-dia="1"], .rs-salao[data-hoje="2"] [data-dia="2"], .rs-salao[data-hoje="3"] [data-dia="3"], .rs-salao[data-hoje="4"] [data-dia="4"], .rs-salao[data-hoje="5"] [data-dia="5"], .rs-salao[data-hoje="6"] [data-dia="6"]) .rs-dia-nome {
   color: var(--rs-giz-amarelo);
 }
 .rs-dia-prato {
@@ -1415,6 +1415,7 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
 }
 .rs-volta-de-giz {
   position: absolute;
+  display: none;
   top: -0.6rem;
   left: -1rem;
   width: calc(100% + 2rem);
@@ -1427,6 +1428,10 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
   filter: url(#giz-do-salao);
+}
+/* A volta a giz está escrita em todos os dias; só a de hoje aparece (o dia vem do data-hoje do invólucro). */
+:is(.rs-salao[data-hoje="1"] [data-dia="1"], .rs-salao[data-hoje="2"] [data-dia="2"], .rs-salao[data-hoje="3"] [data-dia="3"], .rs-salao[data-hoje="4"] [data-dia="4"], .rs-salao[data-hoje="5"] [data-dia="5"], .rs-salao[data-hoje="6"] [data-dia="6"]) .rs-volta-de-giz {
+  display: block;
 }
 .rs-calha-da-parede {
   margin: 0;
@@ -2541,7 +2546,7 @@ textarea.rs-campo {
   min-height: 15rem;
   padding: 1.75rem 1.6rem 2.25rem;
 }
-.rs-fila-de-lousas [data-hoje] .rs-quadro-frente {
+.rs-fila-de-lousas :is(.rs-salao[data-hoje="1"] [data-dia="1"], .rs-salao[data-hoje="2"] [data-dia="2"], .rs-salao[data-hoje="3"] [data-dia="3"], .rs-salao[data-hoje="4"] [data-dia="4"], .rs-salao[data-hoje="5"] [data-dia="5"], .rs-salao[data-hoje="6"] [data-dia="6"]) .rs-quadro-frente {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     0 0 0 3px var(--rs-giz-amarelo),
@@ -2917,6 +2922,34 @@ textarea.rs-campo {
   margin-top: 2.5rem;
   font-size: var(--rs-nota);
   color: var(--muted-foreground);
+}
+/* O dia de hoje no navegador (30.11.2026; o dia vinha do servidor com ISR de 10 min: o primeiro visitante depois de um
+   período sem visitas via o dia errado). O script do layout grava o dia de Niterói em data-hoje no invólucro antes da
+   primeira pintura; as páginas escrevem a variante de cada dia (data-so-dia), o que só vale fora de um dia
+   (data-nao-dia) e o texto neutro de quando o dia não se sabe (data-sem-dia). Escondidas com display: none, as outras
+   variantes saem do leiaute e do leitor de tela. Sem data-hoje (sem script), nenhum dia é afirmado: só o neutro. */
+.rs-do-dia {
+  display: contents;
+}
+.rs-salao:not([data-hoje]) [data-so-dia],
+.rs-salao[data-hoje] [data-sem-dia] {
+  display: none;
+}
+.rs-salao[data-hoje="0"] [data-so-dia]:not([data-so-dia="0"]),
+.rs-salao[data-hoje="0"] [data-nao-dia="0"],
+.rs-salao[data-hoje="1"] [data-so-dia]:not([data-so-dia="1"]),
+.rs-salao[data-hoje="1"] [data-nao-dia="1"],
+.rs-salao[data-hoje="2"] [data-so-dia]:not([data-so-dia="2"]),
+.rs-salao[data-hoje="2"] [data-nao-dia="2"],
+.rs-salao[data-hoje="3"] [data-so-dia]:not([data-so-dia="3"]),
+.rs-salao[data-hoje="3"] [data-nao-dia="3"],
+.rs-salao[data-hoje="4"] [data-so-dia]:not([data-so-dia="4"]),
+.rs-salao[data-hoje="4"] [data-nao-dia="4"],
+.rs-salao[data-hoje="5"] [data-so-dia]:not([data-so-dia="5"]),
+.rs-salao[data-hoje="5"] [data-nao-dia="5"],
+.rs-salao[data-hoje="6"] [data-so-dia]:not([data-so-dia="6"]),
+.rs-salao[data-hoje="6"] [data-nao-dia="6"] {
+  display: none;
 }
 .js .rs-sem-script,
 html:not(.js) .rs-com-script {
@@ -3645,7 +3678,7 @@ html:has(.rs-menu[open]) {
     font-size: var(--rs-pe);
   }
   /* A volta a giz se fecha para dentro no canto de baixo: a linha de hoje ganha folga para a porção não encostar. */
-  .rs-dia[data-hoje] {
+  .rs-dia:is(.rs-salao[data-hoje="1"] [data-dia="1"], .rs-salao[data-hoje="2"] [data-dia="2"], .rs-salao[data-hoje="3"] [data-dia="3"], .rs-salao[data-hoje="4"] [data-dia="4"], .rs-salao[data-hoje="5"] [data-dia="5"], .rs-salao[data-hoje="6"] [data-dia="6"]) {
     padding: 1rem 0.75rem 1.45rem;
   }
   .rs-dia .rs-volta-de-giz {
@@ -4015,7 +4048,7 @@ html:has(.rs-menu[open]) {
   .rs-prato-cartaz[data-tocado] .rs-prato-cartaz-preco {
     color: var(--rs-verde);
   }
-  .rs-dia[data-tocado]:not([data-hoje]) .rs-dia-nome {
+  .rs-dia[data-tocado]:not(:is(.rs-salao[data-hoje="1"] [data-dia="1"], .rs-salao[data-hoje="2"] [data-dia="2"], .rs-salao[data-hoje="3"] [data-dia="3"], .rs-salao[data-hoje="4"] [data-dia="4"], .rs-salao[data-hoje="5"] [data-dia="5"], .rs-salao[data-hoje="6"] [data-dia="6"])) .rs-dia-nome {
     color: var(--rs-giz);
   }
   [data-tocado] .rs-seta-de-giz {

@@ -36,6 +36,7 @@ export function Moldura({ pagina, rotulo, children }: { pagina?: IdDaPagina; rot
             <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" data-acao-do-topo className="nt-vinculo inline-flex min-h-11 items-center gap-2 text-accent">
               <IconeWhatsApp className="size-4" />
               {site.acao}
+              <span className="sr-only">, abre em nova aba</span>
             </a>
           </div>
           {/* O nome, centrado. Na mesa, entre as orelhas: à esquerda, o lugar e o modo de atender; à direita, o agendamento. O nome não troca de cor como a navegação: sob o ponteiro e no toque, o pingo de damasco da marca cresce (nutricao.css, "o logotipo"; 14.10.2026). */}
@@ -60,6 +61,7 @@ export function Moldura({ pagina, rotulo, children }: { pagina?: IdDaPagina; rot
               <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" data-acao-do-topo className="nt-vinculo inline-flex min-h-11 items-center gap-2 text-[16px] text-accent">
                 <IconeWhatsApp className="size-4" />
                 {site.acao}
+                <span className="sr-only">, abre em nova aba</span>
               </a>
             </div>
           </div>
@@ -109,6 +111,7 @@ export function Moldura({ pagina, rotulo, children }: { pagina?: IdDaPagina; rot
             {/* O número é vínculo (fechamento com o Impeccable, 16.10.2026); no corpo do texto, o alvo de 44 px vem do ::after, sem mexer na linha. */}
             <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" className="nt-vinculo relative after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2">
               WhatsApp {whatsappVisivel}
+              <span className="sr-only">, abre em nova aba</span>
             </a>{" "}
             · presencial ou por vídeo
           </p>
@@ -145,6 +148,7 @@ export function Moldura({ pagina, rotulo, children }: { pagina?: IdDaPagina; rot
             {site.acao}
           </span>
           <IconeWhatsApp className="size-6" />
+          <span className="sr-only">, abre em nova aba</span>
         </a>
       </ViewTransition>
     </>

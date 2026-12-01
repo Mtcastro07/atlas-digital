@@ -3,18 +3,21 @@
 import { useEffect, useState } from "react";
 
 import type { depositoSite } from "@/conteudo/demos/deposito";
+import { horaDeNiteroi, type Agora } from "@/lib/demos/relogio";
 
 type Site = typeof depositoSite;
 
-/** O relógio de Niterói, como data local (dia da semana, hora e minuto de parede). */
-const horaDeNiteroi = (agora: Date) => new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
 const DIAS = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."];
 
-/** Liga a cada meio minuto: o estado da loja e o corte mudam com o relógio. */
+/**
+ * Liga a cada meio minuto: o estado da loja e o corte mudam com o relógio. A hora de parede de Niterói vem do relógio
+ * comum das demos, pelas partes da data (`formatToParts`); até 30.11.2026, saía de reler como data um texto formatado
+ * (`toLocaleString`), que depende do motor de datas do navegador (14-funcionalidades/01-base-de-todo-site.md, seção 5).
+ */
 function useAgora() {
-  const [agora, setAgora] = useState<Date | null>(null);
+  const [agora, setAgora] = useState<Agora | null>(null);
   useEffect(() => {
-    const tique = () => setAgora(horaDeNiteroi(new Date()));
+    const tique = () => setAgora(horaDeNiteroi());
     tique();
     const intervalo = window.setInterval(tique, 30_000);
     return () => window.clearInterval(intervalo);
@@ -33,8 +36,7 @@ export function EstadoDaLoja({ status, expediente, horaDoCorte }: Pick<Site, "st
   const agora = useAgora();
   if (!agora) return <span>{status.semScript}</span>;
 
-  const dia = agora.getDay();
-  const minutos = agora.getHours() * 60 + agora.getMinutes();
+  const { dia, minutos } = agora;
   const hoje = expediente[dia];
   const aberta = Boolean(hoje && minutos >= hoje[0] * 60 && minutos < hoje[1] * 60);
 
@@ -53,9 +55,16 @@ export function EstadoDaLoja({ status, expediente, horaDoCorte }: Pick<Site, "st
     }
   }
 
-  const corteHoje = hoje && dia >= 1 && dia <= 5 && minutos < horaDoCorte * 60 && minutos >= hoje[0] * 60;
+  // O corte em três estados (14-funcionalidades/07-funcionalidades-do-oficio.md, seção 2.2): num dia útil, antes da
+  // abertura, o corte de hoje ainda vem; da abertura ao corte, a contagem; depois dele, o próximo dia útil. No sábado e
+  // no domingo não há corte. Até 30.11.2026, antes da abertura saía "encerrado".
+  const diaUtil = dia >= 1 && dia <= 5;
   const falta = horaDoCorte * 60 - minutos;
   const restante = `${Math.floor(falta / 60)}h${String(falta % 60).padStart(2, "0")}`;
+  let corte: string = status.foraDeDiaUtil;
+  if (diaUtil && falta <= 0) corte = status.encerrado;
+  else if (diaUtil && !aberta && hoje && minutos < hoje[0] * 60) corte = status.corte;
+  else if (diaUtil) corte = `${status.corte} · ${status.faltam} ${restante}`;
 
   return (
     <>
@@ -64,7 +73,7 @@ export function EstadoDaLoja({ status, expediente, horaDoCorte }: Pick<Site, "st
         {aberta ? `${status.aberto} · ${status.fecha} ${hoje![1]}h` : `${status.fechado} · ${proximo}`}
       </span>
       <span className="hidden text-muted-foreground md:inline">
-        {corteHoje ? `${status.corte} · ${status.faltam} ${restante}` : status.encerrado}
+        {corte}
       </span>
     </>
   );
@@ -81,8 +90,8 @@ export function EstadoDaLoja({ status, expediente, horaDoCorte }: Pick<Site, "st
 export function MarcadorDoAgora({ abre, fecha, rotulo }: { abre: number; fecha: number; rotulo: string }) {
   const agora = useAgora();
   if (!agora) return null;
-  const horas = agora.getHours() + agora.getMinutes() / 60;
-  const dia = agora.getDay();
+  const horas = agora.minutos / 60;
+  const { dia } = agora;
   if (horas < abre || horas > fecha || dia === 0 || dia === 6) return null;
   const posicao = ((horas - abre) / (fecha - abre)) * 100;
   // A linha fica na hora exata; o rótulo desliza em proporção — alinhado à
@@ -92,7 +101,7 @@ export function MarcadorDoAgora({ abre, fecha, rotulo }: { abre: number; fecha: 
   return (
     <span aria-hidden="true" className="absolute -top-3 bottom-0 flex w-px flex-col items-start" style={{ left: `${posicao}%` }}>
       <span className="dp-codigo rounded-sm bg-primary px-1.5 py-0.5 text-[10.5px] whitespace-nowrap text-primary-foreground" style={{ translate: `-${posicao}% 0` }}>
-        {rotulo} · {agora.getHours()}h{String(agora.getMinutes()).padStart(2, "0")}
+        {rotulo} · {Math.floor(agora.minutos / 60)}h{String(agora.minutos % 60).padStart(2, "0")}
       </span>
       <span className="w-px flex-1 bg-primary" />
     </span>

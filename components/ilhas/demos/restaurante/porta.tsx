@@ -13,7 +13,9 @@ type Pagina = { id: string; caminho: string; rotulo: string };
  * A porta de vidro do salão (o cabeçalho, presa no alto): o vidro sobre o azulejo, o nome pintado nele, as páginas à
  * vista (a de agora sublinhada a giz, que se escreve sob o ponteiro nas outras), a plaquinha "Aberto / Fechado"
  * pendurada, que vira quando o estado muda (o estado ao vivo, no relógio de Niterói), a pausa do balanço da lousa e o
- * botão de ágata do pedido. Antes da hidratação, a plaquinha mostra o estado que o servidor calculou (`inicial`).
+ * botão de ágata do pedido. Antes da hidratação, a plaquinha não afirma estado nenhum: diz o que vale em qualquer dia
+ * ("Almoço, de segunda a sábado"), e o estado e o prato de hoje chegam quando a ilha lê o relógio (30.11.2026: o que o
+ * servidor calculava ficava velho no cache).
  *
  * Abaixo de 1024 px (o passe do celular, 14.10.2026), as cinco páginas não cabem à vista: a porta fica numa linha (o
  * nome, a plaquinha, a pausa) e as páginas vão para o menu de tela cheia, a lousa do salão no caixilho (um <dialog>
@@ -31,8 +33,7 @@ export function PortaDoSalao({
   textos,
   expediente,
   fechamentos,
-  inicial,
-  doDia,
+  pratos,
 }: {
   nome: string;
   descricao: string;
@@ -41,25 +42,30 @@ export function PortaDoSalao({
   rotuloDasPaginas: string;
   pedido: string;
   acao: string;
-  textos: { aberto: string; fechado: string; hoje: string; menu: string; fechar: string };
-  /** O prato de hoje, curto, com o preço ("Moqueca de peixe, R$ 44,00"), no pé do menu; no domingo, nada. A porta da
-   *  mesa não o leva: a lousinha que o levava, de 1536 px para cima, cortava as páginas e repetia a capa (16.10.2026). */
-  doDia: string | null;
+  textos: { aberto: string; fechado: string; hoje: string; menu: string; fechar: string; semEstado: { face: string; linha: string; leitor: string } };
+  /** O prato curto de cada dia, com o preço ("Moqueca de peixe, R$ 44,00"), indexado por dia (0 = domingo; domingo,
+   *  nada). A ilha escolhe o de hoje no navegador e o põe no pé do menu. A porta da mesa não o leva: a lousinha que o
+   *  levava, de 1536 px para cima, cortava as páginas e repetia a capa (16.10.2026). */
+  pratos: readonly (string | null)[];
   expediente: Expediente;
   fechamentos: readonly Fechamento[];
-  inicial: { aberto: boolean; linha: string };
 }) {
   const caminho = usePathname();
-  const [estado, setEstado] = useState(inicial);
+  const [estado, setEstado] = useState<{ aberto: boolean; linha: string } | null>(null);
+  const [doDia, setDoDia] = useState<string | null>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const [aberto, setAberto] = useState(false);
 
   useEffect(() => {
-    const ver = () => setEstado(estadoDoExpediente(horaDeNiteroi(), expediente, fechamentos));
+    const ver = () => {
+      const agora = horaDeNiteroi();
+      setEstado(estadoDoExpediente(agora, expediente, fechamentos));
+      setDoDia(pratos[agora.dia] ?? null);
+    };
     ver();
     const relogio = window.setInterval(ver, 30_000);
     return () => window.clearInterval(relogio);
-  }, [expediente, fechamentos]);
+  }, [expediente, fechamentos, pratos]);
 
   // O menu fecha ao trocar de página e quando a tela passa a ser da mesa (lá, as páginas estão à vista).
   useEffect(() => {
@@ -87,20 +93,20 @@ export function PortaDoSalao({
           ))}
         </nav>
         <div className="rs-porta-direita">
-          <p className="rs-plaquinha" data-aberta={estado.aberto}>
+          <p className="rs-plaquinha" data-aberta={estado?.aberto}>
             <span aria-hidden="true" className="rs-plaquinha-cordao" />
             <span aria-hidden="true" className="rs-plaquinha-giro">
               <span className="rs-plaquinha-face" data-face="aberto">
-                {textos.aberto}
+                {estado ? textos.aberto : textos.semEstado.face}
               </span>
               <span className="rs-plaquinha-face" data-face="fechado">
                 {textos.fechado}
               </span>
             </span>
             <span aria-hidden="true" className="rs-plaquinha-linha">
-              {estado.linha.replace(/^(Aberto|Fechado) agora, /, "")}
+              {estado ? estado.linha.replace(/^(Aberto|Fechado) agora, /, "") : textos.semEstado.linha}
             </span>
-            <span className="sr-only">{estado.linha}</span>
+            <span className="sr-only">{estado ? estado.linha : textos.semEstado.leitor}</span>
           </p>
           <span className="rs-porta-pausa">
             <ControleDoMovimento />
@@ -155,7 +161,7 @@ export function PortaDoSalao({
                     <span>{textos.hoje}</span> {doDia}
                   </p>
                 )}
-                <p className="rs-menu-estado">{estado.linha}</p>
+                <p className="rs-menu-estado">{estado ? estado.linha : textos.semEstado.leitor}</p>
                 <Link href={pedido} onClick={fecharMenu} className="rs-agata rs-agata-grande rs-menu-acao">
                   <span className="rs-agata-texto">{acao}</span>
                 </Link>

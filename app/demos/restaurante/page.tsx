@@ -20,10 +20,13 @@ import {
   restauranteSite as casa,
   resumoDoCardapio,
 } from "@/conteudo/demos/restaurante";
-import { diasJuntos, horaDeNiteroi } from "@/lib/demos/relogio";
+import { diasJuntos, type Dia } from "@/lib/demos/relogio";
 import { real } from "@/lib/demos/restaurante/pedido";
 
 export const metadata = metadadosDaCasa("inicio");
+
+/** Os sete dias, de domingo a sábado: a capa desenha a variante de cada um, e o CSS mostra a de hoje (30.11.2026). */
+const DIAS: readonly Dia[] = [0, 1, 2, 3, 4, 5, 6];
 
 /** A dança da mão no giz: cada palavra com a sua inclinação e a sua linha de base (em graus e em em). */
 const MAO = [
@@ -74,10 +77,12 @@ function PanelaAGiz() {
  * semana na lousa de parede; 4, a parede de azulejo branco, com o painel da casa e os quatro azulejos pintados; 5, a
  * comanda na mesa de madeira; 6, a porta: o endereço em cartaz, o guardanapo com o mapa e a plaquinha esmaltada; 7, o
  * cavalete na calçada de pedra portuguesa, com as ações na soleira.
+ *
+ * O dia de hoje se decide no navegador (30.11.2026; o dia vinha do servidor com ISR de 10 min: o primeiro visitante
+ * depois de um período sem visitas via o dia errado). A capa leva a linha de hoje e a ação de cada dia, cada uma marcada
+ * (data-so-dia), e a linha neutra de quando o dia não se sabe (data-sem-dia); o CSS mostra uma só (restaurante.css).
  */
 export default function InicioDoSalao() {
-  const hoje = horaDeNiteroi().dia;
-  const prato = pratosDoDia[hoje];
   const pedido = daCasa("pedido").caminho;
   const pratos = cardapio.find((g) => g.id === "pratos")!;
   const [rua, bairro] = endereco.linhas();
@@ -89,7 +94,17 @@ export default function InicioDoSalao() {
           <LousaPendurada
             naCalha={
               <div className="rs-capa-acao">
-                <Agata rotulo={prato ? capa.pedirODia : casa.acao.whatsapp} mensagem={prato ? capa.mensagemDoDia(prato.nome) : undefined} className="rs-agata-grande rs-agata-principal" />
+                {DIAS.map((d) => {
+                  const prato = pratosDoDia[d];
+                  return (
+                    <div key={d} className="rs-do-dia" data-so-dia={d}>
+                      <Agata rotulo={prato ? capa.pedirODia : casa.acao.whatsapp} mensagem={prato ? capa.mensagemDoDia(prato.nome) : undefined} className="rs-agata-grande rs-agata-principal" />
+                    </div>
+                  );
+                })}
+                <div className="rs-do-dia" data-sem-dia>
+                  <Agata rotulo={casa.acao.whatsapp} className="rs-agata-grande rs-agata-principal" />
+                </div>
               </div>
             }
           >
@@ -98,14 +113,28 @@ export default function InicioDoSalao() {
                 <EscritoAGiz texto={capa.titulo} />
               </h1>
               <PanelaAGiz />
-              <p className="rs-capa-hoje">
-                <span className="rs-capa-dia">{prato ? `${lousa.hoje(nomeDoDia[hoje])}:` : lousa.domingo}</span>
-                {prato && (
-                  <>
-                    <span className="rs-giz rs-capa-prato">{prato.nome}</span>
-                    <span className="rs-giz rs-capa-preco">{real(prato.preco)}</span>
-                  </>
-                )}
+              {DIAS.map((d) => {
+                const prato = pratosDoDia[d];
+                return (
+                  <p key={d} className="rs-capa-hoje" data-so-dia={d}>
+                    <span className="rs-capa-dia">{prato ? `${lousa.hoje(nomeDoDia[d])}:` : lousa.domingo}</span>
+                    {prato && (
+                      <>
+                        <span className="rs-giz rs-capa-prato">{prato.nome}</span>
+                        <span className="rs-giz rs-capa-preco">{real(prato.preco)}</span>
+                      </>
+                    )}
+                  </p>
+                );
+              })}
+              {/* Sem script, a capa não afirma o dia: diz que o prato muda e leva à semana. */}
+              <p className="rs-capa-hoje" data-sem-dia>
+                <span className="rs-capa-dia">
+                  {lousa.semDia}{" "}
+                  <Link href="#semana" className="rs-risco-de-giz">
+                    {lousa.verASemana}
+                  </Link>
+                </span>
               </p>
               <p className="rs-capa-pe">{capa.lugar}.</p>
             </div>
@@ -150,7 +179,7 @@ export default function InicioDoSalao() {
       </section>
 
       {/* 3 · A semana na parede: a lousa em tamanho de parede. */}
-      <SemanaNaParede hoje={hoje} />
+      <SemanaNaParede />
 
       {/* 4 · A parede de azulejo branco: o painel da casa (o azulejo em escala de nove peças, sangrando) e os quatro
           azulejos pintados à mão na fileira da parede, um aviso em cada. */}

@@ -59,6 +59,7 @@ export function Botao({ href, children, grande = false, externo = false, princip
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
         {children}
+        <span className="sr-only">, abre em nova aba</span>
       </a>
     );
   return (

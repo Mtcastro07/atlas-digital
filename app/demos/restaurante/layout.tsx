@@ -6,7 +6,7 @@ import { PortaDoSalao } from "@/components/ilhas/demos/restaurante/porta";
 import { SalaoVivo } from "@/components/ilhas/demos/restaurante/salao-vivo";
 import { CabecalhoFixo } from "@/components/transicao-de-pagina";
 import { barra, expediente, fechamentos, paginas, porta, pratosDoDia, restauranteSite as casa } from "@/conteudo/demos/restaurante";
-import { estadoDoExpediente, horaDeNiteroi } from "@/lib/demos/relogio";
+import type { Dia } from "@/lib/demos/relogio";
 import { real } from "@/lib/demos/restaurante/pedido";
 
 import "./restaurante.css";
@@ -19,15 +19,29 @@ import "./restaurante.css";
 // O papel da casa de hoje (o verde-claro da comanda, desde 09.10.2026), e não o creme antigo.
 export const viewport: Viewport = { themeColor: "#eef0e4" };
 
-// O prato de hoje e a plaquinha da porta: o site inteiro se refaz a cada 10 minutos.
-export const revalidate = 600;
+// O dia de hoje não se calcula no servidor (30.11.2026). Até então, o dia vinha do servidor, com um ISR de 10 minutos
+// (revalidate = 600) para o prato de hoje e a plaquinha da porta: o primeiro visitante depois de um período sem visitas
+// via o dia errado (numa segunda às 17h29, o site no ar dizia "Hoje, sábado"). Agora as páginas
+// são estáticas, como o resto do site, e o dia se decide no navegador: o script abaixo, bloqueante e antes de tudo,
+// grava o dia de Niterói em data-hoje no invólucro, antes da primeira pintura; as páginas desenham as variantes de
+// todos os dias ([data-so-dia]), e o CSS (restaurante.css) mostra só a de hoje. Sem script, nenhum dia é afirmado.
+// A regra do dia é a de lib/demos/relogio.ts (o fuso pelo nome, 0 = domingo). A ilha do salão (salao-vivo.tsx) refaz o
+// atributo a cada página, para a navegação pelo cliente, onde o React não executa o script.
+const DIA_DO_SALAO = `(function(){try{var n={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short"}).format(new Date())];if(n!==undefined)document.currentScript.parentElement.setAttribute("data-hoje",String(n))}catch(e){}})()`;
+
+const DIAS: readonly Dia[] = [0, 1, 2, 3, 4, 5, 6];
 
 export default function LayoutDoSalao({ children }: { children: React.ReactNode }) {
   const naPorta = paginas.filter((p) => p.naBarra).map(({ id, caminho, rotulo }) => ({ id, caminho, rotulo }));
-  const agora = horaDeNiteroi();
-  const prato = pratosDoDia[agora.dia];
+  // O prato curto e o preço de cada dia, já formatados: a porta escolhe o de hoje no navegador.
+  const pratos = DIAS.map((d) => {
+    const prato = pratosDoDia[d];
+    return prato ? `${prato.curto}, ${real(prato.preco)}` : null;
+  });
   return (
-    <div data-demo="restaurante" className={`rs-salao ${tituloDaCasa.variable} ${textoDaCasa.variable}`}>
+    // suppressHydrationWarning: o script abaixo grava data-hoje antes de o React hidratar.
+    <div data-demo="restaurante" className={`rs-salao ${tituloDaCasa.variable} ${textoDaCasa.variable}`} suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: DIA_DO_SALAO }} />
       <svg aria-hidden="true" width="0" height="0" className="absolute">
         {/* O giz: a mão que ondula (o ruído largo), o traço que treme (o fino), as falhas do giz no quadro e o pó em volta. */}
         <filter id="giz-do-salao" x="-4%" y="-12%" width="108%" height="124%">
@@ -65,8 +79,7 @@ export default function LayoutDoSalao({ children }: { children: React.ReactNode 
           textos={porta}
           expediente={expediente}
           fechamentos={fechamentos}
-          inicial={estadoDoExpediente(agora, expediente, fechamentos)}
-          doDia={prato ? `${prato.curto}, ${real(prato.preco)}` : null}
+          pratos={pratos}
         />
       </CabecalhoFixo>
       <main id="conteudo" tabIndex={-1} className="rs-conteudo">

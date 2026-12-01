@@ -57,12 +57,14 @@ export default function PaginaDoConsultorio() {
             {/* O endereço tocável, como no pet shop (fechamento com o Impeccable, 16.10.2026): o caminho até a porta é função de base do site. */}
             <a href={consultorio.mapa.vinculo} target="_blank" rel="noopener noreferrer" className="nt-vinculo mt-2 inline-flex min-h-11 items-center text-[18px]">
               {consultorio.mapa.rotulo}
+              <span className="sr-only">, abre em nova aba</span>
             </a>
             <p className="mt-3 max-w-[40ch] text-[17.5px] leading-[1.6] text-muted-foreground">{consultorio.referencia}</p>
             {/* A ação aqui é um vínculo, não a pílula (crítico de fora, 14.10.2026: as colunas de Valores e do Consultório terminavam iguais, com a pílula). */}
             <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" className="nt-vinculo mt-8 inline-flex min-h-11 items-center gap-2.5 text-[18px] text-accent">
               <IconeWhatsApp className="size-[18px]" />
               {site.acao}
+              <span className="sr-only">, abre em nova aba</span>
             </a>
           </div>
           {/* Como chegar, como a legenda do mapa: o símbolo de cada modo é o mesmo do mapa, e acende lá e no próprio item sob o ponteiro e no toque (nutricao.css, .nt-legenda). Sem rótulo em versalete sobre filete nem linhas pautadas. Abaixo de 1024 px, depois do endereço: o endereço vem logo abaixo da legenda da figura (fechamento com o Impeccable, 16.10.2026; desde o crítico de fora de 16.10, a legenda vinha antes dele, para ficar perto do realce no mapa, e o endereço caía a 1.193 px a 390; o item continua respondendo no próprio símbolo). */}

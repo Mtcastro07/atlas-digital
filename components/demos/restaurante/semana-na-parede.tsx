@@ -16,8 +16,13 @@ const DE_SEGUNDA_A_SABADO: readonly Dia[] = [1, 2, 3, 4, 5, 6];
  * dele é a do giz: sob o ponteiro (e no toque, [data-tocado]), a seta de giz aponta o dia, e o nome dele passa do giz
  * apagado ao giz cheio, como a mão que o reforça (o tique é da caneta, no papel; o pedido de 14.10.2026; a seta, desde
  * o crítico de fora, no mesmo dia: só o giz cheio quase não se via).
+ *
+ * O dia de hoje vem do navegador (30.11.2026; o dia vinha do servidor com ISR de 10 min: o primeiro visitante depois de
+ * um período sem visitas via o dia errado): o servidor escreve a semana inteira, cada dia com o seu data-dia, e o CSS
+ * destaca o de hoje pelo data-hoje do invólucro (restaurante.css); a ilha do salão põe o aria-current. Sem script, a
+ * semana fica sem destaque.
  */
-export function SemanaNaParede({ hoje }: { hoje: Dia }) {
+export function SemanaNaParede() {
   return (
     <section aria-labelledby="semana" className="rs-cena rs-parede">
       <div className="rs-parede-lousa">
@@ -30,12 +35,13 @@ export function SemanaNaParede({ hoje }: { hoje: Dia }) {
           <ol className="rs-parede-dias">
             {DE_SEGUNDA_A_SABADO.map((d) => {
               const prato = pratosDoDia[d]!;
-              const eHoje = d === hoje;
               return (
-                <li key={d} className="rs-dia" data-toque data-hoje={eHoje || undefined} data-cena={eHoje ? "semana" : undefined} aria-current={eHoje ? "date" : undefined}>
+                <li key={d} className="rs-dia" data-toque data-dia={d} data-cena="semana">
                   <p className="rs-giz rs-dia-nome">
                     {nomeDoDia[d]}
-                    {eHoje && <span className="sr-only">, {textos.hoje}</span>}
+                    <span className="sr-only" data-so-dia={d}>
+                      , {textos.hoje}
+                    </span>
                     <SetaDeGiz />
                   </p>
                   <p className="rs-giz rs-dia-prato">{prato.curto}</p>
@@ -43,11 +49,9 @@ export function SemanaNaParede({ hoje }: { hoje: Dia }) {
                     {real(prato.preco)}
                     <span className="rs-dia-porcao">{prato.porcao}</span>
                   </p>
-                  {eHoje && (
-                    <svg aria-hidden="true" className="rs-volta-de-giz" viewBox="0 0 200 120" preserveAspectRatio="none">
-                      <path d="M34 6 C 92 1, 162 2, 186 9 C 199 16, 199 96, 190 109 C 168 119, 46 119, 13 111 C 2 100, 1 28, 9 13 C 16 4, 70 3, 112 5" />
-                    </svg>
-                  )}
+                  <svg aria-hidden="true" className="rs-volta-de-giz" viewBox="0 0 200 120" preserveAspectRatio="none">
+                    <path d="M34 6 C 92 1, 162 2, 186 9 C 199 16, 199 96, 190 109 C 168 119, 46 119, 13 111 C 2 100, 1 28, 9 13 C 16 4, 70 3, 112 5" />
+                  </svg>
                 </li>
               );
             })}

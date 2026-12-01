@@ -154,7 +154,7 @@ export function CalculadoraDeMateriais({ dados, whatsapp, orcamento }: { dados: 
                       aria-invalid={invalida || undefined}
                       aria-describedby={invalida ? erroId : undefined}
                       onChange={(e) => setMedidas((atual) => atual.map((v, j) => (j === i ? e.target.value : v)))}
-                      className="dp-exibicao w-full min-w-0 bg-transparent text-[40px] leading-none outline-none aria-invalid:text-accent"
+                      className="dp-exibicao w-full min-w-0 bg-transparent text-[40px] leading-none outline-hidden aria-invalid:text-accent"
                     />
                     <span className="dp-mono text-[15px] text-muted-foreground">{medida.unidade}</span>
                   </span>
@@ -259,6 +259,7 @@ export function CalculadoraDeMateriais({ dados, whatsapp, orcamento }: { dados: 
                 <path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Zm-2.9 4.1c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1 0 1.3.9 2.5 1 2.7.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.2-.7.1l-1 1.2c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4 0-.5.1-.7l.6-.8c.1-.2.1-.4 0-.6L9.7 8.5c-.2-.4-.4-.4-.6-.4Z" />
               </svg>
               {dados.acao}
+              {valida && <span className="sr-only">, abre em nova aba</span>}
             </a>
             {/* A mesma lista, para colar onde quiser (Spell UI, Copy Button; desde 03/10); sem as duas medidas, desabilitado, como o envio. */}
             <CopyButton valor={mensagem} disabled={!valida} rotulo={dados.copiar} confirmado={dados.copiado} className="mt-3 w-full dp-exibicao flex min-h-14 cursor-pointer items-center justify-center gap-2.5 border border-foreground/40 px-6 text-[17px] tracking-[0.05em] transition-[border-color,background-color] duration-300 enabled:hover:border-foreground active:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed" />

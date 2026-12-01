@@ -452,8 +452,8 @@ export const trabalho = {
 // Sociedade vigente desde 30/09/2026 (ata v3.0; CLAUDE.md, "Decisões tomadas").
 // O pacote de 08/09 ainda listava quatro sócios, dois deles já fora da sociedade.
 // A formação dos sócios (Ciência da Computação, UFF) veio de um pedido do
-// usuário na sessão de desenvolvimento de 01/10 e deve ser conferida pelos
-// dois antes da publicação. Matheus Azevedo Abreu saiu da sociedade em 28.11.2026 (decisoes.md, item 55).
+// usuário na sessão de desenvolvimento de 01/10; confirmada pelo condutor em
+// 30.11.2026 (decisão 62, item 15). Matheus Azevedo Abreu saiu da sociedade em 28.11.2026 (decisoes.md, item 55).
 export const quemFaz = {
   // Até 28.11.2026, "Três sócios, / um responsável por etapa."; com dois, o "um por etapa" deixou de valer (a decisão 55; a
   // redação final no PDF da decisão 55).

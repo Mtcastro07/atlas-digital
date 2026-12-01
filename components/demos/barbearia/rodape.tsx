@@ -68,6 +68,7 @@ export function Rodape() {
                 className="-my-[11px] inline-block py-[11px] underline decoration-primary decoration-1 underline-offset-[5px] transition-colors duration-300 hover:text-accent active:text-accent"
               >
                 WhatsApp {whatsappVisivel}
+                <span className="sr-only">, abre em nova aba</span>
               </a>
               <br />
               <span className="text-muted-foreground">Confirmação por resposta</span>

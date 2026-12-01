@@ -11,7 +11,7 @@ type Orcamento = (typeof depositoSite)["orcamento"];
 const rotulo = "dp-codigo flex items-baseline gap-2 text-muted-foreground";
 /** A linha do talão: sob o ponteiro, o fio escurece; no foco, fica na cor de ação. */
 const campo =
-  "mt-2 w-full border-0 border-b-2 border-foreground/35 bg-transparent px-0 py-2.5 text-[18px] text-foreground outline-none transition-[border-color] duration-300 placeholder:text-muted-foreground hover:border-foreground/60 focus:border-accent";
+  "mt-2 w-full border-0 border-b-2 border-foreground/35 bg-transparent px-0 py-2.5 text-[18px] text-foreground outline-hidden transition-[border-color] duration-300 placeholder:text-muted-foreground hover:border-foreground/60 focus:border-accent";
 
 /**
  * O formulário do plano Profissional, como um talão de pedido: campos
