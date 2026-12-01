@@ -1,0 +1,96 @@
+# Atlas Digital · site
+
+Este repositório é o site do próprio Atlas Digital e, em `producao/`, a fonte do kit de produção. O site segue o kit comum desde 14.11.2026, como um site de marca do plano Completo; do que era próprio dele ficam só as constantes de `producao/esteira/19-o-padrao-atlas.md`, seção 12 (`producao/CLAUDE.md`). Este arquivo é público: nada de dado pessoal, valor de sociedade ou trecho de ata entra aqui.
+
+## O projeto
+
+| Campo | Valor |
+|---|---|
+| Cliente | O próprio Atlas Digital (site de marca do Completo) |
+| Domínio | `agenciaatlasdigital.com` (o `www` redireciona para ele) |
+| Onde roda | Web app Node.js na Hostinger. Build `next build --webpack` (a memória da hospedagem), saída standalone (`ferramentas/preparar-standalone.mjs`) |
+| Repositório publicado | `Mtcastro07/atlas-digital`. A Hostinger implanta sozinha a cada push no ramo configurado no hPanel |
+| Ramo publicado | `main`, sempre (decisão 63, item 7; no site do Atlas, substitui `producao/esteira/18-publicacao-e-manutencao.md`, seção 6.1). Build no ar em 30.11.2026: `qh5CEZl8NHJzK92O4fzjP` (o identificador muda a cada implantação) |
+| Ramo de desenvolvimento | `devBranch` (decisão 63, item 7). O trabalho corre nele; push nele não publica. O nome `producao` fica fora de uso: no kit, é o do ramo publicado |
+| Espelho privado | `gabriel-yida/atlas-digital`, ramo `branchCEO`, pastas `web/` e `producao/`; atualizado depois de cada push no público |
+| Acesso ao hPanel | Os dois sócios. `SITE_NO_DOMINIO=1` ligada |
+| Sócios | Gabriel Ribeiro Ota Yida: comercial, vendas, suporte e proteção de dados. Matheus Castro Oliveira de Luna Garcia: desenvolvimento (CTO) e condutor da esteira |
+
+## Governança (decisão 62, 30.11.2026)
+
+- **Quem decide.** Os dois sócios dão ordens, e toda ordem se toma como acordada entre os dois. Técnica, design e tecnologia: Matheus Castro Oliveira de Luna Garcia. Comercial: Gabriel Ribeiro Ota Yida, que pode opinar no site. Decisão legal: os dois.
+- **Onde se pergunta.** Dúvida sobre a aparência do site: um PDF com o antes e o depois (em `direcao/`, fora do git). As outras: no chat. No site do Atlas, isso substitui "toda decisão do condutor em PDF".
+- **Commit e push:** só depois da confirmação do condutor, a cada vez, com o diff mostrado antes. Autor e committer: Matheus Castro, com o e-mail dos commits anteriores dele, por `git -c user.name=… -c user.email=… commit`.
+- **Publicação.** Push na `main` é publicação: só por pedido explícito (etapa 11), levando a ela o ramo de desenvolvimento. Nenhum commit direto na `main`.
+- **Homologação:** o build de produção desta máquina (`npm run build`, depois `npx next start -p 3100 -H 0.0.0.0`) por um túnel temporário (`cloudflared tunnel --no-autoupdate --url http://localhost:3100`). O endereço muda a cada túnel.
+- **`producao/` congelada** até a fase de melhoria. Defeito achado no kit vai para `registros/atlas/aprendizado-do-kit.md`, sem editar o kit.
+- **O plugin Ponytail fica desligado** (`producao/claude/ferramental.md`, seção 5).
+
+## Fontes da verdade, nesta ordem
+
+1. **A oferta comercial vigente:** a ata de decisões v4.0 e o contrato modelo B, de 29.11.2026, no repositório privado. São confidenciais. Só a oferta (condição, desconto, mensalidade, prazos) vai ao site; nada sobre a sociedade, tributos ou dados dos sócios.
+2. **`registros/atlas/decisoes.md`** (fora do git; cópia no espelho privado): o que se decidiu, com data e razão.
+3. **`producao/esteira/19-o-padrao-atlas.md`, seção 12:** as constantes do site do Atlas (a estrutura, as fontes, as marcas, a voz, a página no topo).
+4. **`producao/esteira/` e `producao/qualidade/`:** como se faz e como se prova. Entre as duas, num método de medir, vale `qualidade/`.
+5. **O resto do kit em `producao/`.**
+
+Quando duas fontes divergirem, vale a de número menor, e a divergência vai para o `decisoes.md`.
+
+## Regras de trabalho
+
+Valem as regras do modelo `producao/esteira/modelos/claude-do-projeto.md`, seção "Regras de trabalho", com estas diferenças: não há `briefing.md` (o Atlas é o próprio cliente), e a governança acima prevalece. As que mais pesam aqui:
+
+- **Privacidade:** nenhum pedido a outro domínio; nenhum cookie, `localStorage` ou `sessionStorage`; fontes em `.woff2` no próprio domínio.
+- **Acessível por lei** (Lei 13.146/2015; WCAG 2.2 AA): funciona sem script; com movimento reduzido, cada técnica tem a versão reduzida; o que se move sozinho tem pausa.
+- **Nada inventado** (CDC, art. 37): nenhum número, selo ou depoimento sem fonte.
+- **Medido, não estimado:** toda afirmação de qualidade cita a medição, sempre no build de produção, nunca no `npm run dev`.
+- **60 FPS** (decisão 62, item 21): as animações, passivas e por gesto, passam na régua dos quadros; a navegação e a rolagem são aviso.
+- **Componentes de servidor por padrão;** `"use client"` só em `components/ilhas/` e `components/ui/`. Todo texto visível em `conteudo/`.
+- **Use sempre o nome completo dos sócios:** os registros antigos citam dois Matheus (Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026, e Matheus Castro Oliveira de Luna Garcia).
+
+## Pilha e comandos
+
+Next.js 16.4.5 (App Router) + React 19.2.8 + TypeScript estrito + Tailwind CSS 4.3, shadcn `base-nova` sobre Base UI, Motion, Lenis e three.js. Node 22 ou mais (`.nvmrc`: 24).
+
+```bash
+npm ci                                            # instala o que está no package-lock.json
+npm run dev                                       # desenvolvimento (nunca se mede aqui)
+npm run build                                     # compila com webpack e prepara o standalone
+npx next start -p 3100 -H 0.0.0.0                 # serve o build de produção
+npm run typecheck                                 # o TypeScript, sem compilar
+npm run regua -- --base=http://localhost:3100     # a régua; --pagina=/rota para uma página só
+npm run anti-ia                                   # o detector do Impeccable
+```
+
+A régua leva perto de 32 minutos no site inteiro. O relatório fica em `.regua/relatorio.json`.
+
+## A produção
+
+- **O processo, etapa por etapa:** `producao/01-roteiro-da-sessao.md`. Os comandos do kit estão em `.claude/commands/` (`/proxima-etapa` lê o "Estado" abaixo e executa a etapa seguinte; `/conformidade`, `/publicar`, `/manutencao`, `/aprendizado` e os das outras etapas).
+- **A porta da publicação:** `producao/esteira/17-conformidade-e-normas.md`, seção 9, e a conferência no endereço publicado (`producao/esteira/18-publicacao-e-manutencao.md`).
+- **O relatório de cada porta** em `registros/atlas/relatorio-de-qa--<porta>--<aaaa-mm-dd>.md`.
+
+## Não alterar sem pedido
+
+- `ferramentas/regua/`: os limites são os do Atlas; mudar um limite é decisão registrada.
+- `components/ui/` adaptados: nunca reinstalar pelo CLI do shadcn por cima.
+- `<Suspense>` por seção e `content-visibility` nas seções: proibidos (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 3.1).
+- `producao/`: congelada (acima).
+
+## Estado
+
+As etapas 3 a 6 (normas, direção de arte, conteúdo, construção) são anteriores à entrada do site no kit e não têm registro neste repositório.
+
+| Data | Etapa | Resultado | Fonte |
+|---|---|---|---|
+| 05.10.2026 | — | Primeiro commit; build com webpack para caber na memória da Hostinger | `7f1a360`, `e566a6b` |
+| 01.11.2026 | — | O kit de produção versionado em `producao/` | `7761c21` |
+| 14.11.2026 | 2 · entrada no kit | O site passa ao kit comum, como site de marca do Completo; acessibilidade: 0 falha nas oito páginas | `producao/CLAUDE.md`; `conteudo/acessibilidade.ts` |
+| 26 a 28.11.2026 | 7 · verificação, rodadas 4 e 5 | Decisões 45 a 61: a fluidez em três níveis, a viagem até os Destaques, o orçamento numa leitura só, dois sócios, o desvio O1 da odontologia, a navegação como aviso; a revisão do Impeccable 4.8.0 | `b77de38`; `producao/esteira/99-rastreabilidade.md` |
+| PENDENTE | 9 · checagens | Feitas por Matheus Castro Oliveira de Luna Garcia e Gabriel Ribeiro Ota Yida, no papel de cliente. Datas PENDENTES | resposta do condutor, 30.11.2026 |
+| 28.11.2026 | 10 · conformidade (em curso) | "O site do Atlas até a etapa 10" no ar. Itens da porta conferidos até aqui pelo condutor; quais, PENDENTE | `b77de38` |
+| 30.11.2026 | 10 · conformidade (em curso) | `npm ci` e build sem erro (59 páginas). Régua: 0 falha nas 8 páginas do Atlas; 4 falhas em `/demos/odontologia` (contraste sobre mídia a 390 px, quadro de 1250 ms); 219 avisos. Na segunda rodada, só a odontologia: APROVA, 0 falha, só o desvio aceito (falha intermitente, com a máquina carregada). O site no ar é o `b77de38`. Governança fixada (decisões 62 e 63) | régua de 30.11.2026 |
+
+**Próximo passo:** o ramo `producao` e a troca no hPanel; depois, as correções da etapa 10, pela ordem da decisão 63.
+
+**Gatilho:** no 5º contrato assinado, o texto do site volta à condição e aos prazos do contrato A (decisão 63).

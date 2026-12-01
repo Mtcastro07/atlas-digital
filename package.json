@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "postbuild": "node ferramentas/preparar-standalone.mjs",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
     "regua": "node ferramentas/regua/regua.mjs",
     "anti-ia": "impeccable detect"
   },
