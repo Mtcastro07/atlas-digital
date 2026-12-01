@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import type { Palco } from "@/components/ilhas/demos/odontologia/arcada-3d/motor";
+import { useMenosMovimento } from "@/lib/menos-movimento";
 
 /**
  * O palco da arcada (o Completo; identidade, seção 9): um só canvas, preso à tela, atrás das cenas, no layout da
@@ -22,6 +23,7 @@ export function PalcoDaArcada({
   const tela = useRef<HTMLCanvasElement>(null);
   const palco = useRef<Palco | null>(null);
   const caminho = usePathname();
+  const menos = useMenosMovimento();
 
   useEffect(() => {
     let vivo = true;
@@ -35,7 +37,7 @@ export function PalcoDaArcada({
       if (!vivo) return;
       palco.current = iniciarPalco(canvas, {
         cena: "capa",
-        reduzir: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        reduzir: menos,
         familia: getComputedStyle(canvas).fontFamily,
         textos: { legendas, cabeca },
         ancoras: "[data-arcada]",
@@ -55,9 +57,9 @@ export function PalcoDaArcada({
       palco.current = null;
       document.documentElement.removeAttribute("data-palco");
     };
-    // Os textos são fixos do site; o palco nasce uma vez, no layout.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    // Os textos são fixos do site; o palco nasce uma vez, no layout, e de novo só se a preferência de movimento mudar
+    // (o laço de quadros lê `reduzir` na criação).
+  }, [menos]);
 
   // A cada página, as âncoras novas (depois da pintura, para a página nova já estar no lugar).
   useEffect(() => {

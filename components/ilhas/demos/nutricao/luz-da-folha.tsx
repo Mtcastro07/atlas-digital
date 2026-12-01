@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
+
 /** O repouso da faixa: o centro a 22% da largura da folha, do lado da janela (a faixa mede 40% da folha: +2% da folha = +5% dela). */
 const REPOUSO = 5;
 /** O curso em volta do repouso: ±35% da folha, ou ±87,5% da faixa. */
@@ -18,13 +20,15 @@ const CURSO = 87.5;
  */
 export function LuzDaFolha() {
   const luz = useRef<HTMLSpanElement>(null);
+  // Reativo (desde 01.12.2026): os ouvintes duram a visita; a troca da preferência com a página aberta os tira e devolve a luz ao repouso.
+  const menos = useMenosMovimento();
 
   useEffect(() => {
     const faixa = luz.current;
     const folha = faixa?.closest<HTMLElement>(".nt-folha-do-plano");
     const sombra = folha?.querySelector<HTMLElement>(".nt-fp-sombra");
     const capa = folha?.closest("section");
-    if (!faixa || !sombra || !capa || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!faixa || !sombra || !capa || menos) return;
     const fino = matchMedia("(hover: hover) and (pointer: fine)");
     let quadro = 0;
     let k = 0;
@@ -89,8 +93,10 @@ export function LuzDaFolha() {
       capa.removeEventListener("pointerup", soltar);
       capa.removeEventListener("pointercancel", soltar);
       cancelAnimationFrame(quadro);
+      k = 0;
+      pousar("none");
     };
-  }, []);
+  }, [menos]);
 
   return <span ref={luz} className="nt-fp-luz" />;
 }

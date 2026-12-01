@@ -35,7 +35,7 @@ export default function PaginaDaEntrega() {
   return (
     <Moldura pagina="entrega">
       <section aria-labelledby="titulo" className="grid border-b-2 border-foreground lg:grid-cols-12">
-        <div className="dp-quadriculado flex flex-col justify-end border-foreground px-5 pt-10 pb-12 max-lg:border-t-2 md:px-10 lg:col-span-5 lg:pt-20 lg:pr-12 lg:pb-16 lg:pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]">
+        <div className="dp-quadriculado flex flex-col justify-end border-foreground pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-10 pb-12 max-lg:border-t-2 md:pl-[max(2.5rem,env(safe-area-inset-left))] md:pr-[max(2.5rem,env(safe-area-inset-right))] lg:col-span-5 lg:pt-20 lg:pr-12 lg:pb-16 lg:pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]">
           <RotuloDaPagina pagina="entrega" />
           <h1 id="titulo" className="dp-exibicao dp-titulo mt-8 text-[clamp(52px,5vw,84px)]">
             <Linhas linhas={entrega.titulo} />

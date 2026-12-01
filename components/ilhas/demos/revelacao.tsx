@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useMenosMovimento } from "@/lib/menos-movimento";
 import { useEffect } from "react";
 
 /**
@@ -17,9 +18,10 @@ import { useEffect } from "react";
  */
 export function Revelacao() {
   const caminho = usePathname();
+  const menos = useMenosMovimento();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (menos) return;
     const observador = new IntersectionObserver(
       (entradas) => {
         for (const entrada of entradas) {
@@ -31,13 +33,19 @@ export function Revelacao() {
       { rootMargin: "0px 0px -8% 0px" },
     );
     const dobra = window.innerHeight * 0.92;
+    const esperando: Element[] = [];
     document.querySelectorAll("[data-revelar], [data-marcador]").forEach((alvo) => {
       if (alvo.getBoundingClientRect().top < dobra) return;
       alvo.classList.add(alvo.hasAttribute("data-marcador") ? "dm-a-marcar" : "dm-oculto");
       observador.observe(alvo);
+      esperando.push(alvo);
     });
-    return () => observador.disconnect();
-  }, [caminho]);
+    return () => {
+      observador.disconnect();
+      // A preferência mudou com a página aberta: o que ainda esperava a rolagem aparece (só o que esta varredura ocultou).
+      for (const alvo of esperando) alvo.classList.remove("dm-oculto", "dm-a-marcar");
+    };
+  }, [caminho, menos]);
 
   return null;
 }

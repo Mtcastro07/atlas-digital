@@ -60,7 +60,7 @@ export default function PaginaDosMateriais() {
           data-revelar
           aria-labelledby="galeria"
           data-lenis-prevent-horizontal
-          className="dp-galeria dp-trilho mt-8 flex scroll-pl-5 gap-5 overflow-x-auto px-5 pb-6 md:scroll-pl-10 md:px-10 lg:scroll-pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
+          className="dp-galeria dp-trilho mt-8 flex scroll-pl-[max(1.25rem,env(safe-area-inset-left))] gap-5 overflow-x-auto pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-6 md:scroll-pl-[max(2.5rem,env(safe-area-inset-left))] md:pl-[max(2.5rem,env(safe-area-inset-left))] md:pr-[max(2.5rem,env(safe-area-inset-right))] lg:scroll-pl-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))]"
         >
           {materiais.itens.map((m) => (
             // O <li> fica parado e recebe o ponteiro; quem gira é a peça de dentro (sem o tremor na borda que recua).

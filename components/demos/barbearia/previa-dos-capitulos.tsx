@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
+
 /** O tempo que o ponteiro fica numa linha antes de a ficha virar: descer pela lista não desfia seis viradas. */
 const ESPERA = 100;
 
@@ -17,11 +19,13 @@ export function PreviaDosCapitulos({ className, children }: { className?: string
   const lista = useRef<HTMLOListElement>(null);
   const ligada = useRef(false);
   const espera = useRef(0);
+  // Reativo (desde 01.12.2026): a prévia segue a preferência de agora, e não a da carga (antes, lida uma vez, no mount).
+  const menos = useMenosMovimento();
 
   useEffect(() => {
-    ligada.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ligada.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !menos;
     return () => window.clearTimeout(espera.current);
-  }, []);
+  }, [menos]);
 
   const secao = () => lista.current?.closest<HTMLElement>("[data-objeto]") ?? null;
   const pedir = (objeto: string | null) => {

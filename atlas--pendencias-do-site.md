@@ -9,17 +9,7 @@
 | Pendência | Onde | A regra no kit |
 |---|---|---|
 | A página `/privacidade` não existe (404), e Dúvidas promete "política de privacidade publicada antes de o site ir ao ar" | `conteudo/duvidas.ts:56` | `17-conformidade-e-normas.md`, seção 9; decisão 63, item 4 |
-| Código morto: a esfera (`esfera.tsx`, `esfera-viva.tsx`), `costa-da-baia.ts`, `lib/contar.ts`; a dependência `perfect-freehand` sem import | `components/marca/esfera.tsx`; `components/ilhas/esfera-viva.tsx`; `components/paginas/costa-da-baia.ts`; `lib/contar.ts`; `package.json` | `13-tecnologia-e-estrutura.md`, seção 3 |
-| A variante `vidro` de `button.tsx` e o `Toggle` de `toggle.tsx` sem uso (arquivos de "Não alterar": só com pedido) | `components/ui/button.tsx:59`; `components/ui/toggle.tsx:44` | `13-tecnologia-e-estrutura.md`, seção 3.5 |
-| O cartão de compartilhamento geral é um PNG de 358 KB (os das páginas têm de 40 a 53 KB) | `public/compartilhar.png`; `lib/metadados.ts:15`; `lib/dados-estruturados.ts:25` | `15-desempenho.md`, seção 5 |
-| O cache das imagens de `public/`: só `/marca.svg` tem `Cache-Control` | `next.config.ts:70-73` | `15-desempenho.md`, seção 5.13 |
-| Os tons do cabeçalho lidos por rolagem a cada 80 ms, sem `IntersectionObserver` | `components/ilhas/cabecalho-retratil.tsx:13`, `:76`, `:106-110` | `06-cor-forma-e-superficie.md`, seção 10 |
-| O JSON-LD sem `sameAs` (o `@id` e o `logo` já estão) | `lib/dados-estruturados.ts` | `14-funcionalidades/01-base-de-todo-site.md` |
 | O menu sobre o `Dialog` do Base UI, e não o `<dialog>` nativo | `components/ui/sheet.tsx:3` | auditoria de 07.10 |
-| O `LuzDoCursor` entra fora do ócio (as outras ilhas de ponteiro já usam `quandoOcioso`) | `app/(atlas)/layout.tsx:26` | `15-desempenho.md`, seção 6 |
-| O movimento reduzido lido no instante em cerca de 20 pontos, fora do hook reativo `lib/menos-movimento.ts` | `tilt-card`, `revelacao`, `cena-de-rolagem`, `palco-3d`, `balcao`, `setas-da-galeria` e outros | `09-movimento.md`, seção 5 |
-| `eslint-disable` sem ESLint no projeto | `components/ilhas/demos/palco-3d.tsx:49`; `odontologia/palco-da-arcada.tsx:59` | — |
-| O `shadcn/tailwind.css` importado do pacote, não vendorizado | `app/globals.css:2` | `13-tecnologia-e-estrutura.md`, seção 10 |
 
 **Dependem do condutor (aparência: PDF com o antes e o depois, decisão 62, item 2):**
 - a linha de base anti-IA que resta no Atlas: os rótulos "01 / 06" (`components/paginas/abertura-de-pagina.tsx:84-86`), a capa centralizada (`components/secoes/capa.tsx:36-37`), as faixas de números que sobraram (`fundacao.tsx:141`, `destaques.tsx:66`) e a grade de três cartões iguais (`components/secoes/planos.tsx:39`); `11-anti-ia.md`, seção 7;
@@ -33,8 +23,6 @@
 | O contraste sobre mídia em movimento na capa da odontologia a 390 px é **intermitente**. Na régua do site inteiro (30.11.2026, 1919 s, máquina carregada), 4 palavras ficaram a 1:1 no quadro de 1250 ms, fora do desvio aceito (decisão 55, O1). Na segunda rodada, só a página (30.11.2026, 629 s): APROVA, 0 falha; só o "a" do desvio, a 1,7:1 em 1 de 24 quadros. Pode reprovar de novo na régua completa; a correção de raiz é nenhuma palavra cruzar a placa que gira | `app/demos/odontologia/` | `16-acessibilidade.md`; régua, contraste sobre mídia |
 | Entradas de 900 a 1100 ms (acima de 600 ms) | `app/movimento.css:186`, `:196`, `:719`; `app/demos/barbearia/page.tsx:38`, `:44` | `11-anti-ia.md`, seção 7 |
 | Os cantos retos do depósito e as sombras que o chanfro corta | `app/demos/deposito/deposito.css:263-268`, `:421`, `:1117`, `:1260` | `06-cor-forma-e-superficie.md`, seção 6 |
-| `viewportFit: "cover"` sem os recuos laterais (`safe-area-inset-left/right`) nas demos | `app/demos/` | `13-tecnologia-e-estrutura.md`, seção 6 |
-| O esqueleto das demos (`.dm-esqueleto`) pulsa sem fim; o do Atlas faz uma varredura e para | `app/demos/demos.css:97-99` × `app/vidro.css:582-590` | `09-movimento.md`, seção 5 |
 | A barbearia: "esquina" em dois títulos; o fundo `#0b0908`, o quase-preto tingido da lista | `conteudo/demos/barbearia.ts:143`, `:293`; `barbearia.css:41`, `:67`, `:721`; `layout.tsx:25` | `11-anti-ia.md` |
 
 ## 3. Texto comercial (decisões 63 e 64)
@@ -43,13 +31,12 @@ Feito em 30.11.2026, no `devBranch`, à espera da aprovação do PDF de antes e 
 - **os prazos do contrato B no site inteiro:** protótipo em até 72 h após o briefing completo e a parcela inicial; até 3 rodadas; publicação em até 7 dias úteis após a aprovação. Os prazos ficam num lugar só, `conteudo/prazos.ts`, com o contrato A ao lado, para a volta no 5º contrato;
 - **a condição dos cinco primeiros contratos:** 50% na criação, mensalidade isenta por até 6 meses, sem permanência mínima.
 
-Ainda depende de Gabriel Ribeiro Ota Yida (`registros/atlas/proposta-texto-comercial--2026-11-30.md`, seção 2):
+Pela recomendação (decisão 65), em 01.12.2026, para Gabriel Ribeiro Ota Yida ler antes da publicação: a "avaliação gratuita" saiu de Dúvidas (sem fonte); o cartão em até 12 vezes entrou em "Como o pagamento é feito?" (contrato B, 5.2); o início antecipado da mensalidade fica só no contrato; o JSON-LD fica sem `sameAs` enquanto não houver perfis da Atlas.
+
+Ainda depende de ratificação:
 
 | O que falta | Onde |
 |---|---|
-| A "avaliação gratuita" do site atual do cliente, sem fonte nos documentos | `conteudo/duvidas.ts:46` |
-| O cartão em até 12 vezes (contrato B, 5.2) em Dúvidas | `conteudo/duvidas.ts` |
-| O início antecipado da mensalidade: só no contrato, ou também no site | — |
 | O texto dos planos pela tarefa de cada degrau e os prazos por plano (depende de ratificação) | `conteudo/planos.ts`; `03-planos.md`, seção 1 |
 
 ## 4. Só se mede no navegador
@@ -81,6 +68,19 @@ Ainda depende de Gabriel Ribeiro Ota Yida (`registros/atlas/proposta-texto-comer
 - **Não eram defeitos:**
   - o `cn` do `components/ui/sheet.tsx` é o padrão de propósito, documentado no arquivo: a escala pesaria no painel do menu, e nenhum tamanho de texto passa por ele;
   - a data do mapa do site escrita à mão é a regra do kit (`21-busca-e-ias.md`, seção 3). Ela muda na publicação que mudar o conteúdo (`app/sitemap.ts`).
+
+## Corrigidos em 01.12.2026 (no `devBranch`, sem mudança visual)
+
+- O código morto saiu (o histórico do git o guarda): a esfera de arame (`components/marca/esfera.tsx`, `components/ilhas/esfera-viva.tsx` e as classes `mov-esfera-*` de `app/movimento.css`), `components/paginas/costa-da-baia.ts`, `lib/contar.ts` e a dependência `perfect-freehand`; a variante `vidro` de `button.tsx` e o componente `Toggle` (fica o `toggleVariants`, do `toggle-group.tsx`; decisão 65).
+- O cartão de compartilhamento geral é `public/compartilhar.jpg` (1200 × 630, JPEG, `ferramentas/capturar-compartilhamento.mjs` pelo Playwright), no lugar do PNG de 356 KB.
+- O cache das imagens de `public/`: uma hora e a revalidação pelo ETag, só nas pastas de imagens (`next.config.ts`); nada de `immutable`, pelo caso real de 03.10 (`15-desempenho.md`, seção 5.13).
+- O `shadcn/tailwind.css` vendorizado em `app/shadcn.css` (pacote `shadcn` 4.21.0, MIT).
+- Os `eslint-disable` sem ESLint saíram de `palco-3d.tsx` e de `palco-da-arcada.tsx`.
+- A luz do cursor liga no ócio (`quandoOcioso`).
+- Os tons do cabeçalho: um `IntersectionObserver` na faixa da linha média da barra dispara a leitura, e a rolagem deixa de lê-los a cada 80 ms (`components/ilhas/cabecalho-retratil.tsx`).
+- O movimento reduzido reativo (`useMenosMovimento`) onde a leitura liga algo que dura: `tilt-card`, `revelacao`, `cena-de-rolagem`, `palco-3d`, `palco-da-arcada`, `luz-da-folha`, `salao-vivo`, `consultorio-vivo`, `balcao` (a revelação) e `previa-dos-capitulos`. As leituras no instante de uma ação (`setas-da-galeria`, `calculadora`, `tira`) ficam como estão.
+- Os recuos laterais do aparelho (`env(safe-area-inset-left/right)`) nas seis demos, com o maior entre a margem e o recuo: medido com recuos de 47 px a 844 px de largura, nenhum texto nem barra fixa dentro deles (no restaurante eram 176).
+- O esqueleto das demos faz uma pulsada de 1,1 s e para (`app/demos/demos.css`).
 
 ## Resolvidos (histórico, conferido em 30.11.2026)
 

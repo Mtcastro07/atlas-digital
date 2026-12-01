@@ -1,6 +1,6 @@
 "use client"
 
-import { cva, type VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
 
 // Controles de escolha sobre <button aria-pressed> nativo.
 //   segmento — opção de controle segmentado (o cursor que desliza fica
@@ -8,6 +8,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 //   opcao    — cartão selecionável do montador: borda escurece no hover e
 //              fica cheia quando escolhido;
 //   outline  — escolha avulsa, em pílula.
+// Só o `toggleVariants` existe aqui (o toggle-group.tsx o usa): o componente `Toggle` avulso, sem uso, saiu em 01.12.2026
+// (decisão 65) e o histórico do git o guarda.
 // O filho pode reagir à seleção com group-data-pressed/toggle:.
 // Sem `cn` (vai ao navegador): `className` só acrescenta layout.
 // Texto na escala (regra 1): text-nota (até 03/10, 14,08 px no segmento e
@@ -40,30 +42,4 @@ const toggleVariants = cva(
   }
 )
 
-// Botão de alternância avulso, sobre <button aria-pressed> nativo.
-function Toggle({
-  className,
-  variant = "outline",
-  size = "default",
-  pressed = false,
-  onPressedChange,
-  ...props
-}: Omit<React.ComponentProps<"button">, "onChange"> &
-  VariantProps<typeof toggleVariants> & {
-    pressed?: boolean
-    onPressedChange?: (pressionado: boolean) => void
-  }) {
-  return (
-    <button
-      type="button"
-      data-slot="toggle"
-      aria-pressed={pressed}
-      data-pressed={pressed || undefined}
-      onClick={() => onPressedChange?.(!pressed)}
-      className={toggleVariants({ variant, size, className })}
-      {...props}
-    />
-  )
-}
-
-export { Toggle, toggleVariants }
+export { toggleVariants }

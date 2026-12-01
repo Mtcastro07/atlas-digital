@@ -68,11 +68,17 @@ const nextConfig: NextConfig = {
       // As capturas dos sites fictícios, usadas nas páginas do Atlas, fora da busca de imagens.
       { source: "/simulador/:caminho*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/telas/:caminho*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
-      // Arquivos de public/ sem hash no nome: uma semana, com revalidação em segundo plano.
+      // Imagens de public/ (sem hash no nome, e elas mudam: os cartões de compartilhamento foram gerados de novo em 30.11.2026):
+      // uma hora de cache e depois a revalidação pelo ETag (o servidor responde 304 se o arquivo é o mesmo). Nada de `immutable`
+      // nem de semanas: o 15-desempenho.md, seção 5.13, só deixa cache longo em arquivo que nunca muda, e o caso real de
+      // 03.10 foi um /marca.svg guardado por uma semana que perdeu o "A" para quem já o tinha. Arquivo que mudar de vez ganha nome novo.
+      // Só as pastas de imagens e só as extensões delas: as páginas de /demos e o /_next/static (que o Next já serve com hash e
+      // `immutable`) ficam de fora.
       {
-        source: "/marca.svg",
-        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+        source: "/:pasta(capa|carta|compartilhar|demos|fim|o-trabalho|simulador|socios|telas|viagem)/:caminho*.:extensao(svg|webp|avif|jpg|png|json)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600" }],
       },
+      { source: "/:arquivo(marca\\.svg|compartilhar\\.jpg)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
     ];
   },
   async redirects() {

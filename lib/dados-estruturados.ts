@@ -22,7 +22,7 @@ export const capaDoAtlas = {
       description: rodape.descricao,
       url: contato.url,
       logo: `${contato.url}/apple-icon.png`, // 180 × 180, acima do mínimo de 112 px (Google, Organization)
-      image: `${contato.url}/compartilhar.png`,
+      image: `${contato.url}/compartilhar.jpg`,
       telephone: `+${contato.whatsapp}`,
       email: contato.email,
       areaServed: { "@type": "City", name: contato.cidade },

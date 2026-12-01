@@ -93,9 +93,16 @@
 .dm-esqueleto {
   background-color: color-mix(in srgb, var(--muted-foreground) 20%, var(--muted));
 }
+/* Desde 01.12.2026, uma pulsada só, de 1,1 s (o apagar e o voltar, 550 ms cada), e para, como a varredura do esqueleto do
+   Atlas (.vd-esqueleto, app/vidro.css): o que se move sozinho para (09-movimento.md, seção 5). Antes, pulsava sem fim
+   (1400 ms, infinite), e o esqueleto que esperasse o valor por mais de 5 s seria um movimento sem pausa (WCAG 2.2.2). Parado,
+   fica na opacidade cheia da base. Com movimento reduzido, nenhuma pulsada (fora do bloco abaixo). */
 @media (prefers-reduced-motion: no-preference) {
   .js .dm-esqueleto {
-    animation: dm-esqueleto 1400ms ease-in-out infinite alternate;
+    animation: dm-esqueleto 550ms ease-in-out 2 alternate;
+  }
+  :root:is(.ambiente-pausado, .movimento-reduzido) .dm-esqueleto {
+    animation: none;
   }
 }
 @keyframes dm-esqueleto {

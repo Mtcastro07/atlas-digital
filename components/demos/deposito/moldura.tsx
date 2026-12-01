@@ -98,7 +98,7 @@ export function Moldura({ pagina, children }: { pagina: IdDaPagina; children: Re
 
       {/* No celular e no tablet, as abas numeradas numa faixa de grafite que desliza de lado; a aberta, com o traço laranja (a ilha NavegacaoViva a traz para a vista). O texto da primeira aba começa na linha do envelope: 8 + 12 = 20 px, 28 + 12 = 40 px (até 03/10, 30 e 48 px), também depois do encaixe (scroll-px). A faixa rola de lado e por isso recorta o que passa da sua altura: o contorno do foco fica por dentro da aba (até 03/10, recortado). Sob o ponteiro e no toque, o texto acende, não só o traço. */}
       <nav aria-label="Páginas" data-abas-celular className="dp-grafite lg:hidden">
-        <div data-lenis-prevent-horizontal className="flex snap-x scroll-px-2 gap-1 overflow-x-auto px-2 [scrollbar-width:none] md:scroll-px-7 md:px-7 [&::-webkit-scrollbar]:hidden">
+        <div data-lenis-prevent-horizontal className="flex snap-x scroll-px-2 gap-1 overflow-x-auto pr-[max(0.5rem,calc(env(safe-area-inset-right)-0.75rem))] pl-[max(0.5rem,calc(env(safe-area-inset-left)-0.75rem))] [scrollbar-width:none] md:scroll-px-7 md:pr-[max(1.75rem,calc(env(safe-area-inset-right)-0.75rem))] md:pl-[max(1.75rem,calc(env(safe-area-inset-left)-0.75rem))] [&::-webkit-scrollbar]:hidden">
           {site.paginas.map((aba) => (
             <Link
               key={aba.id}

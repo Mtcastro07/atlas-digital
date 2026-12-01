@@ -15,7 +15,7 @@ const linha2 = palavras.slice(2).join(" ");
 /**
  * A capa: o título centrado sobre o globo gravado, a definição do slogan numa frase e as duas ações.
  * Desde 19.11.2026 (a tela 01; o contrato da construção, seção 4.1): a esfera de arame que girava sai (D6;
- * marca/esfera.tsx e ilhas/esfera-viva.tsx ficam na árvore, sem uso aqui), e entra o globo gravado do protótipo N5,
+ * marca/esfera.tsx e ilhas/esfera-viva.tsx saíram do código em 01.12.2026, e o histórico do git os guarda), e entra o globo gravado do protótipo N5,
  * no quadro 24, como pôster (public/capa/globo-24.svg, só o grupo do globo da tela 01): é o LCP, nasce visível, com
  * `width` e `height`. O giro em 24 passos, o pouso do ponto e o desdobrar na rolagem são do motor (ilhas/carta-viva.tsx),
  * que troca o pôster pelo canvas, por opacidade, depois de desenhar o primeiro quadro; parado (movimento reduzido, a

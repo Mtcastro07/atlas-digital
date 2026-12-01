@@ -40,12 +40,14 @@ export const duvidas: Duvida[] = [
   {
     pergunta: "Como o pagamento é feito?",
     resposta:
-      "O valor de criação é dividido em duas parcelas: metade no briefing, metade na publicação. A mensalidade começa no mês seguinte à publicação, sem permanência mínima. Nos cinco primeiros contratos, fica isenta por até seis meses; depois disso, é ela que mantém o site no ar.",
+      "O valor de criação é dividido em duas parcelas: metade no briefing, metade na publicação. No cartão, o parcelamento vai até 12 vezes, com os encargos da operadora por conta de quem contrata. A mensalidade começa no mês seguinte à publicação, sem permanência mínima. Nos cinco primeiros contratos, fica isenta por até seis meses; depois disso, é ela que mantém o site no ar.",
   },
   {
     pergunta: "Vale trocar um site que já existe?",
+    // Até 01.12.2026, "A avaliação é gratuita e leva cerca de um dia útil": sem fonte nos documentos da sociedade, saiu
+    // (decisão 65; CDC, art. 37). Fica a análise, sem compromisso.
     resposta:
-      "Depende do estado atual. A avaliação é gratuita e leva cerca de um dia útil: o endereço é analisado em velocidade de carregamento, apresentação no celular e posição na busca local. O resultado é apresentado sem compromisso, mesmo quando a conclusão é que não vale trocar.",
+      "Depende do estado atual: o endereço é analisado em velocidade de carregamento, apresentação no celular e posição na busca local. O resultado é apresentado sem compromisso, mesmo quando a conclusão é que não vale trocar.",
   },
   {
     pergunta: "Como a qualidade do site é verificada?",

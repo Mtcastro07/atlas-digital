@@ -9,16 +9,11 @@ const TOPO = 280;
 const FOLGA = 6;
 /** Pontos da linha média da barra onde se lê o que passa por trás: um a cada ~8% da largura. */
 const PONTOS = Array.from({ length: 13 }, (_, i) => 0.04 + (i * 0.92) / 12);
-/** Intervalo mínimo entre duas leituras, em ms (a leitura vai a getComputedStyle). */
-const INTERVALO = 80;
 
 type Fundo = "escuro" | "claro" | "branco" | "misto";
 
 /** Os tons do Atlas (components/estrutura.tsx, Tom). */
 const TONS = ["escuro", "claro", "branco"];
-
-/** A transição de página em curso, onde o navegador a expõe (o Chrome; os outros, ainda não). */
-const transicaoAtiva = () => (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition;
 
 /**
  * O tom do que está sob um ponto: o [data-tom] mais próximo que tenha um tom do Atlas. O valor que não é tom do Atlas (o
@@ -37,15 +32,15 @@ function tomDe(elemento: Element | null | undefined): string | null {
 }
 
 /**
- * O que passa por trás da barra, lido nos elementos sob 13 pontos da sua linha média. Um tom só: ele; o claro com o
- * branco: "claro"; o escuro com um claro: "misto", que segue o escuro.
+ * O que passa por trás da barra, lido nos elementos sob 13 pontos da sua linha média, `y` (a da barra no lugar em que o
+ * cabeçalho fica preso). Um tom só: ele; o claro com o branco: "claro"; o escuro com um claro: "misto", que segue o
+ * escuro. Só se lê quando um [data-tom] cruza a linha (`observarFundo`) e quando a rolagem para, e não a cada intervalo dela.
  */
-function fundoSob(cabecalho: HTMLElement, barra: HTMLElement): Fundo {
+function fundoSob(cabecalho: HTMLElement, barra: HTMLElement, y: number): Fundo {
   const caixa = barra.getBoundingClientRect();
-  const y = caixa.top + caixa.height / 2;
-  if (y < 0) return "escuro";
-  // Sob o ponto, de cima para baixo, o primeiro com tom: a camada solta (fora de toda seção) não decide. Sem nenhum, o
-  // fundo da página, que é o tom escuro (o :root de app/globals.css; no início, a capa começa abaixo do cabeçalho).
+  // Sob o ponto, de cima para baixo, o primeiro com tom: a camada solta (fora de toda seção) não decide, e o que está por
+  // cima do tom (a barra fixa de uma tabela, por exemplo) decide por ele. Sem nenhum, o fundo da página, que é o tom
+  // escuro (o :root de app/globals.css; no início, a capa começa abaixo do cabeçalho).
   const tons = new Set(
     PONTOS.map(
       (fracao) =>
@@ -61,6 +56,26 @@ function fundoSob(cabecalho: HTMLElement, barra: HTMLElement): Fundo {
 }
 
 /**
+ * A linha média da barra, em px da janela, onde o cabeçalho fica preso (top-0): vem da barra dentro do cabeçalho, e não da
+ * caixa na tela, porque com o cabeçalho recolhido (deslocado para cima) a linha continua onde a barra estará ao voltar.
+ */
+function linhaDaBarra(cabecalho: HTMLElement, barra: HTMLElement) {
+  return Math.round(barra.getBoundingClientRect().top - cabecalho.getBoundingClientRect().top + barra.offsetHeight / 2);
+}
+
+/**
+ * Avisa quando um [data-tom] entra na faixa de 2 px da linha média da barra ou sai dela (um IntersectionObserver com a
+ * raiz recortada pelo rootMargin): é só então que o tom sob a barra pode ter mudado, e `aoMudar` lê (`fundoSob`). Antes,
+ * a leitura corria a cada ~80 ms de rolagem. Chama também uma vez na observação inicial. Devolve quem desliga.
+ * `y` é a linha média da barra (`linhaDaBarra`).
+ */
+function observarFundo(cabecalho: HTMLElement, y: number, aoMudar: () => void) {
+  const observador = new IntersectionObserver(aoMudar, { rootMargin: `${1 - y}px 0px ${1 + y - innerHeight}px 0px` });
+  for (const alvo of document.querySelectorAll("[data-tom]")) if (!cabecalho.contains(alvo)) observador.observe(alvo);
+  return () => observador.disconnect();
+}
+
+/**
  * O cabeçalho, como no site de 28/08: no celular e no tablet (até 1023 px),
  * recolhe ao rolar para baixo e volta ao rolar para cima — e, ao voltar,
  * o globo do logotipo dá uma volta (ilhas/giro-do-globo.tsx). Da largura
@@ -72,10 +87,11 @@ function fundoSob(cabecalho: HTMLElement, barra: HTMLElement): Fundo {
  * vidro da Apple (data-fundo, app/vidro.css): sobre o escuro, vidro escuro
  * e quase transparente, com texto creme; sobre o claro, vidro claro, com
  * texto navy; sobre os dois ao mesmo tempo, vidro navy denso, que mantém o
- * contraste em qualquer ponto; o tom troca por opacidade (app/vidro.css). Lido durante a
- * rolagem (no máximo a cada 80 ms, pelo data-tom do que está sob a barra:
- * escuro, claro, branco ou misto); não grava nada.
- * Fica no layout: a cada troca de página, a leitura recomeça.
+ * contraste em qualquer ponto; o tom troca por opacidade (app/vidro.css). O tom vem do
+ * data-tom do que está sob a barra (escuro, claro, branco ou misto), lido quando um tom cruza a
+ * linha média dela (um IntersectionObserver, `observarFundo`, desde 01.12.2026; até então, a
+ * leitura corria a cada ~80 ms de rolagem); não grava nada. A rolagem só decide o recolher.
+ * Fica no layout: a cada troca de página, a observação recomeça.
  */
 export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
   const [recolhido, setRecolhido] = useState(false);
@@ -87,34 +103,53 @@ export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
     const barra = elemento?.querySelector<HTMLElement>(".vd-barra");
     let anterior = 0; // lido na primeira leitura (abaixo), fora do commit da página nova
     let quadro = 0;
-    let lida = 0;
     let pendente = 0;
+    let depois = 0;
+    let lerNoRepouso: (() => void) | undefined;
+    let desligar: (() => void) | undefined;
+    let desligarCapa: (() => void) | undefined;
 
-    const lerFundo = () => {
-      if (!elemento || !barra) return;
-      lida = performance.now();
-      const fundo = fundoSob(elemento, barra);
-      if (elemento.dataset.fundo !== fundo) elemento.dataset.fundo = fundo;
-      // Uma ação principal só (a parte AB; decisões.md, item 25): com as ações da capa à vista, a do cabeçalho fica em
-      // contorno (app/globals.css); fora delas, volta ao bronze cheio.
-      const acoes = document.querySelector("[data-ancora='capa-acoes']")?.getBoundingClientRect();
-      elemento.toggleAttribute("data-fora-da-capa", !acoes || acoes.bottom <= 0 || acoes.top >= innerHeight);
+    // Uma ação principal só (a parte AB; decisões.md, item 25): com as ações da capa à vista, a do cabeçalho fica em
+    // contorno (app/globals.css); fora delas, volta ao bronze cheio. As ações da capa, no mesmo observador de antes: à
+    // vista, ou fora (e fora também onde a página não as tem).
+    const observarCapa = () => {
+      if (!elemento) return () => undefined;
+      const acoes = document.querySelector("[data-ancora='capa-acoes']");
+      elemento.toggleAttribute("data-fora-da-capa", true);
+      if (!acoes) return () => undefined;
+      const observador = new IntersectionObserver((entradas) => {
+        for (const entrada of entradas) elemento.toggleAttribute("data-fora-da-capa", !entrada.isIntersecting);
+      });
+      observador.observe(acoes);
+      return () => observador.disconnect();
     };
-    // No máximo uma leitura a cada INTERVALO ms; a última posição é sempre lida. Durante a transição de página, nenhuma
-    // (a rolagem ao topo da página nova cai nela): o fim da transição lê (abaixo).
-    const agendarLeitura = () => {
-      if (transicaoAtiva()) return;
-      const espera = INTERVALO - (performance.now() - lida);
-      window.clearTimeout(pendente);
-      if (espera <= 0) lerFundo();
-      else pendente = window.setTimeout(lerFundo, espera);
+    const ligar = () => {
+      if (!elemento || !barra) return;
+      desligar?.();
+      const ler = (y: number) => {
+        const fundo = fundoSob(elemento, barra, y);
+        if (elemento.dataset.fundo !== fundo) elemento.dataset.fundo = fundo;
+      };
+      // Durante a rolagem, quem manda é o aviso do observador (um tom entrou na faixa ou saiu dela). Um tom que só cobre
+      // mais ou menos a faixa, sem entrar nem sair (a borda de um cartão que já a tocava), não avisa: por isso a rolagem
+      // também agenda uma leitura 150 ms depois do último movimento (`lerNoRepouso`), e a posição de repouso é a que vale
+      // (a leitura antiga também lia sempre a última posição, e a rolagem suave ainda anda alguns pixels depois do aviso).
+      const y = linhaDaBarra(elemento, barra);
+      lerNoRepouso = () => {
+        window.clearTimeout(depois);
+        depois = window.setTimeout(() => ler(y), 150);
+      };
+      desligar = observarFundo(elemento, y, () => {
+        ler(y);
+        lerNoRepouso?.();
+      });
     };
 
     const aoRolar = () => {
       if (quadro) return;
       quadro = requestAnimationFrame(() => {
         quadro = 0;
-        agendarLeitura();
+        lerNoRepouso?.();
         const y = window.scrollY;
         const delta = y - anterior;
         if (Math.abs(delta) < FOLGA) return;
@@ -122,32 +157,31 @@ export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
         setRecolhido(delta > 0 && y > TOPO);
       });
     };
+    // A faixa lida depende da altura da janela (o rootMargin): refeita quando ela muda.
+    const aoRedimensionar = () => {
+      window.clearTimeout(pendente);
+      pendente = window.setTimeout(ligar, 120);
+      aoRolar();
+    };
 
-    // Na troca de página, o que está sob a barra é a camada da transição, não a página (lia-se "escuro" sobre a página
-    // clara, até a primeira rolagem; o crítico de fora, 14/10). Enquanto ela dura, vale o tom da abertura da página nova,
-    // que fica sob o cabeçalho no topo; quando acaba, a leitura de verdade. Sem activeViewTransition, relê aos 900 ms.
-    const transicao = transicaoAtiva();
-    let viva = true;
-    if (transicao && elemento) {
+    // Numa tarefa depois do commit (a parte BE): ler a posição da barra força o leiaute da página nova, e dentro do
+    // commit somava de 50 a 90 ms a 4× à mesma tarefa da troca de página. A transição de página não pede cuidado aqui: o
+    // observador lê a árvore do documento, e não o que está pintado (a camada da transição enganava a leitura por pontos).
+    pendente = window.setTimeout(() => {
       anterior = window.scrollY;
-      elemento.dataset.fundo = tomDe(document.querySelector("main [data-tom]")) ?? "escuro";
-      transicao.finished.finally(() => viva && lerFundo());
-    } else
-      // numa tarefa depois do commit (a parte BE): a leitura força o leiaute da página nova, e dentro do commit somava
-      // de 50 a 90 ms a 4× à mesma tarefa da troca de página
-      pendente = window.setTimeout(() => {
-        anterior = window.scrollY;
-        lerFundo();
-        if (!("activeViewTransition" in document)) pendente = window.setTimeout(lerFundo, 900);
-      });
+      desligarCapa = observarCapa();
+      ligar();
+    });
     window.addEventListener("scroll", aoRolar, { passive: true });
-    window.addEventListener("resize", aoRolar, { passive: true });
+    window.addEventListener("resize", aoRedimensionar, { passive: true });
     return () => {
-      viva = false;
       window.removeEventListener("scroll", aoRolar);
-      window.removeEventListener("resize", aoRolar);
+      window.removeEventListener("resize", aoRedimensionar);
       cancelAnimationFrame(quadro);
       window.clearTimeout(pendente);
+      window.clearTimeout(depois);
+      desligar?.();
+      desligarCapa?.();
     };
   }, [caminho]);
 

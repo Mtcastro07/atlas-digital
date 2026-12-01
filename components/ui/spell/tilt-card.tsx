@@ -1,5 +1,6 @@
 "use client";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
 import { useEffect, useRef } from "react";
 
 // Spell UI, Tilt Card (https://spell.sh/r/tilt-card, instalado pelo CLI do
@@ -26,13 +27,15 @@ export function TiltCard({ children, className = "", limite = 8, raio }: Props) 
   const involucro = useRef<HTMLDivElement>(null);
   const corpo = useRef<HTMLDivElement>(null);
   const luz = useRef<HTMLSpanElement>(null);
+  // Reativo (desde 01.12.2026): os ouvintes duram a visita, e a troca da preferência com a página aberta os desliga ou liga.
+  const menos = useMenosMovimento();
 
   useEffect(() => {
     const fora = involucro.current;
     const dentro = corpo.current;
     if (!fora || !dentro) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (menos) return;
     let quadro = 0;
     let ponteiro: PointerEvent | null = null;
     const aplicar = () => {
@@ -68,7 +71,7 @@ export function TiltCard({ children, className = "", limite = 8, raio }: Props) 
       fora.removeEventListener("pointerleave", sair);
       cancelAnimationFrame(quadro);
     };
-  }, [limite]);
+  }, [limite, menos]);
 
   return (
     <div ref={involucro} className={`vd-inclina ${className}`} style={raio ? ({ "--inclina-raio": raio } as React.CSSProperties) : undefined}>

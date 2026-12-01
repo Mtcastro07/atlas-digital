@@ -9,7 +9,9 @@ import { metadadosDoExemplo } from "@/lib/metadados";
 
 // Peças do Depósito Engenhoca, usadas pelas seis páginas (app/demos/deposito/).
 
-export const envelope = "mx-auto w-full max-w-[1320px] px-5 md:px-10";
+// Os recuos laterais, em max(<recuo>, env(safe-area-inset-*)): o `viewportFit: "cover"` põe o site sob o entalhe, e na paisagem
+// o texto não pode ficar sob ele (desde 01.12.2026; onde o recuo do aparelho é 0, nada muda). Mesma regra do Atlas (components/estrutura.tsx).
+export const envelope = "mx-auto w-full max-w-[1320px] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] md:pl-[max(2.5rem,env(safe-area-inset-left))] md:pr-[max(2.5rem,env(safe-area-inset-right))]";
 export const vinculoWhatsApp = vinculoDoWhatsapp(site.mensagem);
 export const atraso = (ms: number) => ({ "--atraso": `${ms}ms` }) as React.CSSProperties;
 

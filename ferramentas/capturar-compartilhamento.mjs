@@ -1,24 +1,22 @@
-// Gera a imagem de compartilhamento do site (public/compartilhar.png,
+// Gera a imagem de compartilhamento do site (public/compartilhar.jpg,
 // 1200 × 630): o cartão que aparece quando um endereço do Atlas é colado
 // no WhatsApp, no LinkedIn ou numa conversa. Desenhado em HTML, com as
 // fontes do site (app/fontes/) e o letreiro da marca (public/marca.svg),
-// e fotografado pelo Chrome sem janela. Nenhuma dependência.
+// e fotografado pelo Chrome do sistema, pelo Playwright, em JPEG (desde 01.12.2026: o PNG que o Chrome sem janela gravava
+// tinha 356 KB, e os cartões das páginas, já em JPEG, 40 a 53 KB).
 //
 // Uso (dentro de web/):
 //   node ferramentas/capturar-compartilhamento.mjs
-// Variável opcional: CHROME (caminho do executável).
 //
 // Com --paginas[=<base>] (desde a parte AH, 25.11.2026): o cartão de cada página interna, em public/compartilhar/<id>.jpg,
 // com o texto lido do build servido (o padrão, http://localhost:3100). Desde a decisão 55 (28.11.2026), um cartão composto
 // no creme (a marca, o rótulo, o título, a primeira frase do lide e o endereço); até ali, a foto da abertura (decisões 28
 // e 30). O início fica com o cartão da marca, abaixo. Usa o Playwright. Com --so=<id>, só a página desse id.
 
-import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const raiz = path.resolve(import.meta.dirname, "..");
 
 const fonte = (arquivo) => `url("file://${path.join(raiz, "app", "fontes", arquivo)}") format("woff2")`;
@@ -125,11 +123,15 @@ p { font-family: "Sub"; font-weight: 300; font-size: 33px; letter-spacing: -.015
 const pasta = await mkdtemp(path.join(tmpdir(), "atlas-compartilhar-"));
 const pagina = path.join(pasta, "cartao.html");
 await writeFile(pagina, html);
-const saida = path.join(raiz, "public", "compartilhar.png");
-const resultado = spawnSync(
-  CHROME,
-  ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-color-profile=srgb", "--window-size=1200,630", `--screenshot=${saida}`, `file://${pagina}`],
-  { stdio: "inherit" },
-);
-if (resultado.status !== 0) throw new Error("O Chrome não gerou a imagem.");
+const saida = path.join(raiz, "public", "compartilhar.jpg");
+const { chromium } = await import("playwright");
+const navegador = await chromium.launch({ channel: "chrome" });
+const aba = await navegador.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+// Do arquivo, e não de about:blank: as fontes do cartão vêm por file://.
+await aba.goto(`file://${pagina}`, { waitUntil: "load" });
+await aba.evaluate(() => document.fonts.ready);
+const fontesDoCartao = await aba.evaluate(() => ["Titulo", "Sub", "Texto"].every((f) => document.fonts.check(`20px "${f}"`)));
+console.assert(fontesDoCartao, "as fontes do cartão não carregaram");
+await aba.screenshot({ path: saida, type: "jpeg", quality: 80 });
+await navegador.close();
 console.log(`Imagem gravada em ${path.relative(raiz, saida)}`);

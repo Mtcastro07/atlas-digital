@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useMenosMovimento } from "@/lib/menos-movimento";
 import { useEffect, useRef } from "react";
 
 import type { Ficha, Palco } from "@/components/ilhas/demos/palco-3d/motor";
@@ -20,6 +21,7 @@ export function Palco3D({ fichas }: { fichas: readonly Ficha[] }) {
   const tela = useRef<HTMLCanvasElement>(null);
   const palco = useRef<Palco | null>(null);
   const caminho = usePathname();
+  const menos = useMenosMovimento();
 
   useEffect(() => {
     let vivo = true;
@@ -30,7 +32,7 @@ export function Palco3D({ fichas }: { fichas: readonly Ficha[] }) {
       if (!vivo) return;
       const familia = getComputedStyle(canvas).fontFamily;
       palco.current = iniciarPalco(canvas, {
-        reduzir: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        reduzir: menos,
         fichas,
         familia,
       });
@@ -45,9 +47,9 @@ export function Palco3D({ fichas }: { fichas: readonly Ficha[] }) {
       palco.current?.destruir();
       palco.current = null;
     };
-    // As fichas são texto fixo do site; o palco nasce uma vez por visita.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    // As fichas são texto fixo do site; o palco nasce uma vez por visita, e de novo só se a preferência de movimento mudar
+    // (o laço de quadros lê `reduzir` na criação).
+  }, [menos]);
 
   useEffect(() => {
     palco.current?.trocarPagina();

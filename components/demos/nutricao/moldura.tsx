@@ -142,7 +142,7 @@ export function Moldura({ pagina, rotulo, children }: { pagina?: IdDaPagina; rot
           target="_blank"
           rel="noopener noreferrer"
           data-recolhe
-          className="nt-flutuante fixed right-6 bottom-6 z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground transition-[filter,scale] duration-300 hover:brightness-110 active:brightness-90 active:duration-[120ms] motion-safe:active:scale-[.97] md:right-8 md:bottom-8"
+          className="nt-flutuante fixed right-[max(1.5rem,env(safe-area-inset-right))] bottom-6 z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground transition-[filter,scale] duration-300 hover:brightness-110 active:brightness-90 active:duration-[120ms] motion-safe:active:scale-[.97] md:right-8 md:bottom-8"
         >
           <span className="nt-flutuante-rotulo pointer-events-none absolute right-full mr-3 rounded-full bg-foreground px-4 py-2 text-[15px] whitespace-nowrap text-background max-sm:sr-only">
             {site.acao}

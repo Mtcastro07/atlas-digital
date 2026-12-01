@@ -56,7 +56,6 @@ const buttonVariants = cva(
         // No ponteiro, na mesa, a névoa da rota (rota-a1.css, --a1-campo; a tela 11).
         outline:
           "border border-input bg-transparent text-foreground not-disabled:hover:border-foreground not-disabled:hover:bg-foreground/[0.05] lg:not-disabled:hover:border-input lg:not-disabled:hover:bg-[#f5f3f0] lg:not-disabled:hover:-translate-y-px lg:not-disabled:active:translate-y-0 lg:motion-reduce:not-disabled:hover:translate-y-0",
-        vidro: "vd-vidro text-foreground forced-colors:border not-disabled:hover:bg-foreground/[0.08]",
         ghost: "text-muted-foreground not-disabled:hover:text-foreground",
         // Na mesa, o peso 500 das telas 04, 05, 06, 07 e 09 (e da 11), e o sublinhado só no ponteiro e no toque (o
         // no-underline da base o vencia, e o vínculo nunca se sublinhava).

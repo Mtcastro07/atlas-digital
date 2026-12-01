@@ -27,11 +27,13 @@
    Com prefers-reduced-motion, a página chega pronta (sem entrada), a
    esfera fica parada e as transições de interação guardam só cor,
    opacidade e sombra.
+   Desde 01.12.2026, as classes da esfera de arame da capa (mov-esfera-*, mov-meridiano, mov-paralelo, mov-acento e os
+   keyframes mov-meridiano e mov-pulsa) saíram com o código dela: a capa usa, desde 19.11.2026, o globo gravado (components/secoes/capa.tsx);
+   o histórico do git guarda o que foi.
    ============================================================ */
 
 @layer components {
-  .mov-globo ellipse,
-  .mov-meridiano {
+  .mov-globo ellipse {
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -48,97 +50,7 @@
   .mov-palavra {
     display: inline-block;
   }
-  /* ---------- esfera da capa (components/marca/esfera.tsx) ---------- */
-  /* 640 px no computador (700 no site de 28/08, cuja capa era só o
-     título): assim a esfera inteira cabe entre o cabeçalho e os aparelhos. */
-  /* Nunca maior que o invólucro da máscara (.mov-esfera-tracos, um contêiner) menos os 48 px do mt-12: o que passa
-     dele, a máscara corta em linha reta (a 768 px, o fundo saía 11 px e era cortado; corrigido em 14/10). */
-  .mov-esfera-eixo {
-    --lado: min(84vmin, 640px);
-    width: min(var(--lado), 100cqh - 48px);
-    height: min(var(--lado), 100cqh - 48px);
-  }
-  .mov-esfera-eixo svg {
-    overflow: visible;
-    fill: none;
-    stroke: color-mix(in srgb, var(--primary) 62%, transparent);
-    stroke-width: 1.5;
-  }
-  .mov-esfera-eixo .mov-paralelo {
-    stroke: color-mix(in srgb, var(--primary) 48%, transparent);
-    stroke-width: 1.3;
-  }
-  .mov-esfera-eixo .mov-acento {
-    stroke: color-mix(in srgb, var(--accent) 92%, transparent);
-    stroke-width: 1.8;
-  }
-  /* Parado, cada meridiano fica aberto na largura da sua fase. */
-  .mov-meridiano {
-    transform: scaleX(var(--estatico, 1));
-  }
-  /* Halo quente atrás da esfera. */
-  .mov-esfera-brilho {
-    width: min(96vmin, 780px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--primary) 34%, transparent) 0%,
-      rgb(30 80 132 / 0.22) 38%,
-      transparent 68%
-    );
-  }
-  /* Véu em duas camadas: a interna garante o contraste do texto; a
-     externa deixa a esfera legível nas bordas. */
-  .mov-esfera-veu {
-    background: radial-gradient(
-      70% 56% at 50% 47%,
-      color-mix(in srgb, var(--background) 46%, transparent) 0%,
-      color-mix(in srgb, var(--background) 20%, transparent) 62%,
-      transparent 86%
-    );
-  }
-  /* Os traços se dissolvem atrás do texto da capa: uma máscara radial só
-     nos traços (o halo e o véu ficam inteiros), sem forma pintada por cima
-     do fundo. Antes, um anteparo da cor do fundo atrás do bloco de texto,
-     ainda a 80% na borda de cima e a ~50% na de baixo, cortava o globo e o
-     halo em linha reta (pedido do usuário, 01/10: "parte de um retângulo
-     está recortando o globo").
-     A máscara fica no invólucro dos traços (ilhas/esfera-viva.tsx): o bloco
-     de texto mais 60% da altura dele em cima e embaixo (2,2 vezes o bloco;
-     a esfera inteira cabe). O palco começa 48 px abaixo do bloco, e as
-     porcentagens de top e bottom são da altura do palco (a do bloco menos
-     48 px): daí as contas. Assim o bloco ocupa sempre de 27,3% a 72,7% do
-     invólucro, em qualquer largura, e o raio da elipse pode ser porcentagem
-     pura (o Chromium recusa calc com porcentagem e pixel no raio de um
-     gradiente radial). Até a meia altura do bloco (22,7% = 76,9% do raio
-     de 29,6%), os traços somem; dali, voltam numa transição longa (~15% da
-     altura do bloco, uns 60 px), sem degrau. Na horizontal, a elipse tem a
-     largura do palco: atrás do texto, a faixa vai de borda a borda da
-     esfera. */
-  .mov-esfera-tracos {
-    container-type: size;
-    position: absolute;
-    inset-inline: 0;
-    top: calc(-48px * 1.6 - 60%);
-    bottom: calc(-60% - 48px * 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    --mascara: radial-gradient(
-      100% 29.6% at 50% 50%,
-      transparent 0%,
-      transparent 76.9%,
-      rgb(0 0 0 / 0.08) 81%,
-      rgb(0 0 0 / 0.3) 86%,
-      rgb(0 0 0 / 0.62) 91%,
-      rgb(0 0 0 / 0.88) 96%,
-      #000 100%
-    );
-    -webkit-mask-image: var(--mascara);
-    mask-image: var(--mascara);
-  }
-  /* Atrás do bloco de texto (acima da esfera: z-[1], components/secoes/capa.tsx),
+  /* Atrás do bloco de texto (acima do globo: z-[1], components/secoes/capa.tsx),
      um gradiente radial da cor do fundo apaga o halo onde há letra e volta
      a deixá-lo aparecer devagar. Ele é a "transição de cor para o texto"
      do pedido: a elipse cabe na própria caixa (closest-side) e chega a
@@ -165,15 +77,6 @@
       color-mix(in srgb, var(--background) 52%, transparent) 78%,
       transparent 100%
     );
-  }
-}
-
-/* No celular, desde 14/10, a esfera passa da largura e emoldura o texto em cima e embaixo, como na mesa (até então,
-   100vmin: ficava inteira atrás do bloco de texto, e só a bacia de baixo aparecia); as laterais saem pela capa
-   (overflow-hidden), e a altura do invólucro da máscara a limita (acima). */
-@media (max-width: 767.98px) {
-  .mov-esfera-eixo {
-    --lado: min(150vw, 600px);
   }
 }
 
@@ -214,18 +117,6 @@
     animation: mov-giro-completo 1.15s var(--ease-atlas) 1;
   }
 
-  /* Esfera da capa: cada meridiano dá uma volta a cada 16 s, cada um
-     numa fase (--fase); o halo pulsa devagar. Pausa fora de vista pelo
-     data-fora de todo ambiente, abaixo (até 14.11.2026, também por um
-     data-pausa próprio, de ilhas/esfera-viva.tsx: dois mecanismos). */
-  .js .mov-meridiano {
-    animation: mov-meridiano 16s linear infinite;
-    animation-delay: var(--fase, 0s);
-  }
-  .js .mov-esfera-brilho {
-    animation: mov-pulsa 8s var(--ease-atlas) infinite alternate;
-  }
-
   /* Globo de O Atlas (marca/globo.tsx, `girando`): cada meridiano percorre
      a sua longitude, uma volta a cada 36 s, a partir da fase do desenho
      parado (--atraso-longitude). Só depois de entrar na tela (data-visivel). */
@@ -246,8 +137,8 @@
      peças que correm (aqui e em app/demos/demos.css), em vez de "tudo
      dentro de [data-ambiente]": um seletor universal seria testado em
      cada elemento da página a cada recálculo de estilo. */
-  .ambiente-pausado :is(.mov-meridiano, .mov-esfera-brilho, .mov-cintila-janela, .mov-cintila-luz, .mov-longitude, .mov-ponto),
-  [data-fora] :is(.mov-meridiano, .mov-esfera-brilho, .mov-cintila-janela, .mov-cintila-luz, .mov-longitude, .mov-ponto),
+  .ambiente-pausado :is(.mov-cintila-janela, .mov-cintila-luz, .mov-longitude, .mov-ponto),
+  [data-fora] :is(.mov-cintila-janela, .mov-cintila-luz, .mov-longitude, .mov-ponto),
   :is(.ambiente-pausado, [data-fora]) .mov-ponto::after {
     animation-play-state: paused !important;
   }
@@ -281,13 +172,6 @@
     opacity: 1;
     transform: none;
   }
-}
-@keyframes mov-meridiano {
-  0% { transform: scaleX(1); }
-  25% { transform: scaleX(0); }
-  50% { transform: scaleX(-1); }
-  75% { transform: scaleX(0); }
-  100% { transform: scaleX(1); }
 }
 /* O ponto de Niterói na volta do globo (a tela p6, em cqw do invólucro: 182,4 px de 440 são 41,455%). */
 @keyframes mov-ponto-anda {
@@ -327,16 +211,6 @@
   83.333% { transform: scaleX(0.5); }
   91.667% { transform: scaleX(0.866); }
   100% { transform: scaleX(1); }
-}
-@keyframes mov-pulsa {
-  from {
-    transform: scale(0.96);
-    opacity: 0.75;
-  }
-  to {
-    transform: scale(1.06);
-    opacity: 1;
-  }
 }
 @keyframes mov-giro-completo {
   0% { transform: scaleX(1); }

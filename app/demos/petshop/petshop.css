@@ -69,7 +69,10 @@
   --bt-canto-carimbo: 10px;
   --bt-canto-impresso: 6px;
   --bt-canto-regua: 4px;
-  --bt-margem: clamp(1rem, 4.44vw, 4rem);
+  /* Desde 01.12.2026, a margem não fica aquém do recuo lateral do aparelho (entalhe, na paisagem; o `viewportFit: "cover"`): quem usa
+     --bt-margem (a coluna, o recuo dos cartões, os tamanhos que dependem dela) herda o recuo, e onde ele é 0 nada muda. Os dois
+     lados levam o maior dos dois recuos, que na paisagem são iguais. */
+  --bt-margem: max(clamp(1rem, 4.44vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --bt-balcao: clamp(1rem, 2.78vw, 2.5rem);
   --bt-recuo: max(0.75rem, calc(var(--bt-margem) - var(--bt-balcao)));
 

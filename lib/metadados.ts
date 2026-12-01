@@ -5,7 +5,7 @@ import { prazos } from "@/conteudo/prazos";
 
 // Os metadados de cada página do site (título, descrição, endereço
 // canônico e compartilhamento). A imagem de compartilhamento do início é o
-// cartão da marca (public/compartilhar.png); a de cada página interna, desde
+// cartão da marca (public/compartilhar.jpg); a de cada página interna, desde
 // a decisão 55 (28.11.2026), um cartão composto como o do início
 // (public/compartilhar/<id>.jpg; até ali, a foto da abertura). As duas saem de
 // ferramentas/capturar-compartilhamento.mjs. Os sites de exemplo
@@ -13,7 +13,7 @@ import { prazos } from "@/conteudo/prazos";
 // tela do próprio site.
 
 const imagemDeCompartilhamento = {
-  url: "/compartilhar.png",
+  url: "/compartilhar.jpg",
   width: 1200,
   height: 630,
   alt: `Atlas Digital — o rascunho do seu site em ${prazos.horas}h. Sites para o comércio local de Niterói.`,

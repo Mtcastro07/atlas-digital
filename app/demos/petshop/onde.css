@@ -81,7 +81,7 @@
 /* O crédito do OpenStreetMap no canto de baixo à direita, em terra: a nota sobre o próprio papel, que cobre as ruas. */
 .bt-onde-mapa .bt-mapa-credito {
   position: absolute;
-  right: clamp(1rem, 4.44vw, 4rem);
+  right: var(--bt-margem); /* a mesma margem da coluna (clamp(1rem, 4.44vw, 4rem), e o recuo lateral do aparelho: desde 01.12.2026) */
   bottom: 0.75rem;
   padding: 0.25rem 0.625rem;
   background: var(--bt-mapa-papel);

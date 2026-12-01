@@ -149,7 +149,10 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
   width: 100%;
   max-width: 78rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  /* Os recuos laterais da tela com recorte (viewportFit: "cover"), deitada, desde 01.12.2026: o maior entre a margem e o
+     recuo do aparelho; onde o recuo é 0, nada muda (13-tecnologia-e-estrutura.md, seção 6). */
+  padding-left: max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-right));
 }
 .rs-cena,
 .rs-abertura,
@@ -2034,7 +2037,8 @@ html:has([data-demo="restaurante"]) body > a[href="#conteudo"] {
     var(--rs-grao),
     #fbf9f3;
   color: var(--foreground);
-  padding-inline: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-left: max(clamp(1.5rem, 1rem + 2vw, 3rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1.5rem, 1rem + 2vw, 3rem), env(safe-area-inset-right));
 }
 .rs-pedido-cabeca {
   border-radius: 0.5rem 0.5rem 0 0;
@@ -2471,8 +2475,8 @@ textarea.rs-campo {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 0.5rem clamp(1.25rem, 0.6rem + 3vw, 3rem) 3rem;
-  scroll-padding-inline: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  padding: 0.5rem max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-right)) 3rem max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-left));
+  scroll-padding-inline: max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-left)) max(clamp(1.25rem, 0.6rem + 3vw, 3rem), env(safe-area-inset-right));
 }
 .rs-fila-de-lousas::-webkit-scrollbar {
   display: none;
@@ -3356,7 +3360,7 @@ html:has(.rs-menu[open]) {
     box-shadow:
       inset 0 0 46px rgb(0 0 0 / 0.5),
       inset 0 2px 5px rgb(0 0 0 / 0.55);
-    padding: 0 clamp(1.1rem, 0.4rem + 3vw, 2.4rem) max(1.4rem, env(safe-area-inset-bottom));
+    padding: 0 max(clamp(1.1rem, 0.4rem + 3vw, 2.4rem), env(safe-area-inset-right)) max(1.4rem, env(safe-area-inset-bottom)) max(clamp(1.1rem, 0.4rem + 3vw, 2.4rem), env(safe-area-inset-left));
   }
   .rs-menu-lousa::before {
     content: "";
@@ -3830,7 +3834,7 @@ html:has(.rs-menu[open]) {
      "conferir" no verde da casa. Sobe da borda da tela com o primeiro item; desce quando a comanda está à vista. */
   .rs-tira-da-comanda {
     position: fixed;
-    inset: auto 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+    inset: auto max(0.6rem, env(safe-area-inset-right)) max(0.6rem, env(safe-area-inset-bottom)) max(0.6rem, env(safe-area-inset-left));
     z-index: 40;
     display: flex;
     min-height: 3.75rem;

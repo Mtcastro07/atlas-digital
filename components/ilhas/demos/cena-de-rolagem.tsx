@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useMenosMovimento } from "@/lib/menos-movimento";
 import { useEffect } from "react";
 
 /** Folga, em fração da janela, para começar a calcular uma cena antes de ela entrar. */
@@ -28,11 +29,14 @@ function progresso(elemento: HTMLElement, janela: number) {
  */
 export function CenaDeRolagem() {
   const caminho = usePathname();
+  const menos = useMenosMovimento();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (menos) return;
 
     const cenas = [...document.querySelectorAll<HTMLElement>("[data-cena]")];
+    // O estado parado escrito no HTML, para devolvê-lo se a preferência mudar com a página aberta.
+    const parado = cenas.map((cena) => cena.style.getPropertyValue("--p"));
     const ativas = new Set<HTMLElement>();
     let quadro = 0;
 
@@ -71,8 +75,9 @@ export function CenaDeRolagem() {
       window.removeEventListener("scroll", pedirQuadro);
       window.removeEventListener("resize", pedirQuadro);
       cancelAnimationFrame(quadro);
+      cenas.forEach((cena, i) => (parado[i] ? cena.style.setProperty("--p", parado[i]) : cena.style.removeProperty("--p")));
     };
-  }, [caminho]);
+  }, [caminho, menos]);
 
   return null;
 }

@@ -4,6 +4,8 @@ import type { KinesisScope } from "@amineyarman/kinesis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
+
 /**
  * O balcão vivo do Banho e Tosa São Francisco: o que responde à mão e à chegada, em toda página, refeito a cada troca
  * de página (o layout fica; a página muda). Não desenha nada: lê atributos e escreve atributos e variáveis, e o CSS
@@ -23,13 +25,14 @@ import { useEffect, useRef } from "react";
 export function BalcaoVivo() {
   const caminho = usePathname();
   const primeira = useRef(caminho);
+  const menos = useMenosMovimento();
 
   useEffect(() => {
     if (caminho !== primeira.current) document.documentElement.classList.add("ja-aberto");
   }, [caminho]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (menos) return;
     // A revelação parte quando o alvo passa de 88% da tela.
     const observador = new IntersectionObserver(
       (entradas) => {
@@ -43,14 +46,23 @@ export function BalcaoVivo() {
       { rootMargin: "0px 0px -12% 0px" },
     );
     const dobra = window.innerHeight * 0.92;
+    const esperando: Element[] = [];
     document.querySelectorAll("[data-bt-revela], [data-marcador]").forEach((alvo) => {
       if (alvo.getBoundingClientRect().top < dobra) return;
       if (alvo.hasAttribute("data-marcador")) alvo.classList.add("dm-a-marcar");
       else alvo.setAttribute("data-bt-espera", "");
       observador.observe(alvo);
+      esperando.push(alvo);
     });
-    return () => observador.disconnect();
-  }, [caminho]);
+    return () => {
+      observador.disconnect();
+      // A preferência mudou com a página aberta: o que ainda esperava a rolagem aparece.
+      for (const alvo of esperando) {
+        alvo.removeAttribute("data-bt-espera");
+        alvo.classList.remove("dm-a-marcar");
+      }
+    };
+  }, [caminho, menos]);
 
   useEffect(() => {
     const fins: (() => void)[] = [];

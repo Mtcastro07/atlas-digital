@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+import { useMenosMovimento } from "@/lib/menos-movimento";
+
 /** A inclinação máxima da cerâmica sob a mão, em graus. */
 const GIRO = 4;
 /** O tempo da contagem dos números, em ms. */
@@ -31,9 +33,10 @@ const CONTAGEM = 900;
  */
 export function ConsultorioVivo() {
   const caminho = usePathname();
+  // Reativo (desde 01.12.2026): as cenas que esperam, os números que contam e a luz sob a mão duram a visita.
+  const reduzir = useMenosMovimento();
 
   useEffect(() => {
-    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const ao: [EventTarget, string, EventListener][] = [];
     const ouvir = (alvo: EventTarget, tipo: string, f: EventListener) => {
@@ -42,6 +45,8 @@ export function ConsultorioVivo() {
     };
     const observadores: IntersectionObserver[] = [];
     const tempos: number[] = [];
+    const aguardando: HTMLElement[] = [];
+    const contando = new Map<HTMLElement, string>();
     let peca: HTMLElement | null = null;
     let quadro = 0;
     let toque = 0;
@@ -126,6 +131,7 @@ export function ConsultorioVivo() {
     document.querySelectorAll<HTMLElement>("[data-cena]").forEach((c) => {
       if (c.getBoundingClientRect().top > dobra) {
         c.setAttribute("data-aguarda", "");
+        aguardando.push(c);
         cenas.observe(c);
       } else c.setAttribute("data-acesa", "");
     });
@@ -147,6 +153,7 @@ export function ConsultorioVivo() {
             el.textContent = String(Math.round(fim * (1 - (1 - k) ** 3)));
             if (k < 1) tempos.push(requestAnimationFrame(passo));
           };
+          contando.set(el, String(fim));
           el.textContent = "0";
           tempos.push(requestAnimationFrame(passo));
         }),
@@ -209,6 +216,13 @@ export function ConsultorioVivo() {
       delete raiz.dataset.tinta;
       observadores.forEach((o) => o.disconnect());
       tempos.forEach((t) => cancelAnimationFrame(t));
+      // A preferência mudou com a página aberta: a cena que esperava acende, e o número que contava mostra o valor final.
+      for (const c of aguardando) {
+        if (!c.hasAttribute("data-aguarda")) continue;
+        c.removeAttribute("data-aguarda");
+        c.setAttribute("data-acesa", "");
+      }
+      contando.forEach((final, el) => (el.textContent = final));
       cancelAnimationFrame(quadro);
       window.clearTimeout(toque);
       window.clearTimeout(apagar);
@@ -216,7 +230,7 @@ export function ConsultorioVivo() {
       acender(null);
     }
     return () => desfazer();
-  }, [caminho]);
+  }, [caminho, reduzir]);
 
   return null;
 }

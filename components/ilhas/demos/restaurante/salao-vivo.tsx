@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 import { horaDeNiteroi } from "@/lib/demos/relogio";
+import { useMenosMovimento } from "@/lib/menos-movimento";
 
 /** A inclinação máxima das peças, em graus: pouca, para o giz continuar legível. */
 const INCLINACAO = 3;
@@ -34,9 +35,10 @@ const CHEGADA = 0.75;
  */
 export function SalaoVivo() {
   const caminho = usePathname();
+  // Reativo (desde 01.12.2026): as cenas que esperam a rolagem, as peças e o balanço duram a visita.
+  const reduzir = useMenosMovimento();
 
   useEffect(() => {
-    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const desfazer: (() => void)[] = [];
 
@@ -89,16 +91,24 @@ export function SalaoVivo() {
     };
     const vigia = new IntersectionObserver(chegar, { threshold: 0.18, rootMargin: `0px 0px -${(1 - CHEGADA) * 100}% 0px` });
     const vigiaDaBeira = new IntersectionObserver(chegar);
+    const esperando: HTMLElement[] = [];
     for (const cena of document.querySelectorAll<HTMLElement>("[data-cena]")) {
       const naBeira = cena.dataset.cena === "fila";
       if (cena.getBoundingClientRect().top > (naBeira ? window.innerHeight : dobra)) {
         cena.setAttribute("data-espera", "");
+        esperando.push(cena);
         (naBeira ? vigiaDaBeira : vigia).observe(cena);
       } else cena.setAttribute("data-vista", "");
     }
     desfazer.push(() => {
       vigia.disconnect();
       vigiaDaBeira.disconnect();
+      // A preferência mudou com a página aberta: a cena que ainda esperava a rolagem chega.
+      for (const cena of esperando) {
+        if (!cena.hasAttribute("data-espera")) continue;
+        cena.removeAttribute("data-espera");
+        cena.setAttribute("data-vista", "");
+      }
     });
 
     // As peças.
@@ -165,7 +175,7 @@ export function SalaoVivo() {
     });
 
     return () => desfazer.forEach((f) => f());
-  }, [caminho]);
+  }, [caminho, reduzir]);
 
   return null;
 }

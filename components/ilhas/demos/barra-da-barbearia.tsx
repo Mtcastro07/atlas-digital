@@ -84,7 +84,7 @@ export function BarraDaBarbearia({
     <header ref={barra} className="bb-barra fixed inset-x-0 top-0 z-50">
       {/* Abaixo de 640 px, 12 px entre os grupos, e não 24 (desde 16/10: a 320 px, o monograma e os controles já passavam
           de 280 px, e o nome do capítulo não cabia). */}
-      <div className="mx-auto flex h-[78px] w-full max-w-[1380px] items-center justify-between gap-3 px-5 sm:gap-6 md:px-10 lg:px-14">
+      <div className="mx-auto flex h-[78px] w-full max-w-[1380px] items-center justify-between gap-3 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:gap-6 md:pl-[max(2.5rem,env(safe-area-inset-left))] md:pr-[max(2.5rem,env(safe-area-inset-right))] lg:pl-[max(3.5rem,env(safe-area-inset-left))] lg:pr-[max(3.5rem,env(safe-area-inset-right))]">
         {/* Sob o ponteiro, o nome e as letras do monograma em latão claro (até 03/10, sem hover; de 1024 a 1279 px, só o monograma aparece). */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
           <Link

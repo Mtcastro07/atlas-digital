@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "shadcn/tailwind.css";
+@import "./shadcn.css";
 @import "./vidro.css";
 @import "./movimento.css";
 @import "./nichos.css";
