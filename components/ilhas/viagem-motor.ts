@@ -16,7 +16,7 @@ import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js
 import { globoDaCapa, subsolar } from "@/lib/globo-da-capa";
 import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro, nivel } from "@/lib/qualidade";
 
-import { dadosDaViagem, F1, F2, F3, TELAS, TRECHOS } from "./viagem-comum";
+import { dadosDaViagem, F1, F2, F3, passagemNoCelular, TELAS, TRECHOS } from "./viagem-comum";
 
 export type PecasDaViagem = { jornada: HTMLElement; canvas: HTMLCanvasElement; ponto: HTMLElement; rotulo: HTMLElement };
 
@@ -1452,14 +1452,10 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     voo.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) scale(${k.toFixed(4)})`;
     voo.style.opacity = (y < Yu ? chegada : 1).toFixed(3);
   }
-  // No celular, a viagem que entra com a página já rolada (o motor chegou depois do primeiro gesto; a decisão 78) parte do
-  // globo da capa segurado no lugar da tela (carta-viva.tsx, segurar), e não do lugar dele na página, que já subiu; volta ao
-  // normal quando a página volta ao alto
-  let partidaSegura = false;
-  let viuOAlto = false;
   function desenhar(p: number, y: number) {
-    // no celular, o globo da capa rola com a página até a viagem o centrar; na mesa, ele fica parado na tela
-    const { fov, alvoTela, raio } = cameraEm(p, mesa.matches || partidaSegura ? 0 : y);
+    // o globo parte do lugar da tela em que o da capa ficou: na mesa e, desde a decisão 82, também no celular (até ali, no
+    // celular, ele rolava com a página até a viagem o centrar)
+    const { fov, alvoTela, raio } = cameraEm(p, 0);
     camera.position.copy(_p);
     camera.up.copy(_up);
     camera.lookAt(_alvo);
@@ -1558,12 +1554,6 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     marcarQuadro();
     const y = window.scrollY;
     if (jornada.dataset.viva !== "1") return;
-    if (!mesa.matches) {
-      if (y <= 4) {
-        viuOAlto = true;
-        partidaSegura = false;
-      } else if (!viuOAlto) partidaSegura = true;
-    }
     // na pausa e com movimento reduzido, o balcão parado: a capa volta a ter o fundo e sobe sobre ele (viagem.module.css)
     if (jornada.dataset.parada !== undefined) {
       if (ultimo !== 1) {
@@ -1621,7 +1611,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     const K = VIEW.r / 100;
     // A passagem: na mesa, quando a máscara do texto da capa (que o motor da carta aplica até 56 unidades abaixo do centro
     // do globo, na página) já subiu acima do alto do globo, que fica parado; no celular, no primeiro gesto.
-    Y0 = mesa.matches ? Math.round(156 * K) : 4;
+    Y0 = mesa.matches ? Math.round(156 * K) : passagemNoCelular(); // no celular, as ações da capa fora da tela (a decisão 82)
     // a densidade no orçamento de pixels da qualidade (igual até 1440 × 900 a DPR 2); no celular, até 1,5 (a decisão 72:
     // de 1,32 para 0,74 milhão de pixels no iPhone, com o traço um pouco mais macio; o antisserrilhado fica)
     renderer.setPixelRatio(mesa.matches ? dprPara(W, vh) : Math.min(1.5, dprPara(W, vh)));

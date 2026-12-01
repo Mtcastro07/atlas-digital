@@ -28,10 +28,11 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { globoDaCapa, subsolar } from "@/lib/globo-da-capa";
-import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro } from "@/lib/qualidade";
+import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro, nivel } from "@/lib/qualidade";
 import { EVENTO_DO_MOVIMENTO, menosMovimento } from "@/lib/menos-movimento";
 
 import css from "./carta-viva.module.css";
+import { passagemNoCelular } from "./viagem-comum";
 import {
   BS,
   CREME,
@@ -407,7 +408,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     const familia = h1 ? getComputedStyle(h1).fontFamily : '"Archivo Black"';
     jornadaDaViagem = q("[data-carta-cena='viagem']");
     const viva = jornadaDaViagem?.getAttribute("data-viva") === "1";
-    const viagem = viva ? { Y0: mesa.matches ? Math.round(156 * K) : 4, fimDaCapa: pagina(capa).y + pagina(capa).h } : null;
+    const viagem = viva ? { Y0: mesa.matches ? Math.round(156 * K) : passagemNoCelular(), fimDaCapa: pagina(capa).y + pagina(capa).h } : null;
     // A máscara só se refaz quando a capa muda (a parte BG): o desfoque dela pesa 50 a 90 ms na GPU, e a página cresce
     // depois do load (a viagem acesa, ~640 ms, empurra os destaques) sem mexer na capa. A altura da folha não muda o
     // desenho enquanto cobre tudo o que há nela, em volta do globo (acima de C0.y + R).
@@ -599,12 +600,12 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
   function pintarGiro(e: Estado) {
     if (giro && folhaDoGiroLivre && cenaNoGiro && e.alfaCarta <= 0.002) {
       if (desde < 0) desde = nGiro + 1;
-      // O giro a 30 quadros por segundo (01.12.2026, decisão 76: "acho que o globo está muito pesado"). Parado na capa, ele
-      // gastava, por segundo, 223 ms de CPU no worker, 101 no fio principal e 263 no processo da GPU (Apple M5), o tempo
-      // todo. Uma volta a cada 24 s é meio grau por quadro a 30 por segundo: o ângulo segue o relógio (girado), então a
-      // velocidade não muda, só a metade dos quadros deixa de ser pintada.
+      // O giro a 30 quadros por segundo só no aparelho que já desceu de qualidade (lib/qualidade.ts; decisões 76 e 82). Na
+      // decisão 76, o giro foi a 30 em todo aparelho (parado na capa, ele gastava por segundo 223 ms de CPU no worker e
+      // 263 no processo da GPU, no Apple M5); o condutor, no iPhone, sentiu a falta da suavidade (decisão 82): na
+      // qualidade cheia, volta aos 60. O ângulo segue o relógio (girado): a velocidade da volta é a mesma nos dois.
       const agora = performance.now();
-      if (agora - ultimoGiro < 30) return void (noWorker && mostrar(true));
+      if (nivel() < 2 && agora - ultimoGiro < 30) return void (noWorker && mostrar(true));
       ultimoGiro = agora;
       giro.w.postMessage({ tipo: "quadro", n: ++nGiro, e } satisfies Pedido);
       if (visto > desde) {
@@ -638,10 +639,13 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
 
     // 1. o giro perpétuo. O tempo só conta com o globo girando à vista: no celular, com a caixa dele na tela; na mesa, no
     // alto da página (lá, a rolagem é o desdobrar: a volta espera parada e continua de onde estava na volta ao alto).
-    // com a viagem, no celular, ela assume o globo no primeiro gesto: o giro daqui espera no alto
-    // no celular, enquanto a viagem carrega com a página já rolada (a decisão 78), o globo segue girando no lugar da tela
-    const espera = !mesa.matches && !!vg && y > 4 && !pronta;
-    const girando = mesa.matches ? y <= 4 : !!caixaCel && ((y < caixaCel.y + caixaCel.h && !(vg && y > 4)) || espera);
+    // Com a viagem, no celular (a decisão 82), como na mesa: do primeiro gesto até Y0 (as ações da capa fora da tela;
+    // viagem-comum.ts, passagemNoCelular), e depois disso enquanto a viagem carrega, o globo fica no lugar da tela e segue
+    // girando, e o texto e as ações sobem por cima dele; em Y0, com a viagem pronta, ela o assume. Até a decisão 82, ela o
+    // assumia no primeiro gesto e já o ampliava com as ações ainda na tela (o print do condutor, no iPhone)
+    const assumiu = !!vg && pronta && y >= vg.Y0;
+    const segue = !mesa.matches && !!vg && y > 4 && !assumiu;
+    const girando = mesa.matches ? y <= 4 : !!caixaCel && ((y < caixaCel.y + caixaCel.h && !(vg && y > 4)) || segue);
     const dt = ultimo !== null ? Math.min(agora - ultimo, 100) : 0;
     // o giro só anda solto: sem o dedo, sem a inércia, sem a volta a Niterói e fora do instante em que o ponto fica aceso
     if (!toque?.gira && inercia === 0 && !volta && agora >= segura && (semWorker || noWorker)) girado += dt;
@@ -652,17 +656,14 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     // pede (a rolagem acorda o laço), e o tempo parado não conta: a volta continua de onde estava.
     if (!mesa.matches) {
       const cx = caixaCel;
-      if (espera && cx) {
-        // Sem a viagem pronta (a rede lenta, a decisão 78), o globo fica no lugar da tela, como na mesa, e segue girando: os
-        // canvases passam a fixos (o CSS), sem script por quadro (no iOS, mexidos pelo script, eles vinham atrás da rolagem
-        // de inércia); o pôster sai (ele rolaria com a capa); o ponto e "Niterói", que rolam com a página, saem. A viagem,
-        // quando chega, parte deste globo (viagem-motor.ts, partidaSegura)
+      if (segue && cx) {
+        // o globo no lugar da tela: os canvases passam a fixos pelo CSS (data-segura), sem script por quadro (no iOS,
+        // mexidos pelo script, eles vinham atrás da rolagem de inércia); o ponto e "Niterói", que rolam com a página, saem
         segurar(true);
         opacidade("1");
         narrador.style.opacity = "0";
         acender(0);
         if (rotulo) rotulo.style.opacity = "0";
-        if (poster) poster.style.opacity = "0";
         const lon0 = norm(lonGiro + arrasto);
         globoDaCapa.lon = lon0;
         pintarGiro({ y: cx.y, lon0, t: 0, s: R * RAD, anc: { x: G0.x - cx.x, y: G0.y - cx.y }, oc: { x: C0.x - cx.x, y: C0.y - cx.y }, alfaCarta: 0, acesa: null, globo: true, guardar: false });
@@ -670,16 +671,12 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
         return;
       }
       if (vg && y > 4) {
-        // a viagem desenha o globo (ilhas/viagem-motor.ts) de onde este o deixou, por baixo: o último quadro daqui (que rola
-        // com a página, como o dela) se apaga por cima em 44 px; "Niterói" da capa, com a subida
-        const fica = pronta ? 1 - ss(4, 48, y) : 1;
+        // a viagem assumiu em Y0 e desenha o globo de onde este o deixou, no mesmo lugar da tela: o último quadro daqui se
+        // apaga por cima do dela em 44 px, ainda preso; o pôster, o ponto e "Niterói" daqui saem (a viagem tem os dela)
+        const fica = 1 - ss(vg.Y0, vg.Y0 + 44, y);
         opacidade(String(fica));
-        segurar(false);
-        // com a viagem desenhando, o pôster também sai: quem rolou antes do primeiro giro daqui (a rede lenta, a decisão 74)
-        // ficava com ele à vista, rolando com a capa sobre a viagem
-        if (pronta && poster) poster.style.opacity = "0";
-        // o ponto e "Niterói" daqui saem na passagem: a viagem tem os dela, a ~10 px destes, e os dois apareciam juntos (a
-        // rodada 5, item 4)
+        segurar(fica > 0);
+        if (poster) poster.style.opacity = "0";
         narrador.style.opacity = "0";
         acender(0);
         if (rotulo) rotulo.style.opacity = "0";

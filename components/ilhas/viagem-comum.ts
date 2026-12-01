@@ -63,7 +63,7 @@ export function dadosDaViagem(): Dados {
  * Vai ao HTML pelo toString, como script bloqueante no fim da seção (secoes/viagem.tsx), e roda de novo na ilha na volta a
  * / pela navegação do cliente (o React não executa o script): por isso, nada de fora dela além dos argumentos.
  * As contas são as do motor (medir, em viagem-motor.ts): Y0 a 156 unidades do pôster na mesa (o raio de 100 numa caixa
- * de 208) e 4 px no celular; a altura, Y0 mais as telas da rota e a do balcão.
+ * de 208) e, no celular, o pé das ações da capa (passagemNoCelular); a altura, Y0 mais as telas da rota e a do balcão.
  */
 export function viagemProvisoria(jornada: HTMLElement, telas: number) {
   try {
@@ -81,7 +81,9 @@ export function viagemProvisoria(jornada: HTMLElement, telas: number) {
     jornada.setAttribute("data-viva", "1");
     const mesa = matchMedia("(min-width: 64rem)").matches;
     const w = jornada.querySelector("[data-carta='poster']")?.getBoundingClientRect().width ?? 0;
-    const y0 = mesa ? Math.round(156 * (w > 0 ? w / 208 : 3.125)) : 4;
+    // no celular, a passagem quando as ações da capa saem da tela (a decisão 82; passagemNoCelular, abaixo)
+    const acoes = jornada.querySelector("[data-ancora='capa-acoes']");
+    const y0 = mesa ? Math.round(156 * (w > 0 ? w / 208 : 3.125)) : acoes ? Math.round(acoes.getBoundingClientRect().bottom + scrollY) : 4;
     jornada.style.setProperty("--altura-da-viagem", `${Math.round(y0 + (telas + 1) * innerHeight)}px`);
     const capa = jornada.querySelector("[data-carta-cena='capa']");
     if (capa) jornada.style.setProperty("--altura-da-capa", `${Math.round(capa.getBoundingClientRect().height)}px`);
@@ -89,4 +91,14 @@ export function viagemProvisoria(jornada: HTMLElement, telas: number) {
   } catch {
     return false;
   }
+}
+
+/**
+ * A passagem no celular (a decisão 82): a rolagem em que as ações da capa saem do alto da tela. Até ela, o globo da capa
+ * fica no lugar e gira (carta-viva.tsx), e o texto e as ações sobem por cima; dali, a viagem o assume e o amplia. Antes,
+ * 4 px: a viagem ampliava o globo com as ações ainda na tela. A mesma conta vai na viagem provisória, acima.
+ */
+export function passagemNoCelular() {
+  const acoes = document.querySelector("[data-ancora='capa-acoes']");
+  return acoes ? Math.round(acoes.getBoundingClientRect().bottom + window.scrollY) : 4;
 }
