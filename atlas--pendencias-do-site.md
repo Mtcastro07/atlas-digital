@@ -67,6 +67,14 @@ Feito e aprovado no PDF: sem o contador "04 / 06" das aberturas; a sombra da fic
 
 Depois do PDF (decisão 69): sem o contador "01 / 06" do menu do celular (o do "A seguir" já tinha saído em 16.10); o anel de foco dos botões chanfrados do depósito por fora, seguindo o chanfro (`corner-shape`), e, sem `corner-shape`, por dentro e inteiro.
 
+## O pouso da câmera na viagem (01.12.2026; decisões 70 e 73)
+
+Na rua da viagem do globo ao balcão, a câmera mergulhava até 5 cm do asfalto depois da faixa de pedestres. Corrigido no `devBranch` (`components/ilhas/viagem-motor.ts`, `alturaNaRua`; PDF `direcao/decisoes/2026-12-01-pouso-da-camera.pdf`).
+
+## A viagem mais leve (01.12.2026; decisões 71 a 73)
+
+Grupo A, sem mudança visual, no `devBranch`: o descarte por ladrilhos (relevo, curvas, cidade), as calotas do globo atrás do horizonte, a costa leve do globo, os níveis de qualidade que tiram pixels no celular e o monitor que reconhece o teto de 30 Hz. Na descida, de 4,8 para 1,7 milhão de vértices por quadro na mesa. Grupo B (decisões 72 e 73), aprovado no PDF `direcao/decisoes/2026-12-01-viagem-mais-leve-grupo-b.pdf`, no `devBranch`: a profundidade sem o logaritmo e a densidade 1,5 no celular; descartados pela medida o celular sem antisserrilhado, o vidro sem refração e as curvas finas pela altitude. Falta: a conferência no iPhone 16e em economia de bateria e num PC médio; a decisão sobre a rede de segurança (o balcão parado quando o aparelho segue atrasando no nível 0).
+
 ## Melhorias para depois da versão final
 
 - **O layout raiz próprio das demos** (decisão 66): as três Archivo do Atlas (cerca de 43 KB) pré-carregadas em toda página de demo, sem uso; a Inter e o CSS global as demos usam. Separar os layouts raiz mexe na 404, nas telas de erro e na navegação entre o Atlas e as demos.

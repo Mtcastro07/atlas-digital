@@ -1,10 +1,11 @@
 /**
  * A qualidade adaptativa do Atlas (a parte BA, 26.11.2026; decisões 42 e 44: "a fluidez em primeiro lugar").
- * Três níveis: 2, a cheia (o desenho aprovado); 1, sem a refração do vidro e com menos pixels nos canvas; 0, também
- * com menos desfoque, sem o antisserrilhado da viagem e com os canvas a DPR 1 numa janela comum.
+ * Três níveis: 2, a cheia (o desenho aprovado); 1, sem a refração do vidro e com menos pixels nos canvas (no máximo
+ * DPR 1,5); 0, também com menos desfoque, sem o antisserrilhado da viagem e com os canvas a DPR 1.
  * - O começo vem do aparelho: a economia de dados, a memória (`deviceMemory`) e os núcleos.
  * - Ao vivo, os laços que já animam (o globo da capa, a viagem, a rolagem suave) contam os próprios quadros
- *   (`marcarQuadro`), e o monitor conta os quadros enquanto isso; com atraso sustentado, desce um nível. Só desce, nunca sobe na mesma visita: sem pingue-pongue.
+ *   (`marcarQuadro`), e o monitor conta os quadros enquanto isso; com atraso sustentado, desce um nível (dois, com atraso
+ *   na maior parte dos quadros). Só desce, nunca sobe na mesma visita: sem pingue-pongue.
  * O nível vive no `<html data-qualidade>` (ausente na cheia) e neste módulo, que dura a visita inteira (a troca de página
  * do App Router não recarrega): nada se grava no aparelho, nem cookie, nem armazenamento (a régua exige 0). O evento
  * `atlas-qualidade` avisa quem precisa refazer.
@@ -34,25 +35,38 @@ export function nivel(): Nivel {
   return atual;
 }
 
-function baixar() {
+function baixar(passos: 1 | 2) {
   const n = nivel();
   if (n === 0) return;
-  atual = (n - 1) as Nivel;
+  atual = Math.max(0, n - passos) as Nivel;
   document.documentElement.dataset.qualidade = String(atual);
   window.dispatchEvent(new Event(EVENTO_DA_QUALIDADE));
 }
 
-/** A densidade de pixels de um canvas de w × h no nível de agora: a da tela, até 2, dentro do orçamento. */
+/**
+ * O teto da densidade em cada nível (01.12.2026, decisão 71). Só o orçamento não bastava no celular: a tela pequena cabe
+ * a DPR 2 até no orçamento do nível 0 (390 × 844 a 1,98), e descer de nível não tirava um pixel da viagem. Na mesa, o
+ * orçamento já dava estes valores ou menos: lá, nada muda.
+ */
+const TETO = [1, 1.5, 2];
+
+/** A densidade de pixels de um canvas de w × h no nível de agora: a da tela, até o teto do nível, dentro do orçamento. */
 export function dprPara(w: number, h: number) {
-  const tela = Math.min(2, window.devicePixelRatio || 1);
-  return Math.max(1, Math.min(tela, Math.sqrt(ORCAMENTO[nivel()] / Math.max(1, w * h))));
+  const n = nivel();
+  const tela = Math.min(TETO[n], window.devicePixelRatio || 1);
+  return Math.max(1, Math.min(tela, Math.sqrt(ORCAMENTO[n] / Math.max(1, w * h))));
 }
 
 // O monitor: enquanto um laço anima (o globo da capa, a viagem, a rolagem suave), ele marca o quadro, e o monitor segue
 // numa corrente própria de requestAnimationFrame, que não descansa: cada intervalo dela é um quadro de verdade, sem
-// confundir o laço que parou com o atraso. Meio segundo sem marca, ela para. De 90 intervalos, 30% acima de 25 ms (um
-// quadro perdido a 60 Hz) desce um nível; depois, 3 s de carência. Acima de 1 s é a aba escondida, e não conta.
-const JANELA = 90;
+// confundir o laço que parou com o atraso. Meio segundo sem marca, ela para. Acima de 1 s é a aba escondida, e não conta.
+// Desde 01.12.2026 (decisão 71): de 60 intervalos (eram 90), 30% atrasados descem um nível, e 60%, dois; depois, 2 s de
+// carência (eram 3). O atraso é relativo à cadência da tela, o menor intervalo visto na visita: acima de 1,5 dela, e
+// nunca abaixo de 25 ms (um quadro perdido a 60 Hz; numa tela de 120 Hz, manter 60 não é atraso). Em economia de
+// bateria, o Safari do iPhone entrega o requestAnimationFrame a 30 Hz: todo intervalo passava de 25 ms, o monitor via
+// atraso onde havia só o teto do sistema e levava ~9 s para descer, a 90 quadros por janela a 30 Hz.
+const JANELA = 60;
+let cadencia = 0;
 let ativoAte = 0;
 let laco = 0;
 let anterior = 0;
@@ -63,13 +77,15 @@ let carencia = 0;
 function passo(agora: number) {
   laco = 0;
   const dt = agora - anterior;
+  if (anterior && dt < 1000) cadencia = cadencia ? Math.min(cadencia, dt) : dt;
   if (anterior && agora >= carencia && dt < 1000) {
     amostras++;
-    if (dt > 25) atrasados++;
+    if (dt > Math.max(25, 1.5 * cadencia)) atrasados++;
     if (amostras >= JANELA) {
-      if (atrasados / amostras >= 0.3) {
-        baixar();
-        carencia = agora + 3000;
+      const parte = atrasados / amostras;
+      if (parte >= 0.3) {
+        baixar(parte >= 0.6 ? 2 : 1);
+        carencia = agora + 2000;
       }
       amostras = atrasados = 0;
     }

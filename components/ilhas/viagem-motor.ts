@@ -112,6 +112,43 @@ let relevoGuardado: { pos: Float32Array; idx: Uint32Array; nor: Float32Array | n
  * relevo levava 329 ms numa tarefa só no perfil largo a 4× (a parte BA). O resultado é o mesmo bit a bit
  * (fluidez-ba/normais.teste.mjs).
  */
+/**
+ * Douglas-Peucker (a costa leve do globo; a decisão 71): dos n pontos de uma linha, os índices que ficam para que nenhum
+ * ponto tirado se afaste mais de `tol` do traço simplificado. Em graus de longitude e latitude: perto dos polos, o grau de
+ * longitude é mais curto, e a conta só erra para o lado de guardar ponto a mais.
+ */
+export function simplificar(n: number, x: (k: number) => number, y: (k: number) => number, tol: number) {
+  if (n < 3) return Array.from({ length: n }, (_, k) => k);
+  const fica = new Uint8Array(n);
+  fica[0] = fica[n - 1] = 1;
+  const pilha = [0, n - 1];
+  while (pilha.length) {
+    const b = pilha.pop()!;
+    const a = pilha.pop()!;
+    const ax = x(a);
+    const ay = y(a);
+    const dx = x(b) - ax;
+    const dy = y(b) - ay;
+    const L = Math.hypot(dx, dy);
+    let maior = 0;
+    let qual = -1;
+    for (let k = a + 1; k < b; k++) {
+      const d = L < 1e-9 ? Math.hypot(x(k) - ax, y(k) - ay) : Math.abs(dy * (x(k) - ax) - dx * (y(k) - ay)) / L;
+      if (d > maior) {
+        maior = d;
+        qual = k;
+      }
+    }
+    if (maior > tol) {
+      fica[qual] = 1;
+      pilha.push(a, qual, qual, b);
+    }
+  }
+  const r: number[] = [];
+  for (let k = 0; k < n; k++) if (fica[k]) r.push(k);
+  return r;
+}
+
 export function normaisIndexadas(pos: Float32Array, idx: ArrayLike<number>) {
   const n = new Float32Array(pos.length);
   for (let f = 0; f < idx.length; f += 3) {
@@ -174,11 +211,11 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // com alfa: no começo, atrás do globo, aparece o fundo da capa (o do palco, viagem.module.css), e o marinho entra aos poucos
   // o antisserrilhado só na qualidade cheia (lib/qualidade.ts): é o maior custo de memória da GPU numa tela grande
   const comAntisserrilhado = nivel() === 2;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: comAntisserrilhado, logarithmicDepthBuffer: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: comAntisserrilhado, logarithmicDepthBuffer: false, powerPreference: "high-performance" });
   renderer.setClearColor(NAVY, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cena = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 1e9); // no começo, a câmera fica a 3,5 × 10⁸ m (a lente de 3°)
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 1e9); // no começo, a câmera fica a 3,5 × 10⁸ m (a lente de 3°); o perto e o longe vêm de cada quadro (desenhar)
   cena.add(new THREE.AmbientLight(0xffffff, 1.7));
   const sol = new THREE.DirectionalLight(0xffffff, 2.6);
   sol.position.set(-0.45, 0.55, 0.85); // de cima, do noroeste (a luz do globo da capa vem de cima e da esquerda)
@@ -243,6 +280,50 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     l.frustumCulled = false;
     return l;
   };
+
+  // ---- O descarte por ladrilhos (01.12.2026, decisão 71). Medido no build de produção: até 281 mil segmentos de linha e
+  // os 434 mil triângulos do relevo iam à GPU a cada quadro, inclusive o que estava fora da tela ou fora da abertura (o
+  // frustumCulled desligado em tudo). O relevo, as curvas e a cidade passam a ladrilhos, cada um com a caixa dele: o three
+  // descarta o que está fora da vista, e o relevo e as curvas, o que está fora da abertura (onde o discard do raio apagaria
+  // tudo de qualquer jeito). O desenho é o mesmo: só deixa de ir à GPU o que não aparece. ----
+  /** um ladrilho da abertura: o objeto e o retângulo (x e y do mundo) de tudo o que ele desenha */
+  type Ladrilho = { obj: THREE.Object3D; x0: number; x1: number; y0: number; y1: number };
+  const ladrilhosDaAbertura: Ladrilho[] = [];
+  /** tudo o que tem o descarte pela vista ligado: o aquecimento o desliga, para todo buffer subir à GPU antes da rolagem */
+  const comDescarte: THREE.Object3D[] = [];
+  let aquecendo = false;
+  /** a menor distância do centro da abertura (a origem, em x e y) ao retângulo: o ladrilho só aparece se ela for menor que o
+   *  raio. Vale também para as linhas: um segmento fica dentro do retângulo das pontas dele. */
+  const distanciaAoCentro = (l: Ladrilho) => Math.hypot(Math.max(l.x0, 0, -l.x1), Math.max(l.y0, 0, -l.y1));
+  /** as linhas de `pos` (pares de pontos, no mundo) repartidas em ladrilhos de `lado` metros pelo meio de cada segmento */
+  function repartir(pos: ArrayLike<number>, lado: number) {
+    const partes = new Map<string, { pos: number[]; x0: number; x1: number; y0: number; y1: number }>();
+    for (let i = 0; i < pos.length; i += 6) {
+      const k = `${Math.floor((pos[i] + pos[i + 3]) / 2 / lado)},${Math.floor((pos[i + 1] + pos[i + 4]) / 2 / lado)}`;
+      let p = partes.get(k);
+      if (!p) partes.set(k, (p = { pos: [], x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }));
+      for (let v = 0; v < 6; v++) p.pos.push(pos[i + v]);
+      for (const v of [i, i + 3]) {
+        p.x0 = Math.min(p.x0, pos[v]);
+        p.x1 = Math.max(p.x1, pos[v]);
+        p.y0 = Math.min(p.y0, pos[v + 1]);
+        p.y1 = Math.max(p.y1, pos[v + 1]);
+      }
+    }
+    return [...partes.values()];
+  }
+  /** as linhas em ladrilhos, com o descarte pela vista (o three usa a esfera de cada geometria) */
+  function linhasEmLadrilhos(pos: ArrayLike<number>, lado: number, opcoes: OpcoesDeLinha, daAbertura: boolean) {
+    const grupo = new THREE.Group();
+    for (const p of repartir(pos, lado)) {
+      const l = linhas(p.pos, opcoes);
+      l.frustumCulled = true;
+      comDescarte.push(l);
+      if (daAbertura) ladrilhosDaAbertura.push({ obj: l, x0: p.x0, x1: p.x1, y0: p.y0, y1: p.y1 });
+      grupo.add(l);
+    }
+    return grupo;
+  }
   /** recorta um material de face na abertura (o relevo e o mar só existem dentro dela); costa: a terra só onde a máscara
    *  da costa passa de 0,5, no mesmo traço da costa desenhada (a parte BN: a grade de 180 m dava degraus e um halo) */
   type Costa = { tex: THREE.DataTexture; x0: number; y0: number; dx: number; dy: number; w: number; h: number };
@@ -302,6 +383,41 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
 
   const _t = new THREE.Vector3();
   const sup = (lon: number, lat: number, k: number) => _t.copy(dir(lon, lat, _t)).multiplyScalar(R * k).add(CENTRO);
+  let costaCheia: THREE.Group | null = null;
+  let costaLeve: THREE.Group | null = null;
+  // As calotas do globo (a decisão 71): as faixas e a costa em 24 pedaços (as seis faces de um cubo em volta do globo, em
+  // quatro cada), cada um com o centro e o raio angular dele. O pedaço inteiro atrás do horizonte não vai à GPU: a esfera
+  // já o cobria (as linhas testam a profundidade). Medido antes: a metade de trás das 64 mil linhas ia a cada quadro.
+  type Calota = { obj: THREE.Object3D; c: THREE.Vector3; raio: number };
+  const calotas: Calota[] = [];
+  const _u = new THREE.Vector3();
+  function linhasNoGlobo(pos: number[], opcoes: OpcoesDeLinha, opacidade = 1) {
+    const grupo = new THREE.Group();
+    const partes = new Map<number, number[]>();
+    for (let i = 0; i < pos.length; i += 6) {
+      _u.set((pos[i] + pos[i + 3]) / 2, (pos[i + 1] + pos[i + 4]) / 2, (pos[i + 2] + pos[i + 5]) / 2).sub(CENTRO);
+      const m = [Math.abs(_u.x), Math.abs(_u.y), Math.abs(_u.z)];
+      const eixo = m[0] >= m[1] && m[0] >= m[2] ? 0 : m[1] >= m[2] ? 1 : 2;
+      const c = [_u.x, _u.y, _u.z];
+      const [a, b] = [c[(eixo + 1) % 3], c[(eixo + 2) % 3]];
+      const k = (eixo * 2 + (c[eixo] > 0 ? 0 : 1)) * 4 + (a > 0 ? 1 : 0) + (b > 0 ? 2 : 0);
+      let p = partes.get(k);
+      if (!p) partes.set(k, (p = []));
+      for (let v = 0; v < 6; v++) p.push(pos[i + v]);
+    }
+    for (const arr of partes.values()) {
+      const c = new THREE.Vector3();
+      for (let i = 0; i < arr.length; i += 3) c.add(_u.set(arr[i], arr[i + 1], arr[i + 2]).sub(CENTRO).normalize());
+      c.normalize();
+      let raio = 0;
+      for (let i = 0; i < arr.length; i += 3) raio = Math.max(raio, c.angleTo(_u.set(arr[i], arr[i + 1], arr[i + 2]).sub(CENTRO)));
+      const l = linhas(arr, opcoes);
+      l.material.opacity = opacidade;
+      calotas.push({ obj: l, c, raio });
+      grupo.add(l);
+    }
+    return grupo;
+  }
   // em três passos (as faixas, a costa e a grade), com a vez devolvida entre eles (a parte BE: um passo só, a 4×, ~130 ms)
   function montarGlobo(buf: ArrayBuffer, escala: number, parte: 0 | 1 | 2) {
     const [nF, nC] = new Uint32Array(buf, 0, 2);
@@ -322,7 +438,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
         pf.push(_t.x, _t.y, _t.z);
       }
     }
-    globo.add(linhas(pf, { cor: CREME, largura: 1.66 * escala, modo: 1, tom: true, dia: true, transparente: true, ordem: 2 }));
+    globo.add(linhasNoGlobo(pf, { cor: CREME, largura: 1.66 * escala, modo: 1, tom: true, dia: true, transparente: true, ordem: 2 }));
     return;
     }
     if (parte === 1) {
@@ -333,9 +449,31 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       sup(C[i * 4 + 2], C[i * 4 + 3], 1.0003);
       pc.push(_t.x, _t.y, _t.z);
     }
-    const costa = linhas(pc, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 });
-    costa.material.opacity = 0.55;
+    const costa = linhasNoGlobo(pc, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 }, 0.55);
     globo.add(costa);
+    // a costa leve (a decisão 71): enquanto o globo é pequeno na tela (a capa e o começo da aproximação), a mesma costa
+    // simplificada a 0,04° (Douglas-Peucker em cada trecho contínuo), de 50,6 mil para ~23 mil segmentos. Ela só vale
+    // abaixo de 7 px por grau (desenhar): ali o desvio fica abaixo de 0,3 px, menos que o traço de 0,9 px
+    const pl: number[] = [];
+    let ini = 0;
+    for (let i = 1; i <= nC; i++) {
+      // um trecho contínuo acaba onde o segmento seguinte não começa no fim deste (1 405 trechos)
+      if (i < nC && C[i * 4] === C[i * 4 - 2] && C[i * 4 + 1] === C[i * 4 - 1]) continue;
+      const n = i - ini + 1; // os pontos do trecho: o começo de cada segmento e o fim do último
+      const lon = (k: number) => (k < n - 1 ? C[(ini + k) * 4] : C[(i - 1) * 4 + 2]);
+      const lat = (k: number) => (k < n - 1 ? C[(ini + k) * 4 + 1] : C[(i - 1) * 4 + 3]);
+      const fica = simplificar(n, lon, lat, 0.04);
+      for (let k = 0; k < fica.length - 1; k++) {
+        sup(lon(fica[k]), lat(fica[k]), 1.0003);
+        pl.push(_t.x, _t.y, _t.z);
+        sup(lon(fica[k + 1]), lat(fica[k + 1]), 1.0003);
+        pl.push(_t.x, _t.y, _t.z);
+      }
+      ini = i;
+    }
+    costaLeve = linhasNoGlobo(pl, { cor: CREME, largura: 0.9 * escala, modo: 1, dia: true, transparente: true, ordem: 3 }, 0.55);
+    costaCheia = costa;
+    globo.add(costaLeve);
     return;
     }
     // a grade: os 24 meridianos e os paralelos a cada 15°
@@ -363,8 +501,11 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // ---- 2. O relevo de Niterói (e do Rio, do outro lado da baía): a superfície sólida e as curvas de nível, só dentro da abertura
   const EXAG = 1.5;
   const BASE = 25; // o relevo um pouco exagerado; abaixo de 25 m, a planície da cidade (o DEM de superfície inclui os prédios)
+  // os ladrilhos do relevo e das curvas (a decisão 71): 8 × 4 na janela de ~113 × 61 km, cada um de ~14 × 15 km
+  const LADRILHOS_DO_RELEVO = [8, 4] as const;
   // a terra 0,3 m abaixo do zero: a planície ficava no plano do asfalto da rua (z = 0) e, com o buffer de profundidade
-  // logarítmico (onde o polygonOffset não age), as duas superfícies brigavam em listras (a parte BJ; a rodada 4)
+  // logarítmico (onde o polygonOffset não age), as duas superfícies brigavam em listras (a parte BJ; a rodada 4). Sem o
+  // logaritmo (a decisão 72), os 0,3 m ficam: com o perto e o longe de cada quadro, as listras não voltaram
   const zDe = (h: number) => (h < 0 ? -1 : Math.max(0, h - BASE) * EXAG - 0.3);
   let grelha: { w: number; h: number; x0: number; y0: number; dx: number; dy: number; G: Int16Array } | null = null;
   let borda: LineSegments2 | null = null;
@@ -411,7 +552,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     grelha = { w, h, x0, y0, dx, dy, G: new Int16Array(buf, 32, w * h) };
     prepararRelevo(buf);
     normaisDoRelevo();
-    const { pos, idx, nor } = relevoGuardado!;
+    const { pos, nor } = relevoGuardado!;
     // a máscara da costa (~30 m, suavizada), depois das curvas: [mw, mh, x0, y0, dx, dy] e os bytes (arte/dados.mjs)
     const fimCurvas = 32 + w * h * 2 + new Float32Array(buf, 0, 8)[6] * 24;
     const [mw, mh, mx0, my0, mdx, mdy] = new Float32Array(buf.slice(fimCurvas, fimCurvas + 24));
@@ -422,16 +563,60 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     mascaraDaCosta.generateMipmaps = true;
     mascaraDaCosta.needsUpdate = true;
     // a superfície: a terra no marinho do site, com a luz do sol, só onde a máscara diz terra; no resto, o mar (o disco)
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setIndex(new THREE.BufferAttribute(idx, 1));
-    geo.setAttribute("normal", new THREE.BufferAttribute(nor!, 3));
     const costa = (costaDaMascara = { tex: mascaraDaCosta, x0: mx0, y0: my0, dx: mdx, dy: mdy, w: mw, h: mh });
-    const terreno = new THREE.Mesh(geo, recortaFace(new THREE.MeshLambertMaterial({ color: 0x173b60, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }), costa));
-    terreno.frustumCulled = false;
-    G.relevo.add(terreno);
+    // sem o polygonOffset (a decisão 72): com o logaritmo, ele nunca agiu (o gl_FragDepth o ignora); ligado sem o
+    // logaritmo, mudaria o encontro das arestas com as faces, que o desenho aprovado tem sem ele
+    const terra = recortaFace(new THREE.MeshLambertMaterial({ color: 0x173b60, side: THREE.DoubleSide }), costa);
+    // em 8 × 4 ladrilhos (a decisão 71), com a posição e as normais compartilhadas (um buffer só na GPU) e um índice cada;
+    // a caixa de cada um, da grade, e não do buffer inteiro (o computeBoundingSphere leria a grade toda)
+    const aPos = new THREE.BufferAttribute(pos, 3);
+    const aNor = new THREE.BufferAttribute(nor!, 3);
+    for (let ty = 0; ty < LADRILHOS_DO_RELEVO[1]; ty++)
+      for (let tx = 0; tx < LADRILHOS_DO_RELEVO[0]; tx++) {
+        const i0 = Math.floor((tx * (w - 1)) / LADRILHOS_DO_RELEVO[0]);
+        const i1 = Math.floor(((tx + 1) * (w - 1)) / LADRILHOS_DO_RELEVO[0]);
+        const j0 = Math.floor((ty * (h - 1)) / LADRILHOS_DO_RELEVO[1]);
+        const j1 = Math.floor(((ty + 1) * (h - 1)) / LADRILHOS_DO_RELEVO[1]);
+        const sub = new Uint32Array((i1 - i0) * (j1 - j0) * 6);
+        let n = 0;
+        for (let j = j0; j < j1; j++)
+          for (let i = i0; i < i1; i++) {
+            const a = j * w + i;
+            const b = a + 1;
+            const c = a + w;
+            const d = c + 1;
+            sub[n++] = a;
+            sub[n++] = c;
+            sub[n++] = b;
+            sub[n++] = b;
+            sub[n++] = c;
+            sub[n++] = d;
+          }
+        let zMin = Infinity;
+        let zMax = -Infinity;
+        for (let j = j0; j <= j1; j++)
+          for (let i = i0; i <= i1; i++) {
+            const z = pos[(j * w + i) * 3 + 2];
+            zMin = Math.min(zMin, z);
+            zMax = Math.max(zMax, z);
+          }
+        const xa = x0 + i0 * dx;
+        const xb = x0 + i1 * dx;
+        const ya = y0 + j0 * dy;
+        const yb = y0 + j1 * dy;
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", aPos);
+        geo.setAttribute("normal", aNor);
+        geo.setIndex(new THREE.BufferAttribute(sub, 1));
+        geo.boundingBox = new THREE.Box3(new THREE.Vector3(Math.min(xa, xb), Math.min(ya, yb), zMin), new THREE.Vector3(Math.max(xa, xb), Math.max(ya, yb), zMax));
+        geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());
+        const terreno = new THREE.Mesh(geo, terra);
+        G.relevo.add(terreno);
+        comDescarte.push(terreno);
+        ladrilhosDaAbertura.push({ obj: terreno, x0: Math.min(xa, xb), x1: Math.max(xa, xb), y0: Math.min(ya, yb), y1: Math.max(ya, yb) });
+      }
     // o mar em volta, além da janela do relevo (o Atlântico ao sul): um disco do tamanho da abertura
-    marDisco = new THREE.Mesh(new THREE.CircleGeometry(1, 128), recortaFace(new THREE.MeshLambertMaterial({ color: 0x0c2340, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 })));
+    marDisco = new THREE.Mesh(new THREE.CircleGeometry(1, 128), recortaFace(new THREE.MeshLambertMaterial({ color: 0x0c2340 })));
     marDisco.position.z = -1.5;
     marDisco.frustumCulled = false;
     G.relevo.add(marDisco);
@@ -442,7 +627,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   function montarCurvas(buf: ArrayBuffer, parte: number) {
     if (parte === 1 || parte === 2 || parte === 3) {
       const [cor, largura] = ([[0.8, 1.3], [0.55, 1.0], [0.32, 0.7]] as const)[parte - 1];
-      G.curvas.add(linhas(tracos[parte - 1], { cor: tinta(cor), largura, modo: -1 }));
+      // em ladrilhos de 20 km (a decisão 71): o descarte pela vista e pela abertura
+      G.curvas.add(linhasEmLadrilhos(tracos[parte - 1], 20000, { cor: tinta(cor), largura, modo: -1 }, true));
       tracos[parte - 1] = []; // o traço já está no Float32Array da geometria
       return;
     }
@@ -485,6 +671,20 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     const i = Math.round((x - c.x0) / c.dx);
     const j = Math.round((y - c.y0) / c.dy);
     return i >= 0 && j >= 0 && i < c.w && j < c.h && (c.tex.image.data as Uint8Array)[j * c.w + i] > 127;
+  }
+  /** a maior altura no raio em volta de (x, y): o relevo exagerado (a grade de ~180 m) e, no mínimo, as torres da cidade */
+  function topoEmVolta(x: number, y: number, raio: number) {
+    if (!grelha) return 700;
+    const { w, h, x0, y0, dx, dy, G: GR } = grelha;
+    const i0 = Math.max(0, Math.floor((x - raio - x0) / dx));
+    const i1 = Math.min(w - 1, Math.ceil((x + raio - x0) / dx));
+    const ja = (y - raio - y0) / dy;
+    const jb = (y + raio - y0) / dy;
+    const j0 = Math.max(0, Math.floor(Math.min(ja, jb)));
+    const j1 = Math.min(h - 1, Math.ceil(Math.max(ja, jb)));
+    let topo = 75;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) topo = Math.max(topo, zDe(GR[j * w + i]));
+    return topo;
   }
   function alturaEm(x: number, y: number) {
     if (!grelha) return 0;
@@ -568,7 +768,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     }
     face(lote, mat, tris.flat());
   }
-  function fecharLote(lote: Lote) {
+  /** fecha o lote em malhas e linhas; com `lado` (metros), em ladrilhos com o descarte pela vista (a cidade; a decisão 71) */
+  function fecharLote(lote: Lote, lado = 0) {
     const grupo = new THREE.Group();
     for (const [mat, arr] of lote.faces) {
       const pos = new Float32Array(arr.length);
@@ -578,18 +779,30 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
         pos[i + 1] = _a.y;
         pos[i + 2] = _a.z;
       }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      g.computeVertexNormals();
-      const m = new THREE.Mesh(g, mat);
-      m.frustumCulled = false;
-      grupo.add(m);
+      // os triângulos de cada ladrilho, pelo centro de cada um (as normais são as da face: a partilha não as muda)
+      const partes = new Map<string, number[]>();
+      if (lado)
+        for (let i = 0; i < pos.length; i += 9) {
+          const k = `${Math.floor((pos[i] + pos[i + 3] + pos[i + 6]) / 3 / lado)},${Math.floor((pos[i + 1] + pos[i + 4] + pos[i + 7]) / 3 / lado)}`;
+          let p = partes.get(k);
+          if (!p) partes.set(k, (p = []));
+          for (let v = 0; v < 9; v++) p.push(pos[i + v]);
+        }
+      for (const parte of lado ? [...partes.values()].map((p) => new Float32Array(p)) : [pos]) {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(parte, 3));
+        g.computeVertexNormals();
+        const m = new THREE.Mesh(g, mat);
+        m.frustumCulled = lado > 0;
+        if (lado) comDescarte.push(m);
+        grupo.add(m);
+      }
     }
-    for (const [cor, arr] of lote.arestas) grupo.add(linhas(arr, { cor: cor.c, largura: cor.l }));
+    for (const [cor, arr] of lote.arestas) grupo.add(lado ? linhasEmLadrilhos(arr, lado, { cor: cor.c, largura: cor.l }, false) : linhas(arr, { cor: cor.c, largura: cor.l }));
     return grupo;
   }
   const solido = (hex: number) => {
-    const m = new THREE.MeshLambertMaterial({ color: hex, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
+    const m = new THREE.MeshLambertMaterial({ color: hex, side: THREE.DoubleSide }); // sem o polygonOffset (a decisão 72; ver a terra)
     return G1 ? hachura(m) : m;
   };
   /** G1: a gravura do globo nas faces sólidas. Traços creme paralelos (nas paredes, como as faixas de latitude; no chão e nos
@@ -649,6 +862,11 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     bronze: solido(0x8a6438),
     teto: solido(0x14324f),
   };
+  // o asfalto recua na profundidade (a decisão 72): as faixas pintadas ficam 1 cm acima dele, e sem o logaritmo, vistas
+  // do voo baixo, brigavam com ele (o tracejado e a faixa de pedestres sumiam). O asfalto não tem arestas desenhadas
+  M.chao.polygonOffset = true;
+  M.chao.polygonOffsetFactor = 1;
+  M.chao.polygonOffsetUnits = 4;
   const T: Record<string, Tinta> = {
     // as tintas das arestas
     cidade: { n: "cidade", c: tinta(0.42), l: 0.7 },
@@ -757,7 +975,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       }
   }
   function fecharCidade() {
-    const g = fecharLote(loteCidade);
+    // em ladrilhos de 850 m (4 × 4 no raio de 1,7 km; a decisão 71): da rua, a vista pega só uma faixa da cidade
+    const g = fecharLote(loteCidade, 850);
     // as arestas da cidade só aparecem quando a câmera desce (de longe, viram poeira): opacidade pela altura
     g.traverse((o) => {
       if (o instanceof LineSegments2) {
@@ -1194,6 +1413,26 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     camera.up.copy(_up);
     camera.lookAt(_alvo);
     camera.fov = fov;
+    // A profundidade sem o logaritmo (01.12.2026, decisão 72). O logarithmicDepthBuffer escreve o gl_FragDepth em todo
+    // fragmento, e isso desliga o descarte do que fica escondido antes de pintar (o early-z; nas GPUs da Apple, o HSR):
+    // medido na GPU desta máquina (Apple M5), de 23% a 55% do tempo da GPU por fase. No lugar dele, o perto e o longe de
+    // cada quadro, justos à cena: o perto, um quarto da altura acima do ponto mais alto que pode estar por perto (o relevo
+    // exagerado chega a ~600 m; no chão, 5 cm); o longe, o horizonte do globo enquanto ele aparece, a janela do relevo
+    // depois e 600 m dentro da loja, onde o relevo e a cidade não vão à GPU. Os 82 quadros da viagem, com e sem: só as
+    // arestas das caixas mudam, por um ou dois pixels; o tremido entre quadros, igual (de 3% a 9% de diferença).
+    // Abaixo dos 12 km, o perto vem do relevo em volta da câmera: metade da folga entre ela e o ponto mais alto num raio
+    // da altura dela (até 2,5 km); o que fica fora do raio está pelo menos a essa distância. Com o pior caso do mapa
+    // inteiro (os ~600 m do relevo exagerado), o perto caía a 5 cm no voo baixo, e as faixas da rua brigavam com o asfalto.
+    const naEsfera = camera.position.distanceTo(CENTRO) - R;
+    if (naEsfera > 12000) {
+      camera.near = 0.25 * (naEsfera - 700);
+      camera.far = Math.sqrt((R + naEsfera) ** 2 - R * R) + 2e5; // o horizonte do globo
+    } else {
+      const z0 = Math.min(naEsfera, camera.position.z);
+      const raio = Math.min(Math.max(z0, 1), 2500);
+      camera.near = Math.max(0.05, 0.5 * Math.min(z0 - topoEmVolta(camera.position.x, camera.position.y, raio), raio));
+      camera.far = p >= 0.9 ? 600 : 1.5e5; // a janela do relevo; dentro da loja, só a rua
+    }
     camera.setViewOffset(VIEW.W, VIEW.H, VIEW.W / 2 - alvoTela[0], VIEW.H / 2 - alvoTela[1], VIEW.W, VIEW.H);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(); // o ponto de Niterói se projeta com a câmera deste quadro, não a do anterior
@@ -1205,8 +1444,24 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     // a altura sobre a Terra (e não o z do plano local de Icaraí, que fica negativo com a câmera do outro lado do globo)
     const z = camera.position.distanceTo(CENTRO) - R;
     globo.visible = z > 12000;
-    G.relevo.visible = raio > 0;
+    // dentro da loja (a decisão 71), o relevo não aparece: o chão e as paredes dela o cobrem
+    G.relevo.visible = raio > 0 && (aquecendo || p < 0.9);
     G.curvas.visible = raio > 0 && z > 150;
+    // os ladrilhos fora da abertura não vão à GPU (o discard do raio os apagaria inteiros)
+    for (const l of ladrilhosDaAbertura) l.obj.visible = aquecendo || distanciaAoCentro(l) < raio;
+    // as calotas atrás do horizonte: o ângulo do horizonte, visto do centro, mais 0,05 rad (as linhas ficam até 0,04% acima
+    // da esfera, e o traço tem largura)
+    if (globo.visible) {
+      _u.copy(camera.position).sub(CENTRO);
+      const horizonte = Math.acos(Math.min(1, R / _u.length())) + 0.05;
+      for (const k of calotas) k.obj.visible = aquecendo || k.c.angleTo(_u) - k.raio < horizonte;
+    }
+    // a costa leve enquanto o globo é pequeno: os px de um grau no ponto mais perto da câmera
+    const pxPorGrau = ((VIEW.H / 2 / Math.tan((fov / 2) * RAD)) * R * RAD) / Math.max(1, z);
+    if (costaLeve && costaCheia) {
+      costaLeve.visible = aquecendo || pxPorGrau < 7;
+      costaCheia.visible = aquecendo || pxPorGrau >= 7;
+    }
     // a cidade nasce do chão na descida: de longe, os prédios de 1 a 2 px viravam uma mancha de pontos escuros sobre Icaraí
     // (a parte BN; a rodada 5, item 6); até 9 km ela fica sob o relevo, e aos 4 km já está inteira
     const ergue = liso(seg(z, 9000, 4000));
@@ -1309,7 +1564,9 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     // A passagem: na mesa, quando a máscara do texto da capa (que o motor da carta aplica até 56 unidades abaixo do centro
     // do globo, na página) já subiu acima do alto do globo, que fica parado; no celular, no primeiro gesto.
     Y0 = mesa.matches ? Math.round(156 * K) : 4;
-    renderer.setPixelRatio(dprPara(W, vh)); // a densidade no orçamento de pixels da qualidade (igual até 1440 × 900 a DPR 2)
+    // a densidade no orçamento de pixels da qualidade (igual até 1440 × 900 a DPR 2); no celular, até 1,5 (a decisão 72:
+    // de 1,32 para 0,74 milhão de pixels no iPhone, com o traço um pouco mais macio; o antisserrilhado fica)
+    renderer.setPixelRatio(mesa.matches ? dprPara(W, vh) : Math.min(1.5, dprPara(W, vh)));
     renderer.setSize(W, vh, false);
     camera.aspect = W / vh;
     jornada.style.setProperty("--altura-da-viagem", `${Math.round(Y0 + (TELAS + 1) * vh)}px`);
@@ -1360,10 +1617,16 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // os shaders em paralelo e o aquecimento: um desenho em cada trecho, antes do primeiro quadro, para que nenhum buffer
   // suba à GPU durante a rolagem
   await renderer.compileAsync(cena, camera);
+  // no aquecimento, sem descarte nenhum (a decisão 71): cada ladrilho e as duas costas sobem à GPU aqui, e não no meio da
+  // rolagem, na primeira vez que entram na vista
+  aquecendo = true;
+  for (const o of comDescarte) o.frustumCulled = false;
   for (const q of [0, 0.3, 0.45, 0.6, 0.7, 0.85, 1]) {
     desenhar(q, 0);
     await ceder();
   }
+  aquecendo = false;
+  for (const o of comDescarte) o.frustumCulled = true;
   canvas.style.visibility = "hidden";
   // o aquecimento termina em p = 1 e acenderia o celular atrás da capa (a rodada 5, item 1)
   chegada = 0;
