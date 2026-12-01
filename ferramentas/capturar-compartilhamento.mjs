@@ -117,8 +117,8 @@ p { font-family: "Sub"; font-weight: 300; font-size: 33px; letter-spacing: -.015
 <img class="globo" alt="" src="data:image/svg+xml;base64,${Buffer.from(globoDaCapa).toString("base64")}">
 <div class="quadro">
   <svg class="marca" viewBox="0 0 426 166">${letreiro}${globo}</svg>
-  <div><h1>O rascunho do<br>seu site em 24h</h1><p>Sites para o comércio local de Niterói.</p></div>
-  <div class="pe"><span>agenciaatlasdigital.com</span><span style="color:#c9d3de;font-weight:400">Preço publicado · rascunho em 24 h</span></div>
+  <div><h1>O rascunho do<br>seu site em 72h</h1><p>Sites para o comércio local de Niterói.</p></div>
+  <div class="pe"><span>agenciaatlasdigital.com</span><span style="color:#c9d3de;font-weight:400">Preço publicado · rascunho em 72 h</span></div>
 </div>
 </body></html>`;
 

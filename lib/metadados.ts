@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { paginaDe, type IdDaPagina } from "@/conteudo/site";
+import { prazos } from "@/conteudo/prazos";
 
 // Os metadados de cada página do site (título, descrição, endereço
 // canônico e compartilhamento). A imagem de compartilhamento do início é o
@@ -15,7 +16,7 @@ const imagemDeCompartilhamento = {
   url: "/compartilhar.png",
   width: 1200,
   height: 630,
-  alt: "Atlas Digital — o rascunho do seu site em 24h. Sites para o comércio local de Niterói.",
+  alt: `Atlas Digital — o rascunho do seu site em ${prazos.horas}h. Sites para o comércio local de Niterói.`,
 };
 
 export function metadadosDaPagina(id: IdDaPagina): Metadata {

@@ -30,8 +30,9 @@ export type Modulo = {
  * confirmados pelo condutor em 25.11.2026 e saem daqui, do preço do plano, sem número gravado à parte.
  */
 export const fundacaoNaConta = { rotulo: "Condição de fundação", vaga: "se ainda houver vaga" };
-// a decisão 50 (27.11.2026): o início da mensalidade e a permanência, na mensagem do WhatsApp
-export const mensalidadeNaMensagem = "só a partir do primeiro cliente que chegar pelo site (o primeiro pedido ou agendamento feito pelo WhatsApp ou pelo formulário dele), com permanência mínima de 6 meses";
+// a decisão 50 (27.11.2026): o início da mensalidade, na mensagem do WhatsApp. Desde 30.11.2026 (decisão 63, item 5): a
+// partir do mês seguinte à publicação, sem permanência mínima, e a isenção dos cinco primeiros contratos.
+export const mensalidadeNaMensagem = "a partir do mês seguinte à publicação, sem permanência mínima; isenta por até 6 meses na condição de fundação, se ainda houver vaga";
 export const criacaoNaFundacao = (plano: Pick<Plano, "criacao">) => plano.criacao / 2;
 
 export const planos: Plano[] = [

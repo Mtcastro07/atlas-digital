@@ -6,6 +6,7 @@
 // Títulos são listas de linhas: cada entrada vira uma linha no desenho.
 
 import { faixaDeMensalidade, faixaDePreco, modulos, planos } from "@/conteudo/planos";
+import { prazos } from "@/conteudo/prazos";
 import { reais } from "@/lib/moeda";
 
 export { contato, mensagens } from "@/conteudo/contato";
@@ -13,10 +14,11 @@ export { contato, mensagens } from "@/conteudo/contato";
 export const metadados = {
   titulo: "Atlas Digital — sites para o comércio local de Niterói",
   descricao:
-    "Sites profissionais para pequenos negócios de Niterói. Primeiro rascunho navegável em até 24 horas após o briefing completo. Preço publicado em cada plano.",
-  // Desde 24.11.2026 (a parte D; o condutor aceitou a proposta dos críticos de fora): o título diz o que as 24 horas
-  // entregam, o rascunho, e não o site publicado (7 a 15 dias úteis). Até então, "Sua empresa online em 24h" (ata, IV.4).
-  slogan: "O rascunho do seu site em 24h",
+    `Sites profissionais para pequenos negócios de Niterói. Primeiro rascunho navegável em até ${prazos.horas} horas ${prazos.aPartirDe.frase}. Preço publicado em cada plano.`,
+  // Desde 24.11.2026 (a parte D; o condutor aceitou a proposta dos críticos de fora): o título diz o que as horas
+  // entregam, o rascunho, e não o site publicado. Até então, "Sua empresa online em 24h" (ata, IV.4). Desde 30.11.2026
+  // (decisão 64), o prazo do contrato B (conteudo/prazos.ts): "72h".
+  slogan: `O rascunho do seu site em ${prazos.horas}h`,
 };
 
 /** Os ids das seções (o id de cada <Secao>, destino das âncoras dentro de uma página). */
@@ -60,7 +62,7 @@ export const paginas = [
     caminho: "/planos",
     menu: "Planos",
     titulo: "Planos e preços de sites em Niterói · Atlas Digital",
-    descricao: "Três planos com preço publicado — Essencial, Profissional e Completo —, o site de cada um e a condição dos três primeiros contratos.",
+    descricao: "Três planos com preço publicado — Essencial, Profissional e Completo —, o site de cada um e a condição dos cinco primeiros contratos.",
     abertura: {
       rotulo: "Planos",
       titulo: ["Três", "degraus"],
@@ -89,12 +91,12 @@ export const paginas = [
     caminho: "/o-trabalho",
     menu: "O trabalho",
     titulo: "Como o site é feito, do briefing à publicação · Atlas Digital",
-    descricao: "Visita e briefing, rascunho navegável em 24 horas, duas rodadas de revisão e publicação em 7 a 15 dias úteis.",
+    descricao: `Visita e briefing, rascunho navegável em ${prazos.horas} horas, ${prazos.rodadas.frase} e publicação ${prazos.publicacao.frase}.`,
     abertura: {
       rotulo: "O trabalho",
       titulo: ["Do balcão", "ao endereço próprio"],
       destaque: "próprio",
-      lide: "O prazo corre a partir do briefing completo, e a publicação depende da aprovação do cliente.",
+      lide: `O prazo corre a partir ${prazos.aPartirDe.corre}, e a publicação depende da aprovação do cliente.`,
     },
     porta: { resumo: "Da visita ao rascunho navegável, da aprovação à publicação." },
   },
@@ -219,15 +221,10 @@ export const figuras = {
    * aqui, só a proporção: o rascunho é um traço no começo, e a maior
    * parte do caminho é revisão e aprovação.
    */
+  // Desde 30.11.2026, a proporção dos prazos do contrato B (conteudo/prazos.ts; decisão 64): até então, 0 a 15 dias.
   regua: {
     descricao: "Do briefing à publicação, em dias úteis",
-    dias: 15,
-    trechos: [
-      { rotulo: "Rascunho", de: 0, ate: 1, tipo: "cheio" as const },
-      { rotulo: "Revisões e aprovação", de: 1, ate: 7, tipo: "tracejado" as const },
-      { rotulo: "Publicação, em geral", de: 7, ate: 15, tipo: "janela" as const },
-    ],
-    escala: [0, 5, 10, 15],
+    ...prazos.regua,
     unidade: "dias úteis",
   },
   /** O Atlas: as coordenadas da cidade sob o globo. */
@@ -241,7 +238,7 @@ export const figuras = {
   momentos: [
     { momento: "Antes de contratar", itens: [{ rotulo: "Instagram", duvida: 4 }, { rotulo: "Celular", duvida: 6 }, { rotulo: "Site existente", duvida: 8 }, { rotulo: "O que não faz", duvida: 11 }] },
     { momento: "Na contratação", itens: [{ rotulo: "Pagamento", duvida: 7 }, { rotulo: "Fim do contrato", duvida: 3 }, { rotulo: "Horário", duvida: 12 }] },
-    { momento: "Durante o trabalho", itens: [{ rotulo: "As 24 horas", duvida: 1 }, { rotulo: "Textos", duvida: 5 }, { rotulo: "Verificação", duvida: 9 }] },
+    { momento: "Durante o trabalho", itens: [{ rotulo: `As ${prazos.horas} horas`, duvida: 1 }, { rotulo: "Textos", duvida: 5 }, { rotulo: "Verificação", duvida: 9 }] },
     { momento: "Com o site no ar", itens: [{ rotulo: "Mensalidade", duvida: 2 }, { rotulo: "Privacidade", duvida: 10 }] },
   ],
 };
@@ -249,7 +246,7 @@ export const figuras = {
 export const capa = {
   titulo: metadados.slogan,
   // A palavra do título que recebe a onda de cor na entrada (Spell UI, Gradient Wave Text; desde 03/10).
-  destaque: "24h",
+  destaque: `${prazos.horas}h`,
   // O que o Atlas faz, para quem, onde e a partir de quanto (a T1; decisões.md, item 25; a crítica A do Impeccable, P1-1:
   // a primeira tela só repetia o título). As 24 horas ficam no título e nos Passos; o prazo de publicação, nos Passos.
   lide: "Sites com acabamento de agência para o comércio de Niterói, feitos por quem visita o seu negócio. Criação a partir de R$\u00a0900.",
@@ -361,8 +358,9 @@ export const orcamento = {
   rotulo: "Orçamento",
   titulo: ["Plano e módulos,", "com o valor na hora"],
   lide: "Selecione o plano e os módulos. O total aparece em dois números — criação e mensalidade — e a mensagem segue pronta para o WhatsApp.",
-  // a decisão 50 (27.11.2026): o rótulo junto à descrição, só no início
-  permanencia: "Mensalidade com permanência mínima de 6 meses.",
+  // a decisão 50 (27.11.2026): o rótulo junto à descrição, só no início. Desde 30.11.2026, sem permanência mínima
+  // (decisão 63, item 5; até então, "Mensalidade com permanência mínima de 6 meses.").
+  permanencia: "Mensalidade sem permanência mínima.",
   // A página adicional com o preço dela (a decisão 55; o T1 da rodada 5: antes, "orçada em separado" ao lado de "R$ 250 por página").
   privacidade: `Nada é registrado nesta página: a mensagem parte do próprio aparelho. Página adicional: ${reais(modulos.find((m) => m.id === "pagina-adicional")!.criacao).replace(" ", "\u00a0")} cada, fora desta soma.`,
   semScript: "O montador requer JavaScript. A conversa pode começar direto pelo WhatsApp:",
@@ -386,14 +384,14 @@ export const orcamento = {
     pagamento: "Pagamento da criação",
     noBriefing: "No briefing",
     naPublicacao: "Na publicação",
-    inicioDaMensalidade: "A mensalidade só começa depois do primeiro cliente que chegar pelo site: o primeiro pedido ou agendamento feito pelo WhatsApp ou pelo formulário dele.",
+    inicioDaMensalidade: "A mensalidade começa no mês seguinte à publicação. Nos cinco primeiros contratos, fica isenta por até seis meses.",
     mensalidadeCompreende:
       "A mensalidade compreende hospedagem, domínio, certificado de segurança, cópias de segurança e alterações de texto, preço ou horário.",
     paginaAdicional: "Página adicional",
     /** Junto do nome do site do plano, que é de um estabelecimento fictício (16/10, SEO e GEO). */
     aviso: capa.demonstrativo.aviso,
     fundacao: {
-      texto: "Nos três primeiros contratos: 50% de desconto na criação e mensalidade congelada por doze meses.",
+      texto: "Nos cinco primeiros contratos: 50% de desconto na criação e mensalidade isenta por até seis meses.",
       rotulo: "Condição de fundação",
       destino: "/planos#fundacao",
     },
@@ -431,19 +429,19 @@ export const trabalho = {
     },
     {
       titulo: "Rascunho",
-      marca: { valor: "24 h", rotulo: "após o briefing completo" },
+      marca: { valor: `${prazos.horas} h`, rotulo: prazos.aPartirDe.curto },
       // A frase nova, desde a parte AC (25.11.2026; decisoes.md, itens 23 e 26): a antiga ("sem banco de imagens nem inteligência
       // artificial") não era verdadeira.
       texto: "Site navegável, entregue por link, com os textos e as fotografias do seu negócio.",
     },
     {
       titulo: "Revisões",
-      marca: { valor: "2", rotulo: "rodadas sem custo" },
+      marca: { valor: String(prazos.rodadas.numero), rotulo: "rodadas sem custo" },
       texto: "Ajustes sobre o rascunho. O que exceder o escopo é orçado antes de ser feito, nunca cobrado depois.",
     },
     {
       titulo: "Publicação",
-      marca: { valor: "7 a 15", rotulo: "dias úteis, em geral" },
+      marca: { valor: prazos.publicacao.valor, rotulo: prazos.publicacao.rotulo },
       texto: "Após a verificação técnica e a conferência de privacidade. Domínio, hospedagem e manutenção seguem pela mensalidade.",
     },
   ],
@@ -507,7 +505,7 @@ export const quemFaz = {
         numero: "04",
         titulo: "O começo, declarado",
         texto:
-          "Sem histórico de clientes, os três primeiros contratos têm condição própria: o risco de contratar primeiro é reconhecido no preço.",
+          "Sem histórico de clientes, os cinco primeiros contratos têm condição própria: o risco de contratar primeiro é reconhecido no preço.",
       },
     ],
   },
@@ -523,17 +521,18 @@ export const fundacao = {
   rotulo: "Condição de fundação",
   /** O selo do quadro do início diz o fato, e não o nome (T9; decisões 28 e 29, 25.11.2026); /planos fica com o rótulo. */
   selo: "50% na criação",
-  titulo: ["Os três primeiros contratos", "têm condição própria"],
-  // A condição da ata (IV.3: metade do valor de criação, mensalidade congelada por doze meses, três
+  titulo: ["Os cinco primeiros contratos", "têm condição própria"],
+  // A condição dos cinco primeiros contratos (decisão 63, item 5: metade do valor de criação, mensalidade isenta por até
+  // seis meses, sem permanência mínima; até 30.11.2026, a da ata v3.0, IV.3: mensalidade congelada por doze meses, três
   // contratos) em percentual: "50%" se lê mais depressa que "½" e é a forma habitual de um desconto.
   // Em reais (R$ 450 a R$ 1.200), não aqui: os valores, confirmados pelo condutor em 25.11.2026 (decisão 26), aparecem na conta
   // do montador, calculados do preço do plano (conteudo/planos.ts, criacaoNaFundacao).
-  lide: "O risco de contratar uma agência sem histórico é reconhecido no preço. São três contratos, e a condição se encerra com eles. Em troca, cada um vira estudo de caso, com autorização assinada no início.",
+  lide: "O risco de contratar uma agência sem histórico é reconhecido no preço. São cinco contratos, e a condição se encerra com eles. Em troca, cada um vira estudo de caso, com autorização assinada no início.",
   termos: [
     { valor: "50%", rotulo: "de desconto na criação" },
-    { valor: "12\u00a0meses", rotulo: "de mensalidade congelada" },
+    { valor: "até\u00a06\u00a0meses", rotulo: "de mensalidade isenta" },
     /** selos: o número desenhado ao lado, um globo da marca por contrato. */
-    { valor: "3", rotulo: "contratos com esta condição", selos: 3 },
+    { valor: "5", rotulo: "contratos com esta condição", selos: 5 },
   ],
 };
 
@@ -553,7 +552,7 @@ export const rodape = {
    * para o comércio local de Niterói."
    */
   // Com a mensalidade desde 19.11.2026 (a T7; a tela 06, l. 148).
-  descricao: `Atlas Digital: sites para pequenos negócios de Niterói (RJ), feitos por dois estudantes de Ciência da Computação da UFF. Criação de ${reais(faixaDePreco.minimo)} a ${reais(faixaDePreco.maximo)}, com mensalidade de ${reais(faixaDeMensalidade.minimo)} a ${reais(faixaDeMensalidade.maximo)}; primeiro rascunho em até 24 horas após o briefing completo; publicação em 7 a 15 dias úteis, em geral.`,
+  descricao: `Atlas Digital: sites para pequenos negócios de Niterói (RJ), feitos por dois estudantes de Ciência da Computação da UFF. Criação de ${reais(faixaDePreco.minimo)} a ${reais(faixaDePreco.maximo)}, com mensalidade de ${reais(faixaDeMensalidade.minimo)} a ${reais(faixaDeMensalidade.maximo)}; primeiro rascunho em até ${prazos.horas} horas ${prazos.aPartirDe.frase}; publicação ${prazos.publicacao.frase}.`,
   /** No celular, a definição numa linha (a parte D, 24.11.2026; o condutor): o começo da de cima, sem o nome, que o
    *  logotipo logo acima já diz. */
   descricaoCurta: "Sites para pequenos negócios de Niterói (RJ).",

@@ -1,13 +1,15 @@
 // Perguntas frequentes. Em terceira pessoa, nunca na voz do cliente.
 // Alimentam a seção Dúvidas e os dados estruturados FAQPage.
 
+import { prazos } from "@/conteudo/prazos";
+
 export type Duvida = { pergunta: string; resposta: string };
 
 export const duvidas: Duvida[] = [
   {
-    pergunta: "O que significa “em 24h”?",
+    pergunta: `O que significa “em ${prazos.horas}h”?`,
     resposta:
-      "O prazo corresponde ao primeiro rascunho navegável, contado da entrega do briefing completo — não ao site publicado. A publicação ocorre depois das duas revisões e da aprovação, em geral entre sete e quinze dias úteis.",
+      prazos.explicacao,
   },
   {
     pergunta: "O que a mensalidade compreende?",
@@ -38,7 +40,7 @@ export const duvidas: Duvida[] = [
   {
     pergunta: "Como o pagamento é feito?",
     resposta:
-      "O valor de criação é dividido em duas parcelas: metade no briefing, metade na publicação. A mensalidade só começa depois do primeiro cliente que chegar pelo site: o primeiro pedido ou agendamento feito pelo WhatsApp ou pelo formulário dele. A partir daí, a permanência mínima é de seis meses.",
+      "O valor de criação é dividido em duas parcelas: metade no briefing, metade na publicação. A mensalidade começa no mês seguinte à publicação, sem permanência mínima. Nos cinco primeiros contratos, fica isenta por até seis meses; depois disso, é ela que mantém o site no ar.",
   },
   {
     pergunta: "Vale trocar um site que já existe?",

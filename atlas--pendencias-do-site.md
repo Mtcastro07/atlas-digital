@@ -37,17 +37,19 @@
 | O esqueleto das demos (`.dm-esqueleto`) pulsa sem fim; o do Atlas faz uma varredura e para | `app/demos/demos.css:97-99` × `app/vidro.css:582-590` | `09-movimento.md`, seção 5 |
 | A barbearia: "esquina" em dois títulos; o fundo `#0b0908`, o quase-preto tingido da lista | `conteudo/demos/barbearia.ts:143`, `:293`; `barbearia.css:41`, `:67`, `:721`; `layout.tsx:25` | `11-anti-ia.md` |
 
-## 3. Texto comercial (decisão 63, itens 5 e 6)
+## 3. Texto comercial (decisões 63 e 64)
 
-A oferta de 29.11.2026: condição dos 5 primeiros contratos; 50% de desconto só na criação; mensalidade isenta por até 6 meses após a publicação; sem permanência mínima; prazos do contrato B (protótipo em até 72 h, até 3 rodadas, publicação em até 7 dias úteis). O texto passa por Gabriel Ribeiro Ota Yida antes do commit.
+Feito em 30.11.2026, no `devBranch`, à espera da aprovação do PDF de antes e depois (`direcao/decisoes/2026-11-30-prazos-do-contrato-b.pdf`):
+- **os prazos do contrato B no site inteiro:** protótipo em até 72 h após o briefing completo e a parcela inicial; até 3 rodadas; publicação em até 7 dias úteis após a aprovação. Os prazos ficam num lugar só, `conteudo/prazos.ts`, com o contrato A ao lado, para a volta no 5º contrato;
+- **a condição dos cinco primeiros contratos:** 50% na criação, mensalidade isenta por até 6 meses, sem permanência mínima.
 
-| O que muda | Onde |
+Ainda depende de Gabriel Ribeiro Ota Yida (`registros/atlas/proposta-texto-comercial--2026-11-30.md`, seção 2):
+
+| O que falta | Onde |
 |---|---|
-| "Três primeiros contratos" → 5 | `conteudo/site.ts:63`, `:396`, `:510`, `:526`; `conteudo/planos.ts:32`; `lib/whatsapp.ts:16-26` |
-| O desconto, só sobre a criação | `conteudo/site.ts:396`, `:525`, `:533` |
-| A mensalidade "a partir do primeiro cliente" e "permanência mínima de 6 meses" → isenta por até 6 meses, sem permanência | `conteudo/planos.ts:34`; `conteudo/site.ts:365`; `conteudo/duvidas.ts:41`; `components/secoes/orcamento.tsx:39` |
-| "Duas rodadas", "24 h" e "7 a 15 dias úteis" → os prazos do contrato B | `conteudo/site.ts:92`, `:441`, `:446`; `conteudo/duvidas.ts:6-8`; o rodapé |
 | A "avaliação gratuita" do site atual do cliente, sem fonte nos documentos | `conteudo/duvidas.ts:46` |
+| O cartão em até 12 vezes (contrato B, 5.2) em Dúvidas | `conteudo/duvidas.ts` |
+| O início antecipado da mensalidade: só no contrato, ou também no site | — |
 | O texto dos planos pela tarefa de cada degrau e os prazos por plano (depende de ratificação) | `conteudo/planos.ts`; `03-planos.md`, seção 1 |
 
 ## 4. Só se mede no navegador

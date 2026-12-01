@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 import css from "./capa.module.css";
 
-/** O título sem a palavra em destaque, que ganha o degradê fixo ("O rascunho do seu site em" + "24h"), nas duas linhas da tela 01. */
+/** O título sem a palavra em destaque, que ganha o degradê fixo ("O rascunho do seu site em" + o prazo de conteudo/prazos.ts: "72h" desde 30.11.2026), nas duas linhas da tela 01. */
 const palavras = capa.titulo.slice(0, capa.titulo.lastIndexOf(capa.destaque)).trim().split(" ");
 const linha1 = palavras.slice(0, 2).join(" ");
 const linha2 = palavras.slice(2).join(" ");
@@ -36,7 +36,7 @@ export function Capa() {
         <Envelope className={cn("mov-anteparo z-[1] text-center", css.texto)}>
           <h1 data-ancora="capa-titulo" className={cn("mx-auto max-w-[13ch] text-display", css.titulo)}>
             {/* Na mesa, a quebra da tela 01 (um <br>), depois das duas primeiras palavras; fora dela, a do max-w-[13ch] e da
-                letra que cabe (capa.module.css): "O rascunho do / seu site em 24h". */}
+                letra que cabe (capa.module.css): "O rascunho do / seu site em 72h". */}
             {linha1}
             <span className="lg:hidden"> </span>
             <br className="hidden lg:inline" />

@@ -75,7 +75,8 @@ const SAIDA = [RS[3] + 40, RS[3] + 320];
 // Niterói na carta dos Passos (public/carta/04-passos.svg, 1440 × 900): a âncora da mancha, que não segue as estações.
 const NIT_PASSOS = { x: 384, y: 768 };
 // A máscara da capa (o halo aprovado: a hachura rareia atrás do texto), copiada de direcao/telas-quietas/01-capa.html.
-// Desde a parte D (24.11.2026), as palavras do título novo ("O rascunho do seu site em 24h"), medidas no site servido
+// Desde a parte D (24.11.2026), as palavras do título novo ("O rascunho do seu site em 72h" desde 30.11.2026; o prazo vem
+// de conteudo/prazos.ts, que esta ilha não importa: mude os dois juntos), medidas no site servido
 // (a borda esquerda e a linha de base de cada palavra, na coordenada do globo), na mesa e no celular.
 const MASCARA = {
   rareia: { m: [102.91, 66.4, 0, -10.88], paradas: [[0, 0.22], [0.6, 0.22], [1, 1]] as const },
@@ -90,7 +91,7 @@ const MASCARA = {
     ["seu", -83.72, -16],
     ["site", -30.02, -16],
     ["em", 25.75, -16],
-    ["24h", 73.11, -16],
+    ["72h", 73.11, -16],
   ] as const,
   corpo: 25.6,
   espaco: -0.77,
@@ -114,7 +115,7 @@ const MASCARA_CELULAR = {
     ["seu", -59.67, -36.76],
     ["site", -28.34, -36.76],
     ["em", 4.13, -36.76],
-    ["24h", 31.9, -36.76],
+    ["72h", 31.9, -36.76],
   ] as const,
   corpo: 14.57,
   espaco: -0.44,

@@ -35,7 +35,7 @@ export function Orcamento() {
               linhas ao lado do painel. */}
           <h2 className="mt-3.5 text-numero lg:tracking-titulo">{orcamento.titulo.join(" ")}</h2>
           <Lide className="mt-6">{orcamento.lide}</Lide>
-          {/* a decisão 50 (27.11.2026): a permanência, num rótulo discreto junto à descrição */}
+          {/* a decisão 50 (27.11.2026): a mensalidade, num rótulo discreto junto à descrição (sem permanência mínima desde 30.11.2026) */}
           <p className="mt-4 text-rotulo font-semibold text-muted-foreground lg:text-pequeno">{orcamento.permanencia}</p>
           <SemScript />
         </div>
