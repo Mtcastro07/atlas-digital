@@ -1060,6 +1060,33 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     while (i < CHAVES.length - 2 && p > CHAVES[i + 1][0]) i++;
     return (i + clamp((p - CHAVES[i][0]) / (CHAVES[i + 1][0] - CHAVES[i][0]))) / (CHAVES.length - 1);
   }
+  // O pouso na altura do olho (01.12.2026, decisão 70). A curva desce de 30 m (p 0,70) a 1,7 m (0,765) e segue a 1,65 m
+  // (0,82); a Catmull-Rom chegava a 1,7 m ainda descendo (a tangente em z, -12 m por trecho) e passava do ponto: a câmera
+  // mergulhava até 5 cm do asfalto em p 0,78, logo depois da faixa de pedestres de a = -63, e as listras da faixa enchiam
+  // meia tela, e o tracejado do meio virava placas. Nos dois trechos em volta do pouso, a altura passa a ser uma Hermite
+  // cúbica: chega a 1,7 m com a tangente zero (sem passar do ponto, monótona: a tangente de saída, 2× a queda, fica abaixo
+  // de 3×) e sai dela no mesmo passo; nas pontas, as derivadas da própria curva, que não muda fora dali (nem a e l).
+  const POUSO = 2; // a chave em que a câmera chega à altura do olho
+  const TRECHOS_DA_RUA = CHAVES.length - 1;
+  const alturaDaChave = (k: number) => CHAVES[k][1][2];
+  const derivadaZ = (t: number, lado: 1 | -1) => {
+    const e = 1e-4;
+    const a = curvaP.getPoint(clamp(t + lado * e)).z;
+    const b = curvaP.getPoint(clamp(t + lado * 2 * e)).z;
+    return (lado * (b - a)) / e / TRECHOS_DA_RUA; // por unidade de trecho
+  };
+  const entraNoPouso = derivadaZ((POUSO - 1) / TRECHOS_DA_RUA, 1);
+  const saiDoPouso = derivadaZ((POUSO + 1) / TRECHOS_DA_RUA, -1);
+  const hermite = (z0: number, z1: number, m0: number, m1: number, s: number) => {
+    const s2 = s * s;
+    const s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * z0 + (s3 - 2 * s2 + s) * m0 + (3 * s2 - 2 * s3) * z1 + (s3 - s2) * m1;
+  };
+  function alturaNaRua(t: number, z: number) {
+    const s = t * TRECHOS_DA_RUA - (POUSO - 1);
+    if (s <= 0 || s >= 2) return z;
+    return s < 1 ? hermite(alturaDaChave(POUSO - 1), alturaDaChave(POUSO), entraNoPouso, 0, s) : hermite(alturaDaChave(POUSO), alturaDaChave(POUSO + 1), 0, saiDoPouso, s - 1);
+  }
   // o ângulo em que a viagem assumiu o globo (do motor da carta) e o de agora, na volta a Niterói
   let lonInicio = LON_FINAL;
   let lonAgora = LON_FINAL;
@@ -1114,6 +1141,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     } else {
       const t = naRota(p);
       curvaP.getPoint(t, _p);
+      _p.z = alturaNaRua(t, _p.z);
       curvaA.getPoint(t, _alvo);
       _up.copy(Z);
       fov = lerp(42, 52, liso(seg(p, F3, 0.8)));
