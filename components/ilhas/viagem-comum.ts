@@ -11,20 +11,32 @@ export const F1 = 0.16;
 export const F2 = 0.4;
 export const F3 = 0.62;
 // cada trecho: [telas de rolagem, p no começo, p no fim] (o compasso dos premiados: o trânsito rápido, os capítulos devagar).
-// A versão "presa" (a decisão 38, item 1; a variante ?v=presa do protótipo): p parado é a cena segurada, no globo de frente
-// para Niterói, na porta e no balcão. Só nesta seção a regra de 03.11 (nada preso na rolagem) não vale.
+// Sem as paradas desde a decisão 89 (02.12.2026): a versão "presa" (a decisão 38, item 1) segurava a cena no globo de
+// frente para Niterói (0,3 tela), na porta (0,25) e no balcão (0,45); no iPhone, o condutor leu as três como a rolagem
+// travada ("nesses pontos estão travando a rolagem"). A imagem anda em toda a rolagem; os quadros gravados, indexados
+// pelo avanço (só os trechos que andam), não mudam. O palco ainda segura o balcão uma tela antes de soltar (a altura).
 export const TRECHOS: [number, number, number][] = [
   [0.5, 0, F1],
-  [0.3, F1, F1],
   [0.55, F1, F2],
   [0.55, F2, F3],
   [0.6, F3, 0.82],
-  [0.25, 0.82, 0.82],
   [0.55, 0.82, 1],
-  [0.45, 1, 1],
 ];
 export const TELAS = TRECHOS.reduce((s, t) => s + t[0], 0);
 
+/**
+ * A altura da tela para as contas da rolagem: a da tela grande (100lvh, a barra do Safari recolhida), que não muda quando
+ * a barra aparece ou some. Com o innerHeight, cada troca da barra mudava a altura da viagem em ~300 px no meio da rolagem,
+ * e o iOS cortava a inércia (a decisão 89). A mesma conta vai, escrita de novo, na viagem provisória (abaixo).
+ */
+export function alturaDaTela() {
+  const sonda = document.createElement("div");
+  sonda.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+  document.body.append(sonda);
+  const h = sonda.getBoundingClientRect().height;
+  sonda.remove();
+  return h > 0 ? h : window.innerHeight;
+}
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const liso = (t: number) => t * t * (3 - 2 * t);
 
@@ -234,7 +246,13 @@ export function viagemProvisoria(jornada: HTMLElement, telas: number) {
     // no celular, a passagem quando as ações da capa saem da tela (a decisão 82; passagemNoCelular, abaixo)
     const acoes = jornada.querySelector("[data-ancora='capa-acoes']");
     const y0 = mesa ? Math.round(156 * (w > 0 ? w / 208 : 3.125)) : acoes ? Math.round(acoes.getBoundingClientRect().bottom + scrollY) : 4;
-    jornada.style.setProperty("--altura-da-viagem", `${Math.round(y0 + (telas + 1) * innerHeight)}px`);
+    // a altura da tela grande (100lvh; alturaDaTela, acima, escrita de novo: este script vai sozinho ao HTML)
+    const sonda = document.createElement("div");
+    sonda.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.append(sonda);
+    const tela = sonda.getBoundingClientRect().height || innerHeight;
+    sonda.remove();
+    jornada.style.setProperty("--altura-da-viagem", `${Math.round(y0 + (telas + 1) * tela)}px`);
     const capa = jornada.querySelector("[data-carta-cena='capa']");
     if (capa) jornada.style.setProperty("--altura-da-capa", `${Math.round(capa.getBoundingClientRect().height)}px`);
     return true;

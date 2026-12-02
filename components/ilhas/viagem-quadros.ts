@@ -17,7 +17,7 @@ import { marcarQuadro } from "@/lib/qualidade";
 
 import type { ImagemAberta, PedidoDeImagem } from "./viagem-quadros.worker";
 
-import { avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
+import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
 
 export type PecasDaViagem = { jornada: HTMLElement; canvas: HTMLCanvasElement; ponto: HTMLElement; rotulo: HTMLElement };
 
@@ -235,7 +235,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
 
   // ---- As medidas -------------------------------------------------------------------------------------------------------
   function medir() {
-    vh = window.innerHeight;
+    vh = alturaDaTela(); // a tela grande: a barra do Safari não muda a altura da viagem (a decisão 89)
     W = canvas.clientWidth || window.innerWidth;
     H = canvas.clientHeight || vh;
     const novo = conjuntoPara(window.innerWidth, vh);
