@@ -3,6 +3,10 @@
 // ligada à rolagem, do globo da capa até o balcão de um comércio de Icaraí, sem corte e sem fusão de cor. O estudo dos
 // premiados e a fórmula: direcao/prototipos/adicoes-r7/estudo.md.
 //
+// Desde a decisão 83 (01.12.2026), este motor não roda mais no aparelho do visitante: ele é a câmera que grava os quadros
+// da viagem (ferramentas/viagem/gravar-quadros.mjs, com ?gravar=<densidade> no endereço, contra o build de produção desta
+// máquina), e o site desenha os quadros gravados (ilhas/viagem-quadros.ts). Mudou a cena aqui, grave os quadros de novo.
+//
 // A passagem com o motor da carta (ilhas/carta-viva.tsx), que gira o globo no alto: na mesa, ele vira o globo para Niterói
 // enquanto o texto da capa sobe, e a viagem o assume parado no lugar, de frente para Niterói, quando a máscara do texto já
 // saiu de cima dele (Y0, abaixo); no celular, ela o assume no primeiro gesto, no ângulo em que ele estiver (lib/
@@ -16,7 +20,7 @@ import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js
 import { globoDaCapa, subsolar } from "@/lib/globo-da-capa";
 import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro, nivel } from "@/lib/qualidade";
 
-import { dadosDaViagem, F1, F2, F3, passagemNoCelular, TELAS, TRECHOS } from "./viagem-comum";
+import { AVANCO, dadosDaViagem, F1, F2, F3, passagemNoCelular, progresso, rolagemDe, TELAS } from "./viagem-comum";
 
 export type PecasDaViagem = { jornada: HTMLElement; canvas: HTMLCanvasElement; ponto: HTMLElement; rotulo: HTMLElement };
 
@@ -68,19 +72,8 @@ const LON_FINAL = -36;
 /** de 1 (Niterói de frente) a 0 (a mais de 32°), como o perto() do motor da carta: o ponto e o rótulo só na frente */
 const perto = (lon: number) => 1 - liso(clamp((Math.abs(norm(lon - LON_FINAL)) - 18) / 14));
 
-// A rota (F1, F2, F3) e o ritmo da rolagem (TRECHOS, TELAS) moram em viagem-comum.ts (a decisão 74): a viagem provisória
-// do HTML precisa das telas sem o three.js.
-function progresso(u: number) {
-  let acc = 0;
-  for (const [n, a, b] of TRECHOS) {
-    if (u <= acc + n) {
-      const t = clamp((u - acc) / n);
-      return lerp(a, b, 0.35 * t + 0.65 * liso(t)); // nunca de todo parada: o mínimo é 35%
-    }
-    acc += n;
-  }
-  return 1;
-}
+// A rota (F1, F2, F3), o ritmo da rolagem (TRECHOS, TELAS) e o progresso moram em viagem-comum.ts (as decisões 74 e 83): a
+// viagem provisória do HTML e o motor dos quadros (ilhas/viagem-quadros.ts) precisam deles sem o three.js.
 
 /** Baixa um dos arquivos da viagem (gravados em gzip: o servidor não comprime o binário) e o devolve descomprimido. */
 /** Devolve a vez ao navegador entre os passos da montagem: nenhum vira uma tarefa longa só (a parte BA; antes, 416 ms
@@ -171,7 +164,10 @@ export function normaisIndexadas(pos: Float32Array, idx: ArrayLike<number>) {
  * Monta a viagem nas peças dadas e a liga à rolagem. Resolve depois do primeiro quadro pronto (a ilha só então troca a
  * reserva pela viagem); devolve a função que desliga tudo.
  */
-export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, aoPerderContexto: () => void) {
+export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, aoPerderContexto: () => void, opcoes: { gravar?: number } = {}) {
+  // a gravação dos quadros (a decisão 83): a densidade fixa, o antisserrilhado, o buffer guardado para a leitura, sem o
+  // dia e a noite (a carta apaga a noite até a passagem) e sem o laço da rolagem; a ferramenta chama window.__viagem
+  const gravar = opcoes.gravar;
   // a seção muda a cada volta a / (religar, abaixo); o canvas, não: é o mesmo, recolocado na página nova pela ilha
   let { jornada, ponto, rotulo } = pecas;
   const { canvas } = pecas;
@@ -188,8 +184,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // ---- O desenho ---------------------------------------------------------------------------------------------------
   // com alfa: no começo, atrás do globo, aparece o fundo da capa (o do palco, viagem.module.css), e o marinho entra aos poucos
   // o antisserrilhado só na qualidade cheia (lib/qualidade.ts): é o maior custo de memória da GPU numa tela grande
-  const comAntisserrilhado = nivel() === 2;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: comAntisserrilhado, logarithmicDepthBuffer: false, powerPreference: "high-performance" });
+  const comAntisserrilhado = gravar !== undefined || nivel() === 2;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: comAntisserrilhado, logarithmicDepthBuffer: false, powerPreference: "high-performance", preserveDrawingBuffer: gravar !== undefined });
   renderer.setClearColor(NAVY, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cena = new THREE.Scene();
@@ -224,7 +220,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       vec3 pObj = ( position.y < 0.5 ) ? instanceStart : instanceEnd;
       vMundo = ( modelMatrix * vec4( pObj, 1.0 ) ).xyz;
       vec3 nM = normalize( vMundo - uCentro );
-      vDia = ${dia ? "0.4 + 0.6 * smoothstep( -0.1, 0.05, dot( nM, uSol ) )" : "1.0"};
+      vDia = ${dia && gravar === undefined ? "0.4 + 0.6 * smoothstep( -0.1, 0.05, dot( nM, uSol ) )" : "1.0"};
       ${
         tom
           ? `vec3 nV = normalize( ( viewMatrix * vec4( nM, 0.0 ) ).xyz );
@@ -1429,6 +1425,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   let chegada = 0;
   const balcao = [0, 0]; // o pé do celular no tampo, na tela, com o palco preso
   let emVoo = false;
+  const sobre = { x: 0, y: 0, o: 0, r: 0 }; // o ponto e o rótulo do último quadro (para a gravação)
   function voar(y: number) {
     if (!voo || !real) return;
     const mostra = jornada.dataset.parada === undefined && chegada > 0 && y < Yh;
@@ -1487,7 +1484,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     // o globo segue em volta da abertura até o disco cobrir a tela (a rodada 5, item 3: entre 0,15 e 0,55, ele se apagava com o
     // disco ainda pequeno, e a câmera parecia se afastar)
     U.uFora.value = 1 - liso(seg(raio / RMAX, 0.45, 0.85));
-    renderer.setClearAlpha(liso(seg(p, 0.04, F1)));
+    renderer.setClearAlpha(gravar !== undefined && p < F1 ? 0 : liso(seg(p, 0.04, F1)));
     // a altura sobre a Terra (e não o z do plano local de Icaraí, que fica negativo com a câmera do outro lado do globo)
     const z = camera.position.distanceTo(CENTRO) - R;
     globo.visible = z > 12000;
@@ -1532,9 +1529,13 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     const vis = (1 - liso(seg(p, F2 - 0.04, F2 + 0.05))) * perto(lonAgora);
     ponto.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) scale(${(0.6 + 0.4 * vis).toFixed(3)})`;
     ponto.style.opacity = vis.toFixed(3);
+    sobre.x = x;
+    sobre.y = yy;
+    sobre.o = vis;
     rotulo.style.transform = `translate3d(${(x + 16).toFixed(1)}px,${yy.toFixed(1)}px,0)`; // à direita do ponto, como na capa
     // o rótulo sai antes do ponto e depressa: no meio da saída do ponto, sobre o relevo, ele ficava a ~1,4:1 (a parte BJ)
-    rotulo.style.opacity = (vis * liso(seg(p, 0.005, 0.04)) * (1 - liso(seg(p, F2 - 0.07, F2 - 0.045)))).toFixed(3);
+    sobre.r = vis * liso(seg(p, 0.005, 0.04)) * (1 - liso(seg(p, F2 - 0.07, F2 - 0.045)));
+    rotulo.style.opacity = sobre.r.toFixed(3);
     // o fim (a decisão 52): o celular acende em pé no meio do tampo do balcão, na chegada
     chegada = liso(seg(p, 0.95, 1));
     if (chegada > 0) {
@@ -1614,7 +1615,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     Y0 = mesa.matches ? Math.round(156 * K) : passagemNoCelular(); // no celular, as ações da capa fora da tela (a decisão 82)
     // a densidade no orçamento de pixels da qualidade (igual até 1440 × 900 a DPR 2); no celular, até 1,5 (a decisão 72:
     // de 1,32 para 0,74 milhão de pixels no iPhone, com o traço um pouco mais macio; o antisserrilhado fica)
-    renderer.setPixelRatio(mesa.matches ? dprPara(W, vh) : Math.min(1.5, dprPara(W, vh)));
+    renderer.setPixelRatio(gravar ?? (mesa.matches ? dprPara(W, vh) : Math.min(1.5, dprPara(W, vh))));
     renderer.setSize(W, vh, false);
     camera.aspect = W / vh;
     jornada.style.setProperty("--altura-da-viagem", `${Math.round(Y0 + (TELAS + 1) * vh)}px`);
@@ -1703,6 +1704,38 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     alvoDoAquecimento.dispose();
     completo = true;
     jornada.dataset.completa = "1"; // para a conferência (a régua e os testes esperam a viagem inteira)
+    // a gravação (a decisão 83): a ferramenta pede cada quadro pelo avanço v (as telas que andam) e recebe a imagem do
+    // canvas, o ponto e o rótulo de Niterói e o pé do celular no balcão, na tela desta janela
+    if (gravar !== undefined)
+      (window as unknown as { __viagem: unknown }).__viagem = {
+        view: { ...VIEW },
+        avanco: AVANCO,
+        quadro(v: number, semImagem = false) {
+          const u = rolagemDe(v);
+          const p = progresso(u);
+          lonInicio = LON_FINAL;
+          desenhar(p, Y0 + u * vh);
+          // o alinhamento (viagem-quadros.ts): até F1, o círculo do globo na tela (o centro e o raio, do ângulo que a esfera
+          // ocupa vista da câmera); depois, o foco da câmera e a escala ali
+          const tela = (v: THREE.Vector3) => [(v.x * 0.5 + 0.5) * VIEW.W, (-v.y * 0.5 + 0.5) * VIEW.H];
+          let globo: number[] | null = null;
+          let foco: number[] | null = null;
+          if (p <= F1) {
+            const d = camera.position.distanceTo(CENTRO);
+            const [x, y] = tela(_proj.copy(CENTRO).project(camera));
+            const r = ((VIEW.H / 2) * Math.tan(Math.asin(Math.min(1, R / d)))) / Math.tan((camera.fov / 2) * RAD);
+            globo = [x, y, r];
+          } else {
+            // o alvo da câmera (Niterói, a origem, até F3; na rua, o ponto da rota) e a escala ali: os px de 1 m para a
+            // direita da câmera, na distância do alvo (a decisão 85: também no voo baixo, na rua e na loja)
+            const [x, y] = tela(_proj.copy(_alvo).project(camera));
+            const direita = _u.setFromMatrixColumn(camera.matrixWorld, 0);
+            const [x1, y1] = tela(_proj.copy(_alvo).add(direita).project(camera));
+            foco = [x, y, Math.hypot(x1 - x, y1 - y)];
+          }
+          return { p, png: semImagem ? "" : canvas.toDataURL("image/png"), ponto: [sobre.x, sobre.y, sobre.o, sobre.r], balcao: chegada > 0 ? [balcao[0], balcao[1], chegada] : null, globo, foco };
+        },
+      };
     // o quadro de agora, agora sem o limite da parada do globo
     ultimo = -1;
     pedir();
@@ -1749,7 +1782,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     }
     emVoo = false;
   };
-  ouvir();
+  if (gravar === undefined) ouvir();
   medir();
   // o alvo do celular (a decisão 52) depende das fontes no leiaute dos Destaques do celular: mede de novo quando chegam
   void document.fonts?.ready.then(() => !sinal.aborted && aoMudar());

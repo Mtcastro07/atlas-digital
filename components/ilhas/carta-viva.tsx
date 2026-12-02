@@ -3,7 +3,8 @@
 // O motor do início (o contrato da construção, seção 4.14): o protótipo N5 (direcao/prototipos/n5/inicio.html, o terceiro
 // script), portado, com a redução de N4-reducao.md (seção 4.2) e a passada quieta (a regra 2.1 de N4-quieta.md). Os nove
 // efeitos: (1) o giro do globo em 24 passos de 15°, de 100 ms, os três últimos de 170, 250 e 340 ms, sem interpolação
-// (desde a parte Z, 25.11.2026, o giro perpétuo também na mesa, como no celular: VOLTA, abaixo);
+// (desde a parte Z, 25.11.2026, o giro perpétuo também na mesa, como no celular; desde a decisão 84, 01.12.2026, o globo
+// fica parado, de frente para Niterói, e a viagem em quadros é o movimento);
 // (2) o meridiano da frente aceso a cada passo; (3) o pouso do ponto (scale de 0,4 a 1) e do rótulo "Niterói"; (4) o
 // desdobrar do globo na carta, na rolagem da capa aos Destaques, sem seção presa; (5) a carta contínua até os Passos, que
 // se apaga antes do Orçamento; (6) o ponto de bronze, um só, que narra a régua, o trilho, a rota do Orçamento (a parte
@@ -28,7 +29,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { globoDaCapa, subsolar } from "@/lib/globo-da-capa";
-import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro, nivel } from "@/lib/qualidade";
+import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro } from "@/lib/qualidade";
 import { EVENTO_DO_MOVIMENTO, menosMovimento } from "@/lib/menos-movimento";
 
 import css from "./carta-viva.module.css";
@@ -51,7 +52,6 @@ import {
   criarPintor,
   dlNit,
   lerp,
-  norm,
   orto,
   prepararGeo,
   ss,
@@ -64,10 +64,6 @@ import {
 import type { Pedido, Resposta } from "./carta-viva.worker";
 
 
-// O giro perpétuo, uma volta a cada 24 s, a partir da orientação do pôster (no celular, desde a parte W, 24.11.2026;
-// decisoes.md, item 17; na mesa, desde a parte Z, 25.11.2026, item 20, no lugar dos 24 passos de 15° e do pouso): o ponto
-// e "Niterói" acompanham o globo e só aparecem quando ele passa pela frente (o lugar da tela).
-const VOLTA = 24000;
 // O itinerário dos Passos (o esboço A da mesa 5): o raio dos dois cantos do traço; a rolagem, menos o topo da cena, em
 // que o ponto para em cada estação (o paralelo a 760, 630, 500 e 370 px numa janela de 900); a saída, da 04 ao pé.
 const RAIO = 40;
@@ -160,11 +156,6 @@ const smin = (a: number, b: number, k = 24) => {
   const m = Math.min(a, b);
   return m - k * Math.log(Math.exp((m - a) / k) + Math.exp((m - b) / k));
 };
-/** De 1 (Niterói exatamente na frente) a 0 (a 12° dela): o ponto acende a cada volta, ao passar pela frente (a parte AA,
- * 25.11.2026; decisoes.md, item 23: "faça com que ele volte a acender"). */
-const acende = (lon: number) => 1 - ss(0, 12, Math.abs(norm(lon - LON_FINAL)));
-/** De 1 (Niterói no lugar da tela) a 0 (a mais de 32° dele): o ponto e o rótulo só se mostram perto da frente. */
-const perto = (lon: number) => 1 - ss(18, 32, Math.abs(norm(lon - LON_FINAL)));
 
 
 
@@ -312,7 +303,6 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
   let geo: GeoPronta | null = null;
   let M: Medidas | null = null;
   let jornadaDaViagem: HTMLElement | null = null;
-  let ultimoGiro = 0; // o último quadro do giro mandado ao worker (pintarGiro) // a seção da viagem, para ler se ela já desenha (data-pronta)
   let furos: HTMLCanvasElement | null = null;
   let chaveDaMascara = "";
   let dpr = 1;
@@ -326,23 +316,9 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
 
   const q = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
   const parado = () => menosMovimento() || html.classList.contains("ambiente-pausado");
-  // o giro: o tempo girado (só conta com o globo girando à vista) e o último quadro (null: o laço descansou)
-  let girado = 0;
-  let ultimo: number | null = null;
   // O dia e a noite na hora em que a página abre (a adição 15): o ponto subsolar, fixo durante a visita.
   const sol = subsolar(new Date());
   const doSol = { lon: sol.lon, seno: Math.sin(sol.lat * RAD), cosseno: Math.cos(sol.lat * RAD) };
-  // O globo ao dedo e ao ponteiro (a parte AF; a adição 12). No celular: os graus somados pelo dedo e pela inércia ao giro
-  // (arrasto), a velocidade da inércia (em graus por ms), o toque em curso e a volta a Niterói, que termina com o ponto aceso,
-  // parado por um instante (segura), antes de o giro seguir. Na mesa: a volta do globo para o lado do ponteiro (inclina, em
-  // graus, que persegue o alvo).
-  let arrasto = 0;
-  let inercia = 0;
-  let toque: { id: number; x: number; y: number; t: number; gira: boolean } | null = null;
-  let volta: { de: number; t0: number } | null = null;
-  let segura = 0;
-  let inclina = 0;
-  let alvoInclina = 0;
   // a caixa do globo na página, no celular (o canvas só a cobre); null na mesa, onde o canvas cobre a tela
   let caixaCel: { x: number; y: number; w: number; h: number } | null = null;
   let mascara: typeof MASCARA | typeof MASCARA_CELULAR = MASCARA;
@@ -495,7 +471,10 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     giro = t;
     t.ouvinte = (r) => {
       if (r.tipo === "pronto") folhaDoGiroLivre = true;
-      else if (r.tipo === "desenhou") visto = Math.max(visto, r.n);
+      else if (r.tipo === "desenhou") {
+        visto = Math.max(visto, r.n);
+        if (!noWorker) pedir(); // a troca do pôster (ou do canvas daqui) pelo do worker, no quadro seguinte
+      }
       else voltarAoPrincipal(); // falhou ou erro: o fio principal assume no próximo quadro
     };
     if (cena) refazerCena(canvas.width, canvas.height);
@@ -597,16 +576,9 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
    * Um quadro do giro parado (o globo no alto, sem a carta): no worker, quando ele tem a cena; até ele mostrar dois
    * quadros desta vez, também aqui, e é o canvas daqui que fica à vista (a troca não pisca nem volta no tempo).
    */
-  function pintarGiro(e: Estado) {
+  function pintarGiro(e: Estado, posterVale: boolean) {
     if (giro && folhaDoGiroLivre && cenaNoGiro && e.alfaCarta <= 0.002) {
       if (desde < 0) desde = nGiro + 1;
-      // O giro a 30 quadros por segundo só no aparelho que já desceu de qualidade (lib/qualidade.ts; decisões 76 e 82). Na
-      // decisão 76, o giro foi a 30 em todo aparelho (parado na capa, ele gastava por segundo 223 ms de CPU no worker e
-      // 263 no processo da GPU, no Apple M5); o condutor, no iPhone, sentiu a falta da suavidade (decisão 82): na
-      // qualidade cheia, volta aos 60. O ângulo segue o relógio (girado): a velocidade da volta é a mesma nos dois.
-      const agora = performance.now();
-      if (nivel() < 2 && agora - ultimoGiro < 30) return void (noWorker && mostrar(true));
-      ultimoGiro = agora;
       giro.w.postMessage({ tipo: "quadro", n: ++nGiro, e } satisfies Pedido);
       if (visto > desde) {
         noWorker = true;
@@ -615,7 +587,9 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
         return;
       }
     } else desde = -1;
-    if (!semWorker && !noWorker) {
+    // até o worker mostrar o primeiro quadro, o pôster, que é o globo parado no alto; na rolagem, ele sairia do lugar com a
+    // página (o globo fica preso à tela): o quadro é daqui
+    if (!semWorker && !noWorker && posterVale) {
       if (poster) poster.style.opacity = "";
       mostrar(false, false);
       return;
@@ -625,7 +599,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
   }
 
   // ---- o quadro: a rolagem e o relógio do giro decidem o estado ----
-  function quadro(agora: number) {
+  function quadro() {
     pedido = 0;
     if (!vivo || !M || !geo) return;
     marcarQuadro();
@@ -637,26 +611,26 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     const pronta = jornadaDaViagem?.dataset.pronta === "1";
     const f = (vg ? vg.fimDaCapa : T.destaques) / 900; // as faixas do N5 foram medidas numa capa de 900 px
 
-    // 1. o giro perpétuo. O tempo só conta com o globo girando à vista: no celular, com a caixa dele na tela; na mesa, no
-    // alto da página (lá, a rolagem é o desdobrar: a volta espera parada e continua de onde estava na volta ao alto).
+    // 1. O globo parado (a decisão 84, 01.12.2026): de frente para Niterói, a orientação do pôster e do primeiro quadro
+    // da viagem, sem o giro perpétuo, o dedo e a volta para o lado do ponteiro (as partes W, Z e AF; a adição 12). A noite
+    // da hora da visita fica (a adição 15). No alto, ele se desenha no worker (o pôster fica à vista até o primeiro quadro
+    // dele), e só a rolagem e a medida pedem outro: nenhum laço contínuo enquanto se lê a capa.
     // Com a viagem, no celular (a decisão 82), como na mesa: do primeiro gesto até Y0 (as ações da capa fora da tela;
-    // viagem-comum.ts, passagemNoCelular), e depois disso enquanto a viagem carrega, o globo fica no lugar da tela e segue
-    // girando, e o texto e as ações sobem por cima dele; em Y0, com a viagem pronta, ela o assume. Até a decisão 82, ela o
-    // assumia no primeiro gesto e já o ampliava com as ações ainda na tela (o print do condutor, no iPhone)
+    // viagem-comum.ts, passagemNoCelular), e depois disso enquanto a viagem carrega, o globo fica no lugar da tela, e o
+    // texto e as ações sobem por cima dele; em Y0, com a viagem pronta, ela o assume.
     const assumiu = !!vg && pronta && y >= vg.Y0;
     const segue = !mesa.matches && !!vg && y > 4 && !assumiu;
-    const girando = mesa.matches ? y <= 4 : !!caixaCel && ((y < caixaCel.y + caixaCel.h && !(vg && y > 4)) || segue);
-    const dt = ultimo !== null ? Math.min(agora - ultimo, 100) : 0;
-    // o giro só anda solto: sem o dedo, sem a inércia, sem a volta a Niterói e fora do instante em que o ponto fica aceso
-    if (!toque?.gira && inercia === 0 && !volta && agora >= segura && (semWorker || noWorker)) girado += dt;
-    ultimo = girando ? agora : null;
-    const lonGiro = norm(LON_FINAL - (girado / VOLTA) * 360);
+    const noAlto = mesa.matches ? y <= 4 : !!caixaCel && y < caixaCel.y + caixaCel.h && !(vg && y > 4);
+    globoDaCapa.lon = LON_FINAL;
 
-    // No celular (a parte E; desde a parte W, perpétuo): só o giro, no lugar da capa. Com a capa fora da tela, nada se
-    // pede (a rolagem acorda o laço), e o tempo parado não conta: a volta continua de onde estava.
+    // No celular (a parte E): só o globo, no lugar da capa. Com a capa fora da tela, nada se desenha.
     if (!mesa.matches) {
       const cx = caixaCel;
-      if (segue && cx) {
+      // o quadro na coordenada do canvas (a caixa do globo na página), e não da tela: a rolagem não entra no desenho
+      const estCel: Estado | null = cx
+        ? { y: cx.y, lon0: LON_FINAL, t: 0, s: R * RAD, anc: { x: G0.x - cx.x, y: G0.y - cx.y }, oc: { x: C0.x - cx.x, y: C0.y - cx.y }, alfaCarta: 0, acesa: null, globo: true }
+        : null;
+      if (segue && estCel) {
         // o globo no lugar da tela: os canvases passam a fixos pelo CSS (data-segura), sem script por quadro (no iOS,
         // mexidos pelo script, eles vinham atrás da rolagem de inércia); o ponto e "Niterói", que rolam com a página, saem
         segurar(true);
@@ -664,10 +638,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
         narrador.style.opacity = "0";
         acender(0);
         if (rotulo) rotulo.style.opacity = "0";
-        const lon0 = norm(lonGiro + arrasto);
-        globoDaCapa.lon = lon0;
-        pintarGiro({ y: cx.y, lon0, t: 0, s: R * RAD, anc: { x: G0.x - cx.x, y: G0.y - cx.y }, oc: { x: C0.x - cx.x, y: C0.y - cx.y }, alfaCarta: 0, acesa: null, globo: true, guardar: false });
-        pedir();
+        pintarGiro(estCel, false);
         return;
       }
       if (vg && y > 4) {
@@ -684,64 +655,30 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       }
       if (vg) opacidade("1");
       segurar(false);
-      if (!cx || !girando) return; // fora da tela, o último quadro fica no canvas (que rola junto) e o laço descansa
-      // o dedo (a adição 12): solto, o globo segue com a inércia, que se apaga em ~0,4 s; parada, ele volta a Niterói pelo
-      // caminho mais curto, em 1,1 s, e o ponto fica aceso 1,4 s antes de o giro seguir de lá
-      if (!toque?.gira && inercia !== 0) {
-        arrasto += inercia * dt;
-        inercia *= Math.exp(-dt / 380);
-        if (Math.abs(inercia) < 0.004) {
-          inercia = 0;
-          volta = { de: norm(lonGiro + arrasto - LON_FINAL), t0: agora };
-          girado = 0;
-          arrasto = 0;
-        }
-      }
-      let lon0 = norm(lonGiro + arrasto);
-      if (volta) {
-        const k = ss(0, 1100, agora - volta.t0);
-        lon0 = norm(LON_FINAL + volta.de * (1 - k));
-        if (k >= 1) {
-          volta = null;
-          segura = agora + 1400;
-        }
-      }
-      globoDaCapa.lon = lon0;
+      if (!estCel || !noAlto) return; // fora da tela, o último quadro fica no canvas (que rola junto)
       if (poster) poster.style.opacity = "0";
-      // o quadro na coordenada do canvas (a caixa do globo na página), e não da tela: a rolagem não entra no desenho
-      const est = { y: cx.y, lon0, t: 0, s: R * RAD, anc: { x: G0.x - cx.x, y: G0.y - cx.y }, oc: { x: C0.x - cx.x, y: C0.y - cx.y }, alfaCarta: 0, acesa: null, globo: true, guardar: false };
-      pintarGiro(est);
-      // o ponto e "Niterói" andam com o globo e só se mostram perto do lugar da tela (fora dele, cruzariam as ações);
-      // o ponto, como o canvas, fica na página (absolute no <body>)
-      const o = orto(NIT.lat, NIT.lon, lon0);
-      const o0 = orto(NIT.lat, NIT.lon, LON_FINAL);
-      const p = perto(lon0).toFixed(3);
+      pintarGiro(estCel, true);
+      // o ponto e "Niterói", de frente, no lugar da tela; o ponto, como o canvas, fica na página (absolute no <body>)
+      const o = orto(NIT.lat, NIT.lon, LON_FINAL);
       narrador.style.transform = `translate3d(${(C0.x + R * o.x).toFixed(1)}px,${(C0.y - R * o.y).toFixed(1)}px,0)`;
-      narrador.style.opacity = p;
-      acender(acende(lon0));
+      narrador.style.opacity = "1";
+      // de frente, o ponto aceso (a parte AA); com a viagem, sem o brilho: no primeiro gesto, o ponto dela (o mesmo desenho,
+      // sem brilho) toma o lugar deste, preso ao globo parado (a decisão 85)
+      acender(vg ? 0 : 1);
       if (rotulo) {
-        rotulo.style.transform = `translate3d(${(R * (o.x - o0.x)).toFixed(1)}px,${(R * (o0.y - o.y)).toFixed(1)}px,0)`;
-        rotulo.style.opacity = p;
+        rotulo.style.transform = "translate3d(0px,0px,0)";
+        rotulo.style.opacity = "1";
       }
       if (claro) claro.style.opacity = "0";
-      pedir();
       return;
     }
 
-    // Na mesa, ao descer, o globo se volta para Niterói (a orientação do pôster) enquanto se desdobra; o rótulo anda com
-    // ele, como no celular, e some antes de o ponto sair do lugar (ele parte em 30 f; a etapa 8)
-    // o globo se volta um pouco para o lado do ponteiro (a adição 12), só no alto: some com o desdobrar
-    inclina += (alvoInclina - inclina) * Math.min(1, dt / 220);
-    // com a viagem, a volta acaba quando ela assume o globo, parado no lugar e de frente para Niterói (Y0)
-    const vira = vg ? ss(4, vg.Y0, y) : ss(4, 240 * f, y);
-    const lonCapa = norm(LON_FINAL + norm(lonGiro - LON_FINAL) * (1 - curva(vira)) - inclina * (1 - vira));
-    globoDaCapa.lon = lonCapa;
-    const naFrente = perto(lonCapa);
+    // Na mesa, de frente para Niterói desde o alto; o rótulo some antes de o ponto sair do lugar (ele parte em 30 f; a etapa 8)
+    const lonCapa = LON_FINAL;
+    const naFrente = 1;
     if (rotulo) {
-      const o = orto(NIT.lat, NIT.lon, lonCapa);
-      const o0 = orto(NIT.lat, NIT.lon, LON_FINAL);
-      rotulo.style.transform = `translate3d(${(R * (o.x - o0.x)).toFixed(1)}px,${(R * (o0.y - o.y)).toFixed(1)}px,0)`;
-      rotulo.style.opacity = String(naFrente * (1 - ss(4, 30 * f, y)));
+      rotulo.style.transform = "translate3d(0px,0px,0)";
+      rotulo.style.opacity = String(1 - ss(4, 30 * f, y));
     }
 
     // 2. a carta
@@ -757,7 +694,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       if (y < vg.Y0 || !pronta) {
         const o = orto(NIT.lat, NIT.lon, lonCapa);
         nit = { x: C0.x + R * o.x, y: C0.y - R * o.y };
-        est = { y, lon0: lonCapa, t: 0, s: SW, anc: G0, oc: C0, alfaCarta: 0, acesa: null, globo: true, guardar: false };
+        est = { y, lon0: lonCapa, t: 0, s: SW, anc: G0, oc: C0, alfaCarta: 0, acesa: null, globo: true };
       } else {
         nit = { x: regua.x, y: regua.y - y };
         est = { y, lon0: LON_FINAL, t: 1, s: S_DESTAQUES, anc: nit, oc: C0, alfaCarta: y > T.destaques - H ? 1 : 0, acesa: null, globo: false };
@@ -793,8 +730,10 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     // com a viagem, na mesa: o globo daqui se apaga sobre o dela nos 120 px antes da passagem (ilhas/viagem-motor.ts, ANTES)
     if (vg) opacidade(String(pronta && y < vg.Y0 ? 1 - ss(vg.Y0 - 120, vg.Y0, y) : 1));
     if (y < passosFim) {
-      // parado no alto, o giro vai ao worker (a parte BF); a rolagem e a carta ficam aqui, presas à rolagem
-      if (girando) pintarGiro(est);
+      // o globo parado vai ao worker (a parte BF): no alto e, com a viagem, até ela o assumir (com o traço guardado, cada
+      // quadro da rolagem só refaz a máscara do título; antes, a volta para Niterói refazia a hachura inteira a cada
+      // quadro, aqui, até ~170 ms a 4×); a carta, que se desdobra, fica aqui, presa à rolagem
+      if (noAlto || (vg && est.globo && est.t === 0)) pintarGiro(est, noAlto);
       else {
         desde = -1;
         mostrar(false, desenhar(est));
@@ -853,14 +792,12 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     narrador.style.transform = `translate3d(${ps.x.toFixed(1)}px,${ps.y.toFixed(1)}px,0)`;
     // G4 (etapa 7): o ponto só se vê sobre a carta e as peças que ele narra (a régua e o traço dos Passos).
     narrador.style.opacity = String(y < T.destaques ? naFrente : o);
-    acender(y < T.destaques ? acende(lonCapa) * (1 - ss(4, 30 * f, y)) : 0);
+    acender(y < T.destaques ? 1 - ss(4, 30 * f, y) : 0);
     const py = ps.y + y; // a tinta do ponto troca na fronteira, em três amostras
     if (claro) claro.style.opacity = String(1 - ((escuroEm(py - 6) ? 1 : 0) + (escuroEm(py) ? 1 : 0) + (escuroEm(py + 6) ? 1 : 0)) / 3);
 
     // 5. o itinerário: o trecho andado, a luz, a tinta do título, o bronze do número e a passagem, pela mesma distância
     desenharItinerario(Math.max(0, D));
-
-    if (girando) pedir();
   }
 
   /** O quadro do itinerário, pela distância d sobre o traço (o esboço A da mesa 5): só transform e opacity. */
@@ -918,11 +855,6 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     eraParado = parado();
     if (eraParado) {
       vivo = false;
-      // a volta recomeça do pôster (é ele que fica à vista na pausa)
-      girado = 0;
-      ultimo = null;
-      arrasto = inercia = inclina = alvoInclina = segura = 0;
-      toque = volta = null;
       limparDom();
       M = null; // R6 (etapa 7): parado, o leiaute pode mudar sem medida (aoMudarLeiaute sai); na volta, mede-se de novo
       return;
@@ -948,7 +880,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     // depois da medida (a parte BE): juntas, com a montagem da página, passavam de 100 ms a 4× na volta a /
     window.setTimeout(() => {
       if (desligado || !vivo) return;
-      quadro(performance.now());
+      quadro();
       opacidade("1");
       html.classList.add("vivo");
     });
@@ -1010,59 +942,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
   const ro = new ResizeObserver(aoMudarLeiaute);
   const main = document.getElementById("conteudo");
   if (main) ro.observe(main);
-  // O globo ao dedo e ao ponteiro (a parte AF, 25.11.2026; decisoes.md, itens 28 e 29: a adição 12). No celular, o arrasto
-  // horizontal que começa sobre o globo (fora dos vínculos e dos botões) o gira; o vertical é a rolagem, que o navegador
-  // segue dando (touch-action: pan-y, com o zoom de pinça). Na mesa, o ponteiro só dá o alvo da volta (até 7°). Tudo só com
-  // o motor vivo: na pausa e com movimento reduzido, nada disso existe (vale o pôster).
-  const capa = q("[data-carta-cena='capa']");
-  if (capa) capa.style.touchAction = "pan-y pinch-zoom";
-  const aoTocar = (e: PointerEvent) => {
-    if (e.pointerType !== "touch" || !vivo || mesa.matches || !M || toque) return;
-    if ((e.target as Element).closest("a, button") || Math.hypot(e.pageX - M.C0.x, e.pageY - M.C0.y) > M.R * 1.15) return;
-    toque = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, gira: false };
-  };
-  const aoArrastar = (e: PointerEvent) => {
-    if (!toque || e.pointerId !== toque.id || !M) return;
-    const dx = e.clientX - toque.x;
-    if (!toque.gira) {
-      const dy = e.clientY - toque.y;
-      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) {
-        toque = null; // é a rolagem
-        return;
-      }
-      if (Math.abs(dx) < 8) return;
-      toque.gira = true;
-      // pego no meio da volta: o globo continua de onde está à vista
-      if (volta) arrasto = volta.de * (1 - ss(0, 1100, performance.now() - volta.t0));
-      volta = null;
-      inercia = 0;
-      segura = 0;
-    }
-    const graus = -(dx / M.R) / RAD;
-    arrasto += graus;
-    inercia = lerp(inercia, graus / Math.max(8, e.timeStamp - toque.t), 0.5);
-    toque.x = e.clientX;
-    toque.y = e.clientY;
-    toque.t = e.timeStamp;
-    pedir();
-  };
-  const aoSoltar = (e: PointerEvent) => {
-    if (!toque || e.pointerId !== toque.id) return;
-    const { gira, t } = toque;
-    toque = null;
-    if (!gira) return;
-    // o dedo parado antes de soltar não lança: a inércia mínima só dispara a volta a Niterói no quadro seguinte
-    if (e.timeStamp - t > 90 || Math.abs(inercia) < 0.0041) inercia = 0.0041 * (Math.sign(inercia) || 1);
-    pedir();
-  };
-  const aoMoverPonteiro = (e: PointerEvent) => {
-    if (e.pointerType === "mouse" || e.pointerType === "pen") alvoInclina = (e.clientX / window.innerWidth - 0.5) * 14;
-  };
-  capa?.addEventListener("pointerdown", aoTocar, { passive: true });
-  window.addEventListener("pointermove", aoArrastar, { passive: true });
-  window.addEventListener("pointerup", aoSoltar);
-  window.addEventListener("pointercancel", aoSoltar);
-  window.addEventListener("pointermove", aoMoverPonteiro, { passive: true });
+  // O globo ao dedo e ao ponteiro (a parte AF; a adição 12) saiu com o giro (a decisão 84): o globo fica parado.
   window.addEventListener("scroll", aoRolar, { passive: true });
   window.addEventListener("resize", aoMudarLeiaute);
   window.addEventListener(EVENTO_DA_QUALIDADE, aoMudarLeiaute);
@@ -1084,12 +964,6 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     window.clearTimeout(espera);
     observador.disconnect();
     ro.disconnect();
-    capa?.removeEventListener("pointerdown", aoTocar);
-    if (capa) capa.style.touchAction = "";
-    window.removeEventListener("pointermove", aoArrastar);
-    window.removeEventListener("pointerup", aoSoltar);
-    window.removeEventListener("pointercancel", aoSoltar);
-    window.removeEventListener("pointermove", aoMoverPonteiro);
     window.removeEventListener("scroll", aoRolar);
     window.removeEventListener("resize", aoMudarLeiaute);
     window.removeEventListener(EVENTO_DA_QUALIDADE, aoMudarLeiaute);

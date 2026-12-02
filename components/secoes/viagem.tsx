@@ -33,9 +33,12 @@ export function Viagem({ children }: { children: React.ReactNode }) {
         <span data-viagem="rotulo" data-texto={contato.cidade} className={css.rotulo} />
       </div>
       {/* a decisão 52 (27.11.2026): no fim, o celular dos Destaques aceso no balcão; com a rolagem, ele voa até o lugar dele
-          na página e lá o entrega (o motor). Fora da árvore: o dos Destaques é o que se lê */}
-      <div aria-hidden="true" data-viagem="voo" className={css.voo}>
-        <Celular {...celularDoDemonstrativo} alt="" className={destaques.aparelho} />
+          na página e lá o entrega (o motor). Fora da árvore: o dos Destaques é o que se lê. Desde a decisão 87, num trilho
+          preso à tela como o palco (e solto com ele): a rolagem nativa o carrega, e o script só faz o caminho */}
+      <div className={css.trilho}>
+        <div aria-hidden="true" data-viagem="voo" className={css.voo}>
+          <Celular {...celularDoDemonstrativo} alt="" className={destaques.aparelho} />
+        </div>
       </div>
       <div className={css.sobre}>{children}</div>
       <script dangerouslySetInnerHTML={{ __html: PROVISORIA }} />

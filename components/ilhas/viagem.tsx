@@ -9,6 +9,9 @@
 // capa), então "perto dela" é o primeiro gesto de rolagem, ou, para quem lê a capa, a chegada já assentada (CALMA ms sem
 // tarefa longa, e o ocioso). Quem rola antes de ela ficar pronta desce pela reserva (o balcão parado), e a viagem entra no
 // meio da descida, assim que fica pronta (a parte BI; `entrar`, abaixo).
+// Desde a decisão 83 (01.12.2026), o motor é o dos quadros gravados (ilhas/viagem-quadros.ts, um canvas 2D, sem WebGL),
+// e os quadros começam a descer no load. O motor 3D (ilhas/viagem-motor.ts, com o three.js) só entra com ?gravar=<densidade>
+// no endereço, para a ferramenta que grava os quadros (ferramentas/viagem/gravar-quadros.mjs).
 
 import { useEffect } from "react";
 
@@ -16,13 +19,21 @@ import { EVENTO_DO_MOVIMENTO, menosMovimento } from "@/lib/menos-movimento";
 import { quandoOcioso } from "@/lib/ocioso";
 
 import { rolagem } from "./rolagem-suave";
-import { dadosDaViagem, TELAS, viagemProvisoria } from "./viagem-comum";
+import { conjuntoPara, dadosDaViagem, quadrosDaViagem, TELAS, viagemProvisoria } from "./viagem-comum";
 
-// O teste do WebGL 2 uma vez por visita (a parte BE): cada contexto de teste custava de 17 a 120 ms a 4× a cada volta a /,
-// e os contextos esquecidos contam no limite do navegador até o coletor passar.
+// A gravação dos quadros (a decisão 83): a densidade pedida no endereço, ou null no site.
+const densidadeDaGravacao = () => {
+  const g = Number(new URLSearchParams(location.search).get("gravar"));
+  return g > 0 ? g : null;
+};
+// O teste do WebGL 2 uma vez por visita (a parte BE), só para a gravação: cada contexto de teste custava de 17 a 120 ms a
+// 4× a cada volta a /, e os contextos esquecidos contam no limite do navegador até o coletor passar. No site, os quadros
+// pedem só o canvas 2D, o createImageBitmap e a leitura aos poucos (o AVIF, o motor confere abrindo o primeiro quadro).
 let temWebgl2: boolean | null = null;
 function podeDesenhar() {
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return false;
+  if (typeof createImageBitmap === "undefined" || typeof ReadableStream === "undefined") return false;
+  if (densidadeDaGravacao() === null) return true;
   if (typeof DecompressionStream === "undefined") return false;
   if (temWebgl2 === null) {
     try {
@@ -169,8 +180,13 @@ export function IlhaDaViagem() {
         volta.motor.desligar();
       }
       const alvo = canvas!;
-      import(/* webpackPrefetch: true */ "./viagem-motor")
-        .then(({ iniciarViagem }) => iniciarViagem({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal, aoPerder))
+      const gravar = densidadeDaGravacao();
+      // o motor 3D só na gravação, sem o prefetch: o three.js não desce para o visitante
+      const iniciar: Promise<Motor> =
+        gravar !== null
+          ? import("./viagem-motor").then(({ iniciarViagem }) => iniciarViagem({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal, aoPerder, { gravar }))
+          : import(/* webpackPrefetch: true */ "./viagem-quadros").then(({ iniciarQuadros }) => iniciarQuadros({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal));
+      iniciar
         .then((m) => {
           motor = m;
           aplicar();
@@ -192,8 +208,13 @@ export function IlhaDaViagem() {
       aplicar();
     };
     const aoCarregar = () => {
-      // os dados (2,5 MB) começam a descer já no load, sem montar nada: o motor os pega prontos (viagem-comum.ts)
-      if (jornada.dataset.viva === "1" && !guardado) dadosDaViagem();
+      // os quadros (os dados do motor 3D, na gravação) começam a descer já no load: o motor os pega a caminho (viagem-comum.ts)
+      if (jornada.dataset.viva === "1" && !guardado) {
+        if (densidadeDaGravacao() !== null) dadosDaViagem();
+        else quadrosDaViagem(conjuntoPara(window.innerWidth, window.innerHeight));
+      }
+      // na gravação, o motor entra já, sem esperar gesto nem calma
+      if (densidadeDaGravacao() !== null) return void aplicar();
       // de volta a /, o motor guardado não monta nada (a parte BE): entra como antes, no ocioso
       if (guardado) return void (cancelar = quandoOcioso(aplicar));
       GESTOS.forEach((g) => window.addEventListener(g, perto, { passive: true }));

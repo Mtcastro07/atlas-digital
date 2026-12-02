@@ -25,8 +25,56 @@ export const TRECHOS: [number, number, number][] = [
 ];
 export const TELAS = TRECHOS.reduce((s, t) => s + t[0], 0);
 
-// ---- O download dos dados, um só na visita -----------------------------------------------------------------------------
-// A ilha o começa no load (a decisão 74), e o motor, quando chega, pega as mesmas promessas. Em etapas (a decisão 79): o
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const liso = (t: number) => t * t * (3 - 2 * t);
+
+/** O progresso p da rota em u telas de rolagem depois da passagem: em cada trecho, nunca de todo parado (o mínimo, 35%). */
+export function progresso(u: number) {
+  let acc = 0;
+  for (const [n, a, b] of TRECHOS) {
+    if (u <= acc + n) {
+      const t = clamp((u - acc) / n);
+      return a + (b - a) * (0.35 * t + 0.65 * liso(t));
+    }
+    acc += n;
+  }
+  return 1;
+}
+
+// ---- O avanço: as telas de rolagem em que a imagem anda (a decisão 83) ----------------------------------------------------
+// Os quadros gravados (ilhas/viagem-quadros.ts) só cobrem os trechos que andam: nas paradas (o globo de frente para
+// Niterói, a porta, o balcão), a imagem fica no mesmo quadro. O avanço v conta só as telas desses trechos.
+export const AVANCO = TRECHOS.reduce((s, [n, a, b]) => s + (a === b ? 0 : n), 0);
+
+/** O avanço v (em telas que andam) na rolagem u (em telas depois da passagem). */
+export function avancoDe(u: number) {
+  let acc = 0;
+  let v = 0;
+  for (const [n, a, b] of TRECHOS) {
+    const aqui = Math.min(Math.max(u - acc, 0), n);
+    if (a !== b) v += aqui;
+    acc += n;
+  }
+  return v;
+}
+
+/** A rolagem u (em telas depois da passagem) do avanço v: o começo do trecho que anda, quando v cai na emenda de uma parada. */
+export function rolagemDe(v: number) {
+  let acc = 0;
+  let resto = Math.max(0, v);
+  for (const [n, a, b] of TRECHOS) {
+    if (a !== b) {
+      if (resto <= n) return acc + resto;
+      resto -= n;
+    }
+    acc += n;
+  }
+  return acc;
+}
+
+// ---- O download dos dados do motor 3D, um só na visita -------------------------------------------------------------------
+// Desde a decisão 83, só na gravação dos quadros (?gravar; a ferramenta os serve de ferramentas/viagem/dados/). A ilha o
+// começava no load (a decisão 74), e o motor, quando chegava, pegava as mesmas promessas. Em etapas (a decisão 79): o
 // globo primeiro (378 KB), que é tudo o que a viagem desenha no começo; o relevo (a grade e a máscara, 402 KB) e as curvas
 // (589 KB, no formato compacto de ferramentas/compactar-curvas.mjs) só depois dele, para não dividirem a banda. Antes,
 // um arquivo só de 2,17 MB e o globo, juntos. Os arquivos vão em gzip (o servidor não comprime o binário).
@@ -55,14 +103,116 @@ export function dadosDaViagem(): Dados {
   return dados;
 }
 
+// ---- Os quadros gravados (a decisão 83) ---------------------------------------------------------------------------------
+// A viagem não roda mais em 3D no aparelho: o motor 3D (viagem-motor.ts) gravou os quadros, e o site os desenha (viagem-
+// quadros.ts). Dois conjuntos, gravados em ferramentas/viagem/gravar-quadros.mjs: "celular" (em pé) e "mesa" (deitada).
+// Cada um num arquivo só, lido aos poucos: "QDR1", o tamanho do cabeçalho (uint32), o cabeçalho em JSON e as imagens, na
+// ordem do cabeçalho (primeiro um quadro a cada tantos, da rota inteira; depois os do meio), para a viagem andar inteira,
+// em passos largos, antes de o arquivo terminar.
+export type Conjunto = "celular" | "mesa";
+export type CabecaDosQuadros = {
+  conjunto: Conjunto;
+  /** o tamanho das imagens, em pixels, e a densidade da gravação (pixels da imagem por pixel CSS da janela gravada) */
+  w: number;
+  h: number;
+  densidade: number;
+  tipo: string;
+  /** a janela gravada, em px CSS: o tamanho e o globo da capa nela (o centro e o raio), de onde a viagem parte */
+  view: { W: number; H: number; cx: number; cy: number; r: number };
+  /** por quadro, em ordem: o avanço v, o progresso p, o ponto de Niterói [x, y, opacidade, a do rótulo], o pé do celular
+   *  no balcão [x, y, chegada] e o alinhamento da dissolução: até F1, o círculo do globo [x, y, raio]; de F1 a F2, o foco
+   *  em Niterói [x, y, px por 100 m]; tudo na janela gravada */
+  quadros: { v: number; p: number; ponto: [number, number, number, number]; balcao?: [number, number, number]; globo?: [number, number, number]; foco?: [number, number, number] }[];
+  /** a ordem dos quadros no arquivo e o tamanho de cada imagem, na mesma ordem */
+  ordem: number[];
+  tamanhos: number[];
+};
+export type Quadros = {
+  cabeca: Promise<CabecaDosQuadros>;
+  /** as imagens já chegadas, pelo índice do quadro */
+  imagens: (Blob | undefined)[];
+  /** avisa a cada imagem que chega */
+  ouvintes: Set<(i: number) => void>;
+  inteiro: Promise<void>;
+};
+const baixados = new Map<Conjunto, Quadros>();
+
+/** O conjunto para a janela: deitada, o da mesa; em pé, o do celular. */
+export const conjuntoPara = (w: number, h: number): Conjunto => (w >= h ? "mesa" : "celular");
+
+/** Os quadros de um conjunto, baixados uma vez na visita; numa falha, a próxima chamada tenta de novo. */
+export function quadrosDaViagem(conjunto: Conjunto): Quadros {
+  const ja = baixados.get(conjunto);
+  if (ja) return ja;
+  const imagens: (Blob | undefined)[] = [];
+  const ouvintes = new Set<(i: number) => void>();
+  let darCabeca: (c: CabecaDosQuadros) => void = () => {};
+  let negar: (e: unknown) => void = () => {};
+  const cabeca = new Promise<CabecaDosQuadros>((r, n) => {
+    darCabeca = r;
+    negar = n;
+  });
+  cabeca.catch(() => {});
+  const inteiro = (async () => {
+    const r = await fetch(`/viagem/quadros-${conjunto}.bin`);
+    if (!r.ok || !r.body) throw new Error(`quadros-${conjunto}: ${r.status}`);
+    const leitor = r.body.getReader();
+    const pedacos: Uint8Array[] = [];
+    let guardados = 0;
+    let acabou = false;
+    /** os próximos n bytes, quando já chegaram */
+    const tirar = async (n: number) => {
+      while (guardados < n && !acabou) {
+        const { done, value } = await leitor.read();
+        if (done) acabou = true;
+        else {
+          pedacos.push(value);
+          guardados += value.length;
+        }
+      }
+      if (guardados < n) throw new Error(`quadros-${conjunto}: o arquivo acabou antes`);
+      const saida = new Uint8Array(n);
+      let k = 0;
+      while (k < n) {
+        const p = pedacos[0];
+        const usa = Math.min(p.length, n - k);
+        saida.set(p.subarray(0, usa), k);
+        k += usa;
+        if (usa === p.length) pedacos.shift();
+        else pedacos[0] = p.subarray(usa);
+      }
+      guardados -= n;
+      return saida;
+    };
+    const topo = await tirar(8);
+    if (String.fromCharCode(...topo.subarray(0, 4)) !== "QDR1") throw new Error(`quadros-${conjunto}: formato`);
+    const tamanho = new DataView(topo.buffer).getUint32(4, true);
+    const c = JSON.parse(new TextDecoder().decode(await tirar(tamanho))) as CabecaDosQuadros;
+    darCabeca(c);
+    for (let k = 0; k < c.ordem.length; k++) {
+      const i = c.ordem[k];
+      imagens[i] = new Blob([await tirar(c.tamanhos[k])], { type: c.tipo });
+      for (const f of ouvintes) f(i);
+    }
+  })();
+  const q: Quadros = { cabeca, imagens, ouvintes, inteiro };
+  baixados.set(conjunto, q);
+  inteiro.catch((e) => {
+    negar(e);
+    if (baixados.get(conjunto) === q) baixados.delete(conjunto);
+  });
+  return q;
+}
+
 // ---- A viagem provisória ------------------------------------------------------------------------------------------------
 /**
  * Põe a seção no desenho da viagem (data-viva e as alturas que o motor mediria) antes da primeira pintura, quando ela
- * vai rodar: com script, com WebGL 2, sem a economia de dados, sem menos movimento e sem a pausa. Assim a reserva (o
+ * vai rodar: com script, com o createImageBitmap e a leitura aos poucos (os quadros, a decisão 83), sem a economia de
+ * dados, sem menos movimento e sem a pausa. Assim a reserva (o
  * balcão parado embaixo da capa) só aparece onde a viagem nunca roda, e a página não muda de altura quando o motor chega.
  * Vai ao HTML pelo toString, como script bloqueante no fim da seção (secoes/viagem.tsx), e roda de novo na ilha na volta a
  * / pela navegação do cliente (o React não executa o script): por isso, nada de fora dela além dos argumentos.
- * As contas são as do motor (medir, em viagem-motor.ts): Y0 a 156 unidades do pôster na mesa (o raio de 100 numa caixa
+ * As contas são as do motor (medir, em viagem-quadros.ts): Y0 a 156 unidades do pôster na mesa (o raio de 100 numa caixa
  * de 208) e, no celular, o pé das ações da capa (passagemNoCelular); a altura, Y0 mais as telas da rota e a do balcão.
  */
 export function viagemProvisoria(jornada: HTMLElement, telas: number) {
@@ -71,8 +221,8 @@ export function viagemProvisoria(jornada: HTMLElement, telas: number) {
     const h = document.documentElement;
     if (
       n.connection?.saveData ||
-      typeof DecompressionStream === "undefined" ||
-      typeof WebGL2RenderingContext === "undefined" ||
+      typeof createImageBitmap === "undefined" ||
+      typeof ReadableStream === "undefined" ||
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       h.classList.contains("movimento-reduzido") ||
       h.classList.contains("ambiente-pausado")

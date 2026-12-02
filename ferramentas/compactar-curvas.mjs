@@ -7,7 +7,7 @@
 // tamanho variável. Nenhum segmento se perde (a contagem é conferida no fim).
 //
 // Entrada: ferramentas/viagem/relevo-fonte.bin.gz (o arquivo de antes, guardado como fonte).
-// Saídas: public/viagem/relevo-grade.bin.gz (a grade e a máscara, com 0 curvas no cabeçalho) e public/viagem/curvas.bin.gz.
+// Saídas: ferramentas/viagem/dados/relevo-grade.bin.gz (a grade e a máscara, com 0 curvas no cabeçalho) e ferramentas/viagem/dados/curvas.bin.gz.
 //
 // O formato das curvas (antes do gzip), lido em components/ilhas/viagem-motor.ts (lerCurvas):
 //   "CRV1" · uint32 linhas · uint32 pontos · float32 passo (m) · uint8 níveis · float32 × níveis (as alturas)
@@ -34,7 +34,7 @@ const C = new Float32Array(bruto.buffer.slice(bruto.byteOffset + inicioCurvas, b
 const semCurvas = new Float32Array(cabecalho);
 semCurvas[6] = 0;
 const grade = Buffer.concat([Buffer.from(semCurvas.buffer), bruto.subarray(32, inicioCurvas), bruto.subarray(fimCurvas)]);
-writeFileSync("public/viagem/relevo-grade.bin.gz", gzipSync(grade, { level: 9 }));
+writeFileSync("ferramentas/viagem/dados/relevo-grade.bin.gz", gzipSync(grade, { level: 9 }));
 
 // as linhas: cada segmento liga duas pontas; as pontas iguais (e da mesma altura) se encadeiam
 const chave = (x, y) => `${x},${y}`;
@@ -117,7 +117,7 @@ topo.writeFloatLE(PASSO, 12);
 topo.writeUInt8(niveis.length, 16);
 niveis.forEach((z, i) => topo.writeFloatLE(z, 17 + i * 4));
 const curvas = gzipSync(Buffer.concat([topo, Buffer.from(corpo)]), { level: 9 });
-writeFileSync("public/viagem/curvas.bin.gz", curvas);
+writeFileSync("ferramentas/viagem/dados/curvas.bin.gz", curvas);
 
-console.log(`relevo-grade.bin.gz: ${readFileSync("public/viagem/relevo-grade.bin.gz").length} B`);
+console.log(`relevo-grade.bin.gz: ${readFileSync("ferramentas/viagem/dados/relevo-grade.bin.gz").length} B`);
 console.log(`curvas.bin.gz: ${curvas.length} B (${linhas.length} linhas, ${pontos} pontos, ${segmentos} segmentos, ${niveis.length} alturas)`);

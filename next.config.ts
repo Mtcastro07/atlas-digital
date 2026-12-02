@@ -73,9 +73,9 @@ const nextConfig: NextConfig = {
       // nem de semanas: o 15-desempenho.md, seção 5.13, só deixa cache longo em arquivo que nunca muda, e o caso real de
       // 03.10 foi um /marca.svg guardado por uma semana que perdeu o "A" para quem já o tinha. Arquivo que mudar de vez ganha nome novo.
       // Só as pastas de imagens e só as extensões delas: as páginas de /demos e o /_next/static (que o Next já serve com hash e
-      // `immutable`) ficam de fora.
+      // `immutable`) ficam de fora. O .bin: os quadros gravados da viagem (public/viagem/quadros-*.bin; a decisão 83).
       {
-        source: "/:pasta(capa|carta|compartilhar|demos|fim|o-trabalho|simulador|socios|telas|viagem)/:caminho*.:extensao(svg|webp|avif|jpg|png|json)",
+        source: "/:pasta(capa|carta|compartilhar|demos|fim|o-trabalho|simulador|socios|telas|viagem)/:caminho*.:extensao(svg|webp|avif|jpg|png|json|bin)",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600" }],
       },
       { source: "/:arquivo(marca\\.svg|compartilhar\\.jpg)", headers: [{ key: "Cache-Control", value: "public, max-age=3600" }] },
