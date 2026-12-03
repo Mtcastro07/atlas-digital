@@ -174,7 +174,25 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     if (!andando()) return 1;
     const pede = Math.abs(velPx) * ritmo; // quadros por ms
     const abre = paralelo() / msAbrir;
-    return clamp(Math.ceil(pede / (0.8 * abre)), 1, 6);
+    return Math.max(1, Math.ceil(pede / (0.8 * abre)));
+  }
+  /** o avanço (as telas de rolagem gravadas) do quadro fracionário f */
+  function avancoDoQuadro(f: number) {
+    const Q = cab.quadros;
+    const i = clamp(Math.floor(f), 0, Q.length - 2);
+    return Q[i].v + (Q[i + 1].v - Q[i].v) * clamp(f - i, 0, 1);
+  }
+  /**
+   * O passo em avanço (a decisão 102): com os quadros a mais na rua e na porta, a densidade deles é desigual, e um passo em
+   * quadros, medido aqui, abria buracos adiante (onde eles são mais esparsos) ou ficava curto (onde são mais densos). O
+   * passo de agora, no espaço entre os quadros daqui; até 6 vezes o espaço médio de um jogo de 260 quadros (o teto de antes).
+   */
+  function passoEmAvanco() {
+    const Q = cab.quadros;
+    const n = Q.length;
+    const c = clamp(Math.round(alvo), 1, n - 2);
+    const aqui = (Q[c + 1].v - Q[c - 1].v) / 2;
+    return Math.min(passoAgora() * aqui, (6 * (Q[n - 1].v - Q[0].v)) / 259);
   }
   /** os quadros a abrir, do mais urgente ao menos: na grade do passo, adiante no sentido da rolagem; alguns para trás */
   function desejados() {
@@ -186,11 +204,23 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     const c = Math.round(alvo);
     if (adiante < 1.5) lista.push(c);
     const quantos = Math.max(4, maxAbertas() - 8);
-    const de = alvo + direcao * adiante;
-    let i = direcao > 0 ? Math.ceil(de / passo) * passo : Math.floor(de / passo) * passo;
-    for (let k = 0; k < quantos; k++, i += direcao * passo) lista.push(i);
-    for (let d = 1; d <= 3; d++) lista.push(c - direcao * d * passo);
-    return lista.filter((i) => i >= 0 && i < n);
+    if (passo === 1) {
+      // devagar, todos, um a um (adiante dos que a rolagem passa enquanto uma imagem abre)
+      const de = alvo + direcao * adiante;
+      let i = direcao > 0 ? Math.ceil(de) : Math.floor(de);
+      for (let k = 0; k < quantos; k++, i += direcao) lista.push(i);
+      for (let d = 1; d <= 3; d++) lista.push(c - direcao * d);
+    } else {
+      // depressa, numa grade de avanço: o mesmo espaço em tela onde há mais ou menos quadros
+      const dv = passoEmAvanco();
+      const de = avancoDoQuadro(clamp(alvo + direcao * adiante, 0, n - 1));
+      const fim = cab.quadros[n - 1].v;
+      let v = direcao > 0 ? Math.ceil(de / dv) * dv : Math.floor(de / dv) * dv;
+      for (let k = 0; k < quantos && v >= 0 && v <= fim; k++, v += direcao * dv) lista.push(Math.round(indice(v)));
+      const va = avancoDoQuadro(clamp(alvo, 0, n - 1));
+      for (let d = 1; d <= 3; d++) lista.push(Math.round(indice(va - direcao * d * dv)));
+    }
+    return [...new Set(lista)].filter((i) => i >= 0 && i < n);
   }
   /** fecha as abertas fora da lista e mais longe da rolagem até caber na memória; o primeiro e o último ficam */
   function despejar() {
@@ -460,10 +490,12 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
    */
   function pintar(f: number, p: number, yDaMascara: number | null = null) {
     const n = ultimoQuadro();
+    // a aberta mais perto em avanço, e não em índice (a decisão 102: a densidade dos quadros é desigual)
     let m = -1;
     let perto = Infinity;
+    const vf = avancoDoQuadro(f);
     for (const i of abertas.keys()) {
-      const d = Math.abs(i - f);
+      const d = Math.abs(cab.quadros[i].v - vf);
       if (d < perto) {
         perto = d;
         m = i;
@@ -472,7 +504,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     if (m < 0) return false;
     const t0 = performance.now();
     if (diag) {
-      diag.atraso.push(perto);
+      diag.atraso.push(Math.abs(m - f));
       diag.registro.push([t0, f, m]);
     }
     const i0 = clamp(Math.floor(f), 0, n);

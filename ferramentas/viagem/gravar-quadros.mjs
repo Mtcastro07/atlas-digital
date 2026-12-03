@@ -30,6 +30,8 @@
 //      mudou de fato, com 2 de folga: na imagem reduzida a 1/8, mais de 0,25% dos pontos a mais de 16 níveis da de antes
 //      (o ruído do AVIF nas linhas, de uma gravação para outra, fica abaixo de 0,25%); fora dele, os bytes de antes.
 //      --detalhe lista a parte que mudou em cada quadro; --forcar troca o trecho inteiro, medido antes com --detalhe)]
+//     [--inserir=<i>:<n>,<i>:<n>,… (a decisão 102, o P3 dirigido: n quadros novos entre o i e o i+1 de hoje, a passos
+//      iguais do avanço; os de hoje ficam com os mesmos bytes, e o arquivo se refaz com a ordem e o cabeçalho novos)]
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -290,8 +292,91 @@ async function refazerTrecho(nome, i0, i1) {
   console.log(`${nome}: mudaram ${mudou.length} (${mudou[0] ?? "-"} a ${mudou.at(-1) ?? "-"}); trocados ${trocados.length}, de ${trocados[0] ?? "-"} a ${trocados.at(-1) ?? "-"}; ${(saida.length / 1048576).toFixed(2)} MB`);
 }
 
+/** Insere quadros entre os de hoje: em cada par i → i+1 da lista, n quadros a passos iguais do avanço. */
+async function inserirQuadros(nome, pares) {
+  const c = { ...CONJUNTOS[nome], ...(args.densidade ? { densidade: Number(args.densidade) } : {}) };
+  const arquivo = `public/viagem/quadros-${nome}.bin`;
+  const bruto = readFileSync(arquivo);
+  const tamanho = bruto.readUInt32LE(4);
+  const cabeca = JSON.parse(bruto.subarray(8, 8 + tamanho).toString());
+  const imagens = [];
+  let o = 8 + tamanho;
+  cabeca.ordem.forEach((i, k) => {
+    imagens[i] = bruto.subarray(o, o + cabeca.tamanhos[k]);
+    o += cabeca.tamanhos[k];
+  });
+  const navegador = await chromium.launch({ channel: "chrome" });
+  const pagina = await navegador.newPage({ viewport: { width: c.W, height: c.H }, deviceScaleFactor: 1 });
+  for (const a of ["globo", "relevo-grade", "curvas"])
+    await pagina.route(`**/viagem/${a}.bin.gz`, (r) => r.fulfill({ body: readFileSync(join(DADOS, `${a}.bin.gz`)), contentType: "application/octet-stream" }));
+  await pagina.goto(`${BASE}/?gravar=${c.gravada}`, { waitUntil: "load" });
+  await pagina.waitForFunction(() => window.__viagem, null, { timeout: 180000 });
+  const um = (x) => Math.round(x * 10) / 10;
+  const tres = (x) => Math.round(x * 1000) / 1000;
+  const escala = (x) => Number(x.toPrecision(5));
+  const novos = new Map();
+  const t0 = Date.now();
+  let feitos = 0;
+  const total = pares.reduce((s, [, n]) => s + n, 0);
+  for (const [i, n] of pares) {
+    const A = cabeca.quadros[i];
+    const B = cabeca.quadros[i + 1];
+    if (!A || !B) throw new Error(`o par ${i} → ${i + 1} não existe`);
+    const lista = [];
+    for (let k = 1; k <= n; k++) {
+      const v = Math.round((A.v + ((B.v - A.v) * k) / (n + 1)) * 1e5) / 1e5;
+      const r = await pagina.evaluate((v) => window.__viagem.quadro(v), v);
+      const png = Buffer.from(r.png.slice(r.png.indexOf(",") + 1), "base64");
+      let img = sharp(png).resize(cabeca.w, cabeca.h, { kernel: "lanczos3" });
+      if (r.p >= F1) img = img.flatten({ background: "#0f2a47" });
+      const avif = await img.avif({ quality: QUALIDADE ?? c.qualidade, effort: 7, chromaSubsampling: "4:2:0" }).toBuffer();
+      const q = { v, p: Math.round(r.p * 1e5) / 1e5, ponto: [um(r.ponto[0]), um(r.ponto[1]), tres(r.ponto[2]), tres(r.ponto[3])] };
+      if (r.balcao) q.balcao = [um(r.balcao[0]), um(r.balcao[1]), tres(r.balcao[2])];
+      if (r.globo) q.globo = r.globo.map(um);
+      if (r.foco) q.foco = [um(r.foco[0]), um(r.foco[1]), escala(r.foco[2])];
+      lista.push({ q, img: avif });
+      feitos++;
+      process.stdout.write(`\r${nome}: ${feitos} de ${total} quadros novos (${Math.round((Date.now() - t0) / 1000)} s)   `);
+    }
+    novos.set(i, lista);
+  }
+  await navegador.close();
+  process.stdout.write("\n");
+  const quadros = [];
+  const imgs = [];
+  cabeca.quadros.forEach((q, i) => {
+    quadros.push(q);
+    imgs.push(imagens[i]);
+    for (const x of novos.get(i) ?? []) {
+      quadros.push(x.q);
+      imgs.push(x.img);
+    }
+  });
+  for (let i = 1; i < quadros.length; i++) if (!(quadros[i].v > quadros[i - 1].v)) throw new Error(`o avanço não cresce no quadro ${i}`);
+  const ordem = [0, quadros.length - 1];
+  const visto = new Set(ordem);
+  for (const passo of [16, 8, 4, 2, 1])
+    for (let i = 0; i < quadros.length; i += passo)
+      if (!visto.has(i)) {
+        visto.add(i);
+        ordem.push(i);
+      }
+  cabeca.quadros = quadros;
+  cabeca.ordem = ordem;
+  cabeca.tamanhos = ordem.map((i) => imgs[i].length);
+  const json = Buffer.from(JSON.stringify(cabeca));
+  const topo = Buffer.alloc(8);
+  topo.write("QDR1", 0, "ascii");
+  topo.writeUInt32LE(json.length, 4);
+  const saida = Buffer.concat([topo, json, ...ordem.map((i) => imgs[i])]);
+  writeFileSync(arquivo, saida);
+  console.log(`${nome}: ${total} quadros novos em ${pares.length} pares; ${quadros.length} quadros; ${(saida.length / 1048576).toFixed(2)} MB`);
+}
+
 for (const nome of args.conjunto ? [args.conjunto] : ["celular", "mesa"]) {
-  if (args.refazer) {
+  if (args.inserir) {
+    await inserirQuadros(nome, args.inserir.split(",").map((x) => x.split(":").map(Number)));
+  } else if (args.refazer) {
     const [i0, i1] = args.refazer.split("-").map(Number);
     await refazerTrecho(nome, i0, i1);
   } else await ("so-cabeca" in args ? refazerCabeca(nome) : gravar(nome));
