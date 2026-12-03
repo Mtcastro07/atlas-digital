@@ -215,8 +215,14 @@ export function IlhaDaViagem() {
       }
       // na gravação, o motor entra já, sem esperar gesto nem calma
       if (densidadeDaGravacao() !== null) return void aplicar();
-      // de volta a /, o motor guardado não monta nada (a parte BE): entra como antes, no ocioso
-      if (guardado) return void (cancelar = quandoOcioso(aplicar));
+      // De volta a /, o motor guardado não monta nada (a parte BE): entra no primeiro gesto ou no ocioso, o que vier antes
+      // (a decisão 96, 03.12.2026). Só no ocioso (no Safari, sem o requestIdleCallback, um atraso fixo de 2,5 s), quem
+      // voltava e já rolava descia sem a viagem: o celular não acendia no balcão e aparecia depois, no meio do voo.
+      if (guardado) {
+        GESTOS.forEach((g) => window.addEventListener(g, perto, { passive: true }));
+        cancelar = quandoOcioso(perto);
+        return;
+      }
       GESTOS.forEach((g) => window.addEventListener(g, perto, { passive: true }));
       calmo = assentar(() => (cancelar = quandoOcioso(perto)));
     };
