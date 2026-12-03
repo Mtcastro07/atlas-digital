@@ -180,6 +180,10 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // shortcut: o protótipo G1 (a decisão 54; a parte BQ) só com ?g1 no endereço, para a foto e a medida; o site não liga a
   // chave. Sai daqui quando o condutor decidir: aprovado, o código fica sem a chave; recusado, sai inteiro.
   const G1 = new URLSearchParams(location.search).has("g1");
+  // o protótipo da viagem leve (a decisão 104, a E2 aprovada): só com ?leve no endereço, para as telas-chave e a medida;
+  // o site não liga a chave. O relevo a cada 3 pontos da grade, as curvas de 160 em 160 m simplificadas, a cidade enxuta.
+  const LEVE = new URLSearchParams(location.search).has("leve");
+  const PASSO_DO_RELEVO = LEVE ? 3 : 1;
 
   // ---- O desenho ---------------------------------------------------------------------------------------------------
   // com alfa: no começo, atrás do globo, aparece o fundo da capa (o do palco, viagem.module.css), e o marinho entra aos poucos
@@ -300,6 +304,26 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       l.frustumCulled = true;
       comDescarte.push(l);
       if (daAbertura) ladrilhosDaAbertura.push({ obj: l, x0: p.x0, x1: p.x1, y0: p.y0, y1: p.y1 });
+      grupo.add(l);
+    }
+    return grupo;
+  }
+  /** as linhas finas (a linha nativa de 1 px) em ladrilhos da abertura, recortadas fora dela (a viagem leve; a decisão 104) */
+  function linhasFinasEmLadrilhos(pos: ArrayLike<number>, lado: number, cor: THREE.Color) {
+    const mat = new THREE.LineBasicMaterial({ color: cor });
+    mat.onBeforeCompile = (sh: Shader) => {
+      sh.uniforms.uRaio = U.uRaio;
+      sh.vertexShader = sh.vertexShader.replace("void main() {", "varying vec3 vMundoL;\nvoid main() {\nvMundoL = ( modelMatrix * vec4( position, 1.0 ) ).xyz;");
+      sh.fragmentShader = sh.fragmentShader.replace("void main() {", "uniform float uRaio; varying vec3 vMundoL;\nvoid main() {\nif ( length( vMundoL.xy ) > uRaio ) discard;");
+    };
+    mat.customProgramCacheKey = () => "linha-fina-recortada";
+    const grupo = new THREE.Group();
+    for (const p of repartir(pos, lado)) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(p.pos), 3));
+      const l = new THREE.LineSegments(g, mat);
+      comDescarte.push(l);
+      ladrilhosDaAbertura.push({ obj: l, x0: p.x0, x1: p.x1, y0: p.y0, y1: p.y1 });
       grupo.add(l);
     }
     return grupo;
@@ -519,10 +543,21 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   let costaDaMascara: Costa | null = null;
   /** a grade do relevo em arrays (a posição, os índices e, num passo à parte, as normais): o mesmo arquivo sempre, então
    *  fica guardada no módulo e a volta a / não a refaz (a parte BE; a 4×, 510 ms de tarefas longas a cada volta) */
+  /** a grade do relevo, inteira ou a cada PASSO_DO_RELEVO pontos (a viagem leve) */
+  function gradeDoRelevo(buf: ArrayBuffer) {
+    const [W0, H0, x0, y0, dx0, dy0] = new Float32Array(buf, 0, 8);
+    const GR0 = new Int16Array(buf, 32, W0 * H0);
+    if (PASSO_DO_RELEVO === 1) return { w: W0, h: H0, x0, y0, dx: dx0, dy: dy0, GR: GR0 };
+    const k = PASSO_DO_RELEVO;
+    const w = Math.floor((W0 - 1) / k) + 1;
+    const h = Math.floor((H0 - 1) / k) + 1;
+    const GR = new Int16Array(w * h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) GR[j * w + i] = GR0[j * k * W0 + i * k];
+    return { w, h, x0, y0, dx: dx0 * k, dy: dy0 * k, GR };
+  }
   function prepararRelevo(buf: ArrayBuffer) {
     if (relevoGuardado) return;
-    const [w, h, x0, y0, dx, dy] = new Float32Array(buf, 0, 8);
-    const GR = new Int16Array(buf, 32, w * h);
+    const { w, h, x0, y0, dx, dy, GR } = gradeDoRelevo(buf);
     const pos = new Float32Array(w * h * 3);
     for (let j = 0; j < h; j++)
       for (let i = 0; i < w; i++) {
@@ -553,13 +588,15 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     if (relevoGuardado && !relevoGuardado.nor) relevoGuardado.nor = normaisIndexadas(relevoGuardado.pos, relevoGuardado.idx);
   }
   function montarRelevo(buf: ArrayBuffer) {
-    const [w, h, x0, y0, dx, dy] = new Float32Array(buf, 0, 8);
-    grelha = { w, h, x0, y0, dx, dy, G: new Int16Array(buf, 32, w * h) };
+    // a grelha (as alturas para a cidade e para o perto da câmera) é sempre a inteira; a malha, a da grade de agora
+    const [W0, H0, X0, Y0, DX0, DY0] = new Float32Array(buf, 0, 8);
+    grelha = { w: W0, h: H0, x0: X0, y0: Y0, dx: DX0, dy: DY0, G: new Int16Array(buf, 32, W0 * H0) };
+    const { w, h, x0, y0, dx, dy } = gradeDoRelevo(buf);
     prepararRelevo(buf);
     normaisDoRelevo();
     const { pos, nor } = relevoGuardado!;
     // a máscara da costa (~30 m, suavizada), depois das curvas: [mw, mh, x0, y0, dx, dy] e os bytes (arte/dados.mjs)
-    const fimCurvas = 32 + w * h * 2 + new Float32Array(buf, 0, 8)[6] * 24;
+    const fimCurvas = 32 + W0 * H0 * 2 + new Float32Array(buf, 0, 8)[6] * 24;
     const [mw, mh, mx0, my0, mdx, mdy] = new Float32Array(buf.slice(fimCurvas, fimCurvas + 24));
     mascaraDaCosta = new THREE.DataTexture(new Uint8Array(buf, fimCurvas + 24, mw * mh), mw, mh, THREE.RedFormat, THREE.UnsignedByteType);
     mascaraDaCosta.unpackAlignment = 1;
@@ -632,8 +669,10 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   function montarCurvas(buf: ArrayBuffer, parte: number) {
     if (parte === 1 || parte === 2 || parte === 3) {
       const [cor, largura] = ([[0.8, 1.3], [0.55, 1.0], [0.32, 0.7]] as const)[parte - 1];
-      // em ladrilhos de 20 km (a decisão 71): o descarte pela vista e pela abertura
-      G.curvas.add(linhasEmLadrilhos(tracos[parte - 1], 20000, { cor: tinta(cor), largura, modo: -1 }, true));
+      // em ladrilhos de 20 km (a decisão 71): o descarte pela vista e pela abertura; na viagem leve, a mestra e a fina em
+      // linha nativa de 1 px (elas já eram de 1,0 e 0,7 px), e só a costa no traço grosso
+      if (LEVE && parte > 1) G.curvas.add(linhasFinasEmLadrilhos(tracos[parte - 1], 20000, tinta(cor)));
+      else G.curvas.add(linhasEmLadrilhos(tracos[parte - 1], 20000, { cor: tinta(cor), largura, modo: -1 }, true));
       tracos[parte - 1] = []; // o traço já está no Float32Array da geometria
       return;
     }
@@ -680,9 +719,24 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       let ay = py + comSinal();
       px = ax;
       py = ay;
+      // na viagem leve, as mesmas curvas, simplificadas (Douglas-Peucker: a costa a 3 m, as outras a 5 m), e desenhadas em
+      // linha fina (montarCurvas, partes 2 e 3)
       const pula = z > 0 && z < BASE + 10; // dentro da cidade, as curvas baixas são os prédios do DEM
       const alvo = z === 0 ? costa : Math.round(z) % 100 === 0 ? mestra : fina;
       const zz = z === 0 ? 0.6 : zDe(z) + 0.6;
+      if (LEVE) {
+        const xs = [ax];
+        const ys = [ay];
+        for (let j = 1; j < n; j++) {
+          xs.push(xs[j - 1] + comSinal());
+          ys.push(ys[j - 1] + comSinal());
+        }
+        if (!pula) {
+          const fica = simplificar(n, (k) => xs[k] * passo, (k) => ys[k] * passo, z === 0 ? 3 : 5);
+          for (let j = 1; j < fica.length; j++) alvo.push(xs[fica[j - 1]] * passo, ys[fica[j - 1]] * passo, zz, xs[fica[j]] * passo, ys[fica[j]] * passo, zz);
+        }
+        continue;
+      }
       for (let j = 1; j < n; j++) {
         const bx = ax + comSinal();
         const by = ay + comSinal();
@@ -811,7 +865,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     face(lote, mat, tris.flat());
   }
   /** fecha o lote em malhas e linhas; com `lado` (metros), em ladrilhos com o descarte pela vista (a cidade; a decisão 71) */
-  function fecharLote(lote: Lote, lado = 0) {
+  function fecharLote(lote: Lote, lado = 0, fino = false) {
     const grupo = new THREE.Group();
     for (const [mat, arr] of lote.faces) {
       const pos = new Float32Array(arr.length);
@@ -840,7 +894,21 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
         grupo.add(m);
       }
     }
-    for (const [cor, arr] of lote.arestas) grupo.add(lado ? linhasEmLadrilhos(arr, lado, { cor: cor.c, largura: cor.l }, false) : linhas(arr, { cor: cor.c, largura: cor.l }));
+    for (const [cor, arr] of lote.arestas) {
+      if (fino && lado) {
+        // a viagem leve (a decisão 104): a linha nativa de 1 px, uma por aresta, em vez do traço grosso (dois triângulos
+        // por aresta); nos mesmos ladrilhos, com o descarte pela vista
+        for (const p of repartir(arr, lado)) {
+          const g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(p.pos), 3));
+          const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: cor.c }));
+          comDescarte.push(l);
+          grupo.add(l);
+        }
+        continue;
+      }
+      grupo.add(lado ? linhasEmLadrilhos(arr, lado, { cor: cor.c, largura: cor.l }, false) : linhas(arr, { cor: cor.c, largura: cor.l }));
+    }
     return grupo;
   }
   const solido = (hex: number) => {
@@ -931,7 +999,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   // a grade de Icaraí, em (a, l): as ruas ao longo de S a cada 90 m (eixo em l = -7 + 90k), as transversais a cada 110 m
   // (eixo em a = 40 + 110m), todas com 14 m de largura; a loja fica na quadra (k = 0, m = -1), na esquina da face da rua
   const RAIO_CIDADE = 1700;
-  const linhasDaCidade: LineMaterial[] = [];
+  const linhasDaCidade: (LineMaterial | THREE.LineBasicMaterial)[] = [];
   // em três passos (duas metades das quadras e o fechamento do lote), com o mesmo sorteio (a parte BE: um passo só, ~135 ms a 4×)
   const loteCidade = novoLote();
   const rndCidade = aleatorio(36);
@@ -969,7 +1037,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
         const A1 = 143 + 110 * m;
         const ca = (A0 + A1) / 2;
         const clat = (L0 + L1) / 2;
-        if (Math.hypot(ca, clat) > RAIO_CIDADE || mar(ca, clat) || alto(ca, clat)) continue;
+        if (Math.hypot(ca, clat) > (LEVE ? 1500 : RAIO_CIDADE) || mar(ca, clat) || alto(ca, clat)) continue;
         const orla = pertoDoMar(ca, clat);
         // os lotes ao redor da quadra: frentes de 10 a 22 m, fundos de 14 a 28 m
         const lados: [number, number, number, number, "l" | "a"][] = [
@@ -982,8 +1050,9 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
           let s = s0 + (eixo === "a" ? 14 : 0);
           const fim = s1 - (eixo === "a" ? 14 : 0);
           while (s < fim - 6) {
-            const frente = Math.min(fim - s, 10 + rnd() * 12);
-            const fundo = 14 + rnd() * 14;
+            // na viagem leve, lotes com o dobro da frente e sem os andares das torres (a decisão 104)
+            const frente = Math.min(fim - s, LEVE ? 22 + rnd() * 18 : 10 + rnd() * 12);
+            const fundo = LEVE ? 22 + rnd() * 12 : 14 + rnd() * 14;
             const r = rnd();
             const alt = r < (orla ? 0.32 : 0.1) ? 34 + rnd() * 36 : r < 0.32 ? 15 + rnd() * 15 : 6 + rnd() * 8;
             let a0: number, a1: number, l0: number, l1: number;
@@ -1007,7 +1076,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
             if (![a0, a1].every((a) => [l0, l1].every((l) => naTerra(rua(a, l, 0, _a).x, _a.y)))) continue;
             caixa(lote, mat, T.cidade, a0, a1, l0, l1, 0, alt);
             // as janelas das torres, de longe: as linhas dos andares numa das faces
-            if (alt > 30)
+            if (alt > 30 && !LEVE)
               for (let z = 3; z < alt - 2; z += 3) {
                 const lf = eixo === "l" && sentido < 0 ? l1 : l0;
                 aresta(lote, T.fino, [a0, lf, z], [a1, lf, z]);
@@ -1018,13 +1087,14 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   }
   function fecharCidade() {
     // em ladrilhos de 850 m (4 × 4 no raio de 1,7 km; a decisão 71): da rua, a vista pega só uma faixa da cidade
-    const g = fecharLote(loteCidade, 850);
+    const g = fecharLote(loteCidade, 850, LEVE);
     // as arestas da cidade só aparecem quando a câmera desce (de longe, viram poeira): opacidade pela altura
     g.traverse((o) => {
-      if (o instanceof LineSegments2) {
-        o.material.transparent = true;
-        o.material.depthWrite = false;
-        linhasDaCidade.push(o.material);
+      if (o instanceof LineSegments2 || o instanceof THREE.LineSegments) {
+        const m = o.material as LineMaterial | THREE.LineBasicMaterial;
+        m.transparent = true;
+        m.depthWrite = false;
+        linhasDaCidade.push(m);
       }
     });
     G.cidade.add(g);
@@ -1734,6 +1804,60 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
             foco = [x, y, Math.hypot(x1 - x, y1 - y)];
           }
           return { p, png: semImagem ? "" : canvas.toDataURL("image/png"), ponto: [sobre.x, sobre.y, sobre.o, sobre.r], balcao: chegada > 0 ? [balcao[0], balcao[1], chegada] : null, globo, foco };
+        },
+        /** o custo do momento v (a decisão 104, a medida da cena leve): as chamadas e os triângulos, no todo e por camada */
+        custo(v: number) {
+          const p = progresso(rolagemDe(v));
+          lonInicio = LON_FINAL;
+          desenhar(p, Y0 + rolagemDe(v) * vh);
+          const ler = () => ({ chamadas: renderer.info.render.calls, triangulos: renderer.info.render.triangles, linhas: renderer.info.render.lines });
+          const todo = ler();
+          const camadas: Record<string, THREE.Object3D> = { globo, ...G };
+          const visivel = Object.fromEntries(Object.entries(camadas).map(([k, o]) => [k, o.visible]));
+          const porCamada: Record<string, { chamadas: number; triangulos: number; linhas: number }> = {};
+          for (const [k, o] of Object.entries(camadas)) {
+            if (!visivel[k]) continue;
+            for (const [k2, o2] of Object.entries(camadas)) o2.visible = k2 === k;
+            renderer.render(cena, camera);
+            porCamada[k] = ler();
+          }
+          for (const [k, o] of Object.entries(camadas)) o.visible = visivel[k];
+          return { p, todo, porCamada };
+        },
+        /** o tempo de GPU do momento v, em ms (a mediana de `vezes` desenhos), no todo e por camada (a decisão 104) */
+        async gpu(v: number, vezes = 9) {
+          const gl = renderer.getContext() as WebGL2RenderingContext;
+          const ext = gl.getExtension("EXT_disjoint_timer_query_webgl2") as { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number } | null;
+          if (!ext) return null;
+          const p = progresso(rolagemDe(v));
+          lonInicio = LON_FINAL;
+          desenhar(p, Y0 + rolagemDe(v) * vh);
+          const medirAgora = async () => {
+            const qs: WebGLQuery[] = [];
+            for (let k = 0; k < vezes; k++) {
+              const q = gl.createQuery()!;
+              gl.beginQuery(ext.TIME_ELAPSED_EXT, q);
+              renderer.render(cena, camera);
+              gl.endQuery(ext.TIME_ELAPSED_EXT);
+              qs.push(q);
+            }
+            gl.flush();
+            for (let t = 0; t < 200 && !gl.getQueryParameter(qs[qs.length - 1], gl.QUERY_RESULT_AVAILABLE); t++) await new Promise((r) => setTimeout(r, 10));
+            const ms = qs.map((q) => Number(gl.getQueryParameter(q, gl.QUERY_RESULT)) / 1e6).sort((a, b) => a - b);
+            qs.forEach((q) => gl.deleteQuery(q));
+            return +ms[ms.length >> 1].toFixed(2);
+          };
+          const todo = await medirAgora();
+          const camadas: Record<string, THREE.Object3D> = { globo, ...G };
+          const visivel = Object.fromEntries(Object.entries(camadas).map(([k, o]) => [k, o.visible]));
+          const porCamada: Record<string, number> = {};
+          for (const [k] of Object.entries(camadas)) {
+            if (!visivel[k]) continue;
+            for (const [k2, o2] of Object.entries(camadas)) o2.visible = k2 === k;
+            porCamada[k] = await medirAgora();
+          }
+          for (const [k, o] of Object.entries(camadas)) o.visible = visivel[k];
+          return { p, todo, porCamada };
         },
       };
     // o quadro de agora, agora sem o limite da parada do globo

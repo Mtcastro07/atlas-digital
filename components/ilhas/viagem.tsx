@@ -26,6 +26,10 @@ const densidadeDaGravacao = () => {
   const g = Number(new URLSearchParams(location.search).get("gravar"));
   return g > 0 ? g : null;
 };
+// O protótipo da viagem leve ao vivo (a decisão 104): só com ?leve no endereço, para a medida; o site não liga a chave.
+const leveAoVivo = () => new URLSearchParams(location.search).has("leve") && densidadeDaGravacao() === null;
+/** o motor 3D: na gravação ou no protótipo leve */
+const comMotor3d = () => densidadeDaGravacao() !== null || leveAoVivo();
 // O teste do WebGL 2 uma vez por visita (a parte BE), só para a gravação: cada contexto de teste custava de 17 a 120 ms a
 // 4× a cada volta a /, e os contextos esquecidos contam no limite do navegador até o coletor passar. No site, os quadros
 // pedem só o canvas 2D, o createImageBitmap e a leitura aos poucos (o AVIF, o motor confere abrindo o primeiro quadro).
@@ -33,7 +37,7 @@ let temWebgl2: boolean | null = null;
 function podeDesenhar() {
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return false;
   if (typeof createImageBitmap === "undefined" || typeof ReadableStream === "undefined") return false;
-  if (densidadeDaGravacao() === null) return true;
+  if (!comMotor3d()) return true;
   if (typeof DecompressionStream === "undefined") return false;
   if (temWebgl2 === null) {
     try {
@@ -183,8 +187,8 @@ export function IlhaDaViagem() {
       const gravar = densidadeDaGravacao();
       // o motor 3D só na gravação, sem o prefetch: o three.js não desce para o visitante
       const iniciar: Promise<Motor> =
-        gravar !== null
-          ? import("./viagem-motor").then(({ iniciarViagem }) => iniciarViagem({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal, aoPerder, { gravar }))
+        gravar !== null || leveAoVivo()
+          ? import("./viagem-motor").then(({ iniciarViagem }) => iniciarViagem({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal, aoPerder, gravar !== null ? { gravar } : {}))
           : import(/* webpackPrefetch: true */ "./viagem-quadros").then(({ iniciarQuadros }) => iniciarQuadros({ jornada, canvas: alvo, ponto, rotulo }, sinal.signal));
       iniciar
         .then((m) => {
@@ -210,7 +214,7 @@ export function IlhaDaViagem() {
     const aoCarregar = () => {
       // os quadros (os dados do motor 3D, na gravação) começam a descer já no load: o motor os pega a caminho (viagem-comum.ts)
       if (jornada.dataset.viva === "1" && !guardado) {
-        if (densidadeDaGravacao() !== null) dadosDaViagem();
+        if (comMotor3d()) dadosDaViagem();
         else quadrosDaViagem(conjuntoPara(window.innerWidth, window.innerHeight));
       }
       // na gravação, o motor entra já, sem esperar gesto nem calma
