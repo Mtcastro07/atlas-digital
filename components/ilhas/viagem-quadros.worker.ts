@@ -16,9 +16,7 @@ const escopo = self as unknown as {
 escopo.onmessage = async ({ data: { i, lote, imagem, lento } }) => {
   const t0 = performance.now();
   try {
-    // pré-multiplicada: a textura da GPU a usa assim (viagem-reprojecao.ts); no canvas 2D, tanto faz. Sem a opção (um
-    // navegador que a recuse), a padrão
-    const bm = await createImageBitmap(imagem, { premultiplyAlpha: "premultiply" }).catch(() => createImageBitmap(imagem));
+    const bm = await createImageBitmap(imagem);
     if (lento) while (performance.now() - t0 < lento); // o diagnóstico: ocupa o worker como o iPhone ocuparia
     escopo.postMessage({ i, lote, bm, ms: performance.now() - t0 }, [bm]);
   } catch {

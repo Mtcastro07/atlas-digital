@@ -18,10 +18,11 @@
 // mesa, a máscara do título (a carta não o desenha mais com a viagem pronta: a troca dos dois desenhos, na passagem, se
 // via); e as imagens se abrem em vários workers, na ordem que a velocidade da rolagem pede.
 //
-// Desde a decisão 92 (03.12.2026; o condutor, no iPhone, com a rolagem que para com o dedo: "parece trilhos, onde quando
-// está parando, começa a trotar"): o desenho vai à GPU (viagem-reprojecao.ts). Cada imagem leva a profundidade e a câmera
-// dela, e vai à câmera exata do momento: a troca de uma imagem para a vizinha deixa de ser um pulo (na escala em volta do
-// foco, duas vizinhas diferiam em 4% a 12% dos pixels; devagar, 5 a 20 pulos por segundo). Sem WebGL, o canvas 2D de antes.
+// Desde a decisão 98 (03.12.2026; o teste do condutor no Firefox, no Windows, com o mouse: "muito quebrado, não está a 60
+// fps, aparecendo glitchs", e o estudo dos premiados, a decisão 97): sai a reprojeção pela GPU da decisão 92, cuja malha
+// se rasgava nos prédios, no batente e nas luminárias; o quadro volta a ser mostrado como foi gravado, no canvas 2D, como o
+// dos premiados da mesma família. E a imagem da viagem segue a rolagem amortecida (AMORTECER): a página para com o gesto
+// (a decisão 91), e a imagem chega ao lugar ~0,3 s depois, em curva, sem os degraus dos dentes da roda, em todo navegador.
 
 import { subsolar } from "@/lib/globo-da-capa";
 import { marcarQuadro } from "@/lib/qualidade";
@@ -29,7 +30,6 @@ import { marcarQuadro } from "@/lib/qualidade";
 import { mascaraDaCapa } from "./mascara-da-capa";
 import { rolagem } from "./rolagem-suave";
 import type { ImagemAberta, PedidoDeImagem } from "./viagem-quadros.worker";
-import { criarReprojecao, profundidadeDaViagem } from "./viagem-reprojecao";
 
 import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
 
@@ -51,12 +51,16 @@ const MAR = [36, 64, 95];
 /** a memória das imagens abertas de cada vez (4 bytes por pixel): ~24 quadros no celular (780 × 1688), ~16 na mesa
  *  (2304 × 1296); desde a decisão 86, os quadros têm mais pixels */
 const MEMORIA: Record<Conjunto, number> = { celular: 128e6, mesa: 192e6 };
+/** a constante de tempo da imagem amortecida, em ms (a decisão 98): a 75, ela anda 98% do caminho em 0,3 s */
+const AMORTECER = 75;
 
 export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   // a seção muda a cada volta a / (religar, abaixo); o canvas, não: é o mesmo, recolocado na página nova pela ilha
   let { jornada, ponto, rotulo } = pecas;
   const { canvas } = pecas;
   canvas.style.visibility = "hidden";
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("viagem: sem o canvas 2D");
   const mesa = window.matchMedia("(min-width: 64rem)");
   const parar = () => {
     if (sinal.aborted) throw new DOMException("desligada", "AbortError");
@@ -90,10 +94,15 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   let tAntes = 0;
   let yAntes = 0;
   let ritmo = 0.1;
+  // a imagem amortecida (a decisão 98): as telas de rolagem da imagem à vista (−1: sem valor, ela vai direto à rolagem), a
+  // hora do último passo e se ela já chegou à rolagem
+  let uVisto = -1;
+  let tVisto = 0;
+  let assentada = true;
   // o diagnóstico, só com ?diagnostico no endereço (para medir no aparelho): o tempo de abrir cada imagem, o intervalo
-  // entre os quadros e o quanto a imagem à vista fica atrás da rolagem
+  // entre os quadros, o tempo de desenhar cada um e o quanto a imagem à vista fica atrás da rolagem
   const diag = new URLSearchParams(location.search).has("diagnostico")
-    ? { abrir: [] as number[], noFio: 0, intervalos: [] as number[], atraso: [] as number[], antes: 0, painel: null as HTMLElement | null, registro: [] as [number, number, number][] }
+    ? { abrir: [] as number[], noFio: 0, intervalos: [] as number[], desenho: [] as number[], atraso: [] as number[], antes: 0, distancia: 0, painel: null as HTMLElement | null, registro: [] as [number, number, number][] }
     : null;
   // no diagnóstico, para a medida no computador: o tempo mínimo de cada abertura (?lento=30, o do iPhone) e o registro de
   // cada quadro desenhado (a hora, o quadro da rolagem e o da imagem à vista), em window.__viagem
@@ -209,9 +218,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   function abrirImagem(imagem: Blob): Promise<ImageBitmap> {
     const aqui = () => {
       const t0 = performance.now();
-      return createImageBitmap(imagem, { premultiplyAlpha: "premultiply" })
-        .catch(() => createImageBitmap(imagem))
-        .then((bm) => {
+      return createImageBitmap(imagem).then((bm) => {
         registrarAbertura(performance.now() - t0);
         if (diag) diag.noFio++;
         return bm;
@@ -289,7 +296,6 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     q = nq;
     cab = nc;
     q.ouvintes.add(aoChegar);
-    carregarProfundidade(novo);
     await abrirPrimeiro().catch(() => {});
     if (conjunto === novo) medir();
   }
@@ -333,37 +339,6 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     g.putImageData(img, 0, 0);
     return folha;
   })();
-  // ---- O desenho: pela GPU, com a profundidade (a decisão 92); sem WebGL, o canvas 2D --------------------------------------
-  // No diagnóstico, ?modo=2d força o canvas 2D e ?modo=plano tira a profundidade (para comparar).
-  const modo = diag ? new URLSearchParams(location.search).get("modo") : null;
-  const reproj =
-    modo === "2d"
-      ? null
-      : criarReprojecao(
-          canvas,
-          noite,
-          () => (ultimo = ""),
-          () => {
-            ultimo = "";
-            dentro = false;
-            carregarProfundidade(conjunto);
-            pedir();
-          },
-        );
-  const ctx = reproj ? null : canvas.getContext("2d");
-  if (!reproj && !ctx) throw new Error("viagem: sem o canvas");
-  function carregarProfundidade(c: Conjunto) {
-    reproj?.usar(null);
-    if (!reproj || modo === "plano") return;
-    void profundidadeDaViagem(c).then((p) => {
-      if (desligado || conjunto !== c || !p || p.quadros.length !== cab.quadros.length) return;
-      reproj.usar(p);
-      ultimo = "";
-      pedir();
-    });
-  }
-  carregarProfundidade(conjunto);
-
   // a máscara do título (mascara-da-capa.ts), em ImageBitmap (fica na GPU entre os quadros); até ele abrir, a folha
   let mascara: { versao: number; imagem: CanvasImageSource & { width: number; height: number } } | null = null;
   function mascaraAgora() {
@@ -495,9 +470,10 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       }
     }
     if (m < 0) return false;
+    const t0 = performance.now();
     if (diag) {
       diag.atraso.push(perto);
-      diag.registro.push([performance.now(), f, m]);
+      diag.registro.push([t0, f, m]);
     }
     const i0 = clamp(Math.floor(f), 0, n);
     const i1 = Math.min(n, i0 + 1);
@@ -526,48 +502,13 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       }
     }
     const [s, tx, ty] = transformar(p);
-    // o marinho do fundo entra aos poucos até F1, como o do motor 3D (antes, o fundo da capa, o do palco, aparece); no
-    // próprio canvas, e não no estilo dele (a cor do elemento, mudada a cada quadro, repintava a camada)
-    const marinho = p < F1 ? liso(seg(p, 0.04, F1)) : 1;
-    const forca = noite && M.globo ? 1 - liso(seg(p, 0.015, 0.09)) : 0;
-    if (reproj) {
-      // pela GPU (a decisão 92): a imagem m levada à câmera do momento; a noite sobre o círculo do globo do momento
-      let circulo: number[] | null = null;
-      if (forca > 0 && M.globo) {
-        if (A.globo && B.globo) circulo = [lerp(A.globo[0], B.globo[0], t), lerp(A.globo[1], B.globo[1], t), Math.exp(lerp(Math.log(A.globo[2]), Math.log(B.globo[2]), t))];
-        else circulo = M.globo;
-      }
-      const folha = yDaMascara === null ? null : mascaraDaCapa.folha;
-      // a outra vizinha (do outro lado do momento, aberta, a menos de 2 quadros): por baixo, ela mostra o que aparece de
-      // trás de um objeto perto, onde a de cima se rasga
-      let m2 = -1;
-      for (const i of abertas.keys()) if ((i - f) * (m - f) < 0 && Math.abs(i - f) < 2 && (m2 < 0 || Math.abs(i - f) < Math.abs(m2 - f))) m2 = i;
-      const ok = reproj.desenhar({
-        bm: abertas.get(m)!,
-        m,
-        reduzir: (i) => !!cab.quadros[i]?.globo,
-        bm2: m2 >= 0 ? abertas.get(m2)! : null,
-        m2,
-        i0,
-        i1,
-        t,
-        plano: { C, P, k },
-        tela: [s, tx, ty],
-        view: cab.view,
-        W,
-        H,
-        dens,
-        marinho,
-        noite: circulo ? { x: dens * (tx + s * circulo[0]), y: dens * (ty + s * circulo[1]), r: dens * s * circulo[2], forca } : null,
-        mascara: folha ? { folha, versao: mascaraDaCapa.versao, y: yDaMascara! } : null,
-      });
-      if (!ok) return false;
-      sobrepor(f, p);
-      return true;
-    }
     const c = ctx!;
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, canvas.width, canvas.height);
+    // o marinho do fundo entra aos poucos até F1, como o do motor 3D (antes, o fundo da capa, o do palco, aparece); no
+    // próprio canvas, e não no estilo dele (a cor do elemento, mudada a cada quadro, repintava a camada). Inteiro, ele
+    // cobre o canvas: sem limpar antes (uma passada a menos na tela inteira)
+    const marinho = p < F1 ? liso(seg(p, 0.04, F1)) : 1;
+    if (marinho < 1) c.clearRect(0, 0, canvas.width, canvas.height);
     if (marinho > 0) {
       c.fillStyle = `rgb(15 42 71 / ${marinho.toFixed(3)})`;
       c.fillRect(0, 0, canvas.width, canvas.height);
@@ -576,6 +517,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     c.setTransform(e, 0, 0, e, dens * (tx + s * (C[0] - P[0] * k)), dens * (ty + s * (C[1] - P[1] * k)));
     c.drawImage(abertas.get(m)!, 0, 0);
     // a noite sobre o globo, até a câmera descer
+    const forca = noite && M.globo ? 1 - liso(seg(p, 0.015, 0.09)) : 0;
     if (forca > 0 && M.globo) {
       // o círculo do globo como ele foi desenhado: o de f, com a geometria valendo; sem ela, o da imagem m
       const [gx, gy, gr] = P === M.globo ? [C[0], C[1], r] : M.globo;
@@ -596,6 +538,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       c.globalCompositeOperation = "source-over";
     }
     sobrepor(f, p);
+    diag?.desenho.push(performance.now() - t0);
     return true;
   }
 
@@ -666,6 +609,8 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     }
     // na pausa e com movimento reduzido, o balcão parado (o último quadro): a capa volta a ter o fundo e sobe sobre ele
     if (jornada.dataset.parada !== undefined) {
+      uVisto = -1; // na volta, a imagem vai direto à rolagem
+      assentada = true;
       const n = ultimoQuadro();
       alvo = n;
       abrir();
@@ -679,13 +624,31 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       voar(y);
       return;
     }
-    const u = Math.max(0, (y - Y0) / vh);
+    // A imagem amortecida (a decisão 98): a rolagem (já parada com o gesto, a decisão 91) dá o alvo, e a imagem anda até
+    // ele em curva, pela constante AMORTECER, a mesma em todo navegador e em todo gesto (a roda, o trackpad, o dedo). O
+    // salto (uma âncora, a volta ao alto, a medida nova) vai direto. Depois de parada, o primeiro passo conta um quadro só.
+    const uAlvo = Math.max(0, (y - Y0) / vh);
+    {
+      const agora = performance.now();
+      if (uVisto < 0 || Math.abs(uAlvo - uVisto) > 1.5) uVisto = uAlvo;
+      else {
+        const dt = assentada ? 1000 / 60 : Math.min(50, agora - tVisto);
+        uVisto += (uAlvo - uVisto) * (1 - Math.exp(-dt / AMORTECER));
+        if (Math.abs(uAlvo - uVisto) * vh < 0.25) uVisto = uAlvo; // a um quarto de px, chegou
+      }
+      tVisto = agora;
+      assentada = uVisto === uAlvo;
+      if (!assentada) pedir(); // a imagem ainda anda até a rolagem
+      if (diag) diag.distancia = (uAlvo - uVisto) * vh;
+    }
+    const u = uVisto;
     // o ritmo dos quadros na rolagem, aqui (quadros por px): a velocidade em quadros por ms, para as aberturas
     ritmo = Math.max(0.01, (indice(avancoDe(u + 0.02)) - indice(avancoDe(u))) / (0.02 * vh));
     // Antes da passagem, o globo da capa é o primeiro quadro, parado no lugar do pôster, desde o alto (a decisão 90): a
     // carta não o desenha mais com a viagem pronta, e o texto da capa sobe por cima dele. Na mesa, a máscara do título
-    // sobe com a rolagem (o quadro se refaz a cada uma); no celular, o desenho é um só, até a passagem.
-    if (y < Y0) {
+    // sobe com a rolagem (o quadro se refaz a cada uma); no celular, o desenho é um só, até a passagem. Subindo depressa, a
+    // imagem pode chegar depois da rolagem: até chegar ao primeiro quadro, ela anda, com a máscara do título no lugar.
+    if (y < Y0 && u === 0) {
       alvo = 0;
       abrir(); // os primeiros quadros abertos de antemão
       const chave = mesa.matches ? `capa|${y}|${mascaraDaCapa.versao}` : "capa";
@@ -708,9 +671,10 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     const f = indice(avancoDe(u));
     alvo = f;
     abrir();
-    const chave = f.toFixed(4); // uma imagem que abre zera a chave (abrir)
+    const comMascara = mesa.matches && y < Y0;
+    const chave = comMascara ? `${f.toFixed(4)}|${y}|${mascaraDaCapa.versao}` : f.toFixed(4); // uma imagem que abre zera a chave (abrir)
     if (chave !== ultimo || !dentro) {
-      if (pintar(f, p)) {
+      if (pintar(f, p, comMascara ? y : null)) {
         ultimo = chave;
         if (!dentro) {
           dentro = true;
@@ -802,14 +766,15 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     const relogio = window.setInterval(() => {
       if (desligado) return window.clearInterval(relogio);
       const iv = diag.intervalos.slice(-120);
+      const de = diag.desenho.slice(-120);
       const ab = diag.abrir.slice(-60);
       const at = diag.atraso.slice(-120);
       painel.textContent = [
         `quadro ${alvo.toFixed(1)} de ${ultimoQuadro()} · ${conjunto}`,
-        `intervalo ${media(iv).toFixed(1)} ms · p95 ${p95(iv).toFixed(1)}`,
+        `intervalo ${media(iv).toFixed(1)} ms · p95 ${p95(iv).toFixed(1)} · desenho ${media(de).toFixed(1)} ms · p95 ${p95(de).toFixed(1)}`,
         `abrir ${media(ab).toFixed(1)} ms · p95 ${p95(ab).toFixed(1)} · ${decodificadores.length ? `${decodificadores.length} workers` : "fio"}${diag.noFio ? ` (${diag.noFio} no fio)` : ""}`,
         `atrás ${media(at).toFixed(2)} · p95 ${p95(at).toFixed(1)} quadros · passo ${passoAgora()}`,
-        `abertas ${abertas.size} · chegadas ${q.imagens.filter(Boolean).length}/${cab.quadros.length} · ${reproj ? (reproj.comProfundidade() ? "gpu, profundidade" : "gpu, plano") : "2d"}`,
+        `abertas ${abertas.size} · chegadas ${q.imagens.filter(Boolean).length}/${cab.quadros.length} · 2d, amortecida a ${diag.distancia.toFixed(0)} px`,
       ].join("\n");
     }, 500);
   }
@@ -829,6 +794,8 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     religar: (novas: Omit<PecasDaViagem, "canvas">) => {
       ({ jornada, ponto, rotulo } = novas);
       dormindo = false;
+      uVisto = -1; // a página nova: a imagem vai direto à rolagem dela
+      assentada = true;
       void q.inteiro.then(() => !desligado && !dormindo && (jornada.dataset.completa = "1")).catch(() => {});
       ouvir();
       void abrirPrimeiro()
@@ -853,7 +820,6 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       diag?.painel?.remove();
       q.ouvintes.delete(aoChegar);
       fecharTodas();
-      reproj?.soltar();
     },
   };
 }
