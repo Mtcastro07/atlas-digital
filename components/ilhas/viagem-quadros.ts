@@ -17,6 +17,11 @@
 // "o globo muda a renderização"): o globo da capa é o primeiro quadro, desde o alto, com a noite da hora da visita e, na
 // mesa, a máscara do título (a carta não o desenha mais com a viagem pronta: a troca dos dois desenhos, na passagem, se
 // via); e as imagens se abrem em vários workers, na ordem que a velocidade da rolagem pede.
+//
+// Desde a decisão 92 (03.12.2026; o condutor, no iPhone, com a rolagem que para com o dedo: "parece trilhos, onde quando
+// está parando, começa a trotar"): o desenho vai à GPU (viagem-reprojecao.ts). Cada imagem leva a profundidade e a câmera
+// dela, e vai à câmera exata do momento: a troca de uma imagem para a vizinha deixa de ser um pulo (na escala em volta do
+// foco, duas vizinhas diferiam em 4% a 12% dos pixels; devagar, 5 a 20 pulos por segundo). Sem WebGL, o canvas 2D de antes.
 
 import { subsolar } from "@/lib/globo-da-capa";
 import { marcarQuadro } from "@/lib/qualidade";
@@ -24,6 +29,7 @@ import { marcarQuadro } from "@/lib/qualidade";
 import { mascaraDaCapa } from "./mascara-da-capa";
 import { rolagem } from "./rolagem-suave";
 import type { ImagemAberta, PedidoDeImagem } from "./viagem-quadros.worker";
+import { criarReprojecao, profundidadeDaViagem } from "./viagem-reprojecao";
 
 import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
 
@@ -51,8 +57,6 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   let { jornada, ponto, rotulo } = pecas;
   const { canvas } = pecas;
   canvas.style.visibility = "hidden";
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("viagem: sem o canvas 2D");
   const mesa = window.matchMedia("(min-width: 64rem)");
   const parar = () => {
     if (sinal.aborted) throw new DOMException("desligada", "AbortError");
@@ -205,7 +209,9 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   function abrirImagem(imagem: Blob): Promise<ImageBitmap> {
     const aqui = () => {
       const t0 = performance.now();
-      return createImageBitmap(imagem).then((bm) => {
+      return createImageBitmap(imagem, { premultiplyAlpha: "premultiply" })
+        .catch(() => createImageBitmap(imagem))
+        .then((bm) => {
         registrarAbertura(performance.now() - t0);
         if (diag) diag.noFio++;
         return bm;
@@ -283,6 +289,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     q = nq;
     cab = nc;
     q.ouvintes.add(aoChegar);
+    carregarProfundidade(novo);
     await abrirPrimeiro().catch(() => {});
     if (conjunto === novo) medir();
   }
@@ -326,6 +333,37 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     g.putImageData(img, 0, 0);
     return folha;
   })();
+  // ---- O desenho: pela GPU, com a profundidade (a decisão 92); sem WebGL, o canvas 2D --------------------------------------
+  // No diagnóstico, ?modo=2d força o canvas 2D e ?modo=plano tira a profundidade (para comparar).
+  const modo = diag ? new URLSearchParams(location.search).get("modo") : null;
+  const reproj =
+    modo === "2d"
+      ? null
+      : criarReprojecao(
+          canvas,
+          noite,
+          () => (ultimo = ""),
+          () => {
+            ultimo = "";
+            dentro = false;
+            carregarProfundidade(conjunto);
+            pedir();
+          },
+        );
+  const ctx = reproj ? null : canvas.getContext("2d");
+  if (!reproj && !ctx) throw new Error("viagem: sem o canvas");
+  function carregarProfundidade(c: Conjunto) {
+    reproj?.usar(null);
+    if (!reproj || modo === "plano") return;
+    void profundidadeDaViagem(c).then((p) => {
+      if (desligado || conjunto !== c || !p || p.quadros.length !== cab.quadros.length) return;
+      reproj.usar(p);
+      ultimo = "";
+      pedir();
+    });
+  }
+  carregarProfundidade(conjunto);
+
   // a máscara do título (mascara-da-capa.ts), em ImageBitmap (fica na GPU entre os quadros); até ele abrir, a folha
   let mascara: { versao: number; imagem: CanvasImageSource & { width: number; height: number } } | null = null;
   function mascaraAgora() {
@@ -488,12 +526,48 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       }
     }
     const [s, tx, ty] = transformar(p);
-    const c = ctx!;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, canvas.width, canvas.height);
     // o marinho do fundo entra aos poucos até F1, como o do motor 3D (antes, o fundo da capa, o do palco, aparece); no
     // próprio canvas, e não no estilo dele (a cor do elemento, mudada a cada quadro, repintava a camada)
     const marinho = p < F1 ? liso(seg(p, 0.04, F1)) : 1;
+    const forca = noite && M.globo ? 1 - liso(seg(p, 0.015, 0.09)) : 0;
+    if (reproj) {
+      // pela GPU (a decisão 92): a imagem m levada à câmera do momento; a noite sobre o círculo do globo do momento
+      let circulo: number[] | null = null;
+      if (forca > 0 && M.globo) {
+        if (A.globo && B.globo) circulo = [lerp(A.globo[0], B.globo[0], t), lerp(A.globo[1], B.globo[1], t), Math.exp(lerp(Math.log(A.globo[2]), Math.log(B.globo[2]), t))];
+        else circulo = M.globo;
+      }
+      const folha = yDaMascara === null ? null : mascaraDaCapa.folha;
+      // a outra vizinha (do outro lado do momento, aberta, a menos de 2 quadros): por baixo, ela mostra o que aparece de
+      // trás de um objeto perto, onde a de cima se rasga
+      let m2 = -1;
+      for (const i of abertas.keys()) if ((i - f) * (m - f) < 0 && Math.abs(i - f) < 2 && (m2 < 0 || Math.abs(i - f) < Math.abs(m2 - f))) m2 = i;
+      const ok = reproj.desenhar({
+        bm: abertas.get(m)!,
+        m,
+        reduzir: (i) => !!cab.quadros[i]?.globo,
+        bm2: m2 >= 0 ? abertas.get(m2)! : null,
+        m2,
+        i0,
+        i1,
+        t,
+        plano: { C, P, k },
+        tela: [s, tx, ty],
+        view: cab.view,
+        W,
+        H,
+        dens,
+        marinho,
+        noite: circulo ? { x: dens * (tx + s * circulo[0]), y: dens * (ty + s * circulo[1]), r: dens * s * circulo[2], forca } : null,
+        mascara: folha ? { folha, versao: mascaraDaCapa.versao, y: yDaMascara! } : null,
+      });
+      if (!ok) return false;
+      sobrepor(f, p);
+      return true;
+    }
+    const c = ctx!;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, canvas.width, canvas.height);
     if (marinho > 0) {
       c.fillStyle = `rgb(15 42 71 / ${marinho.toFixed(3)})`;
       c.fillRect(0, 0, canvas.width, canvas.height);
@@ -502,7 +576,6 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     c.setTransform(e, 0, 0, e, dens * (tx + s * (C[0] - P[0] * k)), dens * (ty + s * (C[1] - P[1] * k)));
     c.drawImage(abertas.get(m)!, 0, 0);
     // a noite sobre o globo, até a câmera descer
-    const forca = noite && M.globo ? 1 - liso(seg(p, 0.015, 0.09)) : 0;
     if (forca > 0 && M.globo) {
       // o círculo do globo como ele foi desenhado: o de f, com a geometria valendo; sem ela, o da imagem m
       const [gx, gy, gr] = P === M.globo ? [C[0], C[1], r] : M.globo;
@@ -736,7 +809,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
         `intervalo ${media(iv).toFixed(1)} ms · p95 ${p95(iv).toFixed(1)}`,
         `abrir ${media(ab).toFixed(1)} ms · p95 ${p95(ab).toFixed(1)} · ${decodificadores.length ? `${decodificadores.length} workers` : "fio"}${diag.noFio ? ` (${diag.noFio} no fio)` : ""}`,
         `atrás ${media(at).toFixed(2)} · p95 ${p95(at).toFixed(1)} quadros · passo ${passoAgora()}`,
-        `abertas ${abertas.size} · chegadas ${q.imagens.filter(Boolean).length}/${cab.quadros.length}`,
+        `abertas ${abertas.size} · chegadas ${q.imagens.filter(Boolean).length}/${cab.quadros.length} · ${reproj ? (reproj.comProfundidade() ? "gpu, profundidade" : "gpu, plano") : "2d"}`,
       ].join("\n");
     }, 500);
   }
@@ -780,6 +853,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       diag?.painel?.remove();
       q.ouvintes.delete(aoChegar);
       fecharTodas();
+      reproj?.soltar();
     },
   };
 }

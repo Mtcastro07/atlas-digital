@@ -1710,6 +1710,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       (window as unknown as { __viagem: unknown }).__viagem = {
         view: { ...VIEW },
         avanco: AVANCO,
+        // as peças do motor, para a ferramenta ler a profundidade e a câmera de cada quadro (a decisão 92)
+        interno: { THREE, renderer, cena, camera, CENTRO, R },
         quadro(v: number, semImagem = false) {
           const u = rolagemDe(v);
           const p = progresso(u);
