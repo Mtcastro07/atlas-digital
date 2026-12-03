@@ -150,6 +150,9 @@ async function gravar(nome) {
       }
   const um = (x) => Math.round(x * 10) / 10;
   const tres = (x) => Math.round(x * 1000) / 1000;
+  // a escala do foco (px de 1 m) em 5 algarismos significativos, e não em casas decimais: na descida ela vale ~0,0001 e,
+  // com 3 casas, era gravada como 0 (a decisão 101; a imagem não acompanhava a câmera entre os quadros e saltava)
+  const escala = (x) => Number(x.toPrecision(5));
   const cabeca = {
     conjunto: nome,
     w,
@@ -162,7 +165,7 @@ async function gravar(nome) {
       const o = { v: Math.round(q.v * 1e5) / 1e5, p: Math.round(q.p * 1e5) / 1e5, ponto: [um(q.ponto[0]), um(q.ponto[1]), tres(q.ponto[2]), tres(q.ponto[3])] };
       if (q.balcao) o.balcao = [um(q.balcao[0]), um(q.balcao[1]), tres(q.balcao[2])];
       if (q.globo) o.globo = q.globo.map(um);
-      if (q.foco) o.foco = [um(q.foco[0]), um(q.foco[1]), tres(q.foco[2])];
+      if (q.foco) o.foco = [um(q.foco[0]), um(q.foco[1]), escala(q.foco[2])];
       return o;
     }),
     ordem,
@@ -196,6 +199,9 @@ async function refazerCabeca(nome) {
   await pagina.waitForFunction(() => window.__viagem, null, { timeout: 180000 });
   const um = (x) => Math.round(x * 10) / 10;
   const tres = (x) => Math.round(x * 1000) / 1000;
+  // a escala do foco (px de 1 m) em 5 algarismos significativos, e não em casas decimais: na descida ela vale ~0,0001 e,
+  // com 3 casas, era gravada como 0 (a decisão 101; a imagem não acompanhava a câmera entre os quadros e saltava)
+  const escala = (x) => Number(x.toPrecision(5));
   for (const q of cabeca.quadros) {
     const r = await pagina.evaluate((v) => window.__viagem.quadro(v, true), q.v);
     q.ponto = [um(r.ponto[0]), um(r.ponto[1]), tres(r.ponto[2]), tres(r.ponto[3])];
@@ -204,7 +210,7 @@ async function refazerCabeca(nome) {
     delete q.foco;
     if (r.balcao) q.balcao = [um(r.balcao[0]), um(r.balcao[1]), tres(r.balcao[2])];
     if (r.globo) q.globo = r.globo.map(um);
-    if (r.foco) q.foco = [um(r.foco[0]), um(r.foco[1]), tres(r.foco[2])];
+    if (r.foco) q.foco = [um(r.foco[0]), um(r.foco[1]), escala(r.foco[2])];
   }
   await navegador.close();
   const json = Buffer.from(JSON.stringify(cabeca));
