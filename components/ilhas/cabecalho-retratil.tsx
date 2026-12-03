@@ -99,6 +99,10 @@ export function CabecalhoRetratil({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
 
   useEffect(() => {
+    // A cada troca de página, o cabeçalho volta à vista (a decisão 95, 03.12.2026): o estado ficava o da página anterior, e
+    // a nova, que abre no alto, não move a rolagem o bastante para o refazer. No celular, depois de um vínculo do rodapé, a
+    // página nova abria sem a barra (e sem o Menu) até a pessoa rolar.
+    setRecolhido(false);
     const elemento = cabecalho.current;
     const barra = elemento?.querySelector<HTMLElement>(".vd-barra");
     let anterior = 0; // lido na primeira leitura (abaixo), fora do commit da página nova

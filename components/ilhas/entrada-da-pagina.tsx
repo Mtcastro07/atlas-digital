@@ -22,7 +22,30 @@ export function EntradaDaPagina({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     carregou = true;
     voltouPara = null;
-    if (window.location.hash) caixa.current?.classList.remove("atlas-pagina-entra");
+    const el = caixa.current;
+    if (window.location.hash) el?.classList.remove("atlas-pagina-entra");
+    if (!el?.classList.contains("atlas-pagina-entra")) return;
+    // O fundo atrás da entrada (a decisão 95, 03.12.2026): o do documento é o marinho do site, e a página nova, que parte da
+    // opacidade 0, acendia a partir dele; numa página clara, a troca se lia como um piscar escuro. Durante a entrada, o
+    // fundo do documento é o tom da primeira seção da página nova; acabada a entrada, volta ao do CSS.
+    const tom = el.querySelector("[data-tom]");
+    const cor = tom ? getComputedStyle(tom).backgroundColor : "";
+    if (!cor || cor === "rgba(0, 0, 0, 0)") return;
+    const { documentElement: html, body } = document;
+    html.style.backgroundColor = body.style.backgroundColor = cor;
+    const devolver = () => {
+      html.style.removeProperty("background-color");
+      body.style.removeProperty("background-color");
+    };
+    // o fim da entrada da própria caixa (o animationend das animações de dentro também sobe até ela)
+    const aoAcabar = (e: AnimationEvent) => e.target === el && devolver();
+    el.addEventListener("animationend", aoAcabar);
+    const prazo = window.setTimeout(devolver, 700); // sem o fim da animação (a pausa, o movimento reduzido)
+    return () => {
+      window.clearTimeout(prazo);
+      el.removeEventListener("animationend", aoAcabar);
+      devolver();
+    };
   }, []);
   return (
     <div ref={caixa} className={entra ? "atlas-pagina-entra" : undefined}>
