@@ -12,9 +12,16 @@
 //
 // A passagem: até F1, as imagens têm o fundo transparente (o marinho entra pelo fundo do canvas, como o do motor 3D) e
 // partem do lugar e do tamanho do globo da capa nesta janela (o pôster), e não do da janela gravada; dali, cobrem a tela.
+//
+// Desde a decisão 90 (o teste do condutor no iPhone, a 60 quadros: "forte presença de micro travadas", e a entrada, em que
+// "o globo muda a renderização"): o globo da capa é o primeiro quadro, desde o alto, com a noite da hora da visita e, na
+// mesa, a máscara do título (a carta não o desenha mais com a viagem pronta: a troca dos dois desenhos, na passagem, se
+// via); e as imagens se abrem em vários workers, na ordem que a velocidade da rolagem pede.
 
+import { subsolar } from "@/lib/globo-da-capa";
 import { marcarQuadro } from "@/lib/qualidade";
 
+import { mascaraDaCapa } from "./mascara-da-capa";
 import type { ImagemAberta, PedidoDeImagem } from "./viagem-quadros.worker";
 
 import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
@@ -27,8 +34,13 @@ const liso = (t: number) => t * t * (3 - 2 * t);
 const lisissimo = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const ANTES = 120; // na mesa, a dissolução do globo da carta sobre o primeiro quadro, em px de rolagem (carta-viva.tsx)
-const PARALELO = 3; // imagens abrindo ao mesmo tempo
+const ANTES = 120; // na mesa, o ponto e "Niterói" daqui entram 120 px antes da passagem (até lá, os da carta, acesos)
+// a noite da carta (carta-viva-pintor.ts: orto, PHI0, LON_FINAL e luzDoDia), sem trazer o pintor para cá
+const RAD = Math.PI / 180;
+const PHI0 = 12 * RAD;
+const LON_FINAL = -36;
+/** o marinho mais claro do mar no primeiro quadro (medido, 02.12.2026): a noite escurece até ele, e o mar fica como está */
+const MAR = [36, 64, 95];
 /** a memória das imagens abertas de cada vez (4 bytes por pixel): ~24 quadros no celular (780 × 1688), ~16 na mesa
  *  (2304 × 1296); desde a decisão 86, os quadros têm mais pixels */
 const MEMORIA: Record<Conjunto, number> = { celular: 128e6, mesa: 192e6 };
@@ -68,12 +80,20 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   let ultimo = ""; // o quadro desenhado por último (a chave)
   let dentro = false;
   let iniciado = false; // medido e ouvindo: até lá, nenhum quadro se desenha
-  let fundo = "";
+  // a velocidade da rolagem (px por ms) e o ritmo dos quadros nela (quadros por px), para a ordem das aberturas
+  let velPx = 0;
+  let tAntes = 0;
+  let yAntes = 0;
+  let ritmo = 0.1;
   // o diagnóstico, só com ?diagnostico no endereço (para medir no aparelho): o tempo de abrir cada imagem, o intervalo
   // entre os quadros e o quanto a imagem à vista fica atrás da rolagem
   const diag = new URLSearchParams(location.search).has("diagnostico")
-    ? { abrir: [] as number[], noFio: 0, intervalos: [] as number[], atraso: [] as number[], antes: 0, painel: null as HTMLElement | null }
+    ? { abrir: [] as number[], noFio: 0, intervalos: [] as number[], atraso: [] as number[], antes: 0, painel: null as HTMLElement | null, registro: [] as [number, number, number][] }
     : null;
+  // no diagnóstico, para a medida no computador: o tempo mínimo de cada abertura (?lento=30, o do iPhone) e o registro de
+  // cada quadro desenhado (a hora, o quadro da rolagem e o da imagem à vista), em window.__viagem
+  const lento = diag ? Number(new URLSearchParams(location.search).get("lento")) || 0 : 0;
+  if (diag) (window as unknown as { __viagem?: unknown }).__viagem = diag;
 
   // ---- O conjunto e as imagens abertas ----------------------------------------------------------------------------------
   let conjunto: Conjunto = conjuntoPara(window.innerWidth, window.innerHeight);
@@ -91,28 +111,86 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   const memoria = ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 2 ? 0.5 : 1;
   const maxAbertas = () => clamp(Math.floor((memoria * MEMORIA[conjunto]) / (cab.w * cab.h * 4)), 8, 48);
 
-  /** os quadros a abrir, do mais urgente ao menos: o de agora, os seguintes no sentido da rolagem, alguns para trás */
+  // As imagens se abrem em workers, um por núcleo livre, até 3 (a decisão 90: com um só, a ~30 ms por imagem no iPhone, a
+  // rolagem passava das abertas e a imagem da tela vinha atrás, aos saltos); sem eles (ou se falharem), aqui.
+  type Decodificador = { w: Worker; ocupado: number };
+  const decodificadores: Decodificador[] = [];
+  const pendentes = new Map<number, (bm: ImageBitmap | null) => void>();
+  let pedidos = 0;
+  let msAbrir = 30; // o tempo de abrir uma imagem, na média recente (o iPhone, na medida de 01.12.2026)
+  const registrarAbertura = (ms: number) => {
+    msAbrir = 0.8 * msAbrir + 0.2 * ms;
+    diag?.abrir.push(ms);
+  };
+  const largarWorkers = () => {
+    for (const d of decodificadores) d.w.terminate();
+    decodificadores.length = 0;
+    for (const f of pendentes.values()) f(null);
+    pendentes.clear();
+  };
+  try {
+    const nucleos = Math.min(3, Math.max(2, (navigator.hardwareConcurrency || 4) - 1));
+    for (let k = 0; k < nucleos; k++) {
+      const d: Decodificador = { w: new Worker(new URL("./viagem-quadros.worker.ts", import.meta.url)), ocupado: 0 };
+      d.w.onmessage = ({ data }: MessageEvent<ImagemAberta>) => {
+        d.ocupado = Math.max(0, d.ocupado - 1);
+        const f = pendentes.get(data.i);
+        pendentes.delete(data.i);
+        if (data.ms >= 0) registrarAbertura(data.ms);
+        if (f) f(data.bm);
+        else data.bm?.close();
+      };
+      d.w.onerror = largarWorkers;
+      decodificadores.push(d);
+    }
+  } catch {
+    largarWorkers();
+  }
+  /** as imagens abrindo ao mesmo tempo: uma por worker (sem eles, duas aqui) */
+  const paralelo = () => decodificadores.length || 2;
+
+  /** a rolagem anda (o último quadro dela tem menos de 150 ms) */
+  const andando = () => performance.now() - tAntes < 150;
+  /**
+   * O passo das aberturas: 1 parado ou devagar; mais largo quando a rolagem pede mais quadros por ms do que os workers
+   * abrem. Assim, rápido, a imagem da tela fica a menos de meio passo da rolagem (e o movimento entre elas é o da
+   * geometria, contínuo), em vez de parar na última aberta e saltar adiante.
+   */
+  function passoAgora() {
+    if (!andando()) return 1;
+    const pede = Math.abs(velPx) * ritmo; // quadros por ms
+    const abre = paralelo() / msAbrir;
+    return clamp(Math.ceil(pede / (0.8 * abre)), 1, 6);
+  }
+  /** os quadros a abrir, do mais urgente ao menos: na grade do passo, adiante no sentido da rolagem; alguns para trás */
   function desejados() {
     const n = cab.quadros.length;
-    const c = Math.round(alvo);
-    const frente = Math.max(4, maxAbertas() - 6);
+    const passo = passoAgora();
     const lista = [0, n - 1];
-    for (let d = 0; d <= frente; d++) {
-      lista.push(c + direcao * d);
-      if (d > 0 && d <= 4) lista.push(c - direcao * d);
-    }
+    // os que a rolagem passa enquanto uma imagem abre ficam de fora: chegariam atrás dela
+    const adiante = andando() ? Math.abs(velPx) * ritmo * msAbrir : 0;
+    const c = Math.round(alvo);
+    if (adiante < 1.5) lista.push(c);
+    const quantos = Math.max(4, maxAbertas() - 8);
+    const de = alvo + direcao * adiante;
+    let i = direcao > 0 ? Math.ceil(de / passo) * passo : Math.floor(de / passo) * passo;
+    for (let k = 0; k < quantos; k++, i += direcao * passo) lista.push(i);
+    for (let d = 1; d <= 3; d++) lista.push(c - direcao * d * passo);
     return lista.filter((i) => i >= 0 && i < n);
   }
-  /** fecha as abertas mais longe da rolagem até caber na memória; o primeiro e o último ficam */
+  /** fecha as abertas fora da lista e mais longe da rolagem até caber na memória; o primeiro e o último ficam */
   function despejar() {
     const n = ultimoQuadro();
-    while (abertas.size > maxAbertas() + 2) {
+    const max = maxAbertas() + 2;
+    if (abertas.size <= max) return;
+    const quero = new Set(desejados());
+    while (abertas.size > max) {
       let pior = -1;
       let longe = -1;
       for (const i of abertas.keys()) {
         if (i === 0 || i === n) continue;
         const d = (i - alvo) * direcao;
-        const peso = d < 0 ? -2 * d : d; // para trás pesa o dobro
+        const peso = (d < 0 ? -2 * d : d) + (quero.has(i) ? 0 : 1e4); // para trás pesa o dobro
         if (peso > longe) {
           longe = peso;
           pior = i;
@@ -123,54 +201,29 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       abertas.delete(pior);
     }
   }
-  // as imagens se abrem no worker; sem ele (ou se ele falhar), aqui
-  let decodificador: Worker | null = null;
-  try {
-    decodificador = new Worker(new URL("./viagem-quadros.worker.ts", import.meta.url));
-  } catch {
-    decodificador = null;
-  }
-  let pedidos = 0;
-  const pendentes = new Map<number, (bm: ImageBitmap | null) => void>();
-  if (decodificador) {
-    decodificador.onmessage = ({ data }: MessageEvent<ImagemAberta>) => {
-      const f = pendentes.get(data.i);
-      pendentes.delete(data.i);
-      if (diag && data.ms >= 0) diag.abrir.push(data.ms);
-      if (f) f(data.bm);
-      else data.bm?.close();
-    };
-    decodificador.onerror = () => {
-      decodificador?.terminate();
-      decodificador = null;
-      for (const f of pendentes.values()) f(null);
-      pendentes.clear();
-    };
-  }
   function abrirImagem(imagem: Blob): Promise<ImageBitmap> {
     const aqui = () => {
       const t0 = performance.now();
       return createImageBitmap(imagem).then((bm) => {
-        if (diag) {
-          diag.abrir.push(performance.now() - t0);
-          diag.noFio++;
-        }
+        registrarAbertura(performance.now() - t0);
+        if (diag) diag.noFio++;
         return bm;
       });
     };
-    const w = decodificador;
-    if (!w) return aqui();
+    if (!decodificadores.length) return aqui();
+    const d = decodificadores.reduce((a, b) => (b.ocupado < a.ocupado ? b : a));
+    d.ocupado++;
     return new Promise((resolve, rejeitar) => {
       const id = ++pedidos;
       pendentes.set(id, (bm) => (bm ? resolve(bm) : aqui().then(resolve, rejeitar)));
-      w.postMessage({ i: id, lote: 0, imagem } satisfies PedidoDeImagem);
+      d.w.postMessage({ i: id, lote: 0, imagem, lento } satisfies PedidoDeImagem);
     });
   }
 
   function abrir() {
     if (desligado || dormindo) return;
     for (const i of desejados()) {
-      if (abrindo.size >= PARALELO) break;
+      if (abrindo.size >= paralelo()) break;
       if (abertas.has(i) || abrindo.has(i)) continue;
       const imagem = q.imagens[i];
       if (!imagem) continue;
@@ -231,6 +284,64 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     q.ouvintes.add(aoChegar);
     await abrirPrimeiro().catch(() => {});
     if (conjunto === novo) medir();
+  }
+
+  // ---- A noite da hora da visita (a adição 15, na carta; aqui desde a decisão 90) ------------------------------------------
+  // Os quadros são gravados de dia. Na carta, a hachura do lado da noite fica a 40% (luzDoDia); aqui, uma folha pequena,
+  // feita uma vez, com a sombra do lado da noite no disco do globo, posta sobre o círculo dele a cada quadro e apagada na
+  // descida (a câmera vai a Niterói de dia). Ela escurece até o mar mais claro (MAR), e não abaixo: o mar fica como está.
+  const noite = (() => {
+    const sol = subsolar(new Date());
+    const fs = sol.lat * RAD;
+    const d = (sol.lon - LON_FINAL) * RAD;
+    // orto (carta-viva-pintor.ts): o ponto subsolar na vista do globo da capa
+    const sx = Math.cos(fs) * Math.sin(d);
+    const sy = Math.cos(PHI0) * Math.sin(fs) - Math.sin(PHI0) * Math.cos(fs) * Math.cos(d);
+    const sz = Math.sin(PHI0) * Math.sin(fs) + Math.cos(PHI0) * Math.cos(fs) * Math.cos(d);
+    const N = 160;
+    const folha = document.createElement("canvas");
+    folha.width = folha.height = N;
+    const g = folha.getContext("2d");
+    if (!g) return null;
+    const img = g.createImageData(N, N);
+    let alguma = false;
+    for (let j = 0; j < N; j++)
+      for (let i = 0; i < N; i++) {
+        const u = (2 * (i + 0.5)) / N - 1;
+        const v = 1 - (2 * (j + 0.5)) / N;
+        const rho = Math.hypot(u, v);
+        if (rho >= 1) continue;
+        const cos = u * sx + v * sy + Math.sqrt(1 - rho * rho) * sz; // o cosseno da distância ao sol
+        const a = 0.6 * (1 - liso(seg(cos, -0.1, 0.05))) * Math.min(1, ((1 - rho) * N) / 2); // a borda, macia em 1 px
+        if (a < 0.004) continue;
+        alguma = true;
+        const k = 4 * (j * N + i);
+        img.data[k] = MAR[0];
+        img.data[k + 1] = MAR[1];
+        img.data[k + 2] = MAR[2];
+        img.data[k + 3] = Math.round(255 * a);
+      }
+    if (!alguma) return null; // de dia em todo o globo à vista
+    g.putImageData(img, 0, 0);
+    return folha;
+  })();
+  // a máscara do título (mascara-da-capa.ts), em ImageBitmap (fica na GPU entre os quadros); até ele abrir, a folha
+  let mascara: { versao: number; imagem: CanvasImageSource & { width: number; height: number } } | null = null;
+  function mascaraAgora() {
+    const folha = mascaraDaCapa.folha;
+    if (!folha) return null;
+    if (mascara?.versao !== mascaraDaCapa.versao) {
+      const versao = mascaraDaCapa.versao;
+      mascara = { versao, imagem: folha };
+      createImageBitmap(folha).then(
+        (bm) => {
+          if (mascara?.versao === versao && !desligado) mascara = { versao, imagem: bm };
+          else bm.close();
+        },
+        () => undefined,
+      );
+    }
+    return mascara.imagem;
   }
 
   // ---- As medidas -------------------------------------------------------------------------------------------------------
@@ -329,8 +440,11 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     }
   }
 
-  /** desenha o quadro f no progresso p: a imagem aberta mais perto dele, levada à geometria de f; false sem nenhuma */
-  function pintar(f: number, p: number) {
+  /**
+   * Desenha o quadro f no progresso p: a imagem aberta mais perto dele, levada à geometria de f; false sem nenhuma. Com a
+   * rolagem y, na mesa, antes da passagem, a máscara do título (presa à página) rareia o globo atrás dele.
+   */
+  function pintar(f: number, p: number, yDaMascara: number | null = null) {
     const n = ultimoQuadro();
     let m = -1;
     let perto = Infinity;
@@ -342,7 +456,10 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       }
     }
     if (m < 0) return false;
-    if (diag) diag.atraso.push(perto);
+    if (diag) {
+      diag.atraso.push(perto);
+      diag.registro.push([performance.now(), f, m]);
+    }
     const i0 = clamp(Math.floor(f), 0, n);
     const i1 = Math.min(n, i0 + 1);
     const t = f - i0;
@@ -359,8 +476,9 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     let C = [0, 0];
     let P = [0, 0];
     let k = 1;
+    let r = 0;
     if (ga && gb && gm && doMesmo(A, B) && doMesmo(A, M)) {
-      const r = Math.exp(lerp(Math.log(ga[2]), Math.log(gb[2]), t));
+      r = Math.exp(lerp(Math.log(ga[2]), Math.log(gb[2]), t));
       const km = r / gm[2];
       if (km > 0.5 && km < 2) {
         C = [lerp(ga[0], gb[0], t), lerp(ga[1], gb[1], t)];
@@ -369,14 +487,40 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       }
     }
     const [s, tx, ty] = transformar(p);
-    // o marinho do fundo entra aos poucos até F1, como o do motor 3D (antes, o fundo da capa, o do palco, aparece)
-    const f0 = `rgb(15 42 71 / ${(p < F1 ? liso(seg(p, 0.04, F1)) : 1).toFixed(3)})`;
-    if (f0 !== fundo) canvas.style.backgroundColor = fundo = f0;
-    ctx!.setTransform(1, 0, 0, 1, 0, 0);
-    ctx!.clearRect(0, 0, canvas.width, canvas.height);
+    const c = ctx!;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    // o marinho do fundo entra aos poucos até F1, como o do motor 3D (antes, o fundo da capa, o do palco, aparece); no
+    // próprio canvas, e não no estilo dele (a cor do elemento, mudada a cada quadro, repintava a camada)
+    const marinho = p < F1 ? liso(seg(p, 0.04, F1)) : 1;
+    if (marinho > 0) {
+      c.fillStyle = `rgb(15 42 71 / ${marinho.toFixed(3)})`;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+    }
     const e = ((s * k) / cab.densidade) * dens; // px da imagem para px do canvas
-    ctx!.setTransform(e, 0, 0, e, dens * (tx + s * (C[0] - P[0] * k)), dens * (ty + s * (C[1] - P[1] * k)));
-    ctx!.drawImage(abertas.get(m)!, 0, 0);
+    c.setTransform(e, 0, 0, e, dens * (tx + s * (C[0] - P[0] * k)), dens * (ty + s * (C[1] - P[1] * k)));
+    c.drawImage(abertas.get(m)!, 0, 0);
+    // a noite sobre o globo, até a câmera descer
+    const forca = noite && M.globo ? 1 - liso(seg(p, 0.015, 0.09)) : 0;
+    if (forca > 0 && M.globo) {
+      // o círculo do globo como ele foi desenhado: o de f, com a geometria valendo; sem ela, o da imagem m
+      const [gx, gy, gr] = P === M.globo ? [C[0], C[1], r] : M.globo;
+      const R = dens * s * gr;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalCompositeOperation = "darken";
+      c.globalAlpha = forca;
+      c.drawImage(noite!, dens * (tx + s * gx) - R, dens * (ty + s * gy) - R, 2 * R, 2 * R);
+      c.globalAlpha = 1;
+      c.globalCompositeOperation = "source-over";
+    }
+    // a máscara do título, na coordenada da página: sobe com a rolagem, como o texto
+    const furos = yDaMascara === null ? null : mascaraAgora();
+    if (furos) {
+      c.setTransform(dens, 0, 0, dens, 0, 0);
+      c.globalCompositeOperation = "destination-out";
+      c.drawImage(furos, 0, -yDaMascara!, furos.width, furos.height);
+      c.globalCompositeOperation = "source-over";
+    }
     sobrepor(f, p);
     return true;
   }
@@ -437,6 +581,15 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     }
     const y = window.scrollY;
     if (jornada.dataset.viva !== "1") return;
+    // a velocidade da rolagem (para a ordem das aberturas): zera se o último quadro foi há mais de 150 ms
+    {
+      const agora = performance.now();
+      const dt = agora - tAntes;
+      velPx = dt > 0 && dt < 150 ? 0.6 * velPx + 0.4 * ((y - yAntes) / dt) : 0;
+      if (Math.abs(velPx) > 0.02) direcao = velPx > 0 ? 1 : -1;
+      tAntes = agora;
+      yAntes = y;
+    }
     // na pausa e com movimento reduzido, o balcão parado (o último quadro): a capa volta a ter o fundo e sobe sobre ele
     if (jornada.dataset.parada !== undefined) {
       const n = ultimoQuadro();
@@ -452,28 +605,33 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       voar(y);
       return;
     }
-    // antes da passagem (o motor da carta ainda desenha o globo), nada se desenha; na mesa, nos 120 px antes dela, o
-    // primeiro quadro já fica embaixo do globo da carta, que se apaga por cima dele
-    if (y < Y0 - (mesa.matches ? ANTES : 0)) {
-      if (dentro) {
-        dentro = false;
-        canvas.style.visibility = "hidden";
-        chegada = 0;
-        voar(y);
-      }
-      // no celular, do primeiro gesto à passagem, o ponto e "Niterói" são estes, presos ao globo parado (o da capa rola com
-      // a página e sai): sem o corte do ponto na passagem (a decisão 85)
-      if (!mesa.matches && y > 4) sobrepor(0, 0);
-      else ponto.style.opacity = rotulo.style.opacity = "0";
-      ultimo = "";
+    const u = Math.max(0, (y - Y0) / vh);
+    // o ritmo dos quadros na rolagem, aqui (quadros por px): a velocidade em quadros por ms, para as aberturas
+    ritmo = Math.max(0.01, (indice(avancoDe(u + 0.02)) - indice(avancoDe(u))) / (0.02 * vh));
+    // Antes da passagem, o globo da capa é o primeiro quadro, parado no lugar do pôster, desde o alto (a decisão 90): a
+    // carta não o desenha mais com a viagem pronta, e o texto da capa sobe por cima dele. Na mesa, a máscara do título
+    // sobe com a rolagem (o quadro se refaz a cada uma); no celular, o desenho é um só, até a passagem.
+    if (y < Y0) {
       alvo = 0;
       abrir(); // os primeiros quadros abertos de antemão
+      const chave = mesa.matches ? `capa|${y}|${mascaraDaCapa.versao}` : "capa";
+      if (chave !== ultimo || !dentro) {
+        if (pintar(0, 0, mesa.matches ? y : null)) {
+          ultimo = chave;
+          if (!dentro) {
+            dentro = true;
+            canvas.style.visibility = "";
+          }
+        }
+      }
+      // na mesa, o ponto e "Niterói" são os da carta (o ponto aceso) até 120 px antes da passagem
+      if (mesa.matches && y < Y0 - ANTES) ponto.style.opacity = rotulo.style.opacity = "0";
+      chegada = 0;
+      voar(y);
       return;
     }
-    const u = Math.max(0, (y - Y0) / vh);
     const p = progresso(u);
     const f = indice(avancoDe(u));
-    if (f !== alvo) direcao = f > alvo ? 1 : -1;
     alvo = f;
     abrir();
     const chave = f.toFixed(4); // uma imagem que abre zera a chave (abrir)
@@ -542,8 +700,8 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       painel.textContent = [
         `quadro ${alvo.toFixed(1)} de ${ultimoQuadro()} · ${conjunto}`,
         `intervalo ${media(iv).toFixed(1)} ms · p95 ${p95(iv).toFixed(1)}`,
-        `abrir ${media(ab).toFixed(1)} ms · p95 ${p95(ab).toFixed(1)} · ${decodificador ? "worker" : "fio"}${diag.noFio ? ` (${diag.noFio} no fio)` : ""}`,
-        `atrás ${media(at).toFixed(2)} · p95 ${p95(at).toFixed(1)} quadros`,
+        `abrir ${media(ab).toFixed(1)} ms · p95 ${p95(ab).toFixed(1)} · ${decodificadores.length ? `${decodificadores.length} workers` : "fio"}${diag.noFio ? ` (${diag.noFio} no fio)` : ""}`,
+        `atrás ${media(at).toFixed(2)} · p95 ${p95(at).toFixed(1)} quadros · passo ${passoAgora()}`,
         `abertas ${abertas.size} · chegadas ${q.imagens.filter(Boolean).length}/${cab.quadros.length}`,
       ].join("\n");
     }, 500);
@@ -584,7 +742,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     desligar: () => {
       desligado = true;
       calar();
-      decodificador?.terminate();
+      largarWorkers();
       diag?.painel?.remove();
       q.ouvintes.delete(aoChegar);
       fecharTodas();

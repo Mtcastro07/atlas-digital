@@ -5,8 +5,8 @@
 // (a ilha carrega então o motor 3D, components/ilhas/viagem-motor.ts, que expõe window.__viagem), pede os quadros pelo
 // avanço v (as telas de rolagem em que a imagem anda) e grava um arquivo por conjunto em public/viagem/:
 //
-//   quadros-celular.bin: a janela de 390 × 844, a 2 (780 × 1688), AVIF a 40
-//   quadros-mesa.bin:    a janela de 1536 × 864, a 1,5 (2304 × 1296), AVIF a 38
+//   quadros-celular.bin: a janela de 390 × 844, a 2 (780 × 1688), AVIF a 40, cor em 4:2:0
+//   quadros-mesa.bin:    a janela de 1536 × 864, a 1,5 (2304 × 1296), AVIF a 38, cor em 4:2:0
 // (a decisão 86: "o mais nítido possível"; a 1,5 no celular e a 1,25 na mesa, o traço ficava macio na tela de 3× e na
 // retina: medido em 02.12.2026, o celular a 2 com 4,8 a 6,1 MB, a 3 com 8,1 MB)
 //
@@ -128,7 +128,9 @@ async function gravar(nome) {
     const q = cand[k];
     let img = sharp(q.arquivo).resize(w, h, { kernel: "lanczos3" });
     if (q.p >= F1) img = img.flatten({ background: "#0f2a47" });
-    imagens.push(await img.avif({ quality: QUALIDADE ?? c.qualidade, effort: 7 }).toBuffer());
+    // a cor em 4:2:0 (a decisão 90): no 4:4:4 (o padrão do sharp), o AV1 é do perfil alto, que nenhum decodificador de
+    // hardware abre, e cada quadro custava ~25% mais para abrir (medido no Chrome, 02.12.2026); no traço, sem diferença à vista
+    imagens.push(await img.avif({ quality: QUALIDADE ?? c.qualidade, effort: 7, chromaSubsampling: "4:2:0" }).toBuffer());
   }
 
   // a ordem no arquivo: o primeiro e o último, depois a cada 16, 8, 4, 2 e 1

@@ -3,7 +3,9 @@
 // mesmo que desenha cada quadro da rolagem. Aqui, cada imagem se abre longe dele e volta pronta, transferida (sem cópia).
 // Sem DOM, sem rede, sem armazenamento.
 
-export type PedidoDeImagem = { i: number; lote: number; imagem: Blob };
+// lento: só no diagnóstico (?diagnostico&lento=30), o tempo mínimo de cada abertura, em ms, para imitar no computador o
+// tempo do iPhone (o freio de CPU das ferramentas do Chrome não alcança os workers)
+export type PedidoDeImagem = { i: number; lote: number; imagem: Blob; lento?: number };
 export type ImagemAberta = { i: number; lote: number; bm: ImageBitmap | null; ms: number };
 
 const escopo = self as unknown as {
@@ -11,10 +13,11 @@ const escopo = self as unknown as {
   postMessage(m: ImagemAberta, transferir?: Transferable[]): void;
 };
 
-escopo.onmessage = async ({ data: { i, lote, imagem } }) => {
+escopo.onmessage = async ({ data: { i, lote, imagem, lento } }) => {
   const t0 = performance.now();
   try {
     const bm = await createImageBitmap(imagem);
+    if (lento) while (performance.now() - t0 < lento); // o diagnóstico: ocupa o worker como o iPhone ocuparia
     escopo.postMessage({ i, lote, bm, ms: performance.now() - t0 }, [bm]);
   } catch {
     escopo.postMessage({ i, lote, bm: null, ms: -1 });

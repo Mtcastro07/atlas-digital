@@ -33,6 +33,7 @@ import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro } from "@/lib/qualidade";
 import { EVENTO_DO_MOVIMENTO, menosMovimento } from "@/lib/menos-movimento";
 
 import css from "./carta-viva.module.css";
+import { mascaraDaCapa } from "./mascara-da-capa";
 import { passagemNoCelular } from "./viagem-comum";
 import {
   BS,
@@ -429,6 +430,10 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     }
     // no celular, desde a parte U, o globo inteiro fica abaixo do título: sem a máscara (o véu do CSS cuida do lide)
     furos = mesa.matches ? fx : null;
+    // a viagem a usa no globo da capa dela (a decisão 90; mascara-da-capa.ts): um quadro novo, já
+    mascaraDaCapa.folha = furos;
+    mascaraDaCapa.versao++;
+    window.dispatchEvent(new Event("scroll"));
     return { W, H, T, faixas, C0, K, R, G0, regua, niteroi, it, viagem } satisfies Medidas;
   }
 
@@ -501,6 +506,19 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
   const opacidade = (v: string) => {
     canvas.style.opacity = v;
     folhaDoGiro.style.opacity = v;
+  };
+  /**
+   * Com a viagem pronta, o globo da capa é o dela, desde o alto (a decisão 90): os canvases daqui e o pôster saem num
+   * esmaecer curto, por cima do primeiro quadro dela, que já está no mesmo lugar (na carga, parado, ou no meio da rolagem,
+   * se ela ficou pronta depois do primeiro gesto). sim = false: a transição sai (a carta dos Destaques entra como antes).
+   */
+  const entregar = (sim: boolean) => {
+    const t = sim ? "opacity 0.35s ease-out" : "";
+    for (const el of [canvas, folhaDoGiro, poster]) if (el && el.style.transition !== t) el.style.transition = t;
+    if (!sim) return;
+    desde = -1;
+    opacidade("0");
+    if (poster) poster.style.opacity = "0";
   };
 
   /** A cena do desenho (ilhas/carta-viva-pintor.ts), refeita a cada medida; e a cópia do worker, com a máscara em bitmap. */
@@ -615,16 +633,23 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
     // da viagem, sem o giro perpétuo, o dedo e a volta para o lado do ponteiro (as partes W, Z e AF; a adição 12). A noite
     // da hora da visita fica (a adição 15). No alto, ele se desenha no worker (o pôster fica à vista até o primeiro quadro
     // dele), e só a rolagem e a medida pedem outro: nenhum laço contínuo enquanto se lê a capa.
-    // Com a viagem, no celular (a decisão 82), como na mesa: do primeiro gesto até Y0 (as ações da capa fora da tela;
-    // viagem-comum.ts, passagemNoCelular), e depois disso enquanto a viagem carrega, o globo fica no lugar da tela, e o
-    // texto e as ações sobem por cima dele; em Y0, com a viagem pronta, ela o assume.
-    const assumiu = !!vg && pronta && y >= vg.Y0;
-    const segue = !mesa.matches && !!vg && y > 4 && !assumiu;
+    // Com a viagem ainda carregando, no celular (a decisão 82), como na mesa: do primeiro gesto em diante, o globo fica no
+    // lugar da tela, e o texto e as ações sobem por cima dele. Pronta, ela o assume, desde o alto (a decisão 90).
+    const segue = !mesa.matches && !!vg && y > 4;
     const noAlto = mesa.matches ? y <= 4 : !!caixaCel && y < caixaCel.y + caixaCel.h && !(vg && y > 4);
     globoDaCapa.lon = LON_FINAL;
 
     // No celular (a parte E): só o globo, no lugar da capa. Com a capa fora da tela, nada se desenha.
     if (!mesa.matches) {
+      // com a viagem pronta, o globo, o ponto e "Niterói" da capa são os dela, desde o alto (a decisão 90): aqui, nada
+      if (vg && pronta) {
+        entregar(true);
+        narrador.style.opacity = "0";
+        acender(0);
+        if (rotulo) rotulo.style.opacity = "0";
+        return;
+      }
+      entregar(false);
       const cx = caixaCel;
       // o quadro na coordenada do canvas (a caixa do globo na página), e não da tela: a rolagem não entra no desenho
       const estCel: Estado | null = cx
@@ -641,18 +666,6 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
         pintarGiro(estCel, false);
         return;
       }
-      if (vg && y > 4) {
-        // a viagem assumiu em Y0 e desenha o globo de onde este o deixou, no mesmo lugar da tela: o último quadro daqui se
-        // apaga por cima do dela em 44 px, ainda preso; o pôster, o ponto e "Niterói" daqui saem (a viagem tem os dela)
-        const fica = 1 - ss(vg.Y0, vg.Y0 + 44, y);
-        opacidade(String(fica));
-        segurar(fica > 0);
-        if (poster) poster.style.opacity = "0";
-        narrador.style.opacity = "0";
-        acender(0);
-        if (rotulo) rotulo.style.opacity = "0";
-        return;
-      }
       if (vg) opacidade("1");
       segurar(false);
       if (!estCel || !noAlto) return; // fora da tela, o último quadro fica no canvas (que rola junto)
@@ -662,8 +675,7 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       const o = orto(NIT.lat, NIT.lon, LON_FINAL);
       narrador.style.transform = `translate3d(${(C0.x + R * o.x).toFixed(1)}px,${(C0.y - R * o.y).toFixed(1)}px,0)`;
       narrador.style.opacity = "1";
-      // de frente, o ponto aceso (a parte AA); com a viagem, sem o brilho: no primeiro gesto, o ponto dela (o mesmo desenho,
-      // sem brilho) toma o lugar deste, preso ao globo parado (a decisão 85)
+      // de frente, o ponto aceso (a parte AA); com a viagem (ainda carregando), sem o brilho: o ponto dela é o mesmo desenho
       acender(vg ? 0 : 1);
       if (rotulo) {
         rotulo.style.transform = "translate3d(0px,0px,0)";
@@ -727,13 +739,19 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       est = { y, lon0: LON_FINAL, t: 1, s, anc, oc: C0, alfaCarta: alfa, acesa: null, globo: true };
       nit = anc;
     }
-    // com a viagem, na mesa: o globo daqui se apaga sobre o dela nos 120 px antes da passagem (ilhas/viagem-motor.ts, ANTES)
-    if (vg) opacidade(String(pronta && y < vg.Y0 ? 1 - ss(vg.Y0 - 120, vg.Y0, y) : 1));
+    // com a viagem pronta, o globo da capa é o dela, desde o alto (a decisão 90): aqui, só o ponto aceso, até a passagem
+    const globoDaViagem = !!vg && pronta && est.globo && est.t === 0;
+    if (globoDaViagem) entregar(true);
+    else {
+      entregar(false);
+      if (vg) opacidade("1");
+    }
     if (y < passosFim) {
       // o globo parado vai ao worker (a parte BF): no alto e, com a viagem, até ela o assumir (com o traço guardado, cada
       // quadro da rolagem só refaz a máscara do título; antes, a volta para Niterói refazia a hachura inteira a cada
       // quadro, aqui, até ~170 ms a 4×); a carta, que se desdobra, fica aqui, presa à rolagem
-      if (noAlto || (vg && est.globo && est.t === 0)) pintarGiro(est, noAlto);
+      if (globoDaViagem) desde = -1;
+      else if (noAlto || (vg && est.globo && est.t === 0)) pintarGiro(est, noAlto);
       else {
         desde = -1;
         mostrar(false, desenhar(est));
@@ -840,6 +858,8 @@ function iniciar(canvas: HTMLCanvasElement, narrador: HTMLDivElement, folhaDoGir
       rotulo.style.opacity = "";
       rotulo.style.transform = "";
     }
+    // parado, o pôster volta de uma vez (sem o esmaecer da entrega à viagem, a decisão 90)
+    entregar(false);
     if (poster) poster.style.opacity = "";
     narrador.style.opacity = "0";
     acender(0);
