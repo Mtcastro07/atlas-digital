@@ -22,6 +22,7 @@ import { subsolar } from "@/lib/globo-da-capa";
 import { marcarQuadro } from "@/lib/qualidade";
 
 import { mascaraDaCapa } from "./mascara-da-capa";
+import { rolagem } from "./rolagem-suave";
 import type { ImagemAberta, PedidoDeImagem } from "./viagem-quadros.worker";
 
 import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
@@ -650,6 +651,26 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     if (!pedido) pedido = requestAnimationFrame(quadro);
   }
 
+  // ---- A rolagem para com o gesto (a decisão 91) ------------------------------------------------------------------------
+  // "faça com que a rolagem pare quando o scroll para ou o touch sai da tela" (03.12.2026). Na viagem, o dedo conduz a
+  // rolagem um para um e, quando sai da tela, ela para ali: sem a inércia do sistema, que levava a viagem adiante sem o
+  // dedo (e, depressa, à frente das imagens). O CSS tira da jornada o arraste vertical do navegador (touch-action: pan-x
+  // pinch-zoom, com [data-firme]; secoes/viagem.module.css), e quem rola é este ouvinte; a pinça segue do navegador. Os dois
+  // decidem pelo mesmo estado: a viagem viva, fora da pausa. Na mesa, a roda assenta em ~0,1 s (ilhas/rolagem-suave.tsx).
+  let toque: { id: number; y: number; topo: number } | null = null;
+  const firme = () => jornada.dataset.viva === "1" && jornada.dataset.parada === undefined && jornada.dataset.firme !== undefined;
+  const aoTocar = (e: TouchEvent) => {
+    const t = e.touches.length === 1 && firme() ? e.touches[0] : null;
+    toque = t ? { id: t.identifier, y: t.clientY, topo: window.scrollY } : null;
+  };
+  const aoArrastar = (e: TouchEvent) => {
+    const t = toque && e.touches.length === 1 ? e.touches[0] : null;
+    if (!toque || !t || t.identifier !== toque.id) return void (toque = null); // o segundo dedo: a pinça, do navegador
+    window.scrollTo({ top: toque.topo - (t.clientY - toque.y), behavior: "instant" });
+  };
+  const aoSoltar = () => void (toque = null);
+  const naViagem = (alvo: EventTarget | null) => alvo instanceof Node && jornada.contains(alvo) && firme();
+
   // ---- Os ouvintes e o ciclo de vida ------------------------------------------------------------------------------------
   let espera = 0;
   const aoMudar = () => {
@@ -660,6 +681,12 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", aoMudar);
     mesa.addEventListener("change", aoMudar);
+    jornada.addEventListener("touchstart", aoTocar, { passive: true });
+    jornada.addEventListener("touchmove", aoArrastar, { passive: true });
+    jornada.addEventListener("touchend", aoSoltar, { passive: true });
+    jornada.addEventListener("touchcancel", aoSoltar, { passive: true });
+    jornada.dataset.firme = "";
+    rolagem.firme = naViagem;
   };
   const calar = () => {
     cancelAnimationFrame(pedido);
@@ -668,6 +695,13 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     window.removeEventListener("scroll", pedir);
     window.removeEventListener("resize", aoMudar);
     mesa.removeEventListener("change", aoMudar);
+    jornada.removeEventListener("touchstart", aoTocar);
+    jornada.removeEventListener("touchmove", aoArrastar);
+    jornada.removeEventListener("touchend", aoSoltar);
+    jornada.removeEventListener("touchcancel", aoSoltar);
+    delete jornada.dataset.firme;
+    toque = null;
+    if (rolagem.firme === naViagem) rolagem.firme = null;
     jornada.style.removeProperty("--altura-da-viagem");
     jornada.style.removeProperty("--altura-da-capa");
     jornada.style.removeProperty("--largura-do-voo");

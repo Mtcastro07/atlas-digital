@@ -18,8 +18,15 @@ import { marcarQuadro } from "@/lib/qualidade";
  * só custava — a cada evento de rolagem ela forçava um recálculo de estilo (medido: ~250 ms por arremesso a 4×, e a
  * rolagem de `/` no celular caía para 93% dos quadros em dia).
  */
-/** A instância viva (ou null): quem muda a altura da página acima da tela desloca a rolagem dela junto (ilhas/viagem.tsx). */
-export const rolagem: { lenis: Lenis | null } = { lenis: null };
+/**
+ * A instância viva (ou null): quem muda a altura da página acima da tela desloca a rolagem dela junto (ilhas/viagem.tsx).
+ * `firme`: se o gesto que começa nesse alvo é da viagem viva (o motor dela a põe: ilhas/viagem-quadros.ts). Lá, desde a
+ * decisão 91 (03.12.2026: "faça com que a rolagem pare quando o scroll para"), a roda assenta em ~0,1 s (FIRME) e não em
+ * ~0,8 s (SUAVE): a viagem para com a roda. A inércia do próprio trackpad é do macOS e chega como roda; não se distingue.
+ */
+export const rolagem: { lenis: Lenis | null; firme: ((alvo: EventTarget | null) => boolean) | null } = { lenis: null, firme: null };
+const SUAVE = 0.1;
+const FIRME = 0.5;
 
 export function RolagemSuave({ demos = false }: { demos?: boolean }) {
   useEffect(() => {
@@ -32,7 +39,18 @@ export function RolagemSuave({ demos = false }: { demos?: boolean }) {
       const deve =
         !reduzido.matches && !raiz.classList.contains("ambiente-pausado") && !raiz.classList.contains("movimento-reduzido") && fino.matches;
       if (deve && !lenis) {
-        lenis = new Lenis({ autoRaf: true, lerp: 0.1, allowNestedScroll: true, anchors: demos });
+        const l = new Lenis({
+          autoRaf: true,
+          lerp: SUAVE,
+          allowNestedScroll: true,
+          anchors: demos,
+          // o amortecimento de cada gesto, pelo lugar dele (o Lenis lê o lerp das opções a cada evento da roda)
+          virtualScroll: ({ event }) => {
+            l.options.lerp = rolagem.firme?.(event.target) ? FIRME : SUAVE;
+            return true;
+          },
+        });
+        lenis = l;
         // no Atlas, os quadros da rolagem suave entram no monitor da qualidade (lib/qualidade.ts; a parte BA)
         if (!demos) lenis.on("scroll", marcarQuadro);
       }

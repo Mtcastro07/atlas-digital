@@ -20,6 +20,12 @@
   object-fit: cover;
 }
 
+/* A rolagem para com o dedo (a decisão 91, 03.12.2026): na viagem viva, o arraste vertical não é do navegador (sem a
+   inércia dele, que a levava adiante depois de o dedo sair); quem rola, um para um, é o motor (ilhas/viagem-quadros.ts,
+   que põe o data-firme enquanto ouve o toque). A pinça segue do navegador; na pausa, a rolagem nativa. */
+.jornada[data-viva="1"][data-firme]:not([data-parada]) {
+  touch-action: pan-x pinch-zoom;
+}
 .jornada[data-viva="1"] {
   height: var(--altura-da-viagem, auto);
   margin-top: -4.5rem; /* os 72 px do cabeçalho: começa no alto, como a capa */
