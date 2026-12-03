@@ -565,7 +565,13 @@ export const rodape = {
   /** Os mapas de Niterói de /para-quem (a parte AF): o limite do IBGE e os bairros do OpenStreetMap, cuja licença (ODbL)
    *  pede o crédito visível (decisoes.md, item 30). */
   atribuicaoDosMapas: "Mapas de Niterói: limite do município, IBGE; bairros, © colaboradores do OpenStreetMap, sob a licença ODbL",
-  selo: "Este site corresponde ao plano Completo. Essencial e Profissional seguem o mesmo padrão, com menos páginas e menos movimento. Nenhum cookie, nenhum rastreador: nada é gravado no aparelho de quem visita.",
+  /** O plano deste site, na faixa do miúdo (a decisão 94, 03.12.2026). Até ela, com "Nenhum cookie, nenhum rastreador:
+   *  nada é gravado no aparelho de quem visita." no fim, que foi para a linha de baixo (semRastreio). */
+  selo: "Este site corresponde ao plano Completo. Essencial e Profissional seguem o mesmo padrão, com menos páginas e menos movimento.",
+  /** Na ponta direita da linha de três pontos (a decisão 94); o detalhe fica em /privacidade. */
+  semRastreio: "Nenhum cookie, nenhum rastreador",
+  /** O rótulo da coluna da Acessibilidade, da Privacidade e de "Reduzir movimento" (a decisão 94). */
+  rotuloDoSite: "Este site",
   direitos: "© 2026 Atlas Digital",
 };
 
