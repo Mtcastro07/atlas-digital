@@ -13,7 +13,7 @@ import css from "./trabalho.module.css";
  * círculos numerados (1 a 4). Desde a parte AE (a adição 17), no tom claro das outras páginas, e não mais no branco puro.
  * O título "Quatro etapas. Nenhuma delas opcional." fica só no nome da região, para leitor de tela: é o mesmo das
  * caixas do início, e aqui o h1 e a régua do prazo já abrem o assunto; as etapas são h2.
- * Desde a parte AK (25.11.2026), a Visita leva a foto de banco da adição 34 (a opção B), com a legenda "Imagem ilustrativa".
+ * De 25.11 a 03.12.2026 (a parte AK; a decisão 93), a Visita levava a foto de banco da adição 34, "Imagem ilustrativa".
  */
 export function Trabalho() {
   return (
@@ -32,26 +32,6 @@ export function Trabalho() {
                 <h2 className="font-sub text-destaque leading-[1.25] font-medium tracking-[-0.018em] transition-colors duration-300 ease-atlas group-hover:text-accent lg:col-span-3">
                   {passo.titulo}
                 </h2>
-                {/* A foto da visita (a parte AK; decisoes.md, item 33): no celular, entre o nome e o texto; na mesa, sob o texto. */}
-                {passo.foto && (
-                  <figure className="mt-4 lg:order-last lg:col-span-6 lg:col-start-7 lg:mt-6 lg:self-start">
-                    <picture className={css.duotom}>
-                      <source type="image/avif" srcSet={[480, 800, 1200].map((w) => `/o-trabalho/${passo.foto.arquivo}-${w}.avif ${w}w`).join(", ")} sizes="(min-width: 1024px) 560px, calc(100vw - 92px)" />
-                      <img
-                        src={`/o-trabalho/${passo.foto.arquivo}-800.webp`}
-                        srcSet={[480, 800, 1200].map((w) => `/o-trabalho/${passo.foto.arquivo}-${w}.webp ${w}w`).join(", ")}
-                        sizes="(min-width: 1024px) 560px, calc(100vw - 92px)"
-                        alt={passo.foto.alt}
-                        width={1200}
-                        height={800}
-                        loading="lazy"
-                        decoding="async"
-                        className="block h-auto w-full rounded-[18px]"
-                      />
-                    </picture>
-                    <figcaption className="mt-2 text-nota text-muted-foreground">{passo.foto.legenda}</figcaption>
-                  </figure>
-                )}
                 <p className="order-first flex flex-wrap items-baseline gap-x-2 lg:col-span-3">
                   <span className="relative font-display text-numero-grande leading-none tracking-titulo whitespace-nowrap text-accent tabular-nums">
                     <span aria-hidden="true" className={css.anel} />

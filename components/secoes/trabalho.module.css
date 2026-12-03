@@ -91,28 +91,3 @@
     left: calc(6.5px - 7.5px - 64px);
   }
 }
-
-/* A foto da visita em marinho e bronze, no tom do site (a decisão 49, 27.11.2026, o item 5 da rodada 4): o cinza
-   multiplicado sobre o bronze (o preto fica preto, o branco vira bronze) e o marinho por "lighten" (o preto vira
-   marinho). Até a parte BM, o marinho em "screen" e o bronze em "multiply" tingiam tudo de bronze: saía sépia (a rodada 5,
-   item 10). */
-.duotom {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 18px;
-  isolation: isolate;
-  background: #d9a76b;
-}
-.duotom img {
-  filter: grayscale(1) contrast(1.15);
-  mix-blend-mode: multiply;
-}
-.duotom::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: #0f2a47;
-  mix-blend-mode: lighten;
-}

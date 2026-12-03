@@ -426,13 +426,8 @@ export const trabalho = {
     {
       titulo: "Visita e briefing",
       marca: { valor: "1", rotulo: "visita presencial" },
-      // A foto da visita (a parte AK, 25.11.2026; decisoes.md, item 33, a opção B da adição 34): de banco, do Pexels
-      // (AlphaTradeZone, 5833258; material/banco/LICENCAS.md), marcada como ilustrativa; public/o-trabalho/visita-*.
-      foto: {
-        arquivo: "visita",
-        alt: "Mãos sobre uma mesa clara, com uma agenda aberta, uma calculadora e uma caneta, numa reunião de trabalho.",
-        legenda: "Imagem ilustrativa",
-      },
+      // Sem a foto de banco da visita desde a decisão 93 (03.12.2026, a pedido do condutor); de 25.11 a 03.12, a do Pexels
+      // (AlphaTradeZone, 5833258), marcada como ilustrativa.
       // O briefing explicado uma vez (16/10, Impeccable, heurística 2): a conversa de levantamento.
       texto: "A conversa de levantamento, no próprio estabelecimento. O formulário é preenchido com o responsável, que fornece as fotografias do local.",
     },
