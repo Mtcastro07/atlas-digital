@@ -25,6 +25,11 @@
 //   node ferramentas/viagem/gravar-quadros.mjs [--base=http://localhost:3100] [--conjunto=celular|mesa]
 //     [--qualidade=<a do conjunto>] [--candidatos=3] [--densidade=<a do conjunto>] [--manter (guarda os candidatos em PNG)]
 //     [--so-cabeca (refaz só o cabeçalho do arquivo que já existe: o ponto, o balcão e o alinhamento, com as mesmas imagens)]
+//     [--refazer=<primeiro>-<último> (regrava os quadros desse trecho, nos mesmos avanços, depois de mudar os dados do
+//      motor; a decisão 99: o relevo ao sul de 23° S. Troca o intervalo contínuo entre o primeiro e o último quadro que
+//      mudou de fato, com 2 de folga: na imagem reduzida a 1/8, mais de 0,25% dos pontos a mais de 16 níveis da de antes
+//      (o ruído do AVIF nas linhas, de uma gravação para outra, fica abaixo de 0,25%); fora dele, os bytes de antes.
+//      --detalhe lista a parte que mudou em cada quadro; --forcar troca o trecho inteiro, medido antes com --detalhe)]
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -210,4 +215,78 @@ async function refazerCabeca(nome) {
   console.log(`${nome}: o cabeçalho refeito (${cabeca.quadros.length} quadros; ${cabeca.quadros.filter((q) => q.foco).length} com o foco)`);
 }
 
-for (const nome of args.conjunto ? [args.conjunto] : ["celular", "mesa"]) await ("so-cabeca" in args ? refazerCabeca(nome) : gravar(nome));
+/** Regrava os quadros de i0 a i1 de public/viagem/quadros-<nome>.bin, nos mesmos avanços; o cabeçalho e a ordem ficam. */
+async function refazerTrecho(nome, i0, i1) {
+  const c = { ...CONJUNTOS[nome], ...(args.densidade ? { densidade: Number(args.densidade) } : {}) };
+  const arquivo = `public/viagem/quadros-${nome}.bin`;
+  const bruto = readFileSync(arquivo);
+  const tamanho = bruto.readUInt32LE(4);
+  const cabeca = JSON.parse(bruto.subarray(8, 8 + tamanho).toString());
+  const imagens = [];
+  let o = 8 + tamanho;
+  cabeca.ordem.forEach((i, k) => {
+    imagens[i] = bruto.subarray(o, o + cabeca.tamanhos[k]);
+    o += cabeca.tamanhos[k];
+  });
+  const navegador = await chromium.launch({ channel: "chrome" });
+  const pagina = await navegador.newPage({ viewport: { width: c.W, height: c.H }, deviceScaleFactor: 1 });
+  for (const a of ["globo", "relevo-grade", "curvas"])
+    await pagina.route(`**/viagem/${a}.bin.gz`, (r) => r.fulfill({ body: readFileSync(join(DADOS, `${a}.bin.gz`)), contentType: "application/octet-stream" }));
+  await pagina.goto(`${BASE}/?gravar=${c.gravada}`, { waitUntil: "load" });
+  await pagina.waitForFunction(() => window.__viagem, null, { timeout: 180000 });
+  const reduzida = (x) => sharp(x).flatten({ background: "#0f2a47" }).resize(Math.round(cabeca.w / 8), Math.round(cabeca.h / 8), { kernel: "cubic" }).raw().toBuffer();
+  const novas = new Map();
+  const mudou = [];
+  const partes = [];
+  const t0 = Date.now();
+  for (let i = Math.max(0, i0); i <= Math.min(cabeca.quadros.length - 1, i1); i++) {
+    const q = cabeca.quadros[i];
+    const r = await pagina.evaluate((v) => window.__viagem.quadro(v), q.v);
+    const png = Buffer.from(r.png.slice(r.png.indexOf(",") + 1), "base64");
+    let img = sharp(png).resize(cabeca.w, cabeca.h, { kernel: "lanczos3" });
+    if (q.p >= F1) img = img.flatten({ background: "#0f2a47" });
+    const nova = await img.avif({ quality: QUALIDADE ?? c.qualidade, effort: 7, chromaSubsampling: "4:2:0" }).toBuffer();
+    const [a, b] = await Promise.all([reduzida(imagens[i]), reduzida(nova)]);
+    let longe = 0;
+    for (let k = 0; k < a.length; k += 3) if (Math.max(Math.abs(a[k] - b[k]), Math.abs(a[k + 1] - b[k + 1]), Math.abs(a[k + 2] - b[k + 2])) > 16) longe++;
+    const parte = longe / (a.length / 3);
+    novas.set(i, nova);
+    if (parte > 0.0025) mudou.push(i);
+    partes.push(`${i}:${(100 * parte).toFixed(2)}`);
+    process.stdout.write(`\r${nome}: quadro ${i} de ${i1} (${Math.round((Date.now() - t0) / 1000)} s; ${mudou.length} mudaram; o último, ${(100 * parte).toFixed(2)}%)   `);
+  }
+  const trocados = [];
+  if ("forcar" in args) {
+    // o trecho inteiro (o intervalo já medido com --detalhe: a cauda da mudança fica abaixo do limiar)
+    for (const i of novas.keys()) {
+      imagens[i] = novas.get(i);
+      trocados.push(i);
+    }
+  } else if (mudou.length) {
+    const de = Math.max(i0, mudou[0] - 2);
+    const ate = Math.min(i1, mudou.at(-1) + 2);
+    if (de === i0 || ate === i1) console.log(`\n${nome}: a mudança chega à ponta do trecho (${de}–${ate}): refaça com um trecho maior`);
+    for (let i = de; i <= ate; i++) {
+      imagens[i] = novas.get(i);
+      trocados.push(i);
+    }
+  }
+  await navegador.close();
+  process.stdout.write("\n");
+  cabeca.tamanhos = cabeca.ordem.map((i) => imagens[i].length);
+  const json = Buffer.from(JSON.stringify(cabeca));
+  const topo = Buffer.alloc(8);
+  topo.write("QDR1", 0, "ascii");
+  topo.writeUInt32LE(json.length, 4);
+  const saida = Buffer.concat([topo, json, ...cabeca.ordem.map((i) => imagens[i])]);
+  writeFileSync(arquivo, saida);
+  if ("detalhe" in args) console.log(`${nome}, a parte que mudou (%): ${partes.join(" ")}`);
+  console.log(`${nome}: mudaram ${mudou.length} (${mudou[0] ?? "-"} a ${mudou.at(-1) ?? "-"}); trocados ${trocados.length}, de ${trocados[0] ?? "-"} a ${trocados.at(-1) ?? "-"}; ${(saida.length / 1048576).toFixed(2)} MB`);
+}
+
+for (const nome of args.conjunto ? [args.conjunto] : ["celular", "mesa"]) {
+  if (args.refazer) {
+    const [i0, i1] = args.refazer.split("-").map(Number);
+    await refazerTrecho(nome, i0, i1);
+  } else await ("so-cabeca" in args ? refazerCabeca(nome) : gravar(nome));
+}

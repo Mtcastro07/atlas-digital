@@ -502,6 +502,15 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       }
     }
     const [s, tx, ty] = transformar(p);
+    // Depois de F1 o quadro cobre a tela: a escala em volta do foco (k < 1, ou o foco fora do centro) deixava a borda à
+    // mostra, uma faixa lisa no marinho que piscava a cada troca (a decisão 92 a tirara pela GPU; a 98 a trouxe de volta).
+    // Aqui, a menor escala que cobre, em volta do mesmo foco.
+    if (p >= F1) {
+      const V = cab.view;
+      const cobre = (t: number, c: number, pp: number, tam: number, tela: number) =>
+        Math.max(pp > 0 ? (t + s * c) / (s * pp) : 0, tam > pp ? (tela - t - s * c) / (s * (tam - pp)) : 0);
+      k = Math.max(k, cobre(tx, C[0], P[0], V.W, W), cobre(ty, C[1], P[1], V.H, H));
+    }
     const c = ctx!;
     c.setTransform(1, 0, 0, 1, 0, 0);
     // o marinho do fundo entra aos poucos até F1, como o do motor 3D (antes, o fundo da capa, o do palco, aparece); no
