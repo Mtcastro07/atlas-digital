@@ -1,6 +1,6 @@
 import { Celular } from "@/components/aparelho/celular";
 import { IlhaDaViagem } from "@/components/ilhas/viagem";
-import { TELAS, viagemProvisoria } from "@/components/ilhas/viagem-comum";
+import { ROLAGEM, viagemProvisoria } from "@/components/ilhas/viagem-comum";
 import { contato } from "@/conteudo/site";
 
 import { celularDoDemonstrativo } from "./destaques";
@@ -18,7 +18,7 @@ import css from "./viagem.module.css";
 // o nome da viagem para o leitor de tela, no lugar do desenho (o canvas) ou da imagem de reserva: nenhum texto à vista
 // (a parte BU, 28.11.2026: até então, "num comércio de Icaraí", que não batia com o celular da barbearia de Santa Rosa)
 // a viagem provisória (a decisão 74; ilhas/viagem-comum.ts), bloqueante, logo depois da capa (ela mede o pôster e a capa)
-const PROVISORIA = `(${viagemProvisoria.toString()})(document.currentScript.parentElement, ${TELAS})`;
+const PROVISORIA = `(${viagemProvisoria.toString()})(document.currentScript.parentElement, ${ROLAGEM})`;
 
 const DESCRICAO =
   "Do globo, a câmera desce até Niterói e entra num comércio da cidade, até o balcão, onde está o celular com o site de exemplo da Barbearia Santa Rosa.";

@@ -31,7 +31,7 @@ import { mascaraDaCapa } from "./mascara-da-capa";
 import { rolagem } from "./rolagem-suave";
 import type { ImagemAberta, PedidoDeImagem } from "./viagem-quadros.worker";
 
-import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, TELAS } from "./viagem-comum";
+import { alturaDaTela, avancoDe, type CabecaDosQuadros, type Conjunto, conjuntoPara, F1, passagemNoCelular, progresso, type Quadros, quadrosDaViagem, RITMO, ROLAGEM } from "./viagem-comum";
 
 export type PecasDaViagem = { jornada: HTMLElement; canvas: HTMLCanvasElement; ponto: HTMLElement; rotulo: HTMLElement };
 
@@ -401,7 +401,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     // A passagem: na mesa, quando a máscara do texto da capa já subiu acima do alto do globo; no celular, quando as ações
     // da capa saem da tela (a decisão 82). As mesmas contas da viagem provisória (viagem-comum.ts).
     Y0 = mesa.matches ? Math.round(156 * (view.r / 100)) : passagemNoCelular();
-    jornada.style.setProperty("--altura-da-viagem", `${Math.round(Y0 + (TELAS + 1) * vh)}px`);
+    jornada.style.setProperty("--altura-da-viagem", `${Math.round(Y0 + (ROLAGEM + 1) * vh)}px`);
     const capa = jornada.querySelector("[data-carta-cena='capa']");
     if (capa) jornada.style.setProperty("--altura-da-capa", `${Math.round(capa.getBoundingClientRect().height)}px`);
     // a densidade do canvas: a das imagens na tela (mais que ela não tem o que mostrar), até a da tela e até 2
@@ -668,23 +668,23 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     // A imagem amortecida (a decisão 98): a rolagem (já parada com o gesto, a decisão 91) dá o alvo, e a imagem anda até
     // ele em curva, pela constante AMORTECER, a mesma em todo navegador e em todo gesto (a roda, o trackpad, o dedo). O
     // salto (uma âncora, a volta ao alto, a medida nova) vai direto. Depois de parada, o primeiro passo conta um quadro só.
-    const uAlvo = Math.max(0, (y - Y0) / vh);
+    const uAlvo = Math.max(0, (y - Y0) / (vh * RITMO)); // em telas da rota (a decisão 106)
     {
       const agora = performance.now();
       if (uVisto < 0 || Math.abs(uAlvo - uVisto) > 1.5) uVisto = uAlvo;
       else {
         const dt = assentada ? 1000 / 60 : Math.min(50, agora - tVisto);
         uVisto += (uAlvo - uVisto) * (1 - Math.exp(-dt / AMORTECER));
-        if (Math.abs(uAlvo - uVisto) * vh < 0.25) uVisto = uAlvo; // a um quarto de px, chegou
+        if (Math.abs(uAlvo - uVisto) * vh * RITMO < 0.25) uVisto = uAlvo; // a um quarto de px, chegou
       }
       tVisto = agora;
       assentada = uVisto === uAlvo;
       if (!assentada) pedir(); // a imagem ainda anda até a rolagem
-      if (diag) diag.distancia = (uAlvo - uVisto) * vh;
+      if (diag) diag.distancia = (uAlvo - uVisto) * vh * RITMO;
     }
     const u = uVisto;
     // o ritmo dos quadros na rolagem, aqui (quadros por px): a velocidade em quadros por ms, para as aberturas
-    ritmo = Math.max(0.01, (indice(avancoDe(u + 0.02)) - indice(avancoDe(u))) / (0.02 * vh));
+    ritmo = Math.max(0.01, (indice(avancoDe(u + 0.02)) - indice(avancoDe(u))) / (0.02 * vh * RITMO));
     // Antes da passagem, o globo da capa é o primeiro quadro, parado no lugar do pôster, desde o alto (a decisão 90): a
     // carta não o desenha mais com a viagem pronta, e o texto da capa sobe por cima dele. Na mesa, a máscara do título
     // sobe com a rolagem (o quadro se refaz a cada uma); no celular, o desenho é um só, até a passagem. Subindo depressa, a

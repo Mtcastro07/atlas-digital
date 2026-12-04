@@ -19,7 +19,7 @@ import { EVENTO_DO_MOVIMENTO, menosMovimento } from "@/lib/menos-movimento";
 import { quandoOcioso } from "@/lib/ocioso";
 
 import { rolagem } from "./rolagem-suave";
-import { conjuntoPara, dadosDaViagem, quadrosDaViagem, TELAS, viagemProvisoria } from "./viagem-comum";
+import { conjuntoPara, dadosDaViagem, quadrosDaViagem, ROLAGEM, viagemProvisoria } from "./viagem-comum";
 
 // A gravação dos quadros (a decisão 83): a densidade pedida no endereço, ou null no site.
 const densidadeDaGravacao = () => {
@@ -101,7 +101,7 @@ export function IlhaDaViagem() {
       jornada.style.removeProperty("--altura-da-capa");
     };
     if (!podeDesenhar()) return void recuar();
-    if (jornada.dataset.viva !== "1" && !parado()) viagemProvisoria(jornada, TELAS);
+    if (jornada.dataset.viva !== "1" && !parado()) viagemProvisoria(jornada, ROLAGEM);
     let pronta = false;
     // o motor desenhando: o motor da carta solta o globo da capa (carta-viva.tsx), e um evento de rolagem acorda os dois
     // laços para o quadro de agora, sem esperar o próximo gesto

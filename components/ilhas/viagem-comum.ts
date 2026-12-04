@@ -23,6 +23,12 @@ export const TRECHOS: [number, number, number][] = [
   [0.55, 0.82, 1],
 ];
 export const TELAS = TRECHOS.reduce((s, t) => s + t[0], 0);
+// O ritmo da rolagem (a decisão 106, 03.12.2026: "está muito rápido a rolagem, deixe um pouco mais fluido e detalhado"):
+// cada tela da rota (TRECHOS, as telas em que os quadros foram gravados) pede RITMO telas de rolagem. A rota não muda, só
+// a distância que a rolagem percorre nela: de 2,75 para 3,85 telas, e cada dente da roda (ou cada px do dedo) anda 29%
+// menos da viagem. As contas de px em telas da rota (os dois motores) dividem pela tela vezes o RITMO.
+export const RITMO = 1.4;
+export const ROLAGEM = TELAS * RITMO;
 
 /**
  * A altura da tela para as contas da rolagem: a da tela grande (100lvh, a barra do Safari recolhida), que não muda quando

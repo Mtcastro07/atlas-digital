@@ -23,10 +23,12 @@ import { marcarQuadro } from "@/lib/qualidade";
  * `firme`: se o gesto que começa nesse alvo é da viagem viva (o motor dela a põe: ilhas/viagem-quadros.ts). Lá, desde a
  * decisão 91 (03.12.2026: "faça com que a rolagem pare quando o scroll para"), a roda assenta em ~0,1 s (FIRME) e não em
  * ~0,8 s (SUAVE): a viagem para com a roda. A inércia do próprio trackpad é do macOS e chega como roda; não se distingue.
+ * Desde a decisão 106 (03.12.2026: "deixe um pouco mais fluido"), FIRME de 0,5 para 0,25: um dente assenta em ~0,35 s e
+ * não em ~0,17 s, e os dentes de uma roda girada devagar se emendam num movimento só, sem o anda-e-para de cada dente.
  */
 export const rolagem: { lenis: Lenis | null; firme: ((alvo: EventTarget | null) => boolean) | null } = { lenis: null, firme: null };
 const SUAVE = 0.1;
-const FIRME = 0.5;
+const FIRME = 0.25;
 
 export function RolagemSuave({ demos = false }: { demos?: boolean }) {
   useEffect(() => {

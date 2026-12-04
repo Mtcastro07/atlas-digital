@@ -1,7 +1,8 @@
 /* A viagem do globo ao balcão (components/secoes/viagem.tsx; o motor em ilhas/viagem-motor.ts). Sem o atributo
    data-viva, a reserva: a capa como sempre e o balcão parado numa tela, logo abaixo. Com ele (a ilha o põe com a viagem
    pronta e a página no alto), a viagem: o palco preso ao alto da tela, atrás da capa, e a capa por cima, sem o fundo
-   (o marinho do palco é o mesmo). A altura vem do motor (--altura-da-viagem: a passagem, as 2,75 telas da rota, sem paradas desde a decisão 89, e a tela
+   (o marinho do palco é o mesmo). A altura vem do motor (--altura-da-viagem: a passagem, as 2,75 telas da rota, sem paradas desde a decisão 89, vezes o
+   ritmo da rolagem, 1,4 desde a decisão 106, e a tela
    do balcão). */
 
 .jornada {

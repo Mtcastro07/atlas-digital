@@ -20,7 +20,7 @@ import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js
 import { globoDaCapa, subsolar } from "@/lib/globo-da-capa";
 import { dprPara, EVENTO_DA_QUALIDADE, marcarQuadro, nivel } from "@/lib/qualidade";
 
-import { AVANCO, dadosDaViagem, F1, F2, F3, passagemNoCelular, progresso, rolagemDe, TELAS } from "./viagem-comum";
+import { AVANCO, dadosDaViagem, F1, F2, F3, passagemNoCelular, progresso, RITMO, ROLAGEM, rolagemDe } from "./viagem-comum";
 
 export type PecasDaViagem = { jornada: HTMLElement; canvas: HTMLCanvasElement; ponto: HTMLElement; rotulo: HTMLElement };
 
@@ -1648,7 +1648,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       }
       return;
     }
-    const u = (y - Y0) / vh;
+    const u = (y - Y0) / (vh * RITMO); // em telas da rota (a decisão 106)
     // antes da passagem (o motor da carta ainda desenha o globo), nada se desenha; na mesa, nos 120 px antes dela, o globo
     // daqui já fica pronto, parado, embaixo do da carta, que se apaga por cima dele (a emenda vira uma dissolução)
     if (y < Y0 - (mesa.matches ? ANTES : 0)) {
@@ -1708,7 +1708,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     renderer.setPixelRatio(gravar ?? (mesa.matches ? dprPara(W, vh) : Math.min(1.5, dprPara(W, vh))));
     renderer.setSize(W, vh, false);
     camera.aspect = W / vh;
-    jornada.style.setProperty("--altura-da-viagem", `${Math.round(Y0 + (TELAS + 1) * vh)}px`);
+    jornada.style.setProperty("--altura-da-viagem", `${Math.round(Y0 + (ROLAGEM + 1) * vh)}px`);
     const capa = jornada.querySelector("[data-carta-cena='capa']");
     if (capa) jornada.style.setProperty("--altura-da-capa", `${Math.round(capa.getBoundingClientRect().height)}px`);
     // o celular que voa e o alvo dele (a decisão 52): medidos aqui, no redimensionar, e não a cada quadro
@@ -1804,7 +1804,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
           const u = rolagemDe(v);
           const p = progresso(u);
           lonInicio = LON_FINAL;
-          desenhar(p, Y0 + u * vh);
+          desenhar(p, Y0 + u * vh * RITMO);
           // o alinhamento (viagem-quadros.ts): até F1, o círculo do globo na tela (o centro e o raio, do ângulo que a esfera
           // ocupa vista da câmera); depois, o foco da câmera e a escala ali
           const tela = (v: THREE.Vector3) => [(v.x * 0.5 + 0.5) * VIEW.W, (-v.y * 0.5 + 0.5) * VIEW.H];
@@ -1829,7 +1829,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
         custo(v: number) {
           const p = progresso(rolagemDe(v));
           lonInicio = LON_FINAL;
-          desenhar(p, Y0 + rolagemDe(v) * vh);
+          desenhar(p, Y0 + rolagemDe(v) * vh * RITMO);
           const ler = () => ({ chamadas: renderer.info.render.calls, triangulos: renderer.info.render.triangles, linhas: renderer.info.render.lines });
           const todo = ler();
           const camadas: Record<string, THREE.Object3D> = { globo, ...G };
@@ -1851,7 +1851,7 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
           if (!ext) return null;
           const p = progresso(rolagemDe(v));
           lonInicio = LON_FINAL;
-          desenhar(p, Y0 + rolagemDe(v) * vh);
+          desenhar(p, Y0 + rolagemDe(v) * vh * RITMO);
           const medirAgora = async () => {
             const qs: WebGLQuery[] = [];
             for (let k = 0; k < vezes; k++) {
