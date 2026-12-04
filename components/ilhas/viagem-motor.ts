@@ -192,6 +192,18 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: comAntisserrilhado, logarithmicDepthBuffer: false, powerPreference: "high-performance", preserveDrawingBuffer: gravar !== undefined });
   renderer.setClearColor(NAVY, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // O diagnóstico ao vivo (a decisão 105), só com ?diagnostico (e fora da gravação): a placa de vídeo que o navegador usa (o
+  // nome que o WebGL dá; "SwiftShader", "llvmpipe", "WARP" ou "Basic Render" querem dizer sem a placa), o ritmo dos quadros
+  // enquanto a viagem anda, o tempo de cada desenho no processador e o tamanho da cena. Para medir no aparelho do condutor.
+  const diagAoVivo =
+    gravar === undefined && new URLSearchParams(location.search).has("diagnostico")
+      ? { intervalos: [] as number[], desenho: [] as number[], antes: 0, placa: "", painel: null as HTMLElement | null }
+      : null;
+  if (diagAoVivo) {
+    const gl = renderer.getContext();
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    diagAoVivo.placa = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  }
   const cena = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 1e9); // no começo, a câmera fica a 3,5 × 10⁸ m (a lente de 3°); o perto e o longe vêm de cada quadro (desenhar)
   cena.add(new THREE.AmbientLight(0xffffff, 1.7));
@@ -1663,6 +1675,14 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
       return;
     }
     ultimo = p;
+    if (diagAoVivo) {
+      const t0 = performance.now();
+      if (diagAoVivo.antes && t0 - diagAoVivo.antes < 200) diagAoVivo.intervalos.push(t0 - diagAoVivo.antes);
+      diagAoVivo.antes = t0;
+      desenhar(p, y);
+      diagAoVivo.desenho.push(performance.now() - t0);
+      return;
+    }
     desenhar(p, y);
   }
   const pedir = () => {
@@ -1878,6 +1898,29 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     aoPerderAgora();
   };
   canvas.addEventListener("webglcontextlost", aoPerder);
+  let relogioDoDiagnostico = 0;
+  if (diagAoVivo) {
+    const painel = document.createElement("div");
+    painel.style.cssText =
+      "position:fixed;left:8px;bottom:8px;z-index:99;padding:6px 8px;border-radius:8px;background:rgb(0 0 0/.75);color:#fff;font:11px/1.4 ui-monospace,monospace;white-space:pre;pointer-events:none;max-width:calc(100vw - 16px);overflow:hidden";
+    document.body.append(painel);
+    diagAoVivo.painel = painel;
+    const media = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0);
+    const p95 = (v: number[]) => (v.length ? [...v].sort((a, b) => a - b)[Math.floor(0.95 * (v.length - 1))] : 0);
+    relogioDoDiagnostico = window.setInterval(() => {
+      const iv = diagAoVivo.intervalos.slice(-120);
+      const de = diagAoVivo.desenho.slice(-120);
+      const emDia = iv.length ? iv.filter((x) => x <= 20).length / iv.length : 0;
+      const r = renderer.info.render;
+      painel.textContent = [
+        `placa: ${diagAoVivo.placa}`,
+        `intervalo ${media(iv).toFixed(1)} ms · p95 ${p95(iv).toFixed(1)} · em dia ${(100 * emDia).toFixed(0)}%`,
+        `desenho ${media(de).toFixed(1)} ms · p95 ${p95(de).toFixed(1)} (processador)`,
+        `tela ${canvas.width} × ${canvas.height} · dens ${renderer.getPixelRatio().toFixed(2)} · nível ${nivel()} · ${comAntisserrilhado ? "com" : "sem"} antisserrilhado`,
+        `cena ${LEVE ? "leve" : "inteira"}: ${Math.round(r.triangles / 1000)} mil triângulos, ${Math.round(r.lines / 1000)} mil linhas, ${r.calls} chamadas`,
+      ].join("\n");
+    }, 500);
+  }
   let espera = 0;
   const aoMudar = () => {
     window.clearTimeout(espera);
@@ -1938,6 +1981,8 @@ export async function iniciarViagem(pecas: PecasDaViagem, sinal: AbortSignal, ao
     },
     desligar: () => {
     desligado = true;
+    window.clearInterval(relogioDoDiagnostico);
+    diagAoVivo?.painel?.remove();
     calar();
     canvas.removeEventListener("webglcontextlost", aoPerder);
     cena.traverse((o) => {

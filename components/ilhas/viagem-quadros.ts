@@ -804,6 +804,19 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     diag.painel = painel;
     const media = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0);
     const p95 = (v: number[]) => (v.length ? [...v].sort((a, b) => a - b)[Math.floor(0.95 * (v.length - 1))] : 0);
+    // a placa de vídeo que o navegador usa (a decisão 105): o nome que o WebGL dá, num contexto de teste, solto logo depois
+    const placa = (() => {
+      try {
+        const gl = document.createElement("canvas").getContext("webgl");
+        if (!gl) return "sem WebGL";
+        const info = gl.getExtension("WEBGL_debug_renderer_info");
+        const nome = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return nome;
+      } catch {
+        return "?";
+      }
+    })();
     const relogio = window.setInterval(() => {
       if (desligado) return window.clearInterval(relogio);
       const iv = diag.intervalos.slice(-120);
@@ -811,6 +824,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       const ab = diag.abrir.slice(-60);
       const at = diag.atraso.slice(-120);
       painel.textContent = [
+        `placa: ${placa}`,
         `quadro ${alvo.toFixed(1)} de ${ultimoQuadro()} · ${conjunto}`,
         `intervalo ${media(iv).toFixed(1)} ms · p95 ${p95(iv).toFixed(1)} · desenho ${media(de).toFixed(1)} ms · p95 ${p95(de).toFixed(1)}`,
         `abrir ${media(ab).toFixed(1)} ms · p95 ${p95(ab).toFixed(1)} · ${decodificadores.length ? `${decodificadores.length} workers` : "fio"}${diag.noFio ? ` (${diag.noFio} no fio)` : ""}`,
