@@ -2,6 +2,9 @@
 // (producao/esteira/modelos/declaracao-de-acessibilidade.md; 17-conformidade-e-normas.md, seção 3.3). Registro
 // impessoal: a agência nunca é sujeito. Só o que o código do site faz e o que a régua mediu (ferramentas/regua/,
 // 14.11.2026: 0 falha nas oito páginas; revista na decisão 49, 27.11.2026); o que não foi percorrido vai em "Limitações conhecidas".
+// Revista em 08.12.2026 (decisão 114), pelo que se mediu nas nove páginas, na mesa e no celular: o que se move sozinho
+// (o globo da capa parado desde a decisão 84; a tela do celular dos Destaques, que faltava), a pausa parando tudo, a viagem
+// parada no balcão com a pausa e com menos movimento, nada se movendo sem script; a régua nas nove páginas.
 
 import { contato } from "@/conteudo/contato";
 
@@ -18,17 +21,18 @@ export const acessibilidade = {
     {
       titulo: "O movimento",
       itens: [
-        "O botão de pausa, no cabeçalho, para tudo o que se move sozinho. Na página inicial, são o giro do globo da capa, a viagem do globo ao balcão, a carta e o ponto que a seguem e o relevo do fim. Em O Atlas, é o globo. Com a pausa ou com menos movimento, a viagem dá lugar ao balcão parado, numa imagem, e a capa sobe sobre ele.",
+        "O botão de pausa, no cabeçalho, para tudo o que se move sozinho. Na página inicial, são a tela do celular dos Destaques, que desce pela página de exemplo, e a luz que passa sobre a água no relevo do fim. Em O Atlas, é o globo.",
+        "A viagem do globo ao balcão, na página inicial, só anda com a rolagem. Com a pausa ou com menos movimento, ela para no balcão, e a capa sobe sobre ele.",
         "Com a pausa, a rolagem volta a ser a nativa do navegador.",
         "Fora da tela, o que se move sozinho fica parado.",
         "O botão Reduzir movimento, no rodapé, leva toda animação e transição ao estado final e desliga a rolagem suave. Vale só para a visita: nada é gravado no aparelho.",
-        "Com a preferência por menos movimento ligada no sistema, o site já abre assim, com a rolagem nativa do navegador, e os dois botões não aparecem.",
+        "Com a preferência por menos movimento ligada no sistema, o site já abre assim, com a rolagem nativa do navegador, e os dois botões não aparecem. No lugar da viagem, a capa e, logo abaixo, o balcão parado, numa imagem.",
         "Sem JavaScript, o conteúdo aparece inteiro, e o movimento contínuo fica parado.",
       ],
     },
     {
       titulo: "O que foi verificado",
-      paragrafos: ["Em 27.11.2026, uma régua automática percorreu as oito páginas, de 320 a 1440 px de largura, sem nenhuma falha."],
+      paragrafos: ["Em 08.12.2026, uma régua automática percorreu as nove páginas, de 320 a 1440 px de largura, sem nenhuma falha."],
       itens: [
         "Contraste do texto: 4,5:1, ou 3:1 no texto grande, medido nos pixels desenhados.",
         "Alvos de toque com 44 × 44 px, no mínimo.",
@@ -50,5 +54,5 @@ export const acessibilidade = {
       paragrafos: [`Pelo WhatsApp ${contato.telefone} ou pelo e-mail ${contato.email}, com a página e o que aconteceu.`],
     },
   ],
-  revisao: "Texto revisto em 27.11.2026.",
+  revisao: "Texto revisto em 08.12.2026.",
 } as const;
