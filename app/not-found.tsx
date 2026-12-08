@@ -6,7 +6,7 @@ import { CaminhoDeVolta } from "@/components/ilhas/caminho-de-volta";
 import { Logotipo } from "@/components/marca/logotipo";
 import { Lide } from "@/components/tipografia";
 import { buttonVariants } from "@/components/ui/button";
-import { acaoOrcamento, contato } from "@/conteudo/site";
+import { acaoOrcamento, contato, rodape } from "@/conteudo/site";
 
 export const metadata: Metadata = { title: "Página não encontrada · Atlas Digital" };
 
@@ -15,8 +15,9 @@ export const metadata: Metadata = { title: "Página não encontrada · Atlas Dig
  * título no degrau das aberturas (text-display) e o lide do site (até
  * 03/10, uma cópia das classes dele, em Archivo Light).
  * Desde a parte D (24.11.2026; a proposta dos críticos de fora, aceita pelo condutor), o relevo da entrada da baía, o
- * mesmo do Fim (public/fim/, Copernicus DEM; a atribuição fica no rodapé do site), parado no pé da página, apagado no
- * alto; o texto sobe para cima dele.
+ * mesmo do Fim (public/fim/, Copernicus DEM), parado no pé da página, apagado no alto; o texto sobe para cima dele.
+ * A 404 não tem o rodapé do site: a nota da licença do Copernicus (art. 6, a e b; decisão 112) fica nela mesma, embaixo
+ * dos contatos, no miúdo do rodapé.
  * Desde a parte AE (25.11.2026; decisoes.md, item 28, a adição 6), o ponto de Niterói fora do lugar, no mar do relevo,
  * e um traço pontilhado até "Voltar ao início" (ilhas/caminho-de-volta.tsx): a página perdida vira a carta com o caminho
  * de volta. A caixa do ponto repete a do relevo, e o ponto fica no mar de cada recorte (o celular e a chapa da mesa).
@@ -78,6 +79,9 @@ export default function NaoEncontrada() {
         </div>
         <p data-contatos="" className="mt-16 text-rotulo text-muted-foreground">
           {contato.dominio} · {contato.email}
+        </p>
+        <p data-atribuicao="" className="mx-auto mt-4 max-w-[62ch] text-rotulo leading-[1.5] text-balance text-muted-foreground max-lg:text-nota">
+          {rodape.atribuicao}
         </p>
       </Envelope>
     </main>
