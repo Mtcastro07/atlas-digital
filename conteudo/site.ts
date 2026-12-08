@@ -324,10 +324,12 @@ export const paraQuem = {
 };
 
 export const planosSecao = {
-  // O título diz os três preços (T3; decisões 28 e 29, 25.11.2026), lidos de conteudo/planos.ts. Até então: "O preço
-  // publicado, antes de qualquer conversa."
-  titulo: [`${planos.slice(0, -1).map((p) => reais(p.criacao)).join(", ")} ou ${reais(planos.at(-1)!.criacao)}:`, "o preço antes da conversa"],
-  lide: "Todos os planos compreendem domínio, hospedagem, certificado de segurança e manutenção mensal. Criação paga em duas parcelas.",
+  // Sem título nem lide à vista desde a decisão 110 (08.12.2026, o pedido dos sócios depois da leitura de Gabriel Ribeiro
+  // Ota Yida): os planos logo depois da abertura da página. Até então, "R$ 900, R$ 1.500 ou R$ 2.400: o preço antes da conversa" (T3; decisões 28 e 29)
+  // e "Todos os planos compreendem domínio, hospedagem, certificado de segurança e manutenção mensal. Criação paga em
+  // duas parcelas." (o que a mensalidade compreende e as parcelas seguem no Orçamento e nas Dúvidas).
+  /** O título da seção só para o leitor de tela (a ordem dos títulos: o h1 da abertura, este h2, os h3 dos planos). */
+  tituloLeitor: "Os três planos",
   /** Rótulo da prévia do site feito em cada plano (simulador.sites). */
   siteDoPlano: "O site deste plano",
   acaoPlano: "Escolher",
@@ -353,8 +355,6 @@ export const vitrine = {
     "Na nutrição, depoimento e resultado são vedados pelo conselho da profissão. Num depósito de material de construção, o cálculo de quantidade e o horário visível são indispensáveis. O projeto parte dessas exigências, não do visual.",
   seletor: "Escolher demonstrativo",
   nota: "Estabelecimentos fictícios, criados para demonstração.",
-  /** A saída e a volta, em cada palco (a T13; a tela 07; N2, seção 6.2). */
-  saida: "Estabelecimento fictício, criado para demonstração. A vitrine continua aberta nesta aba.",
   /**
    * O plano do exemplo, com os valores de conteudo/planos.ts, sem ponto final: o que vem antes do nome, o nome (em negrito
    * na tela 07) e o que vem depois. O espaço fixo (U+00A0) entre "R$" e o número: o WebKit partia "R$ / 1.500" (a etapa 8).

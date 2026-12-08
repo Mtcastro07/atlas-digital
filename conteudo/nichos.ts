@@ -117,7 +117,9 @@ export const nutricao = {
   notas: [
     "Horários livres da semana à vista.",
     "Agendamento em dois toques, sem troca de mensagens.",
-    "As etapas da consulta ocupam o lugar do depoimento, vedado pelo conselho da profissão.",
+    // sem ", vedado pelo conselho da profissão" desde a decisão 110 (08.12.2026): a nota numa linha, como as outras; o veto
+    // segue dito no texto da vitrine (conteudo/site.ts, vitrine.texto)
+    "As etapas da consulta ocupam o lugar do depoimento.",
     "Endereço e modalidade de atendimento.",
   ],
 };

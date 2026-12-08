@@ -66,6 +66,12 @@
     padding: 0;
     background-image: var(--fundo-da-capa);
     letter-spacing: normal; /* as telas: o Inter sem o aperto do corpo (-0,011 em) */
+    /* O conjunto (o globo, o título, o lide, as ações e "Niterói") centrado na altura da janela, entre a base da barra de
+       vidro (61 px) e o pé da janela, desde a decisão 110 (08.12.2026): até então, preso aos lugares da tela 01, de 900 px
+       (o centro do globo a 510 px do alto); numa janela mais baixa, o globo descia e era cortado embaixo, e numa mais alta,
+       sobrava o dobro de espaço embaixo. --dy desloca todas as peças por igual (a máscara do título e a viagem medem o
+       pôster, e seguem). O piso deixa 16 px entre a barra e o globo; o teto, o globo inteiro dentro da capa de 900 px. */
+    --dy: clamp(calc(min(325px, 22.5694vw) - 433px), calc(50svh - 479.5px), calc(380px - min(325px, 22.5694vw)));
   }
   /* o palco e o texto cobrem a cena (nenhum invólucro de 0 px: as peças são absolutas dentro deles) */
   .palco,
@@ -82,7 +88,7 @@
     flex-direction: column;
     align-items: center;
     max-width: none;
-    padding: 500px 0 0;
+    padding: calc(500px + var(--dy)) 0 0;
     isolation: auto;
   }
   /* o anteparo da esfera de antes (.mov-anteparo) não existe na tela */
@@ -93,7 +99,7 @@
     position: absolute;
     z-index: 2;
     left: calc(50% - 720px); /* o invólucro de 1440 px da tela, centrado */
-    top: 314px;
+    top: calc(314px + var(--dy));
     width: 1440px;
     max-width: none;
     margin: 0;
@@ -150,7 +156,7 @@
   .globo {
     inset: auto;
     left: calc(50% - min(325px, 22.5694vw));
-    top: calc(510px - min(325px, 22.5694vw));
+    top: calc(510px + var(--dy) - min(325px, 22.5694vw));
     display: block;
     width: min(650px, 45.1389vw);
     height: min(650px, 45.1389vw);
@@ -164,7 +170,7 @@
     position: absolute;
     z-index: 2;
     left: calc(50% - min(325px, 22.5694vw) + min(307px, 21.3194vw));
-    top: calc(510px - min(325px, 22.5694vw) + min(498px, 34.5833vw));
+    top: calc(510px + var(--dy) - min(325px, 22.5694vw) + min(498px, 34.5833vw));
     display: block;
     font-size: var(--text-pequeno);
     line-height: 1;

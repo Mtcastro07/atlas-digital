@@ -85,16 +85,39 @@ export function Vitrine() {
             const [antes, nome, depois] = vitrine.planoDoExemplo(plano);
             return (
               <article key={d.id} data-demonstrativo={d.id} data-anotacoes className={`vd-troca min-w-0 ${fontesDosNichos[d.id]}`}>
-                {/* No celular, em coluna, com a saída e a volta no pé, depois das notas (a tela m10-a; a parte G). */}
+                {/* Em coluna: o nome da casa, o palco, a saída e a volta, as notas (a decisão 110). */}
                 <div data-ancora={`demonstrativo-${d.id}`} className="flex flex-col lg:block">
                   <header data-nicho={d.id} className="flex flex-col items-center text-center">
                     <Marca className="size-11" />
                     <p className="mt-3 text-rotulo font-semibold text-accent lg:text-pequeno lg:tracking-normal">{d.nicho}</p>
                     <h3 className={`mt-1 text-destaque lg:leading-[27.5px] ${fonteDoNicho} ${forma.nome}`}>{d.casa}</h3>
                   </header>
-                  {/* A saída e a volta (a T13; N2, seção 6.2). Um filete só, a 9%, entre as duas. Desde a parte G, também no celular. */}
-                  <div data-ancora={`saida-e-volta-${d.id}`} className="order-last mx-auto mt-7 w-full max-w-md border-y border-transparent text-left tracking-normal lg:order-none lg:mt-5.5 lg:max-w-none">
-                    <div className="flex flex-col items-start gap-4 pt-3.5 pb-3 lg:flex-row lg:items-center">
+                  {/* O palco: o tom e o padrão do nicho atrás do aparelho, e o vínculo para o site, em nova aba. */}
+                  <a
+                    href={site.caminho}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-tom={d.id}
+                    data-palco
+                    data-ancora={`palco-${d.id}`}
+                    aria-label={`${d.descricao} (abre em nova aba)`}
+                    className={`relative mt-8 block overflow-hidden rounded-xl bg-deep px-6 py-10 no-underline md:py-12 lg:h-160 lg:shadow-cartao ${forma.fundo}`}
+                  >
+                    {d.id === "deposito" && <span aria-hidden="true" className="vd-zebrada absolute inset-x-0 top-0 h-2" />}
+                    {/* Na mesa, o aparelho inclinado em repouso, como a tela 07 (o TiltCard o inclina a mais sob o ponteiro). */}
+                    <Celular
+                      src={d.imagem}
+                      alt={d.descricao}
+                      marcadores={d.marcadores}
+                      inclina
+                      className="relative mx-auto w-[min(76%,300px)] lg:[transform:perspective(1400px)_rotateX(4deg)_rotateY(-5deg)]"
+                    />
+                  </a>
+                  {/* A saída e a volta (a T13; N2, seção 6.2), embaixo do aparelho, na mesa e no celular, desde a decisão 110
+                      (08.12.2026: "realocar esses botões embaixo do display do celular"), sem o endereço nem o aviso da saída (o
+                      aviso dos exemplos fictícios segue no pé da seção). Um filete só, a 9%, entre as duas. */}
+                  <div data-ancora={`saida-e-volta-${d.id}`} className="mx-auto mt-5 w-full max-w-md text-left tracking-normal lg:max-w-none">
+                    <div className="pb-3">
                       <a
                         href={site.caminho}
                         target="_blank"
@@ -113,10 +136,6 @@ export function Vitrine() {
                         </svg>
                         <span className="sr-only">, abre em nova aba</span>
                       </a>
-                      <p className="text-pequeno leading-[1.4] text-muted-foreground">
-                        <b className="block font-medium text-foreground max-[20em]:[overflow-wrap:anywhere]">{site.endereco}</b>
-                        {vitrine.saida}
-                      </p>
                     </div>
                     <div data-peca="volta" className="flex flex-col items-start gap-1 border-t border-border pt-2.75 pb-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
                       <p className="text-pequeno leading-[1.4] text-muted-foreground">
@@ -133,28 +152,7 @@ export function Vitrine() {
                       </a>
                     </div>
                   </div>
-                  {/* O palco: o tom e o padrão do nicho atrás do aparelho, e o vínculo para o site, em nova aba. */}
-                  <a
-                    href={site.caminho}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-tom={d.id}
-                    data-palco
-                    data-ancora={`palco-${d.id}`}
-                    aria-label={`${d.descricao} (abre em nova aba)`}
-                    className={`relative mt-8 block overflow-hidden rounded-xl bg-deep px-6 py-10 no-underline md:py-12 lg:mt-7 lg:h-160 lg:shadow-cartao ${forma.fundo}`}
-                  >
-                    {d.id === "deposito" && <span aria-hidden="true" className="vd-zebrada absolute inset-x-0 top-0 h-2" />}
-                    {/* Na mesa, o aparelho inclinado em repouso, como a tela 07 (o TiltCard o inclina a mais sob o ponteiro). */}
-                    <Celular
-                      src={d.imagem}
-                      alt={d.descricao}
-                      marcadores={d.marcadores}
-                      inclina
-                      className="relative mx-auto w-[min(76%,300px)] lg:[transform:perspective(1400px)_rotateX(4deg)_rotateY(-5deg)]"
-                    />
-                  </a>
-                  <ol className="mx-auto mt-10 max-w-md space-y-1">
+                  <ol className="mx-auto mt-6 max-w-md space-y-1">
                     {d.notas.map((nota, i) => (
                       <li key={nota} data-nota={i + 1} className="vd-nota flex gap-3.5 rounded-lg p-3 text-[15px]/[1.45] text-foreground lg:text-nota lg:text-muted-foreground">
                         <span

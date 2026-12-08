@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Abertura, Envelope, Secao } from "@/components/estrutura";
+import { Envelope, Secao } from "@/components/estrutura";
 import { IconeSeta, IconeVisto } from "@/components/icones";
 import { Apoio } from "@/components/tipografia";
 import { buttonVariants } from "@/components/ui/button";
@@ -32,10 +32,11 @@ export function Planos() {
     // No tom claro das outras páginas, e não no branco puro (a adição 17, o trecho de /planos; decisões 28 e 29, 25.11.2026).
     <Secao id="planos" tom="claro">
       <Envelope>
-        <Abertura titulo={planosSecao.titulo} lide={planosSecao.lide} />
-
-        {/* Até 1024 px, galeria de deslizar (vidro.css, .vd-galeria-lg): um plano por vez, o seguinte pela borda. */}
-        <div className="vd-galeria-quadro vd-galeria-lg mt-16 md:mt-20" style={{ "--galeria-polegar": 1 / planos.length } as React.CSSProperties}>
+        {/* Sem título nem lide à vista desde a decisão 110 (08.12.2026): os planos logo depois da abertura da página; o
+            título fica para o leitor de tela, entre o h1 da abertura e os h3 dos planos.
+            Até 1024 px, galeria de deslizar (vidro.css, .vd-galeria-lg): um plano por vez, o seguinte pela borda. */}
+        <h2 className="sr-only">{planosSecao.tituloLeitor}</h2>
+        <div className="vd-galeria-quadro vd-galeria-lg" style={{ "--galeria-polegar": 1 / planos.length } as React.CSSProperties}>
           <div className="vd-galeria gap-5 lg:grid lg:grid-cols-3 lg:gap-6">
             {planos.map((plano) => {
               const site = simulador.sites.find((s) => s.plano === plano.id);
