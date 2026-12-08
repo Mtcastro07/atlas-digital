@@ -564,8 +564,12 @@ export const rodape = {
   /** No celular, a definição numa linha (a parte D, 24.11.2026; o condutor): o começo da de cima, sem o nome, que o
    *  logotipo logo acima já diz. */
   descricaoCurta: "Sites para pequenos negócios de Niterói (RJ).",
-  /** A atribuição do relevo do Fim (a T8; a tela 06, l. 158; a licença do Copernicus DEM, relida no dia: ressalva 5). */
-  atribuicao: "© DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido no âmbito do COPERNICUS pela UE e pela ESA",
+  /** A atribuição do relevo do Fim e da viagem (a T8; a tela 06, l. 158). Desde a decisão 112 (08.12.2026; a opção B), as
+   *  notas (a) e (b) do art. 6 da licença do Copernicus DEM, relida no PDF do dia (material/licencas/): o dado adaptado
+   *  ("produzido com") e a fonte com "todos os direitos reservados". A frase de isenção, (c), fica nos Créditos de
+   *  /privacidade (conteudo/privacidade.ts). */
+  atribuicao:
+    "Relevo produzido com o Copernicus WorldDEM-30 © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido no âmbito do COPERNICUS pela UE e pela ESA; todos os direitos reservados.",
   /** Os mapas de Niterói de /para-quem (a parte AF): o limite do IBGE e os bairros do OpenStreetMap, cuja licença (ODbL)
    *  pede o crédito visível (decisoes.md, item 30). */
   atribuicaoDosMapas: "Mapas de Niterói: limite do município, IBGE; bairros, © colaboradores do OpenStreetMap, sob a licença ODbL",

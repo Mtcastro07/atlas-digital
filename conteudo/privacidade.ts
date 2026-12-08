@@ -56,6 +56,14 @@ export const privacidade = {
       titulo: "Mudanças",
       paragrafos: ["Se o site passar a tratar outro dado, esta página muda antes, com a data nova no pé."],
     },
+    // A frase de isenção que a licença do Copernicus DEM pede numa nota legal (art. 6, c), traduzida, como ela permite;
+    // a nota da fonte fica no rodapé (conteudo/site.ts, rodape.atribuicao). A opção B da decisão 112 (08.12.2026).
+    {
+      titulo: "Créditos",
+      paragrafos: [
+        "O relevo do início e da página de erro é produzido com o Copernicus WorldDEM-30, com a nota no rodapé. As organizações responsáveis pelo programa Copernicus, por lei ou por delegação, não respondem por nenhum uso do Copernicus WorldDEM-30.",
+      ],
+    },
   ],
-  revisao: "Texto de 01.12.2026.",
+  revisao: "Texto de 08.12.2026.",
 } as const;
