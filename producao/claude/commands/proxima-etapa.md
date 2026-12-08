@@ -35,4 +35,4 @@ Você está no repositório de um site do Atlas Digital, criado por `producao/fe
 - um dado que o `briefing.md` não tem (campo ●);
 - uma parada do condutor (Matheus Castro Oliveira de Luna Garcia, ou outro sócio de desenvolvimento): na N1, se o material basta; na N2, a história e a estrutura; na N3, a escolha da rota; no fim da etapa 4, a aprovação do caderno; na N7, as telas do celular; e as portas da mesa e do celular. O condutor pode juntar paradas, por escrito;
 - uma dependência fora da lista aprovada (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 10.0), ou um programa fora da lista de instalação, ou que peça conta, compra ou senha (`producao/claude/ferramental.md`, seção 1.1);
-- um commit, um push ou uma publicação, que nunca se fazem sem pedido explícito.
+- um commit, um push ou uma publicação fora da regra de `producao/esteira/18-publicacao-e-manutencao.md`, seção 6.4 (a virada do domínio, o espelho privado, o `--force-with-lease` e serviços de terceiros pedem pedido explícito).

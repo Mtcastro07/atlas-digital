@@ -1,7 +1,7 @@
 ---
 tipo: regra
 estado: vigente
-atualizado: 2026-11-02
+atualizado: 2026-12-08
 descricao: "Como as verificações das outras camadas viram portas entre um envio e o ar: os trabalhos no GitHub Actions e o custo deles; a publicação por um ramo que só avança quando tudo passa; a homologação; os ganchos locais e os ganchos do Claude…"
 ---
 
@@ -170,7 +170,7 @@ jobs:
 
 ## 5. A homologação
 
-**Regra.** O rascunho e as rodadas ficam no endereço temporário do próprio site, fora das buscas (`../esteira/18-publicacao-e-manutencao.md`, seção 6.2). Esta seção trata da **homologação permanente**, opcional e só para web app Node: um segundo web app, se a cota permitir (A CONFIRMAR). No site estático, não se aplica.
+**Regra.** O rascunho e as rodadas ficam no endereço temporário do próprio site, fora das buscas (`../esteira/18-publicacao-e-manutencao.md`, seções 6.2 e 6.4: cada implementação vai a esse endereço, sem túnel). Esta seção trata da **homologação permanente**, opcional e só para web app Node: um segundo web app, se a cota permitir (A CONFIRMAR). No site estático, não se aplica.
 
 **Objetivo.** A Hostinger não tem pré-visualização por mudança. Conferir na máquina de quem constrói não prova o servidor; conferir na produção expõe o visitante ao erro.
 
@@ -312,7 +312,7 @@ process.exitCode = achados ? 1 : 0;
 
 **Por que as permissões são assim:**
 - **`historico/` fica negado:** é registro e nunca se edita.
-- **`juridico/`, `comercial/`, o commit e o envio pedem confirmação:** são só leitura **salvo pedido**, e o commit e o envio exigem pedido explícito (`CLAUDE.md`).
+- **`juridico/`, `comercial/`, o commit e o envio pedem confirmação:** são só leitura **salvo pedido**, e o envio exige pedido explícito (`CLAUDE.md`); o commit e o push de cada implementação seguem a autorização permanente do `CLAUDE.md` do site (`../esteira/18-publicacao-e-manutencao.md`, seção 6.4).
 - **A sintaxe dos caminhos e dos comandos** confere-se na documentação de permissões antes de ativar [NV].
 
 ```js

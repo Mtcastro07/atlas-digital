@@ -1,7 +1,7 @@
 ---
 tipo: regra
 estado: vigente
-atualizado: 2026-11-15
+atualizado: 2026-12-08
 descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada uma, o que entra, o que sai, a porta que impede a passagem e o prazo."
 ---
 
@@ -25,7 +25,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 | **Gabriel Ribeiro Ota Yida** (vendas, direção) | Prospecção, venda, a assinatura do contrato (redigido pela parte legal, a definir pelos sócios; decisão 55), cobrança, o briefing no estabelecimento, as fotos do protocolo no Profissional e no Completo (no Essencial, o cliente as envia, orientado na visita: decisão do usuário de 08.10.2026), o contato com o cliente durante a produção | Decidir a direção de arte sozinho, prometer o que o plano não inclui |
 | **Matheus Castro Oliveira de Luna Garcia** (desenvolvimento) | A direção de arte (o condutor: decide a rota e aprova o caderno e as telas), a revisão do que o Claude Code constrói, a régua, a avaliação anti-IA, a publicação, a manutenção técnica | Mudar o escopo sem orçamento |
 | **A definir pelos sócios** (parte legal, suporte; a função era de Matheus Azevedo Abreu, que saiu da sociedade em 28.11.2026; decisão 55) | A redação do contrato, o aviso de privacidade, o contrato de operador (quando houver coleta), a conferência das normas com o advogado, o suporte ao cliente depois da publicação | Aprovar texto de site sem a norma do conselho conferida |
-| **Claude Code** | Ler a esteira e o briefing, propor e desenhar a direção de arte (o caderno e as telas-chave), construir pelas telas aprovadas, verificar com a régua, registrar decisões | Commit, push ou publicação sem pedido; inventar dado; decidir preço, escopo, prazo, nicho ou conselho; programar o site antes da aprovação do caderno |
+| **Claude Code** | Ler a esteira e o briefing, propor e desenhar a direção de arte (o caderno e as telas-chave), construir pelas telas aprovadas, verificar com a régua, registrar decisões | Commit, push ou publicação fora da regra de `18-publicacao-e-manutencao.md`, seção 6.4 (a virada do domínio, o espelho privado e serviços de terceiros pedem pedido); inventar dado; decidir preço, escopo, prazo, nicho ou conselho; programar o site antes da aprovação do caderno |
 
 **Todos os sócios podem atuar no desenvolvimento** (ata v3.0, I.3, cláusula a ratificar). A titularidade é de Matheus Castro Oliveira de Luna Garcia.
 
@@ -168,7 +168,7 @@ descricao: "As etapas de produção de um site do Atlas, na ordem: quem faz cada
 
 ### Etapa 8 · O MVP e as versões das checagens, no endereço temporário
 
-- **Quem:** o sócio de desenvolvimento publica, ou pede ao Claude Code que publique (publicação só com pedido explícito: `modelos/claude-do-projeto.md`, "Regras de trabalho"); Gabriel Ribeiro Ota Yida envia ao cliente.
+- **Quem:** o sócio de desenvolvimento publica, ou pede ao Claude Code que publique (cada implementação vai ao endereço temporário pela regra de `18-publicacao-e-manutencao.md`, seção 6.4; `modelos/claude-do-projeto.md`, "Regras de trabalho"); Gabriel Ribeiro Ota Yida envia ao cliente.
 - **Faz,** três vezes, uma por marco (seção 3):
   1. **O MVP, no fim da tarde do D+1:** publica o primeiro protótipo no endereço temporário do próprio site, com `noindex` (`18-publicacao-e-manutencao.md`, seção 6.2); **no fim do D+1, a apresentação ao cliente** (seção 3), e o vínculo fica com ele, com a mensagem do MVP.
   2. **A versão da primeira checagem, no D+5:** a direção completa e a mesa construída, no mesmo endereço.

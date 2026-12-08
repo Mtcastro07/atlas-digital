@@ -1232,3 +1232,20 @@ O site de teste foi apagado pelo caminho literal. Os caminhos ausentes continuar
 **Para os sócios:** nada.
 
 **A prova:** só documentos mudaram, sem ferramenta, base, régua nem comando; o `conferir-caminhos.mjs` antes e depois, com os mesmos caminhos ausentes.
+
+## 41. Registro de 08.12.2026: cada implementação no ar, no endereço do site (18, seção 6.4)
+
+**O pedido** (os sócios, 08.12.2026): "a cada nova implementação, deve ser implementado também dentro da Hostinger, no endereço que está dentro do site atual, para que seja possível testar o site sempre." Exceção ao congelamento de `producao/` (decisão 109 do site do Atlas).
+
+| O que | Onde |
+|---|---|
+| A regra nova **6.4, "Cada implementação no ar"**: cada implementação vai ao endereço do site (o temporário com `noindex` antes da publicação; o domínio depois), pelo avanço do ramo publicado, depois do build, da régua nas páginas tocadas e do commit no ramo de desenvolvimento; a autorização permanente de commit e push vai escrita no `CLAUDE.md` do site; o que depende de aprovação espera no ramo de desenvolvimento | `esteira/18-publicacao-e-manutencao.md`, seção 6.4; remissões nas seções 6.1 e 6.2 |
+| Os pontos que exigiam pedido a cada vez, ajustados para remeter à 6.4 | `esteira/00-principios.md` (princípio 13), `esteira/01-processo.md`, `esteira/modelos/claude-do-projeto.md` (a autorização permanente, com o lugar do autor dos commits), `01-roteiro-da-sessao.md` (etapas 2, 8 e 11), `00-do-pedido-ao-site.md`, `CLAUDE.md`, `claude/README.md`, `claude/novo-site.md`, `claude/ferramental.md`, `claude/commands/publicar.md`, `manutencao.md` e `proxima-etapa.md`, `qualidade/13-integracao-continua.md` (seções 5 e a de permissões) |
+
+**O que continua a pedido explícito:** a virada do domínio, o espelho privado, a volta atrás com `--force-with-lease`, o aviso ao IndexNow, qualquer serviço de terceiros e a dependência fora da lista aprovada.
+
+**O que revoga:** a homologação por túnel temporário como caminho da conferência de cada mudança; "commit, push e publicação só com pedido explícito" como regra geral.
+
+**Para os sócios:** cada site existente precisa receber a autorização no `CLAUDE.md` próprio (Governança), com o autor dos commits.
+
+**A prova:** só documentos mudaram, sem ferramenta, base, régua nem comando.

@@ -73,7 +73,7 @@ O "Estado" do `CLAUDE.md` diz em que etapa o site está. Cada etapa só começa 
   3. `npm run build`;
   4. `npm run estatico` (ou `PORT=3100 npm run servidor`, no modo servidor), em segundo plano;
   5. `npm run regua -- --base=http://localhost:3100`. **No exemplo,** ela aprova a base de fábrica. **No cliente,** reprova a conformidade em toda página enquanto o rodapé não tiver a razão social e o CNPJ (ou o nome completo e o registro). É o esperado, até a etapa 5.
-  6. **O versionamento, só com pedido explícito** (`producao/esteira/18-publicacao-e-manutencao.md`, seção 2.1):
+  6. **O versionamento** (`producao/esteira/18-publicacao-e-manutencao.md`, seção 2.1; criar o repositório e o remoto pede pedido explícito, e cada implementação vai ao ar pela seção 6.4):
      - o repositório privado no GitHub, na conta do Atlas;
      - `git init -b main`;
      - o remoto;
@@ -233,7 +233,7 @@ A etapa de maior esforço do site, em todo plano (`producao/esteira/00-principio
 
 ### Etapa 8 · O MVP e o rascunho, no endereço temporário — `/publicar mvp` e `/publicar rascunho`
 
-- **Só com pedido explícito.**
+- **Cada implementação vai ao endereço temporário sem novo pedido** (`producao/esteira/18-publicacao-e-manutencao.md`, seção 6.4); o envio ao cliente e o que sai da regra, só com pedido explícito.
 - **Quando** (seção 3): o MVP no fim do D+1, o dia inteiro dele; a mesa da primeira checagem até D+5; o rascunho (o site completo) até D+9, para a segunda checagem.
 - **Faz:**
   1. **Estático:** `RASCUNHO=1 npm run build`, que grava o `X-Robots-Tag` no `.htaccess`, e envio pela seção 3.3 de `producao/esteira/18-publicacao-e-manutencao.md`.
@@ -261,7 +261,7 @@ A etapa de maior esforço do site, em todo plano (`producao/esteira/00-principio
 
 ### Etapa 11 · Publicação — `/publicar site`
 
-- **Só com pedido explícito.**
+- **A virada do domínio, só com pedido explícito dos sócios.** Depois dela, cada implementação vai ao domínio pela seção 6.4 de `producao/esteira/18-publicacao-e-manutencao.md`.
 - **Antes:**
   - a reavaliação anti-IA com o texto e as fotos finais;
   - `npm run pronto` sem falha;

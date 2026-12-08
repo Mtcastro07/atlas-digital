@@ -67,9 +67,9 @@ Você vai produzir um site do Atlas Digital pelo kit de produção (`producao/`)
    - **projeto vazio:** continue nesta sessão. O `/proxima-etapa` aparece como comando na próxima sessão do Claude Code; até lá, leia `.claude/commands/proxima-etapa.md` e siga;
    - **repositório do Atlas:** pare e informe ao usuário o caminho do site e o passo seguinte: abrir uma sessão nova do Claude Code **na pasta do site** e rodar `/proxima-etapa`.
 
-**Nunca, sem pedido explícito nesta conversa:**
+**Nunca, sem pedido explícito nesta conversa** (commit, push e publicação de cada implementação ficam à parte, pela autorização permanente da 18, seção 6.4, escrita no `CLAUDE.md` do site):
 - instalar programa fora da lista de instalação (`producao/claude/ferramental.md`, seção 1.1), ou que peça conta, compra ou senha;
-- commit, push ou publicação;
+- a virada do domínio, o espelho privado, a volta atrás com `--force-with-lease` e qualquer commit, push ou publicação fora da seção 6.4 da 18;
 - mensagem ou e-mail para fora;
 - dependência fora da lista aprovada (`producao/esteira/13-tecnologia-e-estrutura.md`, seção 10.0). A lista, com as versões, é uma só: a pilha da base, o Playwright da régua, o `@playwright/test` e o `@axe-core/playwright` das suítes de teste, o `nodemailer` e o `mysql2` com o formulário ou a Agenda (aprovados em 08.10.2026) e, desde 08.11.2026, os pacotes de movimento, de 3D e de imagem (o `sharp` do preparo das fotos, de desenvolvimento, incluído). Os da lista entram sem novo pedido, com a razão no `decisoes.md`.
 

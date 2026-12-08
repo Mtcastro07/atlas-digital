@@ -1,7 +1,7 @@
 ---
 tipo: regra
 estado: vigente
-atualizado: 2026-11-26
+atualizado: 2026-12-08
 descricao: "Os princípios que valem para todo site do Atlas, de qualquer plano e de qualquer nicho, e que nenhum pedido derruba."
 ---
 
@@ -197,8 +197,8 @@ Cada princípio traz a **regra**, o **objetivo** (o porquê) e **como conferir**
 
 ## 13. O repositório não muda sem pedido
 
-- **Regra.** Commit, push, dependência fora da lista aprovada e publicação só com pedido explícito. A dependência da lista aprovada (`13-tecnologia-e-estrutura.md`, seção 10.0) e o programa da lista de instalação (`../claude/ferramental.md`, seção 1.1) entram sem novo pedido, com o comando mostrado antes e registrado no `decisoes.md` e no "Estado" (liberados pelo condutor em 08.11.2026); o que pede conta, compra ou senha, o usuário instala. Documentos da sociedade (atas, contratos) só se leem, salvo pedido.
-- **Objetivo.** O repositório é compartilhado entre os sócios e publica sozinho na Hostinger. Uma mudança enviada sem pedido vai ao ar sem ninguém ter visto. A lista aprovada é o pedido feito de uma vez: o que está nela já foi lido (a licença, a manutenção, o custo), e o registro diz quando e por que entrou.
+- **Regra.** Dependência fora da lista aprovada só com pedido explícito. Commit, push e publicação de cada implementação no endereço do site seguem a autorização permanente da `18-publicacao-e-manutencao.md`, seção 6.4 (escrita no `CLAUDE.md` do site); a virada do domínio, o espelho privado, a volta atrás com `--force-with-lease` e serviços de terceiros seguem a pedido explícito. A dependência da lista aprovada (`13-tecnologia-e-estrutura.md`, seção 10.0) e o programa da lista de instalação (`../claude/ferramental.md`, seção 1.1) entram sem novo pedido, com o comando mostrado antes e registrado no `decisoes.md` e no "Estado" (liberados pelo condutor em 08.11.2026); o que pede conta, compra ou senha, o usuário instala. Documentos da sociedade (atas, contratos) só se leem, salvo pedido.
+- **Objetivo.** O repositório é compartilhado entre os sócios e publica sozinho na Hostinger. Uma mudança enviada fora da regra da seção 6.4 vai ao ar sem ninguém ter visto. A lista aprovada é o pedido feito de uma vez: o que está nela já foi lido (a licença, a manutenção, o custo), e o registro diz quando e por que entrou.
 - **Como conferir.** O `CLAUDE.md` do repositório repete esta regra (`modelos/claude-do-projeto.md`).
 
 ---

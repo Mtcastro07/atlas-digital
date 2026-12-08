@@ -135,7 +135,7 @@ Pergunte **numa mensagem só**, com a sua recomendação em cada item. O que o p
 **Como o exemplo vai ao ar.** Num subdomínio do Atlas, `<nicho>.agenciaatlasdigital.com`: é o vínculo que o vendedor manda (`producao/esteira/nichos/README.md`, seção 3.8). O `novo-site` já grava esse domínio.
 - O exemplo é estático: não coleta nada.
 - A publicação segue `producao/esteira/18-publicacao-e-manutencao.md`, seção 3, no subdomínio. Criar o subdomínio no hPanel é passo A CONFIRMAR no painel.
-- Publicar é ação externa: só com pedido explícito (`claude/commands/publicar.md`).
+- Publicar é ação externa: a virada do domínio, só com pedido explícito (`claude/commands/publicar.md`); cada implementação vai ao endereço do site pela regra permanente de `esteira/18-publicacao-e-manutencao.md`, seção 6.4.
 
 **Nunca se pergunta o que a esteira decide:**
 - a pilha;

@@ -15,4 +15,4 @@ Etapa 13 (`producao/esteira/18-publicacao-e-manutencao.md`, manutenção). A mud
    - mudou o conteúdo, `ultimaAlteracao` (`conteudo/negocio.ts`) passa à data do dia (`producao/esteira/21-busca-e-ias.md`, seção 3).
 3. **Confira antes de publicar:** `npm test`, `npm run build`, `npm run pronto`, a régua. Toda mudança passa pela régua antes de ir ao ar.
 4. **Registre** em `decisoes.md` e no "Estado".
-5. **Publique** só com pedido explícito (`/publicar site`). Depois de no ar, o aviso ao IndexNow só das páginas que mudaram: `node ferramentas/avisar-indexnow.mjs --ensaio <páginas>` e, conferido, sem `--ensaio` (`producao/esteira/21-busca-e-ias.md`, seção 8).
+5. **Publique** pela regra da 18, seção 6.4 (cada implementação vai ao ar sem novo pedido, com a autorização do `CLAUDE.md` do site; o que espera aprovação fica no ramo de desenvolvimento). Depois de no ar, o aviso ao IndexNow só das páginas que mudaram: `node ferramentas/avisar-indexnow.mjs --ensaio <páginas>` e, conferido, sem `--ensaio` (`producao/esteira/21-busca-e-ias.md`, seção 8).

@@ -289,8 +289,9 @@ POR QUE AQUI: a publicação (etapas 8 e 11): o subdomínio do rascunho e a vira
 CUSTO: gratuito; usa o plano já contratado.
 RISCO: age com as credenciais da conta. O token da API se cria no hPanel, e a documentação não
          mostra escopo: ele vale para a conta inteira (domínios, DNS, sites e cobrança). O pacote
-         sai quase todo dia (da 2.4.0 à 2.9.1, de 29.09 a 08.10.2026). A ação no ar continua
-         só com pedido explícito do usuário.
+         sai quase todo dia (da 2.4.0 à 2.9.1, de 29.09 a 08.10.2026). A virada do domínio e a
+         mudança de DNS continuam só com pedido explícito do usuário (cada implementação
+         vai ao ar pelo git, seção 6.4 da 18).
 ONDE OBTER: https://github.com/hostinger/api-mcp-server (MIT; npm: devs_hostinger);
          guia: https://www.hostinger.com/support/11079316-hostinger-api-mcp-server/
 ```

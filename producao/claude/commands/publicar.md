@@ -1,11 +1,11 @@
 ---
-description: Etapas 8 e 11 — publica o MVP ou o rascunho (noindex) ou o site, SÓ com pedido explícito, e confere no ar
+description: Etapas 8 e 11 — publica o MVP ou o rascunho (noindex) ou o site (cada implementação pela autorização permanente da 18, seção 6.4; a virada do domínio, só com pedido explícito), e confere no ar
 argument-hint: "mvp | rascunho | site"
 ---
 
 Etapas 8 e 11 (`producao/esteira/18-publicacao-e-manutencao.md`; `producao/01-roteiro-da-sessao.md`, etapas 8 e 11). Modo: $ARGUMENTS
 
-**Só com pedido explícito do usuário nesta conversa.** Publicar é ação externa: confirme antes.
+**Cada implementação** vai ao endereço do site sem novo pedido, pela autorização permanente registrada no `CLAUDE.md` do site (`producao/esteira/18-publicacao-e-manutencao.md`, seção 6.4): build sem erro, régua sem falha nas páginas tocadas, commit no ramo de desenvolvimento, avanço rápido do ramo publicado, conferência no ar e linha no "Estado". **Pedem pedido explícito do usuário nesta conversa:** a virada do domínio (etapa 11), o espelho privado, a volta atrás com `--force-with-lease`, o aviso ao IndexNow e qualquer serviço de terceiros. Na dúvida, confirme antes.
 
 1. Confira a porta anterior:
    - **mvp** (publicado no fim da tarde do D+1, para a apresentação ao cliente no fim do dia): o caderno curto aprovado pelo condutor e a régua sem falha nos blocos de acessibilidade e de conformidade (`producao/esteira/01-processo.md`, seção 3, e etapa 8); no mesmo endereço temporário, com `noindex`, vão depois as versões da primeira checagem;

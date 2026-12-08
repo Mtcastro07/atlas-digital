@@ -1,7 +1,7 @@
 ---
 tipo: regra
 estado: vigente
-atualizado: 2026-11-15
+atualizado: 2026-12-08
 descricao: "Dizer onde cada site roda, como se publica (no web app Node.js da Hostinger e como site estático), o que se confere depois de publicar, como o ramo `producao` e a homologação protegem o site no ar, e como se faz a manutenção mensal."
 ---
 
@@ -365,9 +365,9 @@ O resultado vai para o relatório de QA da publicação (`../qualidade/modelos/r
 
 **Como fazer:**
 - **Com integração contínua:** um trabalho final, que só roda se todos os outros passaram, avança `producao` até o commit verificado (`../qualidade/13-integracao-continua.md`).
-- **Sem ela** (até ser montada): quem publica roda a régua contra o build local e só então avança `producao` (`git push origin main:producao`), **a pedido explícito** do sócio responsável.
+- **Sem ela** (até ser montada): quem publica roda a régua contra o build local e só então avança `producao` (`git push origin main:producao`). Para o Claude Code, cada implementação segue a seção 6.4; a virada do domínio e a volta atrás seguem a pedido explícito.
 
-O Claude Code não faz commit, push nem publicação sem pedido (`01-processo.md`).
+O Claude Code leva cada implementação ao endereço do site pela autorização permanente da seção 6.4. Fora dela, não faz commit, push nem publicação sem pedido (`01-processo.md`).
 
 **A proteção do ramo:**
 - **Hoje:** em repositório privado de conta pessoal gratuita, a proteção de ramo exige o GitHub Pro (cerca de US$ 4 por mês) [FU]. Até lá, a regra é de processo, não de máquina.
@@ -377,7 +377,7 @@ O Claude Code não faz commit, push nem publicação sem pedido (`01-processo.md
 
 **Regra (RATIFICADO):**
 1. **O MVP**, as versões das duas checagens e as rodadas de ajuste ficam no **endereço temporário** do próprio site do cliente. É o web app ou o site estático que depois recebe o domínio, com `noindex` por cabeçalho (seção 2.2, passo 5). O vínculo vai ao cliente pelo canal combinado no briefing.
-2. **Depois da publicação,** as mudanças se conferem no build local, com a régua, antes de avançar `producao`.
+2. **Depois da publicação,** as mudanças se conferem no build local, com a régua, e vão ao domínio do site pela seção 6.4 (cada implementação, sem novo pedido).
 3. **Homologação permanente:** um segundo web app num subdomínio gratuito, publicando o ramo `homologacao` com o mesmo `noindex`, onde os sócios conferem antes do ar. Só entra se a cota de web apps permitir (seção 1, A CONFIRMAR).
 
 **Objetivo:** o cliente vê o site no servidor real antes do domínio, e nenhuma busca indexa o rascunho.
@@ -395,6 +395,29 @@ A Hostinger não documenta como voltar a uma implantação anterior. A volta é 
 | Site estático | Reverter o commit no ramo de artefatos (seção 3.3) |
 
 Em todos os casos, a conferência da seção 5 é refeita, e o ocorrido vai para `decisoes.md`.
+
+### 6.4 · Cada implementação no ar (desde 08.12.2026, pelos sócios)
+
+**Regra:** toda implementação vai à Hostinger assim que fica pronta, no endereço do site, para que ele possa ser testado sempre no servidor real:
+- **antes da publicação** (o MVP, as checagens, as rodadas): no endereço temporário do próprio site, com o `noindex` (seção 6.2, item 1);
+- **depois dela:** no domínio do site.
+
+Nos dois casos, pelo avanço do ramo publicado (seção 6.1; no estático, o ramo de artefatos da seção 3.3).
+
+"Implementação" é cada mudança que termina numa sessão: uma tela, uma funcionalidade, uma correção, um texto. Ela vai ao ar depois de:
+1. o build de produção sem erro (`npm run build`);
+2. a régua sem falha nas páginas tocadas, contra o build local (`npm run regua -- --base=http://localhost:3100 --pagina=<rota>`);
+3. o commit no ramo de desenvolvimento e o avanço rápido do ramo publicado (nenhum commit direto nele).
+
+Depois do push: a conferência no ar (o identificador do build novo no HTML, que muda a cada implantação; a página tocada sem erro), o resumo do que mudou na resposta e uma linha no "Estado".
+
+**A autorização:** esta regra é a autorização permanente de commit e push no repositório do site, para levar cada implementação ao endereço dele. Ela vai escrita no `CLAUDE.md` do site (Governança), com o autor dos commits. Fora dela, seguem pedindo confirmação: o espelho privado, a virada do domínio (seção 4), a volta atrás com `--force-with-lease` (seção 6.3), o aviso ao IndexNow e qualquer serviço de terceiros.
+
+**O que espera:** depois da publicação, a mudança que ainda depende de aprovação (a aparência, pelo PDF de antes e depois; o texto que o cliente não aprovou; o pedido fora do plano sem o orçamento aceito) fica no ramo de desenvolvimento e só avança o ramo publicado depois da aprovação. Antes da publicação, no endereço temporário, ela vai como as outras, para ser vista.
+
+**Objetivo:** o túnel temporário mudava de endereço a cada vez e dependia da máquina ligada. No endereço do site, os sócios e o cliente testam a qualquer hora, no aparelho e na rede reais, e o defeito que só aparece na Hostinger (a memória do build, os cabeçalhos, a implantação) aparece no mesmo dia. No site do Atlas, assim desde 02.12.2026 (decisão 88 de lá).
+
+**Como conferir:** no "Estado" do site, cada implementação com o commit e o build no ar; o HTML do endereço com o mesmo identificador de build.
 
 ---
 

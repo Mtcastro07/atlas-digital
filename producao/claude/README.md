@@ -13,7 +13,7 @@ Os comandos do Claude Code da produção (`/nome`, com o argumento depois).
 | `commands/verificar.md` | Idem | Etapa 7 (N9): os testes, o `pronto`, a régua, a escala, a cor e a imagem, a anti-IA, a nota do júri, a revisão de sentido e o relatório de QA |
 | `commands/rodada.md` | Idem | Etapa 9: o pedido do cliente, classificado, registrado, orçado ou feito |
 | `commands/conformidade.md` | Idem | Etapa 10: a porta de publicação, item por item, com a prova |
-| `commands/publicar.md` | Idem | Etapas 8 e 11: o rascunho ou o site, **só com pedido explícito**, e a conferência no ar |
+| `commands/publicar.md` | Idem | Etapas 8 e 11: o rascunho ou o site, cada implementação pela regra permanente (`esteira/18`, seção 6.4), **a virada do domínio só com pedido explícito**, e a conferência no ar |
 | `commands/manutencao.md` | Idem | Etapa 13: a mudança de texto, preço, horário ou foto, com a régua antes de ir ao ar |
 | `commands/estudo-de-referencias.md` | Idem | O estudo de referências sobre uma pergunta (desde 15.11.2026): as fontes, o mesmo instrumento (`estudar-referencia.mjs`), os recortes com a fonte, as pranchas (`montar-pranchas.mjs`) e as propostas ao condutor, sem cópia; na N3 e em qualquer etapa depois |
 | `commands/aprendizado.md` | Idem | Etapa 14 (desde 10.11.2026): o aprendizado do kit, com o fecho depois da publicação e a medida aos 30 dias; cada proposta ao condutor |
