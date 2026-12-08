@@ -127,6 +127,11 @@ export const faixaDePreco = {
   maximo: Math.max(...planos.map((p) => p.criacao)),
 };
 
+/** O mês de referência dos preços (CDC, art. 30: o preço publicado obriga; producao/esteira/17-conformidade-e-normas.md,
+ *  seção 3.2). Muda junto com qualquer preço deste arquivo. "dezembro de 2026" desde a decisão 111 (08.12.2026, os sócios). */
+export const mesDosValores = "dezembro de 2026";
+export const valoresDoMes = `Valores de ${mesDosValores}.`;
+
 /** A mensalidade, do menor ao maior plano (o rodapé e a descrição do negócio; a T7 do contrato da construção). */
 export const faixaDeMensalidade = {
   minimo: Math.min(...planos.map((p) => p.mensal)),

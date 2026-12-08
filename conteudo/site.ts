@@ -5,7 +5,7 @@
 // (contextos/atlas--contexto-01-produto.md, seção 2).
 // Títulos são listas de linhas: cada entrada vira uma linha no desenho.
 
-import { faixaDeMensalidade, faixaDePreco, modulos, planos } from "@/conteudo/planos";
+import { faixaDeMensalidade, faixaDePreco, modulos, planos, valoresDoMes } from "@/conteudo/planos";
 import { prazos } from "@/conteudo/prazos";
 import { reais } from "@/lib/moeda";
 
@@ -324,12 +324,15 @@ export const paraQuem = {
 };
 
 export const planosSecao = {
-  // Sem título nem lide à vista desde a decisão 110 (08.12.2026, o pedido dos sócios depois da leitura de Gabriel Ribeiro
-  // Ota Yida): os planos logo depois da abertura da página. Até então, "R$ 900, R$ 1.500 ou R$ 2.400: o preço antes da conversa" (T3; decisões 28 e 29)
+  // Sem título à vista desde a decisão 110 (08.12.2026, o pedido dos sócios depois da leitura de Gabriel Ribeiro Ota
+  // Yida): os planos logo depois da abertura da página. O lide volta na decisão 111 como uma descrição miúda, com o mês
+  // de referência dos preços. Até então, "R$ 900, R$ 1.500 ou R$ 2.400: o preço antes da conversa" (T3; decisões 28 e 29)
   // e "Todos os planos compreendem domínio, hospedagem, certificado de segurança e manutenção mensal. Criação paga em
   // duas parcelas." (o que a mensalidade compreende e as parcelas seguem no Orçamento e nas Dúvidas).
   /** O título da seção só para o leitor de tela (a ordem dos títulos: o h1 da abertura, este h2, os h3 dos planos). */
   tituloLeitor: "Os três planos",
+  /** A descrição miúda acima dos planos (a decisão 111): o antigo lide, com o mês de referência dos preços. */
+  descricao: `Todos os planos compreendem domínio, hospedagem, certificado de segurança e manutenção mensal. Criação paga em duas parcelas. ${valoresDoMes}`,
   /** Rótulo da prévia do site feito em cada plano (simulador.sites). */
   siteDoPlano: "O site deste plano",
   acaoPlano: "Escolher",
@@ -395,7 +398,8 @@ export const orcamento = {
     naPublicacao: "Na publicação",
     inicioDaMensalidade: "A mensalidade começa no mês seguinte à publicação. Nos cinco primeiros contratos, fica isenta por até seis meses.",
     mensalidadeCompreende:
-      "A mensalidade compreende hospedagem, domínio, certificado de segurança, cópias de segurança e alterações de texto, preço ou horário.",
+      // com o mês de referência dos preços desde a decisão 111 (08.12.2026)
+      `A mensalidade compreende hospedagem, domínio, certificado de segurança, cópias de segurança e alterações de texto, preço ou horário. ${valoresDoMes}`,
     paginaAdicional: "Página adicional",
     /** Junto do nome do site do plano, que é de um estabelecimento fictício (16/10, SEO e GEO). */
     aviso: capa.demonstrativo.aviso,

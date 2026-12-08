@@ -117,7 +117,8 @@ export function Vitrine() {
                       (08.12.2026: "realocar esses botões embaixo do display do celular"), sem o endereço nem o aviso da saída (o
                       aviso dos exemplos fictícios segue no pé da seção). Um filete só, a 9%, entre as duas. */}
                   <div data-ancora={`saida-e-volta-${d.id}`} className="mx-auto mt-5 w-full max-w-md text-left tracking-normal lg:max-w-none">
-                    <div className="pb-3">
+                    {/* "Abrir em nova aba" no eixo do aparelho, na mesa e no celular (a decisão 111) */}
+                    <div className="flex justify-center pb-3">
                       <a
                         href={site.caminho}
                         target="_blank"

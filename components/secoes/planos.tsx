@@ -36,6 +36,10 @@ export function Planos() {
             título fica para o leitor de tela, entre o h1 da abertura e os h3 dos planos.
             Até 1024 px, galeria de deslizar (vidro.css, .vd-galeria-lg): um plano por vez, o seguinte pela borda. */}
         <h2 className="sr-only">{planosSecao.tituloLeitor}</h2>
+        {/* A descrição miúda (a decisão 111): o antigo lide em text-nota e no tom de apoio, centrada, com o mês dos valores. */}
+        <p data-ancora="planos-descricao" className="mx-auto mb-8 max-w-[66ch] text-center text-nota text-balance text-muted-foreground lg:mb-10">
+          {planosSecao.descricao}
+        </p>
         <div className="vd-galeria-quadro vd-galeria-lg" style={{ "--galeria-polegar": 1 / planos.length } as React.CSSProperties}>
           <div className="vd-galeria gap-5 lg:grid lg:grid-cols-3 lg:gap-6">
             {planos.map((plano) => {
