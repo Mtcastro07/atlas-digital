@@ -49,7 +49,7 @@ const RAD = Math.PI / 180;
 const PHI0 = 12 * RAD;
 const LON_FINAL = -36;
 const norm = (l: number) => ((((l + 180) % 360) + 360) % 360) - 180;
-/** o giro da capa (a decisão 115): uma volta em 24 s, a do giro de antes da decisão 84; Niterói, no motor 3D */
+/** o giro da capa (as decisões 115 e 116): a volta em 24 s, a do giro de antes da decisão 84; Niterói, no motor 3D */
 const VOLTA = 24000;
 const NIT = { lon: -43.1095, lat: -22.9035 };
 /** o marinho mais claro do mar no primeiro quadro (medido, 02.12.2026): a noite escurece até ele, e o mar fica como está */
@@ -394,18 +394,16 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
     return mascara.imagem;
   }
 
-  // ---- O globo que gira na capa (o protótipo da decisão 115, só com ?giro no endereço) -----------------------------------
+  // ---- O globo que dá uma volta na capa (a decisão 115, e a 116: uma volta só) ------------------------------------------
   // De frente para Niterói, o globo da capa é o quadro 0 (a decisão 90); virado para outro lado, quem o desenha é o giro
-  // (viagem-giro.ts), num canvas WebGL 2 do tamanho dele, por cima deste. No alto, ele gira sozinho (VOLTA, para o leste,
-  // como a Terra), arrancando em 1,5 s; ao rolar, volta a Niterói preso à rolagem até 55% da passagem e, dali a 70%, se
-  // apaga sobre o quadro 0, no mesmo desenho (um corte seco ali mudava 4,1 de 255 por pixel num passo de 3 px, contra
-  // ~0,3 dos vizinhos); de volta ao alto, segue de onde parou. O ponto de Niterói anda com o globo e se apaga atrás
-  // dele; "Niterói", no celular, vai ao lado do ponto e, na mesa (o rótulo da capa, no lugar dele), só aparece de frente.
-  // Na pausa e com movimento reduzido, nada gira (data-parada). Sem WebGL 2 ou sem a placa de vídeo, também não.
-  const comGiro = new URLSearchParams(location.search).has("giro");
-  // ?giro=uma: uma volta só, com o arranque e a parada (1,5 s cada), e o globo pousa de frente para Niterói; daí em diante,
-  // o quadro 0 parado, sem custo nenhum (a proposta da decisão 76, que a 84 deixou de lado ao parar o globo)
-  const umaVolta = new URLSearchParams(location.search).get("giro") === "uma";
+  // (viagem-giro.ts), num canvas WebGL 2 do tamanho dele, por cima deste. No alto, ele dá uma volta (VOLTA, para o leste,
+  // como a Terra), com o arranque e a parada em 1,5 s cada (~26 s), e pousa de frente para Niterói: daí em diante, o
+  // quadro 0 parado, sem custo nenhum (a proposta da decisão 76). Ao rolar, volta a Niterói preso à rolagem até 55% da
+  // passagem e, dali a 70%, se apaga sobre o quadro 0, no mesmo desenho (um corte seco ali mudava 4,1 de 255 por pixel
+  // num passo de 3 px, contra ~0,3 dos vizinhos); de volta ao alto, termina a volta de onde parou. O ponto de Niterói
+  // anda com o globo e se apaga atrás dele; "Niterói", no celular, vai ao lado do ponto e, na mesa (o rótulo da capa, no
+  // lugar dele), só aparece de frente. Na pausa e com movimento reduzido, nada gira (data-parada). Sem WebGL 2 ou sem a
+  // placa de vídeo, também não.
   let pousou = false;
   let tPouso = 0;
   let giro: Giro | null = null;
@@ -475,15 +473,13 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
       const dt = tGiro ? Math.min(50, agora - tGiro) : 0;
       tGiro = agora;
       rampa = Math.min(1, rampa + dt / 1500);
-      if (umaVolta) {
-        // a parada: a velocidade cai com a raiz do que falta (desaceleração constante, 1,5 s desde a velocidade cheia)
-        girado += dt * Math.min(liso(rampa), Math.sqrt(Math.max(0, VOLTA - girado) / 750));
-        if (VOLTA - girado < 0.5) {
-          girado = VOLTA;
-          pousou = true;
-          tPouso = agora;
-        }
-      } else girado += dt * liso(rampa);
+      // a parada: a velocidade cai com a raiz do que falta (desaceleração constante, 1,5 s desde a velocidade cheia)
+      girado += dt * Math.min(liso(rampa), Math.sqrt(Math.max(0, VOLTA - girado) / 750));
+      if (VOLTA - girado < 0.5) {
+        girado = VOLTA;
+        pousou = true;
+        tPouso = agora;
+      }
       lonAgora = norm(LON_FINAL - (girado / VOLTA) * 360);
       if (!laco) laco = requestAnimationFrame(noAlto);
     } else {
@@ -952,28 +948,26 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
   iniciado = true;
   medir();
   // o giro (a decisão 115): no ocioso depois da viagem pronta, o módulo e os dados (109 KB); sem ele, o quadro 0 parado
-  if (comGiro) {
-    quandoOcioso(() => {
-      if (desligado) return;
-      void import("./viagem-giro")
-        .then(async ({ criarGiro, dadosDoGiro }) => {
-          const dados = await dadosDoGiro(sinal);
-          if (desligado || sinal.aborted) return;
-          const c = document.createElement("canvas");
-          c.dataset.viagem = "giro";
-          Object.assign(c.style, { position: "absolute", pointerEvents: "none", visibility: "hidden" });
-          canvas.after(c);
-          const g = criarGiro(c, dados);
-          if (!g) return void c.remove();
-          giro = g;
-          giroCanvas = c;
-          if (diag) diag.placaDoGiro = g.placa;
-          medirGiro();
-          pedir();
-        })
-        .catch(() => undefined);
-    });
-  }
+  quandoOcioso(() => {
+    if (desligado) return;
+    void import("./viagem-giro")
+      .then(async ({ criarGiro, dadosDoGiro }) => {
+        const dados = await dadosDoGiro(sinal);
+        if (desligado || sinal.aborted) return;
+        const c = document.createElement("canvas");
+        c.dataset.viagem = "giro";
+        Object.assign(c.style, { position: "absolute", pointerEvents: "none", visibility: "hidden" });
+        canvas.after(c);
+        const g = criarGiro(c, dados);
+        if (!g) return void c.remove();
+        giro = g;
+        giroCanvas = c;
+        if (diag) diag.placaDoGiro = g.placa;
+        medirGiro();
+        pedir();
+      })
+      .catch(() => undefined);
+  });
   if (diag) {
     const painel = document.createElement("div");
     painel.style.cssText =
@@ -1008,7 +1002,7 @@ export async function iniciarQuadros(pecas: PecasDaViagem, sinal: AbortSignal) {
         `abrir ${media(ab).toFixed(1)} ms · p95 ${p95(ab).toFixed(1)} · ${decodificadores.length ? `${decodificadores.length} workers` : "fio"}${diag.noFio ? ` (${diag.noFio} no fio)` : ""}`,
         `atrás ${media(at).toFixed(2)} · p95 ${p95(at).toFixed(1)} quadros · passo ${passoAgora()}`,
         `abertas ${abertas.size} · chegadas ${q.imagens.filter(Boolean).length}/${cab.quadros.length} · 2d, amortecida a ${diag.distancia.toFixed(0)} px`,
-        ...(comGiro ? [`giro: ${diag.placaDoGiro || "desligado"} · ${giroVisto ? `a ${lonAgora.toFixed(1)}°` : "o quadro 0"}`] : []),
+        `giro: ${diag.placaDoGiro || "desligado"} · ${giroVisto ? `a ${lonAgora.toFixed(1)}°` : pousou ? "pousou" : "o quadro 0"}`,
       ].join("\n");
     }, 500);
   }

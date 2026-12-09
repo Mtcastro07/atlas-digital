@@ -4,7 +4,8 @@
 // 14.11.2026: 0 falha nas oito páginas; revista na decisão 49, 27.11.2026); o que não foi percorrido vai em "Limitações conhecidas".
 // Revista em 08.12.2026 (decisão 114), pelo que se mediu nas nove páginas, na mesa e no celular: o que se move sozinho
 // (o globo da capa parado desde a decisão 84; a tela do celular dos Destaques, que faltava), a pausa parando tudo, a viagem
-// parada no balcão com a pausa e com menos movimento, nada se movendo sem script; a régua nas nove páginas.
+// parada no balcão com a pausa e com menos movimento, nada se movendo sem script; a régua nas nove páginas. E na decisão
+// 116: o globo da capa volta a se mover sozinho, numa volta só, de ~26 s, quando a página abre; a pausa o para.
 
 import { contato } from "@/conteudo/contato";
 
@@ -21,7 +22,7 @@ export const acessibilidade = {
     {
       titulo: "O movimento",
       itens: [
-        "O botão de pausa, no cabeçalho, para tudo o que se move sozinho. Na página inicial, são a tela do celular dos Destaques, que desce pela página de exemplo, e a luz que passa sobre a água no relevo do fim. Em O Atlas, é o globo.",
+        "O botão de pausa, no cabeçalho, para tudo o que se move sozinho. Na página inicial, o globo da capa dá uma volta quando a página abre, e a tela do celular dos Destaques desce pela página de exemplo. No relevo do fim, uma luz passa sobre a água. Em O Atlas, é o globo.",
         "A viagem do globo ao balcão, na página inicial, só anda com a rolagem. Com a pausa ou com menos movimento, ela para no balcão, e a capa sobe sobre ele.",
         "Com a pausa, a rolagem volta a ser a nativa do navegador.",
         "Fora da tela, o que se move sozinho fica parado.",
