@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { raizDe, pausado, reduzido } from "./ambiente";
@@ -19,6 +19,8 @@ import { estadoDaTroca } from "./estado-da-troca";
 // com a saída e fica até a troca terminar, quando a página nova já desenha o mesmo tom. E o roteador parte um quadro antes
 // do fim da saída (antes, depois dela): a página nova monta no quadro em que a de antes se apaga, e não um depois, só com o
 // fundo (o quadro vazio). A de antes sai da árvore quando a nova entra: os dois títulos nunca juntos.
+// D22, item 3: um espaço entre os vínculos, para o texto sem o CSS (o robô) não colar "A consultaValores"; na fila (flex),
+// o espaço sozinho entre dois itens não se desenha.
 
 type Item = { id: string; caminho: string; rotulo: string };
 
@@ -106,10 +108,13 @@ export function NavegacaoDaNutricao({ itens, rotulo }: { itens: readonly Item[];
 
   return (
     <nav ref={nav} className={`navegacao t-corpo${trocando ? " trocando" : ""}`} aria-label={rotulo} data-ancora="cabecalho-navegacao">
-      {itens.map((item) => (
-        <Link key={item.id} href={item.caminho} aria-current={caminho === item.caminho ? "page" : undefined} onClick={(e) => aoClicar(e, item)}>
-          {item.rotulo}
-        </Link>
+      {itens.map((item, i) => (
+        <Fragment key={item.id}>
+          {i > 0 && " "}
+          <Link href={item.caminho} aria-current={caminho === item.caminho ? "page" : undefined} onClick={(e) => aoClicar(e, item)}>
+            {item.rotulo}
+          </Link>
+        </Fragment>
       ))}
       <span ref={fio} className="fio-da-navegacao" aria-hidden="true" />
     </nav>

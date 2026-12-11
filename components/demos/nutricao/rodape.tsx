@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
 import { legais, paginas, paginasLegais, rodape, type IdDaPagina, type IdDaPaginaLegal } from "@/conteudo/demos/nutricao";
 
@@ -13,6 +14,9 @@ import { SimboloDeAcessibilidade } from "./simbolos";
 // contam no limite de três) num grupo próprio, logo depois das páginas; o símbolo de acessibilidade, com o nome dele,
 // antes do vínculo "Acessibilidade", que se chama só pela palavra. O símbolo fica por cima do respiro da esquerda do
 // vínculo (sem receber o ponteiro): o toque nele é o toque no vínculo, e o anel de foco envolve os dois.
+// D22, itens 2 e 3: o horário com os algarismos tabulares (a classe do preço); e um espaço entre os vínculos das páginas e
+// entre os dois avisos, para o texto sem o CSS (o robô) não colar "A consultaValores" nem "PrivacidadeAcessibilidade"; na
+// grade e na fila, o espaço sozinho entre dois itens não se desenha.
 
 export function Rodape({ atual }: { atual?: IdDaPagina | IdDaPaginaLegal }) {
   return (
@@ -31,7 +35,7 @@ export function Rodape({ atual }: { atual?: IdDaPagina | IdDaPaginaLegal }) {
           <br />
           {rodape.endereco[1]}
         </p>
-        <p>
+        <p className="tabular">
           {rodape.horario[0]}
           <br />
           {rodape.horario[1]}
@@ -41,20 +45,26 @@ export function Rodape({ atual }: { atual?: IdDaPagina | IdDaPaginaLegal }) {
         </p>
       </div>
       <nav className="rodape-paginas t-corpo" aria-label={rodape.navegacao} data-ancora="rodape-paginas">
-        {paginas.map((p) => (
-          <Link key={p.id} href={p.caminho} aria-current={p.id === atual ? "page" : undefined}>
-            {p.rotulo}
-          </Link>
-        ))}
-      </nav>
-      <nav className="rodape-avisos t-corpo" aria-label={legais.navegacao} data-ancora="rodape-avisos">
-        {paginasLegais.map((p) => (
-          <span key={p.id} className={`aviso aviso-${p.id}`}>
-            {p.id === "acessibilidade" && <SimboloDeAcessibilidade nome={legais.simbolo} />}
+        {paginas.map((p, i) => (
+          <Fragment key={p.id}>
+            {i > 0 && " "}
             <Link href={p.caminho} aria-current={p.id === atual ? "page" : undefined}>
               {p.rotulo}
             </Link>
-          </span>
+          </Fragment>
+        ))}
+      </nav>
+      <nav className="rodape-avisos t-corpo" aria-label={legais.navegacao} data-ancora="rodape-avisos">
+        {paginasLegais.map((p, i) => (
+          <Fragment key={p.id}>
+            {i > 0 && " "}
+            <span className={`aviso aviso-${p.id}`}>
+              {p.id === "acessibilidade" && <SimboloDeAcessibilidade nome={legais.simbolo} />}
+              <Link href={p.caminho} aria-current={p.id === atual ? "page" : undefined}>
+                {p.rotulo}
+              </Link>
+            </span>
+          </Fragment>
         ))}
       </nav>
       <p className="t-rotulo rodape-colofao" data-ancora="rodape-colofao">

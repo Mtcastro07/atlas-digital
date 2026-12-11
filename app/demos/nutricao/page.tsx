@@ -21,6 +21,9 @@ export const metadata = metadadosDaPagina("inicio");
 // (.na-peca, com as coordenadas da tela), a abóbora em pose própria e o fio da moldura; as emendas E1 também no celular.
 // N8 (D18, 11.12.2026): o h2 da cena 2 com a quebra desenhada na mesa (item 3); na cena 6, a mensagem entre aspas logo
 // depois do título, sem a frase de interface (item 2).
+// D22 (11.12.2026): o horário da cena 6 com os algarismos tabulares, a classe do preço (item 2); e um espaço entre as
+// marcas vizinhas que o texto sem o CSS (o robô) lia coladas (item 3): a ação e o vínculo ao lado dela, os dois caminhos e
+// os nomes da anatomia. Na fila (flex) e antes de uma caixa posta por cima, o espaço sozinho não se desenha.
 
 const { capa, primeiraConsulta, plano, retorno, ausencia, pedido } = inicio;
 const valores = paginaDe("valores");
@@ -73,11 +76,15 @@ const EMENDA_56 = {
   "--corte-depois": "var(--background)",
 };
 
-/** O nome de uma parte, na caixa da cena a 1440 (E4): `antes`, quando o nome fica à esquerda do fio. */
+/** O nome de uma parte, na caixa da cena a 1440 (E4): `antes`, quando o nome fica à esquerda do fio. Com um espaço antes
+ *  (D22, item 3), como o ParteNaPeca. */
 const Parte = ({ nome, x, y, tom = "escuro", antes = false }: { nome: string; x: number; y: number; tom?: "claro" | "escuro"; antes?: boolean }) => (
-  <span className={`t-legenda nome-da-parte ${tom}${antes ? " antes" : ""}`} style={{ left: x, top: y }}>
-    {nome}
-  </span>
+  <>
+    {" "}
+    <span className={`t-legenda nome-da-parte ${tom}${antes ? " antes" : ""}`} style={{ left: x, top: y }}>
+      {nome}
+    </span>
+  </>
 );
 
 export default function PaginaInicial() {
@@ -103,7 +110,7 @@ export default function PaginaInicial() {
               {capa.amostra}
             </p>
             <div className="acoes" data-ancora="capa-acoes">
-              <AcaoWhatsApp faca ancora="acao-principal" />
+              <AcaoWhatsApp faca ancora="acao-principal" />{" "}
               <Link className="ligacao t-corpo" href={valores.caminho}>
                 {capa.secundaria}
               </Link>
@@ -326,7 +333,7 @@ export default function PaginaInicial() {
                 “{pedido.mensagem}”
               </p>
               <div className="pedido-acao" data-ancora="pedido-acao">
-                <AcaoWhatsApp faca />
+                <AcaoWhatsApp faca />{" "}
                 <NumeroDoWhatsapp className="ligacao tabular numero" ancora="pedido-numero" />
               </div>
               <p className="t-corpo apagado so-na-demo" data-ancora="pedido-so-na-demo">
@@ -337,7 +344,7 @@ export default function PaginaInicial() {
               <p className="t-lide prazo" data-ancora="pedido-prazo">
                 {pedido.prazo}
               </p>
-              <p className="horario" data-ancora="pedido-horario">
+              <p className="horario tabular" data-ancora="pedido-horario">
                 {pedido.horario}
               </p>
               <p data-ancora="pedido-o-que-dizer">{pedido.oQueDizer}</p>
@@ -345,7 +352,7 @@ export default function PaginaInicial() {
               <nav className="caminhos" aria-label={pedido.caminhos.rotulo} data-ancora="pedido-caminhos">
                 <Link className="ligacao" href={valores.caminho}>
                   {pedido.caminhos.valores}
-                </Link>
+                </Link>{" "}
                 <Link className="ligacao" href={consultorio.caminho}>
                   {pedido.caminhos.consultorio}
                 </Link>

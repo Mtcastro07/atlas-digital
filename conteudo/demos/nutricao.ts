@@ -30,6 +30,10 @@
 // no limite de três (7): `paginasLegais`, `legais`, `avisoDePrivacidade`, `declaracaoDeAcessibilidade`. As frases que o
 // aviso repete do Início (o dado de saúde, o número fictício) passam a `frases`, com a mesma redação. O que a declaração
 // afirma leva o marcador "[a medir na porta]": o verificador mede, confirma e tira o marcador (ou corrige a frase).
+// Na porta do rascunho, D22, item 1 (11.12.2026; o redator, a pedido do condutor simulado; a ratificar pelo condutor
+// real): os 14 marcadores saem pelas medidas do verificador (relatorio-de-qa--rascunho--2026-12-11.md, seção 7), com a
+// data; a régua dita também para a página que não existe (as falhas de toda página de erro); dois períodos partidos em
+// dois, para a mediana da página ficar abaixo do teto de 14 palavras, sem fato a menos.
 
 import { creditoDoPlano, seloDeFiccao, whatsappVisivel } from "./comum";
 
@@ -705,9 +709,10 @@ export const avisoDePrivacidade: TextoLegal = {
 
 /**
  * A declaração de acessibilidade (producao/esteira/modelos/declaracao-de-acessibilidade.md): só o que se mede na demo.
- * Cada medida leva "[a medir na porta]": o verificador mede, tira o marcador e põe a data da verificação (ou corrige a
- * frase, ou a passa às limitações). As limitações são as que se sabem hoje (relatorio-de-qa--celular--2026-12-11.md;
- * pedidos.md, P3).
+ * As medidas são as da porta do rascunho (relatorio-de-qa--rascunho--2026-12-11.md, seção 7: o build
+ * L1R4OCekoVgfXOBCKE2ZP, no Chrome, nas seis páginas, a 390 e a 1440 px, e de 320 a 1920 onde se diz); os marcadores
+ * "[a medir na porta]" saíram por elas (D22, item 1). Se uma medida mudar, a frase muda com ela, e a data também. As
+ * limitações são as que se sabem hoje (relatorio-de-qa--celular--2026-12-11.md; pedidos.md, P3).
  */
 export const declaracaoDeAcessibilidade: TextoLegal = {
   titulo: ["Declaração de", "acessibilidade."],
@@ -723,20 +728,31 @@ export const declaracaoDeAcessibilidade: TextoLegal = {
     },
     {
       titulo: "O que foi verificado",
-      // As larguras da régua: 390 px (o celular) e 1440 px (o computador).
-      paragrafos: ["Em [a medir na porta], em todas as páginas, na largura de um celular e na de um computador:"],
+      // As larguras da régua: 390 px (o celular) e 1440 px (o computador). Cada item, com a medida da seção 7 do relatório
+      // do rascunho (11.12.2026): 1 e 14, a data; 2 a 10, abaixo.
+      paragrafos: ["Em 11.12.2026, em todas as páginas, na largura de um celular e na de um computador:"],
       itens: [
-        "o contraste de todo texto com o fundo [a medir na porta];",
-        "a navegação completa pelo teclado, com o foco sempre visível [a medir na porta];",
-        `o primeiro Tab em “${cabecalho.pular}” [a medir na porta];`,
-        "os nomes dos botões e dos vínculos, que dizem o que cada um faz [a medir na porta];",
-        "a legenda em texto dos desenhos [a medir na porta];",
-        // A régua, bloco 1: 44 px de área de acerto nas larguras de toque; o vínculo no meio do texto fica de fora (WCAG 2.5.8).
-        "a área de toque de 44 px ou mais no celular (fora os vínculos no meio do texto) [a medir na porta];",
-        // WCAG 1.4.10 (320 px).
-        "o texto sem rolagem para o lado, de 320 px de largura para cima [a medir na porta];",
-        "a verificação automática do Atlas Digital (a régua), página por página, sem falha [a medir na porta];",
-        "o site sem JavaScript: o texto, os vínculos e o pedido pelo WhatsApp funcionam [a medir na porta].",
+        // 2: a régua, bloco 4, nos pixels: 0 texto abaixo de 4,5:1 (3:1 no grande) nas 6 páginas, de 28 a 80 textos cada.
+        "o contraste de todo texto com o fundo;",
+        // 3: 0 armadilha; de 11 a 21 paradas, iguais no Tab e no Shift+Tab, todas com :focus-visible, 0 coberta.
+        "a navegação completa pelo teclado, com o foco sempre visível;",
+        // 4: nas 6 páginas, nas duas larguras; o Enter leva ao main#conteudo.
+        `o primeiro Tab em “${cabecalho.pular}”;`,
+        // 5: 0 controle sem nome na árvore de acessibilidade.
+        "os nomes dos botões e dos vínculos, que dizem o que cada um faz;",
+        // 6: cada desenho com a legenda em texto, à vista e na árvore.
+        "a legenda em texto dos desenhos;",
+        // 7: a régua, bloco 1: 44 px de área de acerto nas larguras de toque; o vínculo no meio do texto fica de fora (WCAG
+        // 2.5.8). A sonda, de 320 a 1023 px e deitado: nenhum alvo abaixo de 44 px, fora o "Pular" (até o foco) e os três
+        // vínculos no meio do texto da 404.
+        "a área de toque de 44 px ou mais no celular (fora os vínculos no meio do texto);",
+        // 8: WCAG 1.4.10 (320 px). 204 medidas, de 320 a 1920, deitado incluído: 0 rolagem lateral, 0 linha cortada.
+        "o texto sem rolagem para o lado, de 320 px de largura para cima;",
+        // 9: as 5 páginas, 0 falha; a 404, as 6 falhas de toda página de erro (o status 404, o 404 no orçamento e no
+        // console, sem og:title, og:description e og:image). D22, item 1: dito aqui, e não nas limitações.
+        "a verificação automática do Atlas Digital (a régua), página por página, sem falha, fora o que toda página de erro tem, como o código 404;",
+        // 10: sem script, nas 6 páginas e nas duas larguras: o h1, de 9 a 13 vínculos, o WhatsApp com a mensagem pronta.
+        "o site sem JavaScript: o texto, os vínculos e o pedido pelo WhatsApp funcionam.",
       ],
     },
     {
@@ -746,10 +762,13 @@ export const declaracaoDeAcessibilidade: TextoLegal = {
         // tambor (D20, item 1, ida e volta, até 1.700 ms). A pausa: esta demo não tem o botão, porque nada passa de 5 s
         // (components/ilhas/demos/nutricao/ambiente.ts; WCAG 2.2.2).
         "O que se move sozinho: a abertura da capa, dois cortes na página inicial e a volta das trocas do plano.",
-        "Cada movimento dura menos de 5 segundos e para: por isso, não há botão de pausa [a medir na porta].",
-        // A deriva da capa, ligada à rolagem, só na mesa (nutricao.css, `.deriva-1` e `.deriva-2`).
+        // 11: o mais longo, a volta do tambor na mesa, 1.680 ms; a capa, 1.400; as emendas, 600; a troca, 200. A pausa: 0 px
+        // em 1 s, 0 animação infinita. Dois períodos no mesmo parágrafo (D22, item 1: a mediana), sem fato a menos.
+        "Cada movimento dura menos de 5 segundos e para. Por isso, não há botão de pausa.",
+        // A deriva da capa, ligada à rolagem, só na mesa (nutricao.css, `.deriva-1` e `.deriva-2`); medida a 1440, e não a 390.
         "No computador, as metades da beterraba da capa se afastam um pouco com a rolagem.",
-        "Com a preferência por menos movimento, nada disso se move, e nenhum conteúdo some [a medir na porta].",
+        // 12: 0 animação, 0 px em 1 s, 0 texto escondido, nas 6 páginas e nas duas larguras.
+        "Com a preferência por menos movimento, nada disso se move, e nenhum conteúdo some.",
       ],
     },
     {
@@ -757,15 +776,17 @@ export const declaracaoDeAcessibilidade: TextoLegal = {
       itens: [
         // pedidos.md, P3: o teste com pessoas, pendente.
         "o site ainda não foi lido por uma pessoa com leitor de tela;",
-        // relatorio-de-qa--celular--2026-12-11.md: "Ficam de fora: o teste da vitrine, o aparelho real e o Firefox".
-        "a verificação foi feita no Chrome; faltam o Firefox e um celular de verdade [a medir na porta];",
+        // 13: relatorio-de-qa--celular--2026-12-11.md ("Ficam de fora: o teste da vitrine, o aparelho real e o Firefox") e
+        // a porta do rascunho: no Chrome; o Firefox e o aparelho real não se fizeram.
+        "a verificação foi feita no Chrome; faltam o Firefox e um celular de verdade;",
         "o mapa do consultório é desenho; o endereço e o caminho estão também em texto.",
       ],
     },
     {
       titulo: "Encontrou uma barreira?",
       paragrafos: [
-        "Num site real, chame no WhatsApp do rodapé, dizendo a página e o que aconteceu.",
+        // Dois períodos no mesmo parágrafo (D22, item 1: a mediana), sem fato a menos.
+        "Num site real, chame no WhatsApp do rodapé. Diga a página e o que aconteceu.",
         // (§3, composto: o prazo de resposta a uma mensagem.)
         `A resposta sai em até ${prazos.resposta}.`,
         "Neste site de exemplo, o número é fictício.",
@@ -773,6 +794,6 @@ export const declaracaoDeAcessibilidade: TextoLegal = {
       ],
     },
   ],
-  /** A data da verificação, pelo verificador. */
-  data: "[a medir na porta]",
+  /** A data da verificação (14: a porta do rascunho, D22, item 1). */
+  data: "11.12.2026",
 };

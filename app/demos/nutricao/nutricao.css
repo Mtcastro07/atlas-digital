@@ -681,6 +681,10 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   [data-demo="nutricao"] .consultorio-chegar .modos { grid-column: 7 / 14; grid-row: 1; }
   [data-demo="nutricao"] .consultorio-chegar .modo { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); column-gap: var(--grade-vao); }
   [data-demo="nutricao"] .consultorio-chegar .depois-dos-modos { grid-column: 7 / 14; grid-row: 2; margin-top: 40px; }
+  /* D22, item 4: o formato e o prazo a até 75 caracteres por linha, a medida do texto das páginas legais (31,5 em). O
+     formato tinha 95 a 1440 e a 1920 (87 a 1280) na primeira das duas linhas; passa a 72, nas mesmas duas linhas: a
+     coluna, a altura e a ação embaixo ficam onde estão. A 1024, a coluna já é mais estreita, e nada muda. */
+  [data-demo="nutricao"] .consultorio-chegar .depois-dos-modos p { max-width: 31.5em; }
 
   /* A página que não existe. */
   [data-demo="nutricao"] .nao-encontrada { min-height: 804px; align-content: start; }

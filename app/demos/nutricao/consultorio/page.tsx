@@ -19,6 +19,8 @@ export const metadata = metadadosDaPagina("consultorio");
 // N8 (D18, item 8; D17, itens 3 e 4): o desenho num <picture> (sem fonte alternativa), para o servidor não anunciar o
 // pré-carregamento dele às outras páginas, que o recebiam pelo pré-carregamento da navegação e não o usavam (o aviso no
 // console); aqui ele continua no HTML, com a prioridade alta. E o título de "Como chegar" com a âncora da tela do celular.
+// D22, item 2 (11.12.2026): o horário com os algarismos tabulares, a classe do preço. O item 4, a medida do formato na mesa,
+// fica em nutricao.css.
 
 // Na mesa, os rótulos com fio presos pelo fim (onde terminam na tela, a 284,9 e a 496,3 px), para o fio não entrar neles
 // quando o desenho encolhe abaixo de 1440 px; a nota da escala, pelo começo. No celular, as posições da tela do celular
@@ -58,7 +60,7 @@ export default function PaginaDoConsultorio() {
               <br />
               {consultorio.endereco[1]}
             </p>
-            <p className="t-corpo horario" data-ancora="consultorio-horario">
+            <p className="t-corpo horario tabular" data-ancora="consultorio-horario">
               {consultorio.horario[0]}
               <br />
               {consultorio.horario[1]}

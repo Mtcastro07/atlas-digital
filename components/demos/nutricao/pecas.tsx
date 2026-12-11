@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { vinculoDoWhatsapp } from "@/conteudo/demos/comum";
 import { acao, type Linhas } from "@/conteudo/demos/nutricao";
 
@@ -43,13 +45,16 @@ export function NumeroDoWhatsapp({ className = "ligacao", ancora }: { className?
   );
 }
 
-/** Um título desenhado em linhas: cada linha um bloco (a quebra da tela, sem <br> no texto). */
+/** Um título desenhado em linhas: cada linha um bloco (a quebra da tela, sem <br> no texto). Entre as linhas, um espaço
+ *  (D22, item 3): o texto sem o CSS (o robô) lê "Comer bem não é virar", e não "Comer bemnão é virar"; entre dois blocos,
+ *  o espaço sozinho não se desenha. */
 export const EmLinhas = ({ linhas }: { linhas: Linhas }) => (
   <>
-    {linhas.map((l) => (
-      <span key={l} className="linha">
-        {l}
-      </span>
+    {linhas.map((l, i) => (
+      <Fragment key={l}>
+        {i > 0 && " "}
+        <span className="linha">{l}</span>
+      </Fragment>
     ))}
   </>
 );
@@ -85,9 +90,14 @@ export function Fio({ className, viewBox, chamadas, largura, altura, esticado = 
   );
 }
 
-/** O nome de uma parte numa peça do celular (E4, N7): em % da caixa da peça, ao lado do fio (`esq`, à esquerda dele). */
+/** O nome de uma parte numa peça do celular (E4, N7): em % da caixa da peça, ao lado do fio (`esq`, à esquerda dele). Com
+ *  um espaço antes (D22, item 3): o texto sem o CSS (o robô) não cola "pescoçocavidade"; antes de uma caixa posta por cima
+ *  (position: absolute), o espaço sozinho não se desenha. */
 export const ParteNaPeca = ({ nome, x, y, tom = "escuro", esq = false }: { nome: string; x: number; y: number; tom?: "claro" | "escuro"; esq?: boolean }) => (
-  <span className={`t-legenda nome-da-parte na-peca so-celular ${tom}${esq ? " esq" : ""}`} style={{ left: `${x}%`, top: `${y}%` }}>
-    {nome}
-  </span>
+  <>
+    {" "}
+    <span className={`t-legenda nome-da-parte na-peca so-celular ${tom}${esq ? " esq" : ""}`} style={{ left: `${x}%`, top: `${y}%` }}>
+      {nome}
+    </span>
+  </>
 );
