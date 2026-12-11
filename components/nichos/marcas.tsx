@@ -21,7 +21,7 @@ export function MarcaDoDeposito(props: MarcaProps) {
   );
 }
 
-/** Nutrição Icaraí: a inicial em Fraunces num círculo de verde de horta, com um grão de damasco. */
+/** Nutrição Icaraí: a inicial em Fraunces num círculo da polpa da beterraba, com o grão do verde da folha (as cores do tom, desde 11.12.2026). */
 export function MarcaDaNutricao(props: MarcaProps) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" {...props}>

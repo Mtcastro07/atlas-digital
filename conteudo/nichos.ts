@@ -7,6 +7,7 @@
 // cada marcador numerado (telas-posicoes.json). Mudou um texto de `tela`?
 // Recapture — senão a imagem fica desatualizada.
 
+import { acao, cabecalho, consultorio, inicio, negocio, paginas, partesDaLinha } from "@/conteudo/demos/nutricao";
 import posicoes from "@/conteudo/telas-posicoes.json";
 
 export const deposito = {
@@ -72,54 +73,45 @@ export const nutricao = {
   id: "nutricao",
   nicho: "Nutrição",
   rotuloCurto: "Nutrição",
-  casa: "Nutrição Icaraí",
+  casa: negocio.nome,
+  /**
+   * A tela da demo nova (app/demos/nutricao; D20, item 8, 11.12.2026): uma miniatura do site no celular, com o texto da
+   * própria demo (conteudo/demos/nutricao.ts), sem texto novo. Sem preço: o valor só na página Valores (CFN 599/2018,
+   * art. 57, leitura cautelosa; registros/demos/nutricao/decisoes.md, D2).
+   */
   tela: {
-    /** Registro no conselho, no cabeçalho: fictício (00000), como todo o demonstrativo. */
-    credencial: "Maria da Silva, CRN4 00000",
-    bairro: "Icaraí, Niterói",
-    /** Título e lide do demo de nutrição. */
-    titulo: "Comer bem. Sem se tornar outra pessoa.",
-    subtitulo: "Plano alimentar a partir da rotina de cada pessoa, com substituições para cada refeição.",
-    /** Valor declarado, sem lógica promocional (CFN 599/2018; demo de nutrição). */
-    consulta: { nome: "Primeira consulta", duracao: "60 minutos", preco: "R$ 250" },
-    agenda: {
-      titulo: "Horários livres nesta semana",
-      dias: [
-        { dia: "Seg", data: "5", livres: 2 },
-        { dia: "Ter", data: "6", livres: 4 },
-        { dia: "Qua", data: "7", livres: 1 },
-        { dia: "Qui", data: "8", livres: 0 },
-        { dia: "Sex", data: "9", livres: 3 },
-      ],
-      /** O dia e o horário escolhidos: os dois toques. */
-      diaEscolhido: 1,
-      horarios: ["9h", "10h30", "14h", "16h30"],
-      horarioEscolhido: 2,
-    },
-    acao: "Agendar terça, 14h",
-    /** As etapas do demo, no lugar do depoimento. */
-    etapas: {
-      titulo: "Como é o acompanhamento",
-      itens: [
-        { nome: "Consulta", prazo: "história e rotina" },
-        { nome: "Plano por escrito", prazo: "em até 2 dias úteis" },
-        { nome: "Retorno", prazo: "sugerido em 30 dias" },
-      ],
-    },
+    /** A placa do cabeçalho: o nome e, embaixo, quem atende, com o registro no conselho (fictício, 00000). */
+    credencial: cabecalho.identificacao,
+    /** As três páginas, na linha embaixo da placa (a primeira, a página aberta). */
+    paginas: paginas.map((p) => p.rotulo),
+    /** O h1 da capa, na quebra desenhada, e a legenda da beterraba cortada. */
+    titulo: inicio.capa.titulo,
+    legenda: inicio.capa.legenda.vista,
+    acao: acao.rotulo,
+    /** As três refeições do plano de exemplo em repouso: a primeira opção de cada uma na janela (laranja, abóbora, couve). */
+    refeicoes: inicio.plano.tambor.refeicoes.map((r) => ({
+      id: r.id,
+      titulo: r.titulo,
+      opcoes: r.opcoes.map((o) => o.nome),
+      desenho: r.opcoes[0].id,
+      legenda: r.opcoes[0].legenda.vista,
+    })),
+    partes: partesDaLinha,
+    /** A ressalva de toda orientação de exemplo (CFN 599/2018, art. 55, parágrafo único). */
+    ressalva: inicio.plano.ressalva,
+    /** O consultório: o título da página, o endereço e o formato (a linha do cabeçalho da demo na mesa). */
     local: {
-      titulo: "Consultório em Icaraí",
-      texto: "A duas quadras do Campo de São Bento. Acesso sem degraus.",
-      modalidades: ["Presencial", "Por vídeo"],
+      titulo: consultorio.titulo,
+      endereco: negocio.rua,
+      lugar: cabecalho.lugar,
     },
   },
   descricao:
-    "Tela do site da Nutrição Icaraí no celular: valor e duração da primeira consulta, horários livres da semana com a terça escolhida, botão para agendar, etapas do acompanhamento e localização do consultório, com atendimento presencial ou por vídeo.",
+    "Tela do site da Nutrição Icaraí no celular: o nome da nutricionista e o registro no conselho no topo, o título ao lado da beterraba cortada, o botão para agendar pelo WhatsApp, as trocas do café, do almoço e do jantar e o consultório em Icaraí, presencial ou por vídeo.",
   notas: [
-    "Horários livres da semana à vista.",
-    "Agendamento em dois toques, sem troca de mensagens.",
-    // sem ", vedado pelo conselho da profissão" desde a decisão 110 (08.12.2026): a nota numa linha, como as outras; o veto
-    // segue dito no texto da vitrine (conteudo/site.ts, vitrine.texto)
-    "As etapas da consulta ocupam o lugar do depoimento.",
+    "Registro no conselho visível no topo.",
+    "Pedido pelo WhatsApp, com a mensagem pronta.",
+    "As trocas de cada refeição no lugar do depoimento.",
     "Endereço e modalidade de atendimento.",
   ],
 };

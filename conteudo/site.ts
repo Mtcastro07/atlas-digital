@@ -628,8 +628,8 @@ export const simulador = {
       nome: "Nutrição Icaraí",
       nicho: "Consultório de nutrição",
       paginas: 3,
-      resumo: "Três páginas, o limite do plano, compostas como folha impressa: sumário pontilhado, valores publicados, WhatsApp à mão e o mapa do bairro.",
-      experimente: "Passe pelas três páginas do índice (I, II e III) e abra o WhatsApp pelo botão.",
+      resumo: "Três páginas, o limite do plano, desenhadas como prancha: o alimento cortado e anotado, os valores publicados, o WhatsApp com a mensagem pronta e o mapa do bairro.",
+      experimente: "No início, troque a fruta, o legume e a folha do plano de exemplo; depois, peça o horário pelo botão do WhatsApp, com a mensagem pronta.",
     },
     {
       id: "petshop",

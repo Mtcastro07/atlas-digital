@@ -1,162 +1,161 @@
-import { IconeMenu } from "@/components/icones";
-import { fonteDeCartazDaNutricao, fonteDoNicho, fontesDosNichos } from "@/components/nichos/fontes";
-import { MarcaDaNutricao } from "@/components/nichos/marcas";
+import localFont from "next/font/local";
+
+import { fonteDeCartazDaNutricao } from "@/components/nichos/fontes";
 import { MolduraDeTela } from "@/components/telas/moldura";
 import { nutricao } from "@/conteudo/nichos";
 
-// Tela B: o site do consultório de nutrição no celular, na identidade do
-// nicho — caderno editorial. Palha, verde de horta e damasco (só na ação),
-// Fraunces nos títulos e nos números, cantos redondos e manchas suaves ao
-// fundo. O registro no conselho fica no cabeçalho; a consulta tem valor
-// declarado, sem lógica promocional; a agenda mostra a semana com os
-// horários livres de cada dia e marca os dois toques (o horário e o
-// agendar); as etapas ficam no lugar do depoimento, vedado pela norma; o
-// consultório fecha a página, com a marca como alfinete no mapa.
-// data-alvo="n" marca o elemento que a nota n aponta (o marcador cai no
-// canto superior direito, que fica livre); a ferramenta de captura mede a
-// posição.
+// Tela B: o site da Nutrição Icaraí no celular, a demo nova ("O alimento inteiro", app/demos/nutricao; D20, item 8,
+// 11.12.2026; agente construtor, a pedido do condutor simulado, no papel de Matheus Castro Oliveira de Luna Garcia; a
+// ratificar pelo condutor real). Uma miniatura fiel das telas do celular aprovadas
+// (material/demos/nutricao/painel/site-n9/telas-aprovadas/celular-*.png), sem desenho novo: as peças da demo, nas medidas
+// dela a 390 px, juntas numa tela só. O cabeçalho (a placa com o CRN e as três páginas); o h1 da capa com a beterraba
+// cortada (as camadas do desenho do celular, na pose aberta, como <img>); a ação do WhatsApp; as três refeições do plano
+// em repouso (laranja, abóbora e couve no fio, com a legenda "Desenho" e a ressalva da norma); o consultório (o caminho
+// desenhado, o endereço e o formato). Sem preço: o valor só na página Valores (CFN 599/2018, art. 57; D2).
+// As cores vêm do tom `nutricao` (app/nichos.css), que leva os valores dos tokens de app/demos/nutricao/nutricao.css; as
+// letras, as do acervo, as mesmas da demo: a Fraunces de cartaz (144, 400; components/nichos/fontes.ts) no nome e no
+// título e a Newsreader de texto (components/demos/fontes/) no resto. Sem pré-carga: a tela só existe na rota de
+// ferramenta (app/ferramentas/telas/[tela]), que a fotografa.
+// data-alvo="n" marca o elemento que a nota n aponta (o marcador cai no canto superior direito, que fica livre); a
+// ferramenta de captura mede a posição.
 
-/** Mapa do entorno em vetor (ESTEIRA, VI.3): as ruas, o verde do Campo de São Bento e o consultório. */
-function MapaDoConsultorio() {
+/** A Newsreader de texto, do acervo (SIL Open Font License 1.1; components/demos/fontes/OFL-newsreader.txt). */
+const textoDaTela = localFont({
+  src: [
+    { path: "../demos/fontes/newsreader-texto.woff2", weight: "400 600", style: "normal" },
+    { path: "../demos/fontes/newsreader-texto-italico.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-tela-texto",
+  display: "swap",
+  preload: false,
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
+const DESENHOS = "/demos/nutricao/desenhos";
+const TITULO = "font-[family-name:var(--font-exibicao)] font-normal";
+const LEGENDA = "text-[13.33px] leading-[1.42] tracking-[0.004em] italic text-muted-foreground";
+
+/** As camadas de cada metade da beterraba (app/demos/nutricao/page.tsx, CAMADAS): a base, os anéis e o brilho. */
+const CAMADAS = ["base", "aneis-fora", "aneis-meio", "aneis-dentro", "brilho"] as const;
+
+/**
+ * A beterraba cortada da capa do celular, na pose aberta (app/demos/nutricao/nutricao.css, seção 8, "Cena 1"): a caixa de
+ * 340 × 372, as duas metades giradas em torno do centro do corte, a caixa que recorta embaixo. `escala` a reduz inteira.
+ */
+function BeterrabaCortada({ escala, className }: { escala: number; className: string }) {
+  const metades = [
+    { n: 1, pose: "translate(-21.03px, -21.03px) rotate(-5deg)" },
+    { n: 2, pose: "translate(27.5px, 35.58px) rotate(4deg)" },
+  ];
   return (
-    <svg viewBox="0 0 116 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="block h-full w-full">
-      <rect width="116" height="120" fill="var(--deep)" />
-      <rect x="60" y="62" width="46" height="40" rx="10" fill="var(--marca)" fillOpacity="0.55" />
-      <g fill="none" stroke="var(--card)" strokeLinecap="round">
-        <path d="M-6 30 122 20" strokeWidth="6" />
-        <path d="M-6 56 122 54" strokeWidth="3.5" />
-        <path d="M-6 110 122 108" strokeWidth="3.5" />
-        <path d="M28-6 34 126" strokeWidth="3.5" />
-        <path d="M54-6 56 126" strokeWidth="3" />
-        <path d="M110-6 112 126" strokeWidth="3" />
-      </g>
-      <circle cx="41" cy="42" r="17" fill="var(--primary)" fillOpacity="0.12" />
-      <MarcaDaNutricao x="29" y="30" width="24" height="24" />
+    <div aria-hidden="true" className={className} style={{ width: 340 * escala, height: 372 * escala }}>
+      <div className="relative h-[372px] w-[340px] origin-top-left overflow-clip" style={{ transform: `scale(${escala})` }}>
+        {metades.map(({ n, pose }) => (
+          <div key={n} className="absolute inset-0" style={{ transformOrigin: "226.6px 194.1px", transform: pose }}>
+            {CAMADAS.map((camada) => (
+              <img key={camada} src={`${DESENHOS}/celular-metade-${n}-${camada}.svg`} alt="" width={340} height={372} className="absolute top-0 left-0 h-[372px] w-[340px] max-w-none" />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** O fio de chamada da demo: a linha de 1 px no vinho, o halo claro por baixo e o ponto de 3 px na ponta. */
+function FioDeChamada({ d, ponto, viewBox, className }: { d: string; ponto: [number, number]; viewBox: string; className: string }) {
+  return (
+    <svg aria-hidden="true" viewBox={viewBox} className={className} fill="none">
+      <path d={d} stroke="var(--background)" strokeWidth="3" />
+      <path d={d} stroke="var(--foreground)" strokeWidth="1" />
+      <circle cx={ponto[0]} cy={ponto[1]} r="3" fill="var(--foreground)" stroke="var(--background)" strokeWidth="1.5" />
     </svg>
   );
 }
 
-/** O dia na agenda da semana: o escolhido em destaque; o sem horário livre, apagado; os outros, no fundo comum. */
-function corDoDia(escolhido: boolean, livres: number) {
-  if (escolhido) return "bg-secondary text-secondary-foreground";
-  if (livres === 0) return "text-muted-foreground opacity-50";
-  return "bg-muted";
-}
-
 export function TelaNutricao() {
   const { tela } = nutricao;
-  const { agenda } = tela;
+  const { separador, fim } = tela.partes;
 
   return (
-    <MolduraDeTela tom="nutricao" fonte={`${fontesDosNichos.nutricao} ${fonteDeCartazDaNutricao.variable}`}>
-      <header className="flex h-[60px] flex-none items-center justify-between border-b border-border px-5">
-        <span className="flex items-center gap-3">
-          <MarcaDaNutricao className="size-10" />
-          <span>
-            <span className={`${fonteDoNicho} block text-[18.5px] leading-tight tracking-[-0.015em]`}>{nutricao.casa}</span>
-            <span className="block text-[11px] text-muted-foreground">{tela.credencial}</span>
-          </span>
-        </span>
-        <IconeMenu className="size-6" />
-      </header>
-
-      <div className="relative flex flex-1 flex-col px-5 pt-4 pb-8">
-        <span aria-hidden="true" className="vd-mancha pointer-events-none absolute inset-0" />
-
-        <div className="relative">
-          <p className="text-[12px] font-medium text-accent">{tela.bairro}</p>
-          {/* O título na Fraunces de cartaz do site (components/demos/nutricao/fontes.ts): app e site são a mesma marca. */}
-          <h1 className="mt-1 font-[family-name:var(--font-exibicao)] text-[34px] leading-[1.02] tracking-[-0.03em]">{tela.titulo}</h1>
-          <p className="mt-2 text-[13.5px] leading-[1.42] text-muted-foreground">{tela.subtitulo}</p>
-        </div>
-
-        {/* A consulta e a agenda: o valor declarado, a semana com os horários
-            livres de cada dia (um ponto por horário) e os dois toques. */}
-        <div className="relative mt-4 rounded-[24px] border border-border bg-card p-4 shadow-[0_14px_34px_-22px_color-mix(in_srgb,var(--foreground)_45%,transparent)]">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className={`${fonteDoNicho} text-[17px] leading-tight tracking-[-0.01em]`}>{tela.consulta.nome}</p>
-              <p className="mt-0.5 text-[11.5px] text-muted-foreground">{tela.consulta.duracao}</p>
-            </div>
-            <p className={`${fonteDoNicho} text-[17px] leading-tight tabular-nums`}>{tela.consulta.preco}</p>
+    <MolduraDeTela tom="nutricao" fonte={`${textoDaTela.variable} ${fonteDeCartazDaNutricao.variable}`}>
+      <div className="relative flex flex-1 flex-col font-[family-name:var(--font-tela-texto)] text-[16px] leading-[1.6]">
+        {/* O cabeçalho do celular: a placa (o nome e quem atende, com o CRN) e as três páginas numa linha, sem "Menu". */}
+        <header className="relative z-[2] flex-none px-5">
+          <div data-alvo="1" className="flex h-[58px] flex-col justify-center gap-[2px]">
+            <span className={`${TITULO} text-[19.2px] leading-[1.38] tracking-[-0.01em]`}>{nutricao.casa}</span>
+            <span className="text-[13.33px] leading-[1.3]">{tela.credencial}</span>
           </div>
+          <nav className="flex h-[48px] items-start justify-between">
+            {tela.paginas.map((pagina, i) => (
+              <span key={pagina} className="relative inline-flex min-h-[48px] items-center">
+                {pagina}
+                {i === 0 && <span className="absolute inset-x-0 bottom-[9px] h-px bg-current" />}
+              </span>
+            ))}
+          </nav>
+        </header>
 
-          <div data-alvo="1" className="mt-3 border-t border-border pt-2.5">
-            <p className="text-[11.5px] font-medium text-muted-foreground">{agenda.titulo}</p>
-            <div className="mt-2 grid grid-cols-5 gap-1.5">
-              {agenda.dias.map((d, i) => {
-                const escolhido = i === agenda.diaEscolhido;
-                return (
-                  <span key={d.dia} className={`rounded-[16px] pt-1.5 pb-2 text-center ${corDoDia(escolhido, d.livres)}`}>
-                    <span className="block text-[10.5px] opacity-80">{d.dia}</span>
-                    <span className={`${fonteDoNicho} block text-[19px] leading-tight tabular-nums`}>{d.data}</span>
-                    <span className="mt-1 flex h-[5px] justify-center gap-[3px]">
-                      {Array.from({ length: d.livres }, (_, n) => (
-                        <span key={n} className={`size-[5px] rounded-full ${escolhido ? "bg-secondary-foreground" : "bg-marca"}`} />
-                      ))}
-                    </span>
-                  </span>
-                );
-              })}
-            </div>
-            <div className="mt-2.5 grid grid-cols-4 gap-1.5">
-              {agenda.horarios.map((horario, i) => (
-                <span
-                  key={horario}
-                  className={`rounded-full py-[7px] text-center text-[13px] tabular-nums ${
-                    i === agenda.horarioEscolhido
-                      ? "bg-primary/10 font-semibold text-accent ring-[1.5px] ring-primary"
-                      : "ring-1 ring-border"
-                  }`}
-                >
-                  {horario}
-                </span>
-              ))}
-            </div>
+        {/* A capa: o h1 na quebra desenhada; a beterraba cortada sangra à direita, com a legenda e o fio pela esquerda. */}
+        <div className="relative flex-none px-5">
+          <BeterrabaCortada escala={0.62} className="pointer-events-none absolute top-[-28px] right-[-39px] z-[1]" />
+          <h1 className={`${TITULO} relative z-[2] mt-2 text-[47.78px] leading-[0.96] tracking-[-0.024em] [word-spacing:0.06em]`}>
+            {tela.titulo.map((linha) => (
+              <span key={linha} className="block">
+                {linha}
+              </span>
+            ))}
+          </h1>
+          {/* A legenda numa linha, e o fio dela até a casca da metade de baixo, sem riscá-la (D10). */}
+          <div className="relative z-[2] h-[52px]">
+            <p className={`${LEGENDA} absolute top-[22px] left-0 whitespace-nowrap`}>{tela.legenda}</p>
+            <FioDeChamada viewBox="0 0 96 12" d="M0,6 H76" ponto={[76, 6]} className="absolute top-[26px] left-[224px] h-[12px] w-[96px] overflow-visible" />
           </div>
-
           <span
             data-alvo="2"
-            className="mt-3 flex h-[46px] items-center justify-center rounded-full bg-primary text-[14.5px] font-semibold text-primary-foreground"
+            className="relative z-[2] mt-1 flex min-h-[52px] items-center justify-center gap-[14px] rounded-[6px] bg-primary px-[22px] text-[16px] font-medium text-primary-foreground"
           >
             {tela.acao}
+            <svg viewBox="0 0 34 12" aria-hidden="true" className="h-3 w-[34px] flex-none">
+              <path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
           </span>
         </div>
 
-        {/* As etapas numa linha: os números em Fraunces, ligados por um fio de verde de horta. */}
-        <div data-alvo="3" className="relative mt-5">
-          <p className={`${fonteDoNicho} text-[16.5px] tracking-[-0.01em]`}>{tela.etapas.titulo}</p>
-          <ol className="relative mt-3 grid grid-cols-3 gap-2">
-            <span aria-hidden="true" className="absolute top-[13px] right-[16.6%] left-[16.6%] h-px bg-marca" />
-            {tela.etapas.itens.map((etapa, i) => (
-              <li key={etapa.nome} className="relative flex flex-col items-center text-center">
-                <span
-                  className={`${fonteDoNicho} grid size-[27px] place-items-center rounded-full bg-background text-[14px] leading-none text-accent ring-1 ring-marca tabular-nums`}
-                >
-                  {i + 1}
-                </span>
-                <span className="mt-2 text-[12.5px] leading-tight font-medium">{etapa.nome}</span>
-                <span className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{etapa.prazo}</span>
-              </li>
-            ))}
-          </ol>
+        {/* O plano em repouso: cada refeição na linha escrita do plano (a opção da janela em destaque), o desenho no fio e
+            a legenda embaixo dele; a ressalva da norma no fim. */}
+        <div data-alvo="3" className="relative mx-5 mt-5 flex-none">
+          {tela.refeicoes.map((refeicao) => (
+            <div key={refeicao.id} className="relative h-[88px]">
+              <div className="absolute top-0 left-0 z-[2] w-[250px]">
+                <h3 className="font-[family-name:var(--font-tela-texto)] text-[23.04px] leading-[1.18] font-medium tracking-[-0.01em]">{refeicao.titulo}</h3>
+                <p className="text-[16px] leading-[1.45] text-muted-foreground">
+                  {refeicao.opcoes.map((opcao, j) => (
+                    <span key={opcao}>
+                      {j > 0 && separador}
+                      <span className={j === 0 ? "font-semibold text-foreground" : undefined}>{opcao}</span>
+                    </span>
+                  ))}
+                  {fim}
+                </p>
+              </div>
+              <span aria-hidden="true" className="absolute top-[57px] right-[-20px] left-0 h-px bg-foreground" />
+              <p className={`${LEGENDA} absolute top-[61px] left-0 z-[2]`}>{refeicao.legenda}</p>
+              <img src={`${DESENHOS}/especime-${refeicao.desenho}.svg`} alt="" width={72} height={72} className="absolute top-[21px] left-[256px] z-[1] size-[72px] max-w-none" />
+            </div>
+          ))}
+          <p className={`${LEGENDA} mt-1`}>{tela.ressalva}</p>
         </div>
 
-        <div data-alvo="4" className="relative mt-auto flex overflow-hidden rounded-[22px] border border-border bg-card">
-          <div className="flex-1 py-3 pr-3 pl-4">
-            <p className={`${fonteDoNicho} text-[15.5px] leading-tight tracking-[-0.01em]`}>{tela.local.titulo}</p>
-            <p className="mt-1 text-[11.5px] leading-snug text-muted-foreground">{tela.local.texto}</p>
-            <p className="mt-2 flex gap-1.5">
-              {tela.local.modalidades.map((modalidade) => (
-                <span key={modalidade} className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium">
-                  {modalidade}
-                </span>
-              ))}
-            </p>
+        {/* O consultório: o título da página, o endereço e o formato; à direita, o caminho desenhado (o Campo de São Bento e
+            a sala). */}
+        <div data-alvo="4" className="relative mx-5 mt-auto mb-[22px] flex flex-none border-t border-foreground pt-2">
+          <div className="min-w-0 flex-1">
+            <p className={`${TITULO} text-[23px] leading-[1.18] tracking-[-0.01em]`}>{tela.local.titulo.join(" ")}</p>
+            <p className="mt-1 text-[13.33px] leading-[1.3]">{tela.local.endereco}</p>
+            <p className="text-[13.33px] leading-[1.3] text-muted-foreground">{tela.local.lugar.join(" ")}</p>
           </div>
-          <div className="w-[100px] flex-none">
-            <MapaDoConsultorio />
-          </div>
+          <img src={`${DESENHOS}/consultorio-caminho.svg`} alt="" width={810} height={804} className="h-[72px] w-[104px] max-w-none flex-none object-cover object-[30%_40%]" />
         </div>
       </div>
     </MolduraDeTela>

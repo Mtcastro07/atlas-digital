@@ -36,22 +36,23 @@
   --ring: #f08b54;
 }
 [data-tom="nutricao"] {
-  /* Palha e verde de horta; o damasco, único tom quente, fica com a ação. */
-  --background: #f7f4ed;
-  --foreground: #2e4636; /* 9,4:1 */
-  --deep: #ece7dc;
-  --card: #ffffff;
-  --card-foreground: #2e4636;
-  --muted: #f1ede3;
-  --muted-foreground: #5a6b5f; /* 5,2:1 */
-  --primary: #96501f;
-  --primary-foreground: #ffffff; /* 6,1:1 */
-  --secondary: #2e4636;
-  --secondary-foreground: #f7f4ed; /* 9,4:1 */
-  --accent: #96501f; /* 5,5:1 */
-  --border: #e2dcd1;
-  --input: rgb(46 70 54 / 0.4);
-  --ring: #96501f;
+  /* A folha rosada, o vinho e a polpa da beterraba; o verde da folha só na marca (a demo nova, "O alimento inteiro":
+     os valores dos tokens de app/demos/nutricao/nutricao.css, em hex; desde 11.12.2026, D20, item 8, da demo). */
+  --background: #fbe2ea; /* a folha */
+  --foreground: #52102e; /* o vinho, 11,7:1 */
+  --deep: #e7becb; /* a folha funda (o --verso-muted da demo); o vinho sobre ela, 8,6:1 */
+  --card: #fff9fb;
+  --card-foreground: #52102e; /* 13,7:1 */
+  --muted: #fff9fb;
+  --muted-foreground: #7a2f4d; /* 7,3:1; sobre o cartão, 8,6:1 */
+  --primary: #a41a61; /* a polpa */
+  --primary-foreground: #fff9fb; /* 7,0:1 */
+  --secondary: #811147; /* o campo */
+  --secondary-foreground: #ffeaf1; /* 8,7:1 */
+  --accent: #a41a61; /* 5,9:1 */
+  --border: rgb(82 16 46 / 0.28);
+  --input: rgb(82 16 46 / 0.4);
+  --ring: #52102e;
 }
 [data-tom="barbearia"] {
   /* Couro, osso e latão (barbearia, segunda versão do demo): couro escuro
@@ -136,9 +137,9 @@
 }
 [data-tom="nutricao"],
 [data-nicho="nutricao"] {
-  --marca: #a9bfa8; /* verde de horta claro: o círculo e as manchas */
-  --marca-tinta: #2e4636; /* 5,2:1 */
-  --marca-ponto: #96501f; /* o grão de damasco */
+  --marca: #a41a61; /* a polpa: o círculo e as manchas */
+  --marca-tinta: #fff9fb; /* 7,0:1 */
+  --marca-ponto: #3f8254; /* o verde da folha (o do ícone do site da demo) */
 }
 [data-tom="barbearia"],
 [data-nicho="barbearia"] {
@@ -167,8 +168,10 @@
       repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 30px) left bottom / 100% 9px no-repeat,
       repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 50%, transparent) 0 1px, transparent 1px 6px) left bottom / 100% 5px no-repeat;
   }
-  /* Nutrição: manchas suaves de verde de horta e de damasco sobre a palha.
-     Círculos que se apagam antes da borda do elemento: nenhuma aresta reta. */
+  /* Nutrição: manchas suaves da polpa da beterraba sobre a folha rosada (a paleta
+     nova da demo, D20, item 8): a da marca, forte, no canto de cima; a da ação,
+     fraca, no de baixo. Círculos que se apagam antes da borda do elemento:
+     nenhuma aresta reta. */
   .vd-mancha {
     background:
       radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--marca) 60%, transparent) 0%, transparent 52%),
