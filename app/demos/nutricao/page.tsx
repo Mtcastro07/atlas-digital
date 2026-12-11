@@ -1,142 +1,366 @@
 import Link from "next/link";
 
-import { FolhaDoPlano } from "@/components/demos/nutricao/folha-do-plano";
-import { Moldura } from "@/components/demos/nutricao/moldura";
-import { PaginaDoPlano } from "@/components/demos/nutricao/pagina-do-plano";
-import { AcaoWhatsApp, ComMarcaTexto, Continua, entreSecoes, envelope, metadadosDe, paginaDe, romanos, Titulo } from "@/components/demos/nutricao/pecas";
-import { nutricaoSite as site } from "@/conteudo/demos/nutricao";
+import { metadadosDaPagina } from "@/components/demos/nutricao/metadados";
+import { AcaoWhatsApp, DESENHOS, EmLinhas, Fio, NumeroDoWhatsapp, ParteNaPeca } from "@/components/demos/nutricao/pecas";
+import { Rodape } from "@/components/demos/nutricao/rodape";
+import { CAPA_PENDENTE, TocarCapa } from "@/components/ilhas/demos/nutricao/capa";
+import { EmendasCortadas } from "@/components/ilhas/demos/nutricao/emendas";
+import { TamborDasTrocas } from "@/components/ilhas/demos/nutricao/tambor";
+import { inicio, paginaDe, partesDaLinha } from "@/conteudo/demos/nutricao";
 
-export const metadata = metadadosDe("inicio");
+export const metadata = metadadosDaPagina("inicio");
 
-/**
- * I · A consulta. A capa em corpo de cartaz, com a folha do plano pousada junto do título, sob a sombra da horta da
- * janela (a assinatura: o momento da página, e o ambiente, pausável), o lide com capitular e o marca-texto em
- * "rotina"; o sumário da consulta com pontilhado até cada número; o método em quatro tempos, lado a lado, impresso na
- * página do plano; a nota sobre o site no campo da tinta verde, com a norma em rodapé; o fecho, com a ação e a página
- * seguinte. Nada entra em série: o título, o lide e as seções ficam parados desde o primeiro quadro.
- * Do crítico de fora (14.10.2026): saiu o "Nesta página" (o terceiro sistema de algarismos romanos da primeira tela,
- * numerando seções que não são sequência, e mais um rótulo em versalete sobre lista pautada); a folha subiu para o
- * lado do título; o método passou de linhas a colunas; a nota passou da sálvia ao campo verde.
- */
-export default function PaginaDaConsulta() {
+// A consulta (o início), as seis cenas de direcao/demos/nutricao/inicio.html (D13) e o rodapé. As duas cenas sob medida do
+// Essencial: a capa ("O corte primeiro", ilhas/demos/nutricao/capa.tsx) e o pico (o tambor, tambor.tsx); a emenda da capa
+// com a cena 2 pela rolagem (CSS) e as duas emendas cortadas (E1, emendas.tsx) são revelação. As geometrias das emendas e
+// dos fios de chamada são as da tela, sem mudar um número. (N6, 10.12.2026; agente construtor, a pedido do condutor
+// simulado; a ratificar pelo condutor real.)
+// N7 (11.12.2026), o celular pelas telas aprovadas (D16; direcao/demos/nutricao/celular-inicio.html): as mesmas cenas e o
+// mesmo texto; só as peças desenhadas (aria-hidden) ganham o que o celular desenha: a capa em camadas do desenho do
+// celular (o mesmo momento), o fio da legenda pela esquerda (D10), os fios e os nomes da anatomia dentro de cada peça
+// (.na-peca, com as coordenadas da tela), a abóbora em pose própria e o fio da moldura; as emendas E1 também no celular.
+
+const { capa, primeiraConsulta, plano, retorno, ausencia, pedido } = inicio;
+const valores = paginaDe("valores");
+const consultorio = paginaDe("consultorio");
+
+/** As camadas da capa (o protótipo da N5): a base, os anéis de fora para dentro e o brilho, em cada metade. Cada camada
+ *  tem o desenho da mesa (capa-metade-*, a partir de 64rem) e o do celular (celular-metade-*, N7): um <picture>, para cada
+ *  largura baixar só o seu. */
+const CAMADAS = [
+  ["base", "base"],
+  ["aneis fora", "aneis-fora"],
+  ["aneis meio", "aneis-meio"],
+  ["aneis dentro", "aneis-dentro"],
+  ["brilho", "brilho"],
+] as const;
+
+/** A emenda cortada, com a geometria da tela (inicio.html): a reta de cada lado, a faca e as tintas. */
+function Emenda({ qual, estilo }: { qual: "2-3" | "5-6"; estilo: Record<string, string> }) {
   return (
-    <Moldura pagina="inicio" rotulo={site.capa.rotulo}>
-      <section aria-labelledby="titulo" className={envelope}>
-        <div className="nt-capa relative mt-8 lg:mt-12">
-          {/* No celular, o corpo que deixa "Sem se tornar" numa linha só (três linhas de 340 px para cima; até 14.10.2026, 64 px fixos, quatro linhas a 360 px e seis a 320 px). */}
-          <h1 id="titulo" className="nt-exibicao relative z-[1] text-[min(168px,max(10.6vw,min(64px,calc((100vw-48px)/5.05))))] leading-[0.86] tracking-[-0.038em]">
-            {site.capa.titulo.map((linha, i) => (
-              // A caixa de cada linha termina na letra (w-fit): a folha, ao lado, não fica sob a caixa delas.
-              <span key={linha} className={`block w-fit ${i === site.capa.titulo.length - 1 ? "italic" : ""}`}>
-                {linha}
-              </span>
-            ))}
+    <div className="corte-emenda" aria-hidden="true" data-emenda={qual} style={estilo as React.CSSProperties}>
+      <div className="corte-par">
+        <div className="corte-depois" />
+        <div className="corte-tampa" />
+      </div>
+      <div className="corte-faca" />
+    </div>
+  );
+}
+
+// O y do corte no meio da página (--corte-yc) e o ponto da faca que muda de tinta (--corte-ate-pivo) ficam em
+// nutricao.css, por largura: na mesa, os da tela da mesa; no celular, os da tela do celular (o corte pelo meio, yc 0).
+const EMENDA_23 = {
+  "--corte-m": "-0.158384",
+  "--corte-mabs": "0.158384",
+  "--corte-k": "1.012465",
+  "--corte-ang": "171.000deg",
+  "--corte-giro": "9.000deg",
+  "--corte-fx": "100cqw",
+  "--corte-antes": "var(--campo)",
+  "--corte-depois": "var(--card)",
+};
+const EMENDA_56 = {
+  "--corte-m": "0.158384",
+  "--corte-mabs": "0.158384",
+  "--corte-k": "1.012465",
+  "--corte-ang": "9.000deg",
+  "--corte-giro": "-9.000deg",
+  "--corte-fx": "0px",
+  "--corte-antes": "var(--foreground)",
+  "--corte-depois": "var(--background)",
+};
+
+/** O nome de uma parte, na caixa da cena a 1440 (E4): `antes`, quando o nome fica à esquerda do fio. */
+const Parte = ({ nome, x, y, tom = "escuro", antes = false }: { nome: string; x: number; y: number; tom?: "claro" | "escuro"; antes?: boolean }) => (
+  <span className={`t-legenda nome-da-parte ${tom}${antes ? " antes" : ""}`} style={{ left: x, top: y }}>
+    {nome}
+  </span>
+);
+
+export default function PaginaInicial() {
+  const [nervura, talo] = primeiraConsulta.nomes;
+  const [pescoco, casca, sementes, polpa, cavidade] = retorno.nomes;
+  const [folha, taloDaBeterraba, cascaDaBeterraba, raiz] = pedido.nomes;
+  return (
+    <>
+      <main id="conteudo" tabIndex={-1} data-displays="0">
+        {/* Cena 1 · a capa: a beterraba cortada ao meio, que sangra à direita e desce ao campo da cena 2. */}
+        <section className="secao-cena cena-capa grade" id="cena-1" data-ancora="cena-1" data-cena="1" data-capa="objeto" data-abertura="objeto">
+          <h1 className="titulo-da-capa" data-ancora="capa-titulo">
+            <EmLinhas linhas={capa.titulo} />
           </h1>
-          <FolhaDoPlano />
-        </div>
-        {/* Acima da janela da folha (z-[1]): a sombra longa da folha não passa por cima da ação. No celular, logo abaixo da pausa (fechamento com o Impeccable, 16.10.2026: o lide entra na primeira tela de 390 × 844). */}
-        <div className="relative z-[1] mt-5 grid gap-12 sm:mt-12 lg:mt-14 lg:grid-cols-12">
-          <p className="nt-capitular text-[clamp(21px,1.75vw,25px)] leading-[1.48] lg:col-span-6">
-            <ComMarcaTexto texto={site.capa.lide} palavra={site.capa.destaque} atraso={600} />
-          </p>
-          <div className="flex flex-col items-start gap-6 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-border lg:pl-10">
-            <AcaoWhatsApp grande />
-            <Link href={paginaDe("valores").caminho} className="nt-vinculo inline-flex min-h-11 items-center text-[18px]">
-              {site.capa.secundaria} →
-            </Link>
-            <p className="text-[16px] text-muted-foreground italic">{site.capa.nota}</p>
+          <div className="capa-texto" data-ancora="capa-texto">
+            <p className="t-rotulo capa-definicao" data-ancora="capa-definicao">
+              {capa.definicao}
+            </p>
+            <p className="t-lide lide" data-ancora="capa-lide">
+              {capa.lide}
+            </p>
+            <p className="t-corpo capa-amostra apagado" data-ancora="capa-amostra">
+              {capa.amostra}
+            </p>
+            <div className="acoes" data-ancora="capa-acoes">
+              <AcaoWhatsApp faca ancora="acao-principal" />
+              <Link className="ligacao t-corpo" href={valores.caminho}>
+                {capa.secundaria}
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* O sumário: cada número da oferta no fim de uma linha pontilhada, impressa. O evento é o número de cartaz; a linha começa no rótulo, alinhada ao filete (até 14.10.2026, com a coluna de algarismos romanos, repetida em três listas seguidas: a marca L5). Desde o crítico de fora (16.10.2026), no encarte de sálvia, de ponta a ponta (nutricao.css, .nt-campo-salvia): até então, a capa, o sumário e o método seguiam na mesma palha. */}
-      <section aria-labelledby="sumario" className={`nt-campo-salvia ${entreSecoes}`}>
-        <div className={`${envelope} py-20 md:py-24 lg:py-28`}>
-          <div className="nt-filete-duplo" />
-          <h2 id="sumario" className="nt-versal py-4 text-center text-[17px] text-muted-foreground">
-            {site.sumario.titulo}
-          </h2>
-          <ol className="border-t border-foreground">
-            {site.sumario.itens.map((item) => (
-              <li key={item.rotulo} className="flex flex-wrap items-baseline border-b border-border py-7 sm:flex-nowrap">
-                {/* No celular, o rótulo ocupa a linha, e o pontilhado com o número vem embaixo dele. */}
-                <span className="max-w-[30ch] basis-full text-[clamp(19px,1.6vw,22px)] leading-snug sm:basis-auto">{item.rotulo}</span>
-                <span aria-hidden="true" className="nt-pontilhado max-sm:ml-0!" />
-                <span className="nt-exibicao nt-numeros flex-none text-[clamp(56px,6.4vw,104px)] leading-[0.8] tracking-[-0.04em]">
-                  {item.valor}
-                  {item.unidade && <span className="nt-versal ml-2 text-[0.24em] tracking-[0.06em]">{item.unidade}</span>}
-                </span>
-              </li>
+          <script dangerouslySetInnerHTML={{ __html: CAPA_PENDENTE }} />
+          <figure
+            className="capa-objeto capa-em-camadas"
+            data-ancora="capa-objeto"
+            data-quebra="a beterraba cortada sangra à direita, e a metade de baixo atravessa a emenda para o campo da cena 2"
+          >
+            {([1, 2] as const).map((n) => (
+              <div key={n} className={`deriva deriva-${n}`}>
+                <div className={`metade metade-${n}`}>
+                  {CAMADAS.map(([classe, arquivo]) => (
+                    <picture key={arquivo}>
+                      <source media="(min-width: 64rem)" srcSet={`${DESENHOS}/capa-metade-${n}-${arquivo}.svg`} width={760} height={820} />
+                      <img className={classe} src={`${DESENHOS}/celular-metade-${n}-${arquivo}.svg`} alt="" width={420} height={460} fetchPriority={arquivo === "base" ? "high" : undefined} />
+                    </picture>
+                  ))}
+                </div>
+              </div>
             ))}
-          </ol>
-        </div>
-      </section>
+            <span className="faca" />
+          </figure>
+          <p className="t-legenda capa-legenda" data-ancora="capa-legenda">
+            {capa.legenda.vista}
+          </p>
+          <Fio className="fio-de-chamada capa-fio so-mesa" viewBox="0 0 150 30" chamadas={[{ d: "M8,11 H124", ponto: [124, 11] }]} />
+          {/* D10: o fio da legenda desce pela margem e chega à casca da metade de cima pela esquerda, sem riscá-la. */}
+          <Fio className="fio-de-chamada capa-fio so-celular" viewBox="0 0 160 150" chamadas={[{ d: "M6,2 V128 H150", ponto: [150, 128] }]} />
+          <TocarCapa />
+        </section>
 
-      {/* O método: quatro tempos, impressos na página do plano, sobre a palha. Na mesa, lado a lado, como as colunas de uma página (crítico de fora, 14.10.2026: em linhas, repetia a forma do sumário logo acima); a nota de cada tempo no pé da coluna. As quatro colunas partilham as linhas (subgrid; 15.10.2026): o nome que quebra em duas linhas não desce o texto só da coluna dele, e os textos e as notas começam na mesma altura. No celular, um embaixo do outro. */}
-      <section aria-labelledby="metodo" className={`${envelope} ${entreSecoes}`}>
-        <Titulo id="metodo" linhas={site.metodo.titulo} className="text-[clamp(48px,5.8vw,92px)] leading-[0.94] tracking-[-0.03em]" />
-        <PaginaDoPlano className="mt-14 lg:mt-16">
-          <ol className="nt-tempos border-t-2 border-foreground lg:grid lg:grid-cols-4">
-            {site.metodo.etapas.map((etapa, i) => (
-              <li key={etapa.nome} className="flex flex-col gap-3 border-b border-border py-9 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:border-b-0 lg:px-7 lg:pt-8 lg:pb-2 lg:first:pl-0 lg:last:pr-0 lg:not-first:border-l">
-                <span aria-hidden="true" className="nt-exibicao nt-tempo-numero text-[64px] leading-[0.8] text-muted-foreground italic lg:text-[clamp(72px,6.4vw,104px)]">
-                  {romanos[i]}
-                </span>
-                <h3 className="nt-exibicao mt-2 text-[clamp(28px,2.4vw,34px)] leading-[1.1] text-balance">{etapa.nome}</h3>
-                <p className="max-w-[46ch] text-[18.5px] leading-[1.6]">{etapa.texto}</p>
-                <p className="text-[16.5px] text-muted-foreground italic lg:border-t lg:border-border lg:pt-4">{etapa.nota}</p>
-              </li>
-            ))}
-          </ol>
-        </PaginaDoPlano>
-      </section>
-
-      {/* A nota sobre o site: a ausência declarada, com a norma em rodapé, no campo da tinta verde, de ponta a ponta (crítico de fora, 14.10.2026: até então, um bloco de sálvia na palha; a capa não virava de valor nenhuma vez antes da contracapa). Os tokens se redefinem na cena (nutricao.css, .nt-campo-tinta). */}
-      <aside aria-labelledby="nota" className={`nt-campo-tinta ${entreSecoes}`}>
-        <div className={`${envelope} py-20 md:py-24 lg:py-32`}>
-          <h2 id="nota" className="nt-versal text-[17px] text-muted-foreground">
-            {site.ausencia.titulo}
+        {/* Cena 2 · a primeira consulta, no campo da polpa. */}
+        <section className="secao-cena cena-campo cena-2 grade" id="cena-2" data-cena="2" data-ancora="cena-2">
+          <h2 className="t-h2 cena-2-titulo" data-ancora="cena-2-titulo">
+            {primeiraConsulta.titulo}
           </h2>
-          <p className="nt-exibicao mt-6 max-w-[24ch] text-[clamp(34px,4.4vw,68px)] leading-[1.08] tracking-[-0.02em] italic">
-            {site.ausencia.texto}
-            <sup className="ml-1 text-[0.45em] not-italic">
-              {/* O algarismo é pequeno; o alvo de toque, não: 44 × 44 px em volta dele, sem mexer na linha (até 03/10, ~14 a 25 px). */}
-              <a
-                href="#nota-1"
-                id="chamada-1"
-                className="nt-vinculo relative after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2"
-              >
-                1
-              </a>
-            </sup>
-          </p>
-          {/* Seguido o ¹, a nota responde, seca, por :target (nutricao.css); o ↩ volta ao texto, com alvo de 44 × 44 px, e passa da sálvia à palha sob o ponteiro e no toque (crítico de fora, 16.10.2026: era o único vínculo sem resposta). Medida de 58ch, ~75 caracteres por linha (até 15.10.2026, 86ch: 111 caracteres a 1440 px, acima do teto de 80). */}
-          <p id="nota-1" className="mt-12 max-w-[58ch] border-t border-border pt-5 text-[15.5px] leading-relaxed lg:mt-16">
-            <sup className="mr-1.5">1</sup>
-            {site.ausencia.norma}{" "}
-            <a
-              href="#chamada-1"
-              aria-label="Voltar ao texto"
-              className="relative ml-1 text-accent transition-colors duration-200 after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 hover:text-foreground active:text-foreground active:duration-[120ms]"
-            >
-              {"\u21A9\uFE0E"}
-            </a>
-          </p>
-        </div>
-      </aside>
+          <div className="cena-2-texto" data-ancora="cena-2-texto">
+            <p className="t-lide">{primeiraConsulta.lide}</p>
+            <p className="t-corpo">{primeiraConsulta.exames}</p>
+            <p className="t-corpo">{primeiraConsulta.formato}</p>
+          </div>
+          <div className="chamadas chamadas-couve" aria-hidden="true">
+            <Fio className="fio-de-chamada" viewBox="0 0 1440 760" largura={1440} altura={760} chamadas={[{ d: "M768,711 L842,700 H854", ponto: [768, 711] }]} />
+            <Fio className="fio-de-chamada no-verso" viewBox="0 0 1440 760" largura={1440} altura={760} chamadas={[{ d: "M579,594 L800,470 H812", ponto: [579, 594] }]} />
+            <Parte nome={nervura} x={817} y={460} tom="claro" />
+            <Parte nome={talo} x={859} y={690} />
+          </div>
+        </section>
 
-      {/* O fecho: a marcação por mensagem, como a manchete do pé da folha, à esquerda, em corpo de cartaz, e embaixo, sobre o filete fino, o texto e a ação nas pontas (crítico de fora, 16.10.2026: até então, o título centrado, o texto e a pílula, a chamada final da base). */}
-      <section aria-labelledby="fecho" className={`${envelope} ${entreSecoes}`}>
-        <h2 id="fecho" className="nt-exibicao max-w-[15ch] text-[clamp(48px,7.4vw,118px)] leading-[0.92] tracking-[-0.035em] text-balance">
-          {site.fecho.titulo}
-        </h2>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-12 gap-y-8 border-t border-border pt-8 lg:mt-14">
-          <p className="max-w-[44ch] text-[19px] leading-[1.55] text-muted-foreground">{site.fecho.texto}</p>
-          <AcaoWhatsApp grande />
-        </div>
-      </section>
+        {/* Cena 3 · o pico: o plano por escrito e o tambor das trocas. */}
+        <section className="secao-cena cena-miolo cena-3 grade" id="cena-3" data-ancora="cena-3" data-cena="3">
+          <Emenda qual="2-3" estilo={EMENDA_23} />
+          <figure className="emenda-couve" aria-hidden="true" data-ancora="emenda-couve" data-quebra="a folha de couve atravessa a emenda, do campo da polpa (cena 2) ao miolo do plano">
+            <img src={`${DESENHOS}/emenda-couve.svg`} alt="" width={740} height={600} loading="lazy" />
+            <Fio className="fio-de-chamada fios-da-peca so-celular" viewBox="228 176 740 600" esticado raio={6.53} chamadas={[{ d: "M915.5,697.1 L983.88,740 H1010", ponto: [915.5, 697.1] }]} />
+            <ParteNaPeca nome={talo} x={105.68} y={94} />
+            <Fio className="fio-de-chamada fios-da-peca no-verso so-celular" viewBox="228 176 740 600" esticado raio={6.53} chamadas={[{ d: "M727.2,579.5 L878.88,452 H905", ponto: [727.2, 579.5] }]} />
+            <ParteNaPeca nome={nervura} x={91.49} y={46} tom="claro" />
+          </figure>
+          <p className="t-legenda couve-legenda" data-ancora="emenda-couve-legenda">
+            {primeiraConsulta.legenda.vista}
+          </p>
+          <div className="plano-texto" data-ancora="plano-texto">
+            <h2 className="t-h2" data-ancora="plano-titulo">
+              {plano.titulo}
+            </h2>
+            <div className="plano-corpo" data-ancora="plano-corpo">
+              {plano.texto.map((t) => (
+                <p key={t} className="t-corpo">
+                  {t}
+                </p>
+              ))}
+              <p className="t-corpo forte">{plano.entrega}</p>
+            </div>
+          </div>
+          <TamborDasTrocas rotulo={plano.tambor.rotulo} refeicoes={plano.tambor.refeicoes} partes={partesDaLinha} pasta={DESENHOS} />
+          <p className="t-legenda ressalva" data-ancora="plano-ressalva">
+            {plano.ressalva}
+          </p>
+        </section>
 
-      <Continua pagina="inicio" />
-    </Moldura>
+        {/* Cena 4 · o retorno, na matéria da abóbora. */}
+        <section className="secao-cena cena-abobora cena-4 grade" id="cena-4" data-cena="4" data-ancora="cena-4">
+          <figure
+            className="cena4-abobora"
+            aria-hidden="true"
+            data-ancora="retorno-objeto"
+            data-quebra="a metade da abóbora, cortada ao comprido, atravessa a cena em diagonal: a ponta do pescoço sobe à cena 3, e o bojo desce ao verso da cena 5"
+          >
+            <picture>
+              <source media="(min-width: 64rem)" srcSet={`${DESENHOS}/cena4-abobora-comprido.svg`} width={1440} height={1240} />
+              <img src={`${DESENHOS}/cena4-abobora-celular.svg`} alt="" width={300} height={780} loading="lazy" />
+            </picture>
+            <Fio
+              className="fio-de-chamada fios-da-peca so-celular"
+              viewBox="0 0 300 780"
+              esticado
+              chamadas={[
+                { d: "M245.5,89.9 L202,58 H190", ponto: [245.5, 89.9] },
+                { d: "M186.5,490.3 L2,564 H-10", ponto: [186.5, 490.3] },
+                { d: "M59.6,550 L2,588 H-10", ponto: [59.6, 550] },
+                { d: "M152.3,537.3 L2,612 H-10", ponto: [152.3, 537.3] },
+                { d: "M107,583.9 L2,636 H-10", ponto: [107, 583.9] },
+              ]}
+            />
+            <ParteNaPeca nome={pescoco} x={63.33} y={7.44} esq />
+            <ParteNaPeca nome={cavidade} x={-3.33} y={72.31} esq />
+            <ParteNaPeca nome={casca} x={-3.33} y={75.38} esq />
+            <ParteNaPeca nome={sementes} x={-3.33} y={78.46} esq />
+            <ParteNaPeca nome={polpa} x={-3.33} y={81.54} esq />
+          </figure>
+          <div className="chamadas chamadas-abobora" aria-hidden="true">
+            <Fio
+              className="fio-de-chamada"
+              viewBox="0 0 1440 1000"
+              largura={1440}
+              altura={1000}
+              chamadas={[
+                { d: "M1196,246 L1000,150 H988", ponto: [1196, 246] },
+                { d: "M693,651 L600,600 H588", ponto: [693, 651] },
+                { d: "M842,696 L600,690 H588", ponto: [842, 696] },
+                { d: "M741,735 L620,780 H608", ponto: [741, 735] },
+                { d: "M926,648 L1140,580 H1152", ponto: [926, 648] },
+              ]}
+            />
+            <Parte nome={pescoco} x={983} y={140} antes />
+            <Parte nome={casca} x={583} y={590} antes />
+            <Parte nome={sementes} x={583} y={680} antes />
+            <Parte nome={polpa} x={603} y={770} antes />
+            <Parte nome={cavidade} x={1157} y={570} />
+          </div>
+          <div className="retorno-texto" data-ancora="retorno-texto">
+            <h2 className="t-h2" data-ancora="retorno-titulo">
+              {retorno.titulo}
+            </h2>
+            <p className="t-lide">{retorno.lide}</p>
+            <p className="t-corpo">{retorno.ajuste}</p>
+            <p className="t-corpo">{retorno.continuidade}</p>
+          </div>
+          <p className="t-legenda cena4-legenda" data-ancora="retorno-legenda">
+            <span aria-hidden="true">{retorno.legenda.vista}</span>
+            <span className="so-leitor">{retorno.legenda.lida}</span>
+          </p>
+        </section>
+
+        {/* Cena 5 · o que este site não tem: o verso da prancha e a moldura vazia. */}
+        <section className="secao-cena cena-verso cena-5 grade" id="cena-5" data-cena="5" data-ancora="cena-5">
+          <div className="ausencia-texto" data-ancora="ausencia-texto">
+            <h2 className="t-h2" data-ancora="ausencia-titulo">
+              {ausencia.titulo}
+            </h2>
+            <p className="t-lide">{ausencia.lide}</p>
+            <p className="t-corpo verso-miudo">{ausencia.norma}</p>
+          </div>
+          <figure className="moldura-vazia" aria-hidden="true" data-ancora="ausencia-moldura">
+            <img src={`${DESENHOS}/cena5-moldura.svg`} alt="" width={534} height={420} loading="lazy" />
+          </figure>
+          <p className="t-legenda moldura-legenda" data-ancora="ausencia-legenda">
+            {ausencia.legenda.vista}
+          </p>
+          <Fio className="fio-de-chamada no-verso moldura-fio so-mesa" viewBox="0 0 60 100" chamadas={[{ d: "M52,99.5 H40 L44,12", ponto: [44, 12] }]} />
+          {/* No celular, a moldura fica de pé sobre a emenda cortada 5 → 6, e o fio desce da legenda ao alto dela. */}
+          <Fio className="fio-de-chamada no-verso moldura-fio so-celular" viewBox="0 0 40 60" chamadas={[{ d: "M2,2 H20 V56", ponto: [20, 56] }]} />
+        </section>
+
+        {/* Cena 6 · o pedido de horário, em dois grupos: o ato e o miúdo. */}
+        <section className="secao-cena cena-6 grade" id="cena-6" data-ancora="cena-6" data-cena="6">
+          <Emenda qual="5-6" estilo={EMENDA_56} />
+          <figure
+            className="cena6-beterraba"
+            aria-hidden="true"
+            data-ancora="pedido-objeto"
+            data-quebra="a beterraba inteira atravessa as duas emendas: as folhas sobem ao verso da cena 5, a raiz desce ao rodapé"
+          >
+            <img src={`${DESENHOS}/cena6-beterraba-inteira.svg`} alt="" width={800} height={1325} loading="lazy" />
+            <Fio
+              className="fio-de-chamada fios-da-peca so-celular"
+              viewBox="0 0 640 1060"
+              esticado
+              raio={7.14}
+              chamadas={[
+                { d: "M470,300 L531.45,170 H560", ponto: [470, 300] },
+                { d: "M287,351 L88.55,330 H60", ponto: [287, 351] },
+                { d: "M123.3,600 L48.55,690 H20", ponto: [123.3, 600] },
+              ]}
+            />
+            <ParteNaPeca nome={folha} x={87.5} y={16.04} />
+            <ParteNaPeca nome={taloDaBeterraba} x={9.38} y={31.13} esq />
+            <ParteNaPeca nome={cascaDaBeterraba} x={3.13} y={65.09} esq />
+            <Fio className="fio-de-chamada fios-da-peca no-verso so-celular" viewBox="0 0 640 1060" esticado raio={7.14} chamadas={[{ d: "M287,856 L351.45,904 H380", ponto: [287, 856] }]} />
+            <ParteNaPeca nome={raiz} x={59.38} y={85.28} tom="claro" />
+          </figure>
+          <div className="chamadas chamadas-beterraba" aria-hidden="true">
+            <Fio
+              className="fio-de-chamada"
+              viewBox="0 0 1440 800"
+              largura={1440}
+              altura={800}
+              chamadas={[
+                { d: "M1158,65 L1082,110 H1070", ponto: [1158, 65] },
+                { d: "M1149,209 L1000,176 H988", ponto: [1149, 209] },
+                { d: "M944,520 L902,470 H890", ponto: [944, 520] },
+                { d: "M1174,790 L1230,768 H1242", ponto: [1174, 790] },
+              ]}
+            />
+            <Parte nome={folha} x={1065} y={100} antes />
+            <Parte nome={taloDaBeterraba} x={983} y={166} antes />
+            <Parte nome={cascaDaBeterraba} x={885} y={460} antes />
+            <Parte nome={raiz} x={1247} y={758} />
+          </div>
+          <div className="pedido-texto">
+            <div className="pedido-ato" data-ancora="pedido-ato">
+              <h2 className="t-h2" data-ancora="pedido-titulo">
+                {pedido.titulo}
+              </h2>
+              <p className="t-corpo botao-diz" data-ancora="pedido-botao-diz">
+                {pedido.botaoDiz}
+              </p>
+              <p className="t-h3 mensagem" data-ancora="pedido-mensagem">
+                “{pedido.mensagem}”
+              </p>
+              <div className="pedido-acao" data-ancora="pedido-acao">
+                <AcaoWhatsApp faca />
+                <NumeroDoWhatsapp className="ligacao tabular numero" ancora="pedido-numero" />
+              </div>
+              <p className="t-corpo apagado so-na-demo" data-ancora="pedido-so-na-demo">
+                {pedido.soNaDemo}
+              </p>
+            </div>
+            <div className="pedido-miudo t-corpo" data-ancora="pedido-miudo">
+              <p className="t-lide prazo" data-ancora="pedido-prazo">
+                {pedido.prazo}
+              </p>
+              <p className="horario" data-ancora="pedido-horario">
+                {pedido.horario}
+              </p>
+              <p data-ancora="pedido-o-que-dizer">{pedido.oQueDizer}</p>
+              <p data-ancora="pedido-dado-de-saude">{pedido.dadoDeSaude}</p>
+              <nav className="caminhos" aria-label={pedido.caminhos.rotulo} data-ancora="pedido-caminhos">
+                <Link className="ligacao" href={valores.caminho}>
+                  {pedido.caminhos.valores}
+                </Link>
+                <Link className="ligacao" href={consultorio.caminho}>
+                  {pedido.caminhos.consultorio}
+                </Link>
+              </nav>
+            </div>
+          </div>
+          <p className="t-legenda cena6-legenda" data-ancora="pedido-legenda">
+            <span aria-hidden="true">{pedido.legenda.vista}</span>
+            <span className="so-leitor">{pedido.legenda.lida}</span>
+          </p>
+        </section>
+        <EmendasCortadas />
+      </main>
+      <Rodape atual="inicio" />
+    </>
   );
 }

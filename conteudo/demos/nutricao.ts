@@ -1,238 +1,510 @@
-// Nutrição Icaraí: o site do plano Essencial no simulador de planos (seção
-// da escada, components/secoes/escada.tsx). Três páginas, o limite do
-// plano. Direção C · Escala, vestida de impresso: a página é uma folha —
-// papel, tinta verde, serifas (Fraunces nos títulos, Newsreader no
-// texto), sumário com pontilhado, entrevista em P. e R., nota de rodapé e
-// colofão. Conteúdo do demo de nutrição (demos/producao/nicho_nutricao.py),
-// pela regra mais estrita das duas normas do conselho — CFN 599/2018, em
-// vigor, e CFN 856/2026, a partir de 23.01.2027: sem depoimento, sem antes
-// e depois, sem promessa de resultado; preço declarado, sem lógica
-// promocional; CRN no topo e no rodapé. O plano Essencial não tem
-// funcionalidade sob medida: o agendamento é pelo WhatsApp. Estabelecimento
-// fictício ("da Silva", CRN 00000, número 000).
+// Nutrição Icaraí: o site de exemplo do plano Essencial (três páginas, o limite do plano). Estabelecimento fictício.
+// O texto da etapa 5 (10.12.2026), escrito pelo redator a pedido do condutor simulado (agente `condutor`), no papel de
+// Matheus Castro Oliveira de Luna Garcia, por ordem dos sócios de 10.12.2026; a ratificar pelo condutor real.
+//
+// - O ponto de partida: o texto das telas aprovadas com o caderno (D13; direcao/demos/nutricao/telas.html e inicio.html;
+//   material/demos/nutricao/direcao/), e o ROTEIRO (registros/demos/nutricao/ROTEIRO.md) onde a tela não chega.
+// - A voz: a folha de voz composta (registros/demos/nutricao/identidade.md, seção 1.2): a nutricionista em primeira
+//   pessoa no texto corrido, no máximo duas frases por cena e nunca seguidas, nunca numa promessa; quem lê é "você";
+//   os dados sem pessoa; os botões no infinitivo.
+// - Os fatos: cada um com a origem no briefing (registros/demos/nutricao/briefing.md); a tabela das afirmações está no
+//   ROTEIRO. Cada fato tem uma fonte só, aqui embaixo (o preço e a duração em `consultas`; os prazos em `prazos`; o
+//   horário em `horario`), e as frases que se repetem de uma página a outra têm uma redação só (`frases`).
+// - As vedações: as da etapa 3 (registros/demos/nutricao/decisoes.md, "Normas do conselho aplicadas" e D2).
+// - O comum das demos (o selo de ficção, o crédito, o número fictício) vem de ./comum, sem mudança.
+//
+// Mudou contra as telas, só onde o condutor mandou (D13, condição 6): o h2 da cena 4 e o "30 dias" do retorno.
+// Na construção (N6, 10.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real), as
+// respostas de D14 com o texto exato: o intervalo do retorno no lide da cena 4 e na linha do retorno em Valores (1); a
+// legenda da couve da emenda 2 → 3 (3); "Perguntas frequentes" sai como título visível (4); o texto de hoje
+// (nutricao-legado.ts e `nutricaoSite`) sai (5). Na porta da mesa (D15, o texto exato): a linha do retorno em Valores
+// numa frase só, de duas linhas, como na tela (1); a legenda da couve da emenda, "a folha inteira", para não repetir a
+// do tambor (4).
 
-export const nutricaoSite = {
-  caminho: "/demos/nutricao",
-  nome: "Nutrição Icaraí",
-  profissional: "Maria da Silva",
-  credencial: "Nutricionista, CRN4 00000",
-  endereco: "Rua Gavião Peixoto, 000, sala 000",
-  bairro: "Icaraí, Niterói",
-  linhaDoTopo: "Icaraí, Niterói · presencial ou por vídeo",
-  /** As três páginas, na ordem do índice. */
-  paginas: [
-    {
-      id: "inicio",
-      caminho: "/demos/nutricao",
-      numero: "I",
-      rotulo: "A consulta",
-      titulo: "A consulta",
-      descricao: "Consulta de nutrição em Icaraí, presencial ou por vídeo: plano alimentar a partir da rotina. Site de demonstração do plano Essencial.",
-    },
-    {
-      id: "valores",
-      caminho: "/demos/nutricao/valores",
-      numero: "II",
-      rotulo: "Valores",
-      titulo: "Valores e perguntas",
-      descricao: "Os valores da primeira consulta, do retorno e do acompanhamento, publicados, e as perguntas mais frequentes.",
-    },
-    {
-      id: "consultorio",
-      caminho: "/demos/nutricao/consultorio",
-      numero: "III",
-      rotulo: "Consultório",
-      titulo: "O consultório",
-      descricao: "Endereço, horário e mapa do consultório, a duas quadras do Campo de São Bento.",
-    },
-  ],
-  acao: "Agendar pelo WhatsApp",
-  mensagem: "Olá. Gostaria de agendar uma consulta.",
+import { creditoDoPlano, seloDeFiccao, whatsappVisivel } from "./comum";
 
-  // ---------- I · A consulta ----------
-  capa: {
-    rotulo: "Nutrição clínica · Icaraí, Niterói",
-    titulo: ["Comer bem.", "Sem se tornar", "outra pessoa."],
-    lide: "Plano alimentar elaborado a partir da rotina de cada pessoa, com substituições previstas para cada refeição, e não uma lista de proibições.",
-    /** A palavra que o marca-texto marca no lide (uma vez por página, fora dos títulos; 14.10.2026). */
-    destaque: "rotina",
-    secundaria: "Ver os valores",
-    nota: "Presencial em Icaraí ou por vídeo, com a mesma duração.",
-  },
+const raiz = "/demos/nutricao";
+
+/* ============================================================================================================
+   Os tipos
+   ============================================================================================================ */
+
+/** Um título desenhado em linhas: cada entrada é uma linha, na mesa e no celular, sem <br> no texto (10-texto, seção 7). */
+export type Linhas = readonly string[];
+
+export type Pagina = {
+  id: "inicio" | "valores" | "consultorio";
+  caminho: string;
+  /** O nome na navegação do cabeçalho e do rodapé. */
+  rotulo: string;
   /**
-   * A folha do plano, na capa (decorativa, aria-hidden; 14.10.2026): o alto da primeira página do plano alimentar,
-   * com a rotina do dia numa régua de horas (desde o crítico de fora, 14.10.2026; até então, uma lista com pontilhado
-   * até o horário, que repetia o sumário). Nada de alimento, quantidade, caloria, peso nem nome de paciente
-   * (CFN 599/2018). `hora`, em horas decimais, põe a refeição na régua (de 6h a 22h). Texto novo, a aprovar.
+   * O <title>. No início, inteiro, com a marca ("Marca · o que faz, onde"); nas outras, sem a marca: os metadados
+   * acrescentam " · Nutrição Icaraí" e, no exemplo, " · demonstração" (producao/base/lib/metadados.ts).
+   * Não é o h1: cada página escreve o seu (os títulos em linhas, abaixo).
    */
-  folhaDoPlano: {
-    titulo: "Plano alimentar",
-    assinatura: "Maria da Silva · CRN4 00000",
-    refeicoes: [
-      { nome: "Café da manhã", rotulo: "7h30", hora: 7.5 },
-      { nome: "Almoço", rotulo: "12h30", hora: 12.5 },
-      { nome: "Lanche", rotulo: "16h", hora: 16 },
-      { nome: "Jantar", rotulo: "20h", hora: 20 },
-    ],
-    pe: "Trocas previstas em cada refeição",
-  },
-  /** O sumário: os números da oferta, com pontilhado até o valor. */
-  sumario: {
-    titulo: "Sumário da consulta",
-    itens: [
-      { rotulo: "Primeira consulta: história alimentar, rotina e horários", valor: "60", unidade: "min" },
-      { rotulo: "Plano por escrito, em PDF, com as substituições", valor: "2", unidade: "dias úteis" },
-      { rotulo: "Retorno sugerido, sem prazo mínimo nem pacote", valor: "30", unidade: "dias" },
-      { rotulo: "Listas de proibições: o plano prevê trocas", valor: "0", unidade: "" },
-    ],
-  },
-  metodo: {
-    titulo: ["Da primeira consulta", "ao hábito."],
-    etapas: [
-      {
-        nome: "Primeira consulta",
-        texto: "História alimentar, rotina, horários de trabalho e o que já foi tentado antes. Nada é prescrito antes de ouvir.",
-        nota: "Exames recentes ajudam; não são exigidos.",
-      },
-      {
-        nome: "O plano por escrito",
-        texto: "Escrito a partir da rotina relatada na consulta, refeição por refeição, com o que se encontra no mercado do bairro.",
-        nota: "Enviado pelo WhatsApp.",
-      },
-      {
-        nome: "Retorno",
-        texto: "O plano é ajustado conforme o que a rotina comportou: o que funcionou fica, o que não coube é trocado.",
-        nota: "Quarenta minutos.",
-      },
-      {
-        nome: "Continuidade",
-        texto: "Decidida a cada consulta, pela pessoa atendida.",
-        nota: "Sem fidelidade.",
-      },
-    ],
-  },
-  ausencia: {
-    titulo: "Nota sobre este site",
-    texto: "Este site não exibe depoimento, avaliação, resultado de paciente nem fotografia de antes e depois.",
-    norma:
-      "O Código de Ética e de Conduta do Nutricionista (Resolução CFN 599/2018) veda esse tipo de divulgação. A partir de 23 de janeiro de 2027, a Resolução CFN 856/2026 estende a vedação a exames, composição corporal e imagens geradas por inteligência artificial. A ausência é deliberada.",
-  },
-  fecho: {
-    titulo: "A primeira consulta é marcada por mensagem.",
-    texto: "A resposta informa os horários livres da semana. Nenhum dado é pedido antes disso.",
-  },
-
-  // ---------- II · Valores ----------
-  consultas: {
-    titulo: ["Os valores", "estão publicados."],
-    /** A palavra que o marca-texto marca, nas observações (consultas.nota), não no título (14.10.2026). */
-    destaque: "reembolso",
-    itens: [
-      {
-        nome: "Primeira consulta",
-        detalhe: "Avaliação completa, história alimentar e definição do plano.",
-        duracao: "60 min",
-        preco: "250",
-      },
-      {
-        nome: "Retorno",
-        detalhe: "Ajuste do plano conforme a rotina, os horários e o que funcionou.",
-        duracao: "40 min",
-        preco: "180",
-      },
-      {
-        nome: "Acompanhamento mensal",
-        detalhe: "Duas consultas e mensagens durante a semana, em horário comercial.",
-        duracao: "por mês",
-        preco: "400",
-      },
-    ],
-    nota: "Presencial em Icaraí ou por vídeo, com a mesma duração e o mesmo material. Recibo com CRN para reembolso, quando o plano de saúde o prevê.",
-    pagamento: "Pix, cartão de débito ou de crédito, no dia da consulta.",
-  },
-  /**
-   * O recibo, na abertura de Valores (decorativo, aria-hidden; crítico de fora, 14.10.2026): a folha do talão que a
-   * consulta deixa para o reembolso ("Recibo com CRN para reembolso", nas observações). O valor por extenso e a
-   * assinatura se escrevem na entrada da página, o momento dela. Sem nome de paciente: a linha fica em branco.
-   * Estabelecimento fictício (número 000). Texto novo, a aprovar.
-   */
-  recibo: {
-    titulo: "Recibo",
-    numero: "Nº 000",
-    valor: "R$ 250,00",
-    recebiDe: "Recebi de",
-    importancia: "a importância de",
-    extenso: "duzentos e cinquenta reais,",
-    referente: "referente à primeira consulta de nutrição, de 60 minutos.",
-    data: "Niterói,",
-    assinatura: "Maria da Silva",
-    credencial: "Nutricionista · CRN4 00000",
-    /** O que o canhoto do talão guarda (crítico de fora, 16.10.2026). Texto novo, a aprovar. */
-    canhoto: "Primeira consulta",
-  },
-  duvidas: {
-    titulo: "Perguntas frequentes",
-    pergunta: "P.",
-    resposta: "R.",
-    itens: [
-      {
-        pergunta: "A consulta pode ser por vídeo?",
-        resposta:
-          "Pode. A primeira consulta e os retornos acontecem presencialmente em Icaraí ou por chamada de vídeo, conforme a preferência de cada pessoa.",
-      },
-      {
-        pergunta: "O plano é entregue por escrito?",
-        resposta:
-          "Sim. O plano é enviado em PDF pelo WhatsApp em até dois dias úteis após a consulta, com as substituições possíveis para cada refeição.",
-      },
-      {
-        pergunta: "Quanto tempo dura o acompanhamento?",
-        resposta: "Não há prazo mínimo. O retorno é sugerido em trinta dias, e a continuidade é decidida a cada consulta.",
-      },
-      {
-        pergunta: "O atendimento é coberto por plano de saúde?",
-        resposta:
-          "O atendimento é particular. É emitido recibo com CRN para a solicitação de reembolso junto ao plano, quando houver previsão contratual.",
-      },
-    ],
-  },
-
-  // ---------- III · O consultório ----------
-  consultorio: {
-    titulo: ["Uma sala", "em Icaraí."],
-    referencia: "A duas quadras do Campo de São Bento. Elevador e acesso sem degraus.",
-    chegada: [
-      { modo: "A pé", simbolo: "a-pe", texto: "Duas quadras a partir do Campo de São Bento." },
-      { modo: "De ônibus", simbolo: "onibus", texto: "Ponto a uma quadra do prédio." },
-      { modo: "De carro", simbolo: "carro", texto: "Estacionamento rotativo na rua." },
-    ],
-    horarios: [
-      { dia: "Segunda", hora: "9h às 18h" },
-      { dia: "Terça", hora: "9h às 18h" },
-      { dia: "Quarta", hora: "9h às 18h" },
-      { dia: "Quinta", hora: "9h às 18h" },
-      { dia: "Sexta", hora: "9h às 16h" },
-      { dia: "Sábado", hora: "Fechado" },
-      { dia: "Domingo", hora: "Fechado" },
-    ],
-    legendaDoMapa: "O consultório, a duas quadras do Campo de São Bento",
-    /**
-     * O vínculo do endereço para o mapa (fechamento com o Impeccable, 16.10.2026): uma busca no OpenStreetMap pelo
-     * Campo de São Bento, a referência real, porque o endereço é fictício. Nenhum mapa embutido, nenhum pedido externo.
-     */
-    mapa: {
-      rotulo: "Abrir no mapa",
-      vinculo: `https://www.openstreetmap.org/search?query=${encodeURIComponent("Campo de São Bento, Icaraí, Niterói")}`,
-    },
-  },
-
-  colofao: "Composto em Fraunces e Newsreader, sobre papel de cor palha.",
-
-  /** A página que não existe, dentro da folha (app/demos/nutricao/not-found.tsx; fechamento com o Impeccable, 16.10.2026). */
-  naoEncontrada: {
-    rotulo: "Página não encontrada",
-    titulo: ["Esta página", "não está na folha."],
-    texto: "A publicação tem três páginas: a consulta, os valores e o consultório.",
-    voltar: "Voltar à primeira página",
-  },
+  titulo: string;
+  /** O og:title, sem a marca (o WhatsApp mostra o nome do site à parte). */
+  tituloCurto: string;
+  /** A meta description; os metadados acrescentam " Estabelecimento fictício.". */
+  descricao: string;
+  /** O og:description, o essencial nos primeiros ~80 caracteres; idem, com " Estabelecimento fictício.". */
+  descricaoCurta: string;
 };
+
+/** Um serviço com preço: a única fonte do valor e da duração (10-texto, seção 7, "Preço numa fonte só"). */
+export type Consulta = {
+  id: "primeira" | "retorno";
+  nome: string;
+  /** Em minutos. A tela escreve "60 min"; o texto corrido, "60 minutos". */
+  duracao: number;
+  /** Em reais, inteiro. A tela escreve "R$ 250", com U+00A0 entre "R$" e o número (10-texto, seção 7). Só em Valores. */
+  preco: number;
+  /** O que a consulta compreende, na linha do serviço (no retorno, também quando vem: D14, resposta 1; D15, item 1). */
+  compreende: string;
+};
+
+/**
+ * A legenda de um desenho. O <img> leva alt vazio: a legenda ao lado diz o que é (10-texto, seção 9; as telas).
+ * `vista` é o que a tela mostra; `lida`, quando existe, é o que o leitor de tela ouve no lugar dela (as partes que os
+ * fios nomeiam, que na tela são aria-hidden). O alimento sempre termina em "Desenho." (D6, condição 1).
+ */
+export type Legenda = { vista: string; lida?: string };
+
+/** Os nomes dos fios de anatomia (E4, D12): só a parte do alimento, nunca o nutriente nem o benefício (CFN 599/2018, art. 56). */
+export type Nomes = readonly string[];
+
+/** Uma opção do tambor das trocas: o nome na linha do plano e a legenda do desenho na janela. */
+export type Opcao = { id: string; nome: string; legenda: Legenda };
+
+/** Uma refeição do tambor. A linha do plano é "laranja, ou mamão, ou goiaba." (`linhaDoPlano`). */
+export type Refeicao = {
+  id: "cafe" | "almoco" | "jantar";
+  /** O h3, com os dois-pontos. */
+  titulo: string;
+  /** O botão: o rótulo visível e o nome acessível, que diz a refeição. */
+  trocar: { rotulo: string; nomeAcessivel: string };
+  /** Na ordem da linha do plano; a primeira é a que está na janela ao abrir. */
+  opcoes: readonly Opcao[];
+};
+
+/* ============================================================================================================
+   Os fatos, uma fonte só (a origem de cada um: briefing.md, a seção entre parênteses)
+   ============================================================================================================ */
+
+export const negocio = {
+  caminho: raiz,
+  /** (§1) */
+  nome: "Nutrição Icaraí",
+  /** (§1) Fictícia. */
+  profissional: "Maria da Silva",
+  /** (§1) A profissão, por extenso (CFN 599/2018, art. 21). */
+  profissao: "nutricionista",
+  /** (§1, §4) Fictício, no formato do CFN, com o hífen (D2). */
+  registro: "CRN-4 00000",
+  /** (§1) Por extenso, uma vez por página, no rodapé (Lei 6.583/1978, art. 1º, pela Lei 14.924/2024; D2). "4ª Região" sem quebra (D9). */
+  conselho: "Conselho Regional de Nutrição da 4ª Região",
+  /** (§3) Fictício. */
+  rua: "Rua Gavião Peixoto, 000, sala 000",
+  bairro: "Icaraí, Niterói",
+  /** (§1, §4) */
+  formato: "presencial ou por vídeo",
+  plano: "Essencial",
+} as const;
+
+/** (§2, "Intervalo sugerido do retorno"; D14, resposta 1) Sem a forma "em 30 dias", que a folha de voz veda (o molde do
+ *  prazo de resultado): o intervalo de costume, sem prazo mínimo. */
+export const intervaloDoRetorno = "uns 30 dias";
+
+/** (§2) Os dois serviços. O "Acompanhamento mensal" saiu na etapa 3 (D2: pacote; CFN 599/2018, art. 57). */
+export const consultas = [
+  {
+    id: "primeira",
+    nome: "Primeira consulta",
+    duracao: 60,
+    preco: 250,
+    // "A história alimentar" dita pelo que é (D9, item 10; folha de voz, eixo 4).
+    compreende: "Avaliação, o que você come e como, a rotina e os horários, e a definição do plano.",
+  },
+  {
+    id: "retorno",
+    nome: "Retorno",
+    duracao: 40,
+    preco: 180,
+    /** O intervalo é o mesmo fato do lide da cena 4 (D14, resposta 1). O texto exato de D15, item 1: duas linhas, como na
+     *  tela; a frase de D14 ("Costuma vir … depois da consulta anterior.") empurrava a identificação para baixo da dobra. */
+    compreende: `Ajuste do plano à rotina e ao que funcionou, ${intervaloDoRetorno} depois.`,
+  },
+] as const satisfies readonly Consulta[];
+
+const [primeira, retorno] = consultas;
+
+/** O valor e a duração como a tela os escreve: "R$ 250" (com U+00A0 entre "R$" e o número) e "60 min". */
+export const emReais = (valor: number) => `R$\u00a0${valor}`;
+export const emMinutos = (minutos: number) => `${minutos} min`;
+
+export const prazos = {
+  /** (§1, diferencial 1; §2, entrega do material) */
+  planoPorEscrito: "2 dias úteis",
+  /** (§3, composto) */
+  resposta: "um dia útil",
+  /** (§3, composto, D4) */
+  remarcacao: "24 horas",
+} as const;
+
+/** (§2; CDC, arts. 30 e 31; D2) O mês de referência dos valores. */
+export const mesDosValores = "Valores de dezembro de 2026.";
+
+/** (§3) O horário, uma fonte só; as formas de cada lugar saem dele (abaixo). */
+export const horario = {
+  aberto: [
+    { dias: "Segunda a quinta", horas: "9h às 18h" },
+    { dias: "Sexta", horas: "9h às 16h" },
+  ],
+  fechado: "Sábado, domingo e feriados nacionais",
+} as const;
+
+const horarioPorLinha = horario.aberto.map((g) => `${g.dias}, ${g.horas}.`);
+
+/* ============================================================================================================
+   As frases que se repetem de uma página a outra: uma redação só (10-texto, seção 2)
+   ============================================================================================================ */
+
+export const frases = {
+  /** Início, cena 2; Consultório. (§1, §4; CFN 760/2023, art. 8º, D2: o formato entre os que ela indicar.) */
+  formato: "A consulta é presencial, em Icaraí, ou por vídeo. O formato se escolhe entre os que eu indicar para o seu caso.",
+  /** Início, cena 6; Consultório. (§3, composto) */
+  prazoDeResposta: `Respondo em até ${prazos.resposta}, com os horários livres da semana.`,
+  /** Início, cena 4; Valores. (§2, "sem fidelidade nem prazo mínimo"; D2) */
+  continuidade: "Não há prazo mínimo nem pacote: a cada consulta, você decide se volta.",
+  /** Valores. (§3, composto, D4) Sem multa nem cobrança. */
+  remarcacao: `Para remarcar ou cancelar, basta avisar por mensagem com ${prazos.remarcacao} de antecedência.`,
+  /** Toda página: nome, profissão e registro (CFN 599/2018, art. 21; CFN 856/2026, art. 24). */
+  identificacao: `${negocio.profissional}, ${negocio.profissao}, ${negocio.registro}`,
+} as const;
+
+/* ============================================================================================================
+   As páginas e os metadados
+   ============================================================================================================ */
+
+export const paginas = [
+  {
+    id: "inicio",
+    caminho: raiz,
+    rotulo: "A consulta",
+    titulo: `${negocio.nome} · nutricionista em Icaraí, Niterói`,
+    tituloCurto: "Nutricionista em Icaraí, presencial ou por vídeo",
+    descricao: `${frases.identificacao}, em Icaraí ou por vídeo. Plano alimentar por escrito, a partir da rotina, em até ${prazos.planoPorEscrito}.`,
+    descricaoCurta: `O plano alimentar por escrito, a partir da rotina, em até ${prazos.planoPorEscrito}.`,
+  },
+  {
+    id: "valores",
+    caminho: `${raiz}/valores`,
+    rotulo: "Valores",
+    titulo: "Valores da consulta de nutrição em Icaraí",
+    tituloCurto: "Valores da consulta de nutrição",
+    // Sem o número: o cartão viaja pelo WhatsApp para fora da página Valores (CFN 599/2018, art. 57, leitura cautelosa).
+    descricao: "Os valores da primeira consulta e do retorno, iguais para todos, com o que cada um compreende, o pagamento e o reembolso.",
+    descricaoCurta: "Iguais para todos, com o que cada consulta compreende.",
+  },
+  {
+    id: "consultorio",
+    caminho: `${raiz}/consultorio`,
+    rotulo: "Consultório",
+    titulo: "Consultório de nutrição em Icaraí, Niterói",
+    tituloCurto: "Consultório em Icaraí, Niterói",
+    descricao: "Rua Gavião Peixoto, a duas quadras do Campo de São Bento, em Icaraí. Elevador, acesso sem degraus, horário e como chegar.",
+    descricaoCurta: "A duas quadras do Campo de São Bento.",
+  },
+] as const satisfies readonly Pagina[];
+
+export type IdDaPagina = (typeof paginas)[number]["id"];
+export const paginaDe = (id: IdDaPagina) => paginas.find((p) => p.id === id)!;
+
+/* ============================================================================================================
+   A moldura: o que está em toda página
+   ============================================================================================================ */
+
+/** A ação principal: o vínculo do WhatsApp com a mensagem pronta (comum.ts, `vinculoDoWhatsapp`). (§3, §5) */
+export const acao = {
+  rotulo: "Agendar pelo WhatsApp",
+  /** Na voz de quem envia; só o pedido, nenhum dado de saúde (Lei 13.709/2018, art. 11; D2). */
+  mensagem: "Olá. Gostaria de agendar uma consulta.",
+  /** O número à vista, vínculo também: a saída de quem está na mesa sem o WhatsApp (o mapa de pico e fim). */
+  numero: `WhatsApp ${whatsappVisivel}`,
+  /** No fim do nome acessível de todo vínculo que sai do site (o WhatsApp, o mapa). */
+  novaAba: ", abre em nova aba",
+} as const;
+
+export const cabecalho = {
+  pular: "Pular para o conteúdo",
+  /** A placa: o nome e, embaixo, a identificação (também no celular). */
+  nome: negocio.nome,
+  identificacao: frases.identificacao,
+  /** Na mesa, à direita da navegação; some no celular. */
+  lugar: ["Icaraí, Niterói,", negocio.formato],
+  /** O nome acessível da navegação. */
+  navegacao: "Páginas",
+} as const;
+
+export const rodape = {
+  nome: negocio.nome,
+  /** O conselho por extenso, uma vez por página (D2). */
+  quem: [`${negocio.profissional}, ${negocio.profissao}`, `${negocio.registro}, ${negocio.conselho}`],
+  endereco: [negocio.rua, negocio.bairro],
+  horario: horarioPorLinha,
+  navegacao: "Páginas, no rodapé",
+  /** A última frase é a obrigação da CFN 856/2026, art. 37 (D2): o texto e os desenhos tiveram apoio de ferramenta automatizada. */
+  colofao:
+    "Os desenhos são próprios, em tintas chapadas, sem foto. As letras são a Fraunces e a Newsreader (SIL Open Font License). O texto e os desenhos deste site tiveram apoio de ferramenta automatizada.",
+  selo: seloDeFiccao,
+  credito: creditoDoPlano(negocio.plano),
+} as const;
+
+/* ============================================================================================================
+   Página 1 · A consulta (o início), na ordem das seis cenas (D4)
+   ============================================================================================================ */
+
+const tambor: readonly Refeicao[] = [
+  {
+    id: "cafe",
+    titulo: "Café da manhã:",
+    trocar: { rotulo: "Trocar a fruta", nomeAcessivel: "Trocar a fruta do café da manhã" },
+    opcoes: [
+      { id: "laranja", nome: "laranja", legenda: { vista: "Laranja, cortada ao meio. Desenho." } },
+      { id: "mamao", nome: "mamão", legenda: { vista: "Mamão, cortado ao meio. Desenho." } },
+      { id: "goiaba", nome: "goiaba", legenda: { vista: "Goiaba, cortada ao meio. Desenho." } },
+    ],
+  },
+  {
+    id: "almoco",
+    titulo: "Almoço:",
+    trocar: { rotulo: "Trocar o legume", nomeAcessivel: "Trocar o legume do almoço" },
+    opcoes: [
+      { id: "abobora", nome: "abóbora", legenda: { vista: "Abóbora, cortada ao meio. Desenho." } },
+      { id: "beterraba", nome: "beterraba", legenda: { vista: "Beterraba, cortada ao meio. Desenho." } },
+      { id: "cenoura", nome: "cenoura", legenda: { vista: "Cenoura, cortada ao comprido. Desenho." } },
+    ],
+  },
+  {
+    id: "jantar",
+    titulo: "Jantar:",
+    trocar: { rotulo: "Trocar a folha", nomeAcessivel: "Trocar a folha do jantar" },
+    opcoes: [
+      { id: "couve", nome: "couve", legenda: { vista: "Couve, a folha aberta. Desenho." } },
+      { id: "alface", nome: "alface", legenda: { vista: "Alface, a folha aberta. Desenho." } },
+      { id: "espinafre", nome: "espinafre", legenda: { vista: "Espinafre, a folha aberta. Desenho." } },
+    ],
+  },
+];
+
+/** As peças da linha escrita do plano (o tambor a escreve com a opção do fio em destaque): "laranja, ou mamão, ou goiaba.". */
+export const partesDaLinha = { separador: ", ou ", fim: "." } as const;
+
+/** A linha escrita do plano no alto de cada refeição (D7): "laranja, ou mamão, ou goiaba.". */
+export const linhaDoPlano = (r: Refeicao) => `${r.opcoes.map((o) => o.nome).join(partesDaLinha.separador)}${partesDaLinha.fim}`;
+
+export const inicio = {
+  /** Cena 1 · a capa. */
+  capa: {
+    /** A definição no início, em rótulo (D9, item 7; 10-texto, seção 10). (§1) */
+    definicao: "Consultório de nutrição em Icaraí, Niterói.",
+    /** O h1, a quebra desenhada, igual na mesa e no celular (D9, proposta (a)). (§6, o ponto de vista) */
+    titulo: ["Comer bem", "não é virar", "outra pessoa."] satisfies Linhas,
+    /** (§1, o que faz) */
+    lide: "Um plano alimentar escrito a partir da rotina que você já tem, com trocas previstas para cada refeição, e não uma lista de proibições.",
+    /** A amostra de valores acima da dobra, onde o preço não vai. (§2) */
+    amostra: `${primeira.nome} de ${primeira.duracao} minutos.`,
+    secundaria: "Ver os valores",
+    legenda: { vista: "Beterraba, cortada ao meio. Desenho." } satisfies Legenda,
+  },
+
+  /** Cena 2 · a primeira consulta. Uma frase na primeira pessoa no título, outra no formato (nunca seguidas). */
+  primeiraConsulta: {
+    titulo: "Não prescrevo nada antes de ouvir.",
+    /** (§2, primeira consulta; §6, o público) */
+    lide: "Na primeira consulta, a conversa é sobre o que você come e como, a sua rotina, os horários de trabalho e o que já tentou antes.",
+    /** (§2; §6, as perguntas práticas) */
+    exames: "Se tiver exames recentes, traga. Ajudam, mas não são exigidos.",
+    formato: frases.formato,
+    /** Os fios na folha de couve que atravessa a emenda 2 → 3 (E4, até dois na cena 2). */
+    nomes: ["nervura", "talo"] satisfies Nomes,
+    /** A legenda da couve, junto do fio do "talo", como a dos outros alimentos (D14, resposta 3; D6, condição 1). "A folha
+     *  inteira" (D15, item 4): a do tambor, na mesma tela, diz "a folha aberta". */
+    legenda: { vista: "Couve, a folha inteira. Desenho." } satisfies Legenda,
+  },
+
+  /** Cena 3 · o plano por escrito (o pico), com o tambor das trocas. */
+  plano: {
+    /** (§1, diferencial 1; §2, entrega) */
+    titulo: `O plano chega por escrito em até ${prazos.planoPorEscrito}.`,
+    /** (§6, o ponto de vista; §2) */
+    texto: [
+      "Escrevo o plano refeição por refeição, a partir do que você contou na consulta.",
+      "Cada refeição traz trocas previstas para o que houver em casa ou no mercado do bairro.",
+    ],
+    /** (§2, entrega do material) */
+    entrega: "Você recebe o PDF pelo WhatsApp.",
+    /** O tambor: um exemplo composto (D5, D7), sem quantidade nem marca, sempre com a ressalva à vista. */
+    tambor: {
+      /** O nome acessível do grupo. */
+      rotulo: "Exemplo de trocas de uma rotina fictícia",
+      refeicoes: tambor,
+    },
+    /** A ressalva de toda orientação de exemplo (CFN 599/2018, art. 55, parágrafo único; D2). */
+    ressalva: "Exemplo de uma rotina fictícia. Os resultados podem não ocorrer da mesma forma para todos.",
+  },
+
+  /**
+   * Cena 4 · o retorno. MUDOU na etapa 5 (D13, condição 6) e na N6 (D14, resposta 1):
+   * - o h2, antes "No retorno, o plano se ajusta à sua semana." (coincidia com o padrão, "cabe na sua semana");
+   * - o lide, antes "O retorno é sugerido em 30 dias e dura 40 minutos." ("em 30 dias" é vedado pela folha de voz); na
+   *   etapa 5, "O retorno vem depois de você testar o plano e dura 40 minutos."; na N6, o texto exato de D14.
+   */
+  retorno: {
+    titulo: "No retorno, você me conta como foi cada refeição.",
+    /** (§2, retorno: 40 min; o intervalo sugerido; D14, resposta 1, o texto exato) */
+    lide: `O retorno costuma vir ${intervaloDoRetorno} depois e dura ${retorno.duracao} minutos.`,
+    /** (§2, retorno; a frase 2 da folha de voz) */
+    ajuste: "O que funcionou fica, e o que não coube na rotina é trocado.",
+    continuidade: frases.continuidade,
+    /** Os fios na abóbora cortada ao comprido (E4, cinco). "Fibras" ficou fora: lê como nutriente (D12). */
+    nomes: ["pescoço", "casca", "sementes", "polpa", "cavidade"] satisfies Nomes,
+    legenda: {
+      vista: "Abóbora, cortada ao comprido. Desenho.",
+      lida: "Abóbora, cortada ao comprido: a casca, o pescoço, a polpa, a cavidade e as sementes. Desenho.",
+    } satisfies Legenda,
+  },
+
+  /** Cena 5 · o que este site não tem. (§2, o que o negócio não faz) */
+  ausencia: {
+    titulo: "Este site não mostra resultado de paciente.",
+    lide: "Nem depoimento, nem avaliação, nem fotografia de antes e depois.",
+    /** Na voz dela, duas frases (D9, item 6); a 856 no futuro (D12). Nunca que a 599 "veda depoimento" (D2, item 4). */
+    norma:
+      "As normas do Conselho Federal de Nutrição não me permitem mostrar resultado de paciente nem prometer resultado (Resolução CFN 599/2018; a partir de 23.01.2027, também a CFN 856/2026). Depoimento e avaliação contam o resultado de outra pessoa e ficam fora pela mesma razão.",
+    /** A moldura vazia, com fio, como toda prancha (D9, item 6). Não é alimento: sem "Desenho.". */
+    legenda: { vista: "A moldura de uma foto de antes e depois, vazia de propósito." } satisfies Legenda,
+  },
+
+  /** Cena 6 · o pedido de horário (o fim). Dois grupos (D12): o ato e o miúdo. */
+  pedido: {
+    /** (§5, a ação principal) */
+    titulo: "A primeira consulta se marca por mensagem.",
+    botaoDiz: "O botão abre o WhatsApp com a mensagem pronta.",
+    /** A mensagem pronta, escrita grande, entre aspas curvas na tela: “Olá. Gostaria de agendar uma consulta.” */
+    mensagem: acao.mensagem,
+    /** Só na demo (D4): o fim do fluxo é um número que não existe. (comum.ts, `whatsappFicticio`) */
+    soNaDemo: "Neste site de exemplo, o número é fictício, e a mensagem não chega a ninguém.",
+    prazo: frases.prazoDeResposta,
+    /** (§3) Sem a pessoa: a frase do prazo, logo acima, já é a primeira pessoa da cena. */
+    horario: `Horário do consultório: ${horario.aberto.map((g) => `${g.dias.toLowerCase()}, ${g.horas}`).join("; ")}.`,
+    /** (nicho, seção 5.1; D2: só o tipo, o formato e o período) */
+    oQueDizer: "Na conversa, diga se é primeira consulta ou retorno, se prefere o consultório ou o vídeo e o período do dia.",
+    /** (Lei 13.709/2018, art. 11; D2) */
+    dadoDeSaude: "Nenhum dado de saúde é pedido antes da consulta.",
+    caminhos: { rotulo: "Outras páginas", valores: "Ver os valores", consultorio: "Como chegar ao consultório" },
+    /** Os fios na beterraba inteira (E4, quatro). */
+    nomes: ["folha", "talo", "casca", "raiz"] satisfies Nomes,
+    legenda: {
+      vista: "Beterraba, inteira, com as folhas. Desenho.",
+      lida: "Beterraba, inteira, com as folhas: a folha, o talo, a casca e a raiz. Desenho.",
+    } satisfies Legenda,
+  },
+} as const;
+
+/* ============================================================================================================
+   Página 2 · Valores
+   ============================================================================================================ */
+
+export const valores = {
+  /** O h1, diferente do <title> (10-texto, seção 10: o h1 em campo próprio; a registrar no decisoes.md). (§6, a frase do público) */
+  titulo: ["Quanto custa", "cada consulta."] satisfies Linhas,
+  /** (§1, diferenciais 2 e 3; §2) */
+  lide: `O valor é o mesmo para todas as pessoas, no consultório e por vídeo. ${mesDosValores}`,
+  /** A tabela lê `consultas`: o nome, "60 min", "R$ 250" (o valor no corpo do nome, sem destaque; D2) e o que compreende. */
+  itens: consultas,
+  /** (§2, formas de pagamento) */
+  pagamento: "Pix, cartão de débito ou de crédito, no dia da consulta.",
+  /** Na linha do pagamento (D9, item 1). Responde a "E se eu precisar remarcar?" uma vez na página. */
+  remarcacao: frases.remarcacao,
+  /** Embaixo da tabela, como a assinatura do verbete (CFN 856/2026, art. 68, parágrafo único; D9, item 10). */
+  identificacao: `${frases.identificacao}.`,
+  perguntas: {
+    /** (§6, as perguntas que mais ouve) Só para o leitor de tela: "Perguntas frequentes" saiu como título visível (D14,
+     *  resposta 4); a estrutura da página pede o h2 entre a tabela e as perguntas. */
+    titulo: "Perguntas sobre a consulta",
+    itens: [
+      {
+        pergunta: "O plano de saúde cobre a consulta?",
+        /** (§2, formas de pagamento) */
+        resposta: "O atendimento é particular. Você recebe um recibo com o CRN para pedir o reembolso ao plano de saúde, quando o seu contrato o prevê.",
+      },
+      {
+        pergunta: "O retorno é obrigatório?",
+        resposta: frases.continuidade,
+      },
+    ],
+  },
+} as const;
+
+/* ============================================================================================================
+   Página 3 · Consultório
+   ============================================================================================================ */
+
+export const consultorio = {
+  /** O h1, diferente do <title> (idem Valores). (§3) */
+  titulo: ["Uma sala", "em Icaraí."] satisfies Linhas,
+  /** (§3, o prédio) */
+  lide: "O prédio tem elevador e acesso sem degraus.",
+  endereco: [negocio.rua, negocio.bairro],
+  /** Na abertura, embaixo do endereço; sábado, domingo e feriados numa linha só (D9, item 1). (§3; comum.ts, feriados) */
+  horario: [horarioPorLinha.join(" "), `${horario.fechado}, fechado.`],
+  /** O endereço é fictício: a busca do Campo de São Bento, a referência real, em nova aba. */
+  mapa: {
+    rotulo: "Abrir no mapa",
+    vinculo: `https://www.openstreetmap.org/search?query=${encodeURIComponent("Campo de São Bento, Icaraí, Niterói")}`,
+  },
+  /** Os nomes no caminho desenhado (a figcaption da abertura). */
+  caminho: {
+    campo: "Campo de São Bento",
+    sala: "A sala, na Rua Gavião Peixoto",
+    escala: "Desenho, fora de escala.",
+  },
+  /** (§3, a referência e o prédio) */
+  comoChegar: {
+    titulo: "Como chegar",
+    itens: [
+      { id: "a-pe", modo: "A pé", texto: "Duas quadras a partir do Campo de São Bento." },
+      { id: "onibus", modo: "De ônibus", texto: "Ponto a uma quadra do prédio." },
+      { id: "carro", modo: "De carro", texto: "Estacionamento rotativo na rua." },
+    ],
+  },
+  formato: frases.formato,
+  /** Obrigatório nesta página (nicho, seção 4.1). */
+  prazo: frases.prazoDeResposta,
+} as const;
+
+/* ============================================================================================================
+   A página que não existe
+   ============================================================================================================ */
+
+export const naoEncontrada = {
+  /** O <title>, sem a marca (os metadados a acrescentam). */
+  rotulo: "Página não encontrada",
+  titulo: ["Esta página", "não existe."] satisfies Linhas,
+  /** "O site tem três páginas: a consulta, os valores e o consultório.", cada página um vínculo (D9, item 10). */
+  texto: {
+    antes: "O site tem três páginas: ",
+    /** Entre os vínculos, antes do último e no fim da frase. */
+    entre: ", ",
+    ultimo: " e ",
+    fim: ".",
+    vinculos: [
+      { id: "inicio", texto: "a consulta" },
+      { id: "valores", texto: "os valores" },
+      { id: "consultorio", texto: "o consultório" },
+    ] satisfies readonly { id: IdDaPagina; texto: string }[],
+  },
+  voltar: "Voltar à consulta",
+  legenda: { vista: "Meia beterraba, em traço. Desenho." } satisfies Legenda,
+} as const;

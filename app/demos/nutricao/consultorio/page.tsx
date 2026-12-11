@@ -1,119 +1,121 @@
-import { IconeWhatsApp } from "@/components/icones";
-import { Moldura } from "@/components/demos/nutricao/moldura";
-import { Continua, entreSecoes, envelope, MapaGravado, metadadosDe, SimboloDoModo, Titulo, vinculoWhatsApp } from "@/components/demos/nutricao/pecas";
-import { nutricaoSite as site } from "@/conteudo/demos/nutricao";
+import { metadadosDaPagina } from "@/components/demos/nutricao/metadados";
+import { AcaoWhatsApp, DESENHOS, EmLinhas, Fio, NovaAba, saida } from "@/components/demos/nutricao/pecas";
+import { Rodape } from "@/components/demos/nutricao/rodape";
+import { consultorio } from "@/conteudo/demos/nutricao";
 
-export const metadata = metadadosDe("consultorio");
+export const metadata = metadadosDaPagina("consultorio");
 
-/** Os dias seguidos com o mesmo horário, juntos ("Segunda a quinta", "Sábado e domingo"): o horário no celular. */
-function diasJuntos(horarios: readonly { dia: string; hora: string }[]) {
-  const grupos: { dias: string[]; hora: string }[] = [];
-  for (const h of horarios) {
-    const ultimo = grupos.at(-1);
-    if (ultimo?.hora === h.hora) ultimo.dias.push(h.dia);
-    else grupos.push({ dias: [h.dia], hora: h.hora });
-  }
-  return grupos.map(({ dias, hora }) => {
-    const [primeiro, fim] = [dias[0], dias.at(-1)!.toLowerCase()];
-    return { rotulo: dias.length === 1 ? primeiro : `${primeiro} ${dias.length === 2 ? "e" : "a"} ${fim}`, hora };
-  });
-}
+// O Consultório: a abertura da tela aprovada (telas.html, "consultorio-abertura": a imagem como título, o caminho
+// desenhado do Campo de São Bento à sala, na metade direita). O desenho com a sala refeita (D13, condição 1: o prédio à
+// beira da rua no lugar do quadrado com o anel; direcao/demos/nutricao/ferramentas/gerar-desenhos-n6.mjs). Os rótulos do
+// mapa em porcentagem da caixa de 810 × 804 (na mesa, os px da tela). O texto vem antes do desenho na ordem de leitura (o
+// h1 primeiro); na tela, o lugar de cada um é o mesmo. Embaixo da abertura, o que a tela não desenha (N6, composto no
+// sistema da tela): como chegar, no talão de Valores (o fio em cima de cada linha), o formato, o prazo e a ação.
+// (N6, 10.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real.)
+// N7 (11.12.2026), o celular pela tela aprovada (D16, a escolha C, composta como em Valores: direcao/demos/nutricao/
+// celular-consultorio.html sem a ação no cabeçalho, e a ação só do celular embaixo do lide, antes do endereço): o caminho
+// logo abaixo do endereço, em sangria dos dois lados (454 × 450), com os fios e os rótulos da tela do celular. O ponto do
+// fio da sala, DENTRO do prédio (a tela o punha na calçada, 40 × 30 unidades ao lado: "o ponto sempre dentro da parte").
 
-/**
- * III · O consultório. A abertura é o mapa gravado (crítico de fora, 14.10.2026; até então, a página abria com o
- * mesmo molde inerte de Valores, e o mapa ficava abaixo da dobra): na mesa, o título na cartela, o canto do mapa, como
- * num mapa impresso; no celular, em cima dele, e o mapa recortado em volta do consultório. O momento da página: o
- * caminho a pé desde o Campo de São Bento se marca, traço a traço, e o consultório se carimba na ponta dele. Embaixo,
- * o endereço e a legenda do mapa (como chegar, com o símbolo de cada modo, o mesmo que está no mapa, que responde sob o
- * ponteiro e no toque); a semana numa linha de sete colunas, como a grade de uma agenda, e, no celular, os dias com o
- * mesmo horário juntos.
- */
+// Na mesa, os rótulos com fio presos pelo fim (onde terminam na tela, a 284,9 e a 496,3 px), para o fio não entrar neles
+// quando o desenho encolhe abaixo de 1440 px; a nota da escala, pelo começo. No celular, as posições da tela do celular
+// (em % da caixa; `esq`, o rótulo à esquerda do ponto), pelo meio da linha.
+const ROTULOS: { texto: string; y: number; x?: number; fim?: number; celular: { x: number; y: number; esq?: boolean } }[] = [
+  { texto: consultorio.caminho.campo, fim: 284.9, y: 62, celular: { x: 44.4, y: 9.9 } },
+  { texto: consultorio.caminho.sala, fim: 496.3, y: 714, celular: { x: 70.4, y: 83.6, esq: true } },
+  { texto: consultorio.caminho.escala, x: 126, y: 762, celular: { x: 13, y: 92 } },
+];
+const pct = (v: number, total: number) => `${+((v / total) * 100).toFixed(4)}%`;
+const posicao = (r: (typeof ROTULOS)[number]) =>
+  ({
+    "--mesa-x": r.fim === undefined ? pct(r.x ?? 0, 810) : "auto",
+    "--mesa-fim": r.fim === undefined ? "auto" : pct(810 - r.fim, 810),
+    "--mesa-y": pct(r.y, 804),
+    "--celular-x": `${r.celular.x}%`,
+    "--celular-y": `${r.celular.y}%`,
+  }) as React.CSSProperties;
+
 export default function PaginaDoConsultorio() {
-  const { consultorio } = site;
   return (
-    <Moldura pagina="consultorio" rotulo="Endereço, horário e mapa">
-      <section aria-labelledby="titulo" className={`${envelope} nt-local`}>
-        <div className="relative mt-8 lg:mt-12">
-          <div className="nt-cartela">
-            <Titulo id="titulo" como="h1" linhas={consultorio.titulo} className="relative text-[clamp(60px,8.6vw,140px)] leading-[0.88] tracking-[-0.036em] lg:text-[clamp(56px,6.2vw,96px)]" />
-          </div>
-          <figure className="mt-10 lg:mt-0">
-            <div className="nt-mapa-moldura">
-              <MapaGravado />
+    <>
+      <main id="conteudo" tabIndex={-1} data-displays="0">
+        <section className="secao-cena consultorio-abertura grade" data-ancora="consultorio-cena-1" data-abertura="imagem">
+          <div className="consultorio-texto">
+            <h1 data-ancora="consultorio-titulo">
+              <EmLinhas linhas={consultorio.titulo} />
+            </h1>
+            <p className="t-lide" data-ancora="consultorio-lide">
+              {consultorio.lide}
+            </p>
+            <div className="acao-da-abertura so-celular" data-ancora="consultorio-acao-abertura">
+              <AcaoWhatsApp faca />
             </div>
-            {/* Sem o "Fig. 1": é a única figura do site (fechamento com o Impeccable, 16.10.2026; a marca L5, a numeração que não é sequência). */}
-            <figcaption className="mt-4 text-[16.5px] text-muted-foreground italic">{consultorio.legendaDoMapa}.</figcaption>
-          </figure>
-        </div>
-
-        <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            {/* O endereço sem rótulo: ele se diz sozinho. "sala 000" não se parte (até 14.10.2026, o "000" ficava sozinho na linha). */}
-            <address className="nt-exibicao text-[clamp(30px,2.6vw,38px)] leading-[1.12] text-balance not-italic">
-              {site.endereco.replace("sala ", "sala\u00a0")}
+            <p className="t-corpo endereco" data-ancora="consultorio-endereco">
+              {consultorio.endereco[0]}
               <br />
-              <span className="italic">{site.bairro}</span>
-            </address>
-            {/* O endereço tocável, como no pet shop (fechamento com o Impeccable, 16.10.2026): o caminho até a porta é função de base do site. */}
-            <a href={consultorio.mapa.vinculo} target="_blank" rel="noopener noreferrer" className="nt-vinculo mt-2 inline-flex min-h-11 items-center text-[18px]">
-              {consultorio.mapa.rotulo}
-              <span className="sr-only">, abre em nova aba</span>
-            </a>
-            <p className="mt-3 max-w-[40ch] text-[17.5px] leading-[1.6] text-muted-foreground">{consultorio.referencia}</p>
-            {/* A ação aqui é um vínculo, não a pílula (crítico de fora, 14.10.2026: as colunas de Valores e do Consultório terminavam iguais, com a pílula). */}
-            <a href={vinculoWhatsApp} target="_blank" rel="noopener noreferrer" className="nt-vinculo mt-8 inline-flex min-h-11 items-center gap-2.5 text-[18px] text-accent">
-              <IconeWhatsApp className="size-[18px]" />
-              {site.acao}
-              <span className="sr-only">, abre em nova aba</span>
-            </a>
+              {consultorio.endereco[1]}
+            </p>
+            <p className="t-corpo horario" data-ancora="consultorio-horario">
+              {consultorio.horario[0]}
+              <br />
+              {consultorio.horario[1]}
+            </p>
+            <p className="t-corpo mapa" data-ancora="consultorio-mapa">
+              <a className="ligacao" href={consultorio.mapa.vinculo} {...saida}>
+                {consultorio.mapa.rotulo}
+                <NovaAba />
+              </a>
+            </p>
           </div>
-          {/* Como chegar, como a legenda do mapa: o símbolo de cada modo é o mesmo do mapa, e acende lá e no próprio item sob o ponteiro e no toque (nutricao.css, .nt-legenda). Sem rótulo em versalete sobre filete nem linhas pautadas. Abaixo de 1024 px, depois do endereço: o endereço vem logo abaixo da legenda da figura (fechamento com o Impeccable, 16.10.2026; desde o crítico de fora de 16.10, a legenda vinha antes dele, para ficar perto do realce no mapa, e o endereço caía a 1.193 px a 390; o item continua respondendo no próprio símbolo). */}
-          <div className="self-start lg:col-span-6 lg:col-start-7 lg:pt-1">
-            <h2 className="sr-only">Como chegar</h2>
-            <dl className="nt-legenda grid gap-7">
-              {consultorio.chegada.map((c) => (
-                <div key={c.modo} data-modo={c.simbolo}>
-                  <dt className="nt-exibicao flex items-center gap-4 text-[24px] leading-tight tracking-[-0.01em]">
-                    <SimboloDoModo modo={c.simbolo} />
-                    {c.modo}
-                  </dt>
-                  <dd className="mt-1 pl-15 text-[17.5px] leading-[1.55]">{c.texto}</dd>
-                </div>
+          <figure className="caminho" data-ancora="consultorio-caminho" data-quebra="o caminho desenhado ocupa a metade direita, de cima a baixo, e sangra">
+            <img src={`${DESENHOS}/consultorio-caminho.svg`} alt="" width={810} height={804} fetchPriority="high" />
+            <Fio
+              className="fios fio-de-chamada so-mesa"
+              viewBox="0 0 810 804"
+              chamadas={[
+                { d: "M310,72 H330 L300,196", ponto: [300, 196] },
+                { d: "M536,724 H556 L602,588", ponto: [602, 588] },
+              ]}
+            />
+            <Fio
+              className="fios fio-de-chamada so-celular"
+              viewBox="0 0 810 804"
+              esticado
+              raio={5.4}
+              chamadas={[
+                { d: "M300,196 L330,96 H352", ponto: [300, 196] },
+                { d: "M605,566 L600,690 H576", ponto: [605, 566] },
+              ]}
+            />
+            <figcaption>
+              {ROTULOS.map((r) => (
+                <p key={r.texto} className={`t-legenda rotulo-do-mapa${r.celular.esq ? " esq" : ""}`} style={posicao(r)}>
+                  {r.texto}
+                </p>
               ))}
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* A semana numa linha. Título de seção em pé (a voz em itálico fica no título da página). */}
-      <section aria-labelledby="horario" className={`${envelope} ${entreSecoes}`}>
-        <h2 id="horario" className="nt-exibicao text-[clamp(40px,4.6vw,72px)] leading-none tracking-[-0.03em]">
-          Horário de atendimento
-        </h2>
-        <dl className="mt-12 grid border-y-2 border-foreground max-sm:hidden sm:grid-cols-2 lg:grid-cols-7">
-          {consultorio.horarios.map((h) => {
-            const fechado = h.hora === "Fechado";
-            // A primeira coluna de cada linha começa na borda, alinhada ao título (até 03/10, recuada 20 px no tablet).
-            return (
-              <div key={h.dia} className="border-border px-5 py-7 max-lg:border-b sm:max-lg:odd:pl-0 lg:not-last:border-r lg:first:pl-0">
-                <dt className="nt-versal text-[16px] text-muted-foreground">{h.dia}</dt>
-                <dd className={`nt-exibicao mt-3 text-[clamp(24px,2vw,28px)] leading-tight ${fechado ? "text-muted-foreground italic" : ""}`}>{h.hora}</dd>
+            </figcaption>
+          </figure>
+        </section>
+        <section className="secao-cena consultorio-chegar grade" aria-labelledby="como-chegar" data-ancora="consultorio-chegar">
+          <h2 id="como-chegar" className="t-h2">
+            {consultorio.comoChegar.titulo}
+          </h2>
+          <dl className="modos">
+            {consultorio.comoChegar.itens.map((m) => (
+              <div key={m.id} className="modo">
+                <dt className="t-h3">{m.modo}</dt>
+                <dd className="t-corpo">{m.texto}</dd>
               </div>
-            );
-          })}
-        </dl>
-        {/* No celular, os dias com o mesmo horário juntos: três linhas (até 14.10.2026, sete, ~870 px, com "9h às 18h" quatro vezes seguidas). Sem o filete grosso embaixo: o do "Volta ao início" vem logo depois. */}
-        <dl className="mt-10 border-t-2 border-foreground sm:hidden">
-          {diasJuntos(consultorio.horarios).map((g) => (
-            <div key={g.rotulo} className="flex items-baseline justify-between gap-4 border-b border-border py-5 last:border-b-0">
-              <dt className="text-[18px]">{g.rotulo}</dt>
-              <dd className={`nt-exibicao text-[26px] leading-tight ${g.hora === "Fechado" ? "text-muted-foreground italic" : ""}`}>{g.hora}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <Continua pagina="consultorio" />
-    </Moldura>
+            ))}
+          </dl>
+          <div className="depois-dos-modos">
+            <p className="t-corpo">{consultorio.formato}</p>
+            <p className="t-corpo">{consultorio.prazo}</p>
+            <AcaoWhatsApp ancora="consultorio-acao" />
+          </div>
+        </section>
+      </main>
+      <Rodape atual="consultorio" />
+    </>
   );
 }
