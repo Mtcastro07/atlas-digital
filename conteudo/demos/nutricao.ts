@@ -20,6 +20,10 @@
 // (nutricao-legado.ts e `nutricaoSite`) sai (5). Na porta da mesa (D15, o texto exato): a linha do retorno em Valores
 // numa frase só, de duas linhas, como na tela (1); a legenda da couve da emenda, "a folha inteira", para não repetir a
 // do tambor (4).
+// No polimento (N8, D18, 11.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real), o
+// texto exato: o intervalo do retorno sem o coloquial, "cerca de 30 dias" (1); sai a frase de interface da cena 6, e a
+// remarcação sem o "basta" (2); os dois h2 que deixavam uma palavra sozinha na última linha, com o fim da frase preso por
+// espaços que não quebram, e o "2 dias úteis" inteiro (3).
 
 import { creditoDoPlano, seloDeFiccao, whatsappVisivel } from "./comum";
 
@@ -112,8 +116,8 @@ export const negocio = {
 } as const;
 
 /** (§2, "Intervalo sugerido do retorno"; D14, resposta 1) Sem a forma "em 30 dias", que a folha de voz veda (o molde do
- *  prazo de resultado): o intervalo de costume, sem prazo mínimo. */
-export const intervaloDoRetorno = "uns 30 dias";
+ *  prazo de resultado): o intervalo de costume, sem prazo mínimo. "Cerca de", e não o coloquial "uns" (D18, item 1). */
+export const intervaloDoRetorno = "cerca de 30 dias";
 
 /** (§2) Os dois serviços. O "Acompanhamento mensal" saiu na etapa 3 (D2: pacote; CFN 599/2018, art. 57). */
 export const consultas = [
@@ -131,7 +135,8 @@ export const consultas = [
     duracao: 40,
     preco: 180,
     /** O intervalo é o mesmo fato do lide da cena 4 (D14, resposta 1). O texto exato de D15, item 1: duas linhas, como na
-     *  tela; a frase de D14 ("Costuma vir … depois da consulta anterior.") empurrava a identificação para baixo da dobra. */
+     *  tela; a frase de D14 ("Costuma vir … depois da consulta anterior.") empurrava a identificação para baixo da dobra.
+     *  Com "cerca de" (D18, item 1): "Ajuste do plano à rotina e ao que funcionou, cerca de 30 dias depois." */
     compreende: `Ajuste do plano à rotina e ao que funcionou, ${intervaloDoRetorno} depois.`,
   },
 ] as const satisfies readonly Consulta[];
@@ -144,7 +149,7 @@ export const emMinutos = (minutos: number) => `${minutos} min`;
 
 export const prazos = {
   /** (§1, diferencial 1; §2, entrega do material) */
-  planoPorEscrito: "2 dias úteis",
+  planoPorEscrito: "2\u00a0dias\u00a0úteis", // o prazo inteiro na mesma linha (U+00A0; D18, item 3)
   /** (§3, composto) */
   resposta: "um dia útil",
   /** (§3, composto, D4) */
@@ -176,8 +181,8 @@ export const frases = {
   prazoDeResposta: `Respondo em até ${prazos.resposta}, com os horários livres da semana.`,
   /** Início, cena 4; Valores. (§2, "sem fidelidade nem prazo mínimo"; D2) */
   continuidade: "Não há prazo mínimo nem pacote: a cada consulta, você decide se volta.",
-  /** Valores. (§3, composto, D4) Sem multa nem cobrança. */
-  remarcacao: `Para remarcar ou cancelar, basta avisar por mensagem com ${prazos.remarcacao} de antecedência.`,
+  /** Valores. (§3, composto, D4) Sem multa nem cobrança. Sem o "basta avisar" (o molde; D18, item 2). */
+  remarcacao: `Para remarcar ou cancelar, avise por mensagem com ${prazos.remarcacao} de antecedência.`,
   /** Toda página: nome, profissão e registro (CFN 599/2018, art. 21; CFN 856/2026, art. 24). */
   identificacao: `${negocio.profissional}, ${negocio.profissao}, ${negocio.registro}`,
 } as const;
@@ -320,7 +325,9 @@ export const inicio = {
 
   /** Cena 2 · a primeira consulta. Uma frase na primeira pessoa no título, outra no formato (nunca seguidas). */
   primeiraConsulta: {
-    titulo: "Não prescrevo nada antes de ouvir.",
+    /** Sem "ouvir." sozinho na última linha (D18, item 3): na mesa, a quebra desenhada, "Não prescrevo nada / antes de
+     *  ouvir."; no celular, as duas partes correm juntas, com "de ouvir." preso por um espaço que não quebra (U+00A0). */
+    titulo: ["Não prescrevo nada", "antes de\u00a0ouvir."] satisfies Linhas,
     /** (§2, primeira consulta; §6, o público) */
     lide: "Na primeira consulta, a conversa é sobre o que você come e como, a sua rotina, os horários de trabalho e o que já tentou antes.",
     /** (§2; §6, as perguntas práticas) */
@@ -362,8 +369,9 @@ export const inicio = {
    */
   retorno: {
     titulo: "No retorno, você me conta como foi cada refeição.",
-    /** (§2, retorno: 40 min; o intervalo sugerido; D14, resposta 1, o texto exato) */
-    lide: `O retorno costuma vir ${intervaloDoRetorno} depois e dura ${retorno.duracao} minutos.`,
+    /** (§2, retorno: 40 min; o intervalo sugerido; D18, item 1, o texto exato. Antes, D14: "O retorno costuma vir uns 30
+     *  dias depois e dura 40 minutos.") */
+    lide: `O retorno costuma ser ${intervaloDoRetorno} depois e dura ${retorno.duracao} minutos.`,
     /** (§2, retorno; a frase 2 da folha de voz) */
     ajuste: "O que funcionou fica, e o que não coube na rotina é trocado.",
     continuidade: frases.continuidade,
@@ -388,9 +396,9 @@ export const inicio = {
 
   /** Cena 6 · o pedido de horário (o fim). Dois grupos (D12): o ato e o miúdo. */
   pedido: {
-    /** (§5, a ação principal) */
-    titulo: "A primeira consulta se marca por mensagem.",
-    botaoDiz: "O botão abre o WhatsApp com a mensagem pronta.",
+    /** (§5, a ação principal) "por mensagem." preso numa linha (U+00A0; D18, item 3). Logo depois do título, a mensagem
+     *  entre aspas: "O botão abre o WhatsApp com a mensagem pronta." saiu (frase de interface; D18, item 2). */
+    titulo: "A primeira consulta se marca por\u00a0mensagem.",
     /** A mensagem pronta, escrita grande, entre aspas curvas na tela: “Olá. Gostaria de agendar uma consulta.” */
     mensagem: acao.mensagem,
     /** Só na demo (D4): o fim do fluxo é um número que não existe. (comum.ts, `whatsappFicticio`) */

@@ -7,7 +7,7 @@ import type { Refeicao } from "@/conteudo/demos/nutricao";
 
 import { pausado, reduzido, token } from "./ambiente";
 import { paraWaapi } from "./cena";
-import { PASSO_DO_TAMBOR, tamborPassoNoCurso, tamborTrocaReduzida, tamborVoltaDaRefeicao, tamborVoltaNoCurso } from "./cenas/tambor";
+import { PARTIDA_DA_VOLTA, PASSO_DO_TAMBOR, tamborPassoNoCurso, tamborTrocaReduzida, tamborVoltaDaRefeicao } from "./cenas/tambor";
 
 // O tambor das trocas, o pico da cena 3 (cenas/tambor.ts; D7, D9 itens 4, 5 e 9): cada refeição é a linha escrita do plano
 // e a janela com o desenho de cada opção, o do fio no meio. "Trocar" dá um passo (420 ms, a curva do tambor); pela tecla,
@@ -22,6 +22,13 @@ import { PASSO_DO_TAMBOR, tamborPassoNoCurso, tamborTrocaReduzida, tamborVoltaDa
 // fio (o .fio-da-refeicao, só do celular); o passo no curso da janela do celular (o token --tambor-curso: 156 px; na
 // mesa, 240); a volta única POR REFEIÇÃO: abaixo de 64rem, cada janela dá o seu passo quando fica inteira à vista, com a
 // rolagem parada 200 ms, e as que ficam juntas, a 640 ms uma da outra; uma vez por visita cada uma. Sem arrastar a janela.
+// N8 (D18, item 5, como o condutor a refez; 11.12.2026): a volta termina na tela aprovada (laranja, abóbora e couve) sem
+// passar do tempo de D7 (1.700 ms na mesa, a escada de 640 ms; no celular, 420 ms por janela). Ao hidratar, se a volta
+// vai rodar, cada janela que ainda não a deu vai à opção antes da aprovada (PARTIDA_DA_VOLTA: goiaba, cenoura e
+// espinafre), com a legenda calada; o passo da volta, o mesmo da pessoa, pousa na aprovada. A janela já à vista ao
+// hidratar não volta (sem pulo à vista). Sem script, com movimento reduzido e na pausa, a página fica na aprovada: se a
+// pausa (ou o reduzido) chega antes da volta, a janela volta à aprovada sem animar; no meio dela, o passo termina ali.
+// A legenda nasce calada (aria-live="off", que sem script não muda nada) e fala depois da volta ou do primeiro "Trocar".
 
 type Props = {
   rotulo: string;
@@ -49,7 +56,7 @@ const IconeTrocar = () => (
 export function TamborDasTrocas({ rotulo, refeicoes, partes, pasta }: Props) {
   const [indices, setIndices] = useState<number[]>(() => refeicoes.map(() => 0));
   const [antes, setAntes] = useState<(number | null)[]>(() => refeicoes.map(() => null));
-  const [caladas, setCaladas] = useState<boolean[]>(() => refeicoes.map(() => false));
+  const [caladas, setCaladas] = useState<boolean[]>(() => refeicoes.map(() => true));
   const raiz = useRef<HTMLDivElement>(null);
   const atuais = useRef(indices);
   atuais.current = indices;
@@ -82,6 +89,7 @@ export function TamborDasTrocas({ rotulo, refeicoes, partes, pasta }: Props) {
   function passo(k: number, teclado: boolean) {
     voltasFeitas.add(refeicoes[k].id); // quem já trocou não precisa da volta que mostra a troca
     interromper(k);
+    if (caladas[k]) flushSync(() => setCaladas((v) => v.map((x, j) => (j === k ? false : x))));
     const el = refeicaoEl(k);
     if (teclado || !el) return avancar(k);
     if (reduzido()) {
@@ -104,55 +112,69 @@ export function TamborDasTrocas({ rotulo, refeicoes, partes, pasta }: Props) {
     if (animacao) aoTerminar(k, animacao);
   }
 
-  // A volta única, à vista e com a rolagem parada: na mesa, as três janelas juntas; no celular, cada uma ao ficar inteira
-  // à vista.
+  // A volta única, à vista e com a rolagem parada: na mesa, as três janelas juntas, em escada; no celular, cada uma ao
+  // ficar inteira à vista.
   useEffect(() => {
     const el = raiz.current;
-    const todasFeitas = () => voltaFeita || refeicoes.every((r) => voltasFeitas.has(r.id));
-    if (!el || todasFeitas()) return;
+    const ks = refeicoes.map((_, k) => k);
+    const calar = (lista: number[], valor: boolean) => setCaladas((v) => v.map((x, j) => (lista.includes(j) ? valor : x)));
+    const feita = (k: number) => voltaFeita || voltasFeitas.has(refeicoes[k].id);
+    const todasFeitas = () => ks.every(feita);
+    if (!el || todasFeitas() || reduzido() || pausado()) return calar(ks, false);
     let espera = 0;
     const volta: Animation[] = [];
-    const calar = (ks: number[], valor: boolean) => setCaladas((v) => v.map((x, j) => (ks.includes(j) ? valor : x)));
+    const naTela = (alvo: Element | null | undefined) => {
+      const r = alvo?.getBoundingClientRect();
+      return !!r && r.height > 0 && r.bottom > 0 && r.top < innerHeight;
+    };
+    const janelaDe = (k: number) => refeicaoEl(k)?.querySelector(".tambor-janela");
+    // A partida: a janela já à vista ao hidratar não volta (o salto da aprovada à partida se veria); as outras vão à
+    // opção antes da aprovada, de onde o passo da volta pousa nela.
+    const vistas = noCelular() ? ks.filter((k) => naTela(janelaDe(k))) : naTela(el) ? ks : [];
+    vistas.forEach((k) => voltasFeitas.add(refeicoes[k].id));
+    const pendentes = ks.filter((k) => !feita(k));
+    calar(ks.filter((k) => !pendentes.includes(k)), false);
+    if (!pendentes.length) return;
+    setIndices((v) => v.map((x, j) => (pendentes.includes(j) ? PARTIDA_DA_VOLTA(refeicoes[j].opcoes.length) : x)));
+
     const aVista = () => {
       const r = el.getBoundingClientRect();
       return r.height > 0 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= Math.min(r.height / 2, innerHeight / 4) - 1;
     };
     const inteiraAVista = (k: number) => {
-      const janela = refeicaoEl(k)?.querySelector(".tambor-janela");
-      const r = janela?.getBoundingClientRect();
+      const r = janelaDe(k)?.getBoundingClientRect();
       return !!r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
+    };
+    const intervalo = () => parseFloat(token(el, "--tambor-intervalo")) || 640;
+    // O passo da volta de uma janela (o mesmo da pessoa), depois de `atraso`; ao terminar, a troca de lugares pousa a
+    // janela na aprovada, e a legenda volta a falar.
+    const voltaDaJanela = (k: number, atraso: number) => {
+      const alvo = refeicaoEl(k);
+      if (!alvo) return calar([k], false);
+      const [animacao] = paraWaapi(tamborVoltaDaRefeicao(cursoDe(alvo), atraso), alvo, { reduzido: false, marca: token(el, "--cena-curva-tambor") });
+      if (!animacao) return calar([k], false);
+      volta.push(animacao);
+      aoTerminar(k, animacao);
+      animacao.finished.then(
+        () => calar([k], false),
+        () => calar([k], false),
+      );
     };
     const tocarNaMesa = () => {
       if (!aVista()) return;
+      // As janelas que ainda não voltaram (a que a pessoa já trocou fica onde a pessoa a deixou), em escada.
+      const aVoltar = ks.filter((k) => !voltasFeitas.has(refeicoes[k].id));
       voltaFeita = true;
       refeicoes.forEach((r) => voltasFeitas.add(r.id));
       parar();
-      const ks = refeicoes.map((_, k) => k);
-      flushSync(() => calar(ks, true));
-      const animacoes = paraWaapi(tamborVoltaNoCurso(cursoDe(el)), el, { reduzido: false, marca: token(el, "--cena-curva-tambor") });
-      volta.push(...animacoes);
-      animacoes.forEach((a, k) => aoTerminar(k, a));
-      Promise.allSettled(animacoes.map((a) => a.finished)).then(() => calar(ks, false));
+      aVoltar.forEach((k, ordem) => voltaDaJanela(k, ordem * intervalo()));
     };
     const tocarNoCelular = () => {
-      const intervalo = parseFloat(token(el, "--tambor-intervalo")) || 640;
-      const ks = refeicoes.map((_, k) => k).filter((k) => !voltasFeitas.has(refeicoes[k].id) && inteiraAVista(k));
-      if (!ks.length) return;
-      ks.forEach((k) => voltasFeitas.add(refeicoes[k].id));
+      const aVoltar = ks.filter((k) => !voltasFeitas.has(refeicoes[k].id) && inteiraAVista(k));
+      if (!aVoltar.length) return;
+      aVoltar.forEach((k) => voltasFeitas.add(refeicoes[k].id));
       if (todasFeitas()) parar();
-      flushSync(() => calar(ks, true));
-      ks.forEach((k, ordem) => {
-        const alvo = refeicaoEl(k);
-        if (!alvo) return;
-        const [animacao] = paraWaapi(tamborVoltaDaRefeicao(cursoDe(alvo), ordem * intervalo), alvo, { reduzido: false, marca: token(el, "--cena-curva-tambor") });
-        if (!animacao) return;
-        volta.push(animacao);
-        aoTerminar(k, animacao);
-        animacao.finished.then(
-          () => calar([k], false),
-          () => calar([k], false),
-        );
-      });
+      aVoltar.forEach((k, ordem) => voltaDaJanela(k, ordem * intervalo()));
     };
     const tocar = () => {
       if (todasFeitas() || reduzido() || pausado()) return;
@@ -167,9 +189,23 @@ export function TamborDasTrocas({ rotulo, refeicoes, partes, pasta }: Props) {
     observador.observe(el);
     el.querySelectorAll(".tambor-janela").forEach((j) => observador.observe(j));
     addEventListener("scroll", talvez, { passive: true });
-    // A pausa que chega no meio da volta: ela termina na pose (e o que não começou não começa).
-    const vigia = new MutationObserver(() => pausado() && volta.forEach((a) => a.finish()));
+    // A pausa (ou o movimento reduzido) que chega antes da volta ou no meio dela: o passo em curso (ou à espera da escada)
+    // termina ali, na aprovada; a janela que ainda não voltou vai direto à aprovada, sem animar, e não volta mais.
+    const aPose = () => {
+      if (!pausado() && !reduzido()) return;
+      volta.forEach((a) => a.playState === "running" && a.finish());
+      const restantes = ks.filter((k) => !voltasFeitas.has(refeicoes[k].id));
+      restantes.forEach((k) => voltasFeitas.add(refeicoes[k].id));
+      if (restantes.length) {
+        setIndices((v) => v.map((x, j) => (restantes.includes(j) ? 0 : x)));
+        calar(restantes, false);
+      }
+      if (todasFeitas()) parar();
+    };
+    const vigia = new MutationObserver(aPose);
     vigia.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const preferencia = matchMedia("(prefers-reduced-motion: reduce)");
+    preferencia.addEventListener("change", aPose);
     function parar() {
       observador.disconnect();
       removeEventListener("scroll", talvez);
@@ -178,6 +214,7 @@ export function TamborDasTrocas({ rotulo, refeicoes, partes, pasta }: Props) {
     return () => {
       parar();
       vigia.disconnect();
+      preferencia.removeEventListener("change", aPose);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

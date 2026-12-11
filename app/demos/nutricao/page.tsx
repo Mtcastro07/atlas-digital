@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { metadadosDaPagina } from "@/components/demos/nutricao/metadados";
-import { AcaoWhatsApp, DESENHOS, EmLinhas, Fio, NumeroDoWhatsapp, ParteNaPeca } from "@/components/demos/nutricao/pecas";
+import { AcaoWhatsApp, DESENHOS, EmLinhas, EmLinhasNaMesa, Fio, NumeroDoWhatsapp, ParteNaPeca } from "@/components/demos/nutricao/pecas";
 import { Rodape } from "@/components/demos/nutricao/rodape";
 import { CAPA_PENDENTE, TocarCapa } from "@/components/ilhas/demos/nutricao/capa";
 import { EmendasCortadas } from "@/components/ilhas/demos/nutricao/emendas";
@@ -19,6 +19,8 @@ export const metadata = metadadosDaPagina("inicio");
 // mesmo texto; só as peças desenhadas (aria-hidden) ganham o que o celular desenha: a capa em camadas do desenho do
 // celular (o mesmo momento), o fio da legenda pela esquerda (D10), os fios e os nomes da anatomia dentro de cada peça
 // (.na-peca, com as coordenadas da tela), a abóbora em pose própria e o fio da moldura; as emendas E1 também no celular.
+// N8 (D18, 11.12.2026): o h2 da cena 2 com a quebra desenhada na mesa (item 3); na cena 6, a mensagem entre aspas logo
+// depois do título, sem a frase de interface (item 2).
 
 const { capa, primeiraConsulta, plano, retorno, ausencia, pedido } = inicio;
 const valores = paginaDe("valores");
@@ -139,7 +141,7 @@ export default function PaginaInicial() {
         {/* Cena 2 · a primeira consulta, no campo da polpa. */}
         <section className="secao-cena cena-campo cena-2 grade" id="cena-2" data-cena="2" data-ancora="cena-2">
           <h2 className="t-h2 cena-2-titulo" data-ancora="cena-2-titulo">
-            {primeiraConsulta.titulo}
+            <EmLinhasNaMesa linhas={primeiraConsulta.titulo} />
           </h2>
           <div className="cena-2-texto" data-ancora="cena-2-texto">
             <p className="t-lide">{primeiraConsulta.lide}</p>
@@ -320,9 +322,6 @@ export default function PaginaInicial() {
               <h2 className="t-h2" data-ancora="pedido-titulo">
                 {pedido.titulo}
               </h2>
-              <p className="t-corpo botao-diz" data-ancora="pedido-botao-diz">
-                {pedido.botaoDiz}
-              </p>
               <p className="t-h3 mensagem" data-ancora="pedido-mensagem">
                 “{pedido.mensagem}”
               </p>

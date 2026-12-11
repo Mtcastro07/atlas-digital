@@ -16,6 +16,9 @@ export const metadata = metadadosDaPagina("consultorio");
 // celular-consultorio.html sem a ação no cabeçalho, e a ação só do celular embaixo do lide, antes do endereço): o caminho
 // logo abaixo do endereço, em sangria dos dois lados (454 × 450), com os fios e os rótulos da tela do celular. O ponto do
 // fio da sala, DENTRO do prédio (a tela o punha na calçada, 40 × 30 unidades ao lado: "o ponto sempre dentro da parte").
+// N8 (D18, item 8; D17, itens 3 e 4): o desenho num <picture> (sem fonte alternativa), para o servidor não anunciar o
+// pré-carregamento dele às outras páginas, que o recebiam pelo pré-carregamento da navegação e não o usavam (o aviso no
+// console); aqui ele continua no HTML, com a prioridade alta. E o título de "Como chegar" com a âncora da tela do celular.
 
 // Na mesa, os rótulos com fio presos pelo fim (onde terminam na tela, a 284,9 e a 496,3 px), para o fio não entrar neles
 // quando o desenho encolhe abaixo de 1440 px; a nota da escala, pelo começo. No celular, as posições da tela do celular
@@ -68,7 +71,9 @@ export default function PaginaDoConsultorio() {
             </p>
           </div>
           <figure className="caminho" data-ancora="consultorio-caminho" data-quebra="o caminho desenhado ocupa a metade direita, de cima a baixo, e sangra">
-            <img src={`${DESENHOS}/consultorio-caminho.svg`} alt="" width={810} height={804} fetchPriority="high" />
+            <picture className="sem-pre-carga">
+              <img src={`${DESENHOS}/consultorio-caminho.svg`} alt="" width={810} height={804} fetchPriority="high" />
+            </picture>
             <Fio
               className="fios fio-de-chamada so-mesa"
               viewBox="0 0 810 804"
@@ -97,7 +102,7 @@ export default function PaginaDoConsultorio() {
           </figure>
         </section>
         <section className="secao-cena consultorio-chegar grade" aria-labelledby="como-chegar" data-ancora="consultorio-chegar">
-          <h2 id="como-chegar" className="t-h2">
+          <h2 id="como-chegar" className="t-h2" data-ancora="consultorio-chegar-titulo">
             {consultorio.comoChegar.titulo}
           </h2>
           <dl className="modos">

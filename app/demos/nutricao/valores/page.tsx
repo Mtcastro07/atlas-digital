@@ -14,6 +14,9 @@ export const metadata = metadadosDaPagina("valores");
 // N7 (11.12.2026), o celular pela tela aprovada (D16, a escolha C; direcao/demos/nutricao/celular-valores-c.html): a ação do
 // WhatsApp só do celular embaixo do lide, antes da tabela (a ação ao lado do preço); na mesa, fora por display: none (e
 // fora da árvore de acessibilidade); o talão em fichas na grade de quatro colunas.
+// N8 (D18, item 8; D17, item 4): as âncoras da tela do celular com o mesmo nome no site (cada ficha de serviço:
+// valores-primeira e valores-retorno). A "valores-pagamento" fica na linha do pagamento, como na tela da mesa: a do
+// celular dá o mesmo nome à ficha inteira, e uma caixa não cabe nas duas.
 
 export default function PaginaDosValores() {
   return (
@@ -31,7 +34,7 @@ export default function PaginaDosValores() {
           </div>
           <div className="itens" data-ancora="valores-itens">
             {valores.itens.map((item) => (
-              <div key={item.id} className="item">
+              <div key={item.id} className="item" data-ancora={`valores-${item.id}`}>
                 <h2 className="t-h2 servico">{item.nome}</h2>
                 <p className="t-corpo duracao tabular">{emMinutos(item.duracao)}</p>
                 <p className="t-h3 preco tabular">{emReais(item.preco)}</p>

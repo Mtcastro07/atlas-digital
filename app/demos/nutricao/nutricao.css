@@ -8,7 +8,9 @@
    a 360 e a 430. O que não está nas telas e foi composto no sistema (as cenas de baixo de Valores e do Consultório) leva
    "N6, composto". A ordem: as peças iguais nas duas larguras (9) antes das larguras (7, 7b e 8), para cada largura poder
    mudar o que é dela. O que só vale sob o ponteiro, dentro de @media (hover: hover): no toque, sem faca nem fio de
-   passagem (identidade.md, "O premium no celular": "Sem ponteiro, sem faca"). (N7, 11.12.2026.) */
+   passagem (identidade.md, "O premium no celular": "Sem ponteiro, sem faca"). (N7, 11.12.2026.)
+   N8, o polimento (D18, 11.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real):
+   o que mudou leva "D18, item n" ao lado; a composição das telas aprovadas não muda. */
 
 /* ================================================================== 1 · A IDENTIDADE (identidade.css, sem mudar valor) */
 [data-demo="nutricao"] {
@@ -221,6 +223,10 @@
    da tela. */
 html:has([data-demo="nutricao"]) { background-color: oklch(0.935 0.03 356); }
 html:has([data-demo="nutricao"] .pagina-miolo) { background-color: oklch(0.988 0.006 356); }
+/* A barra de rolagem no tom da página (D18, item 7): o vinho apagado (--muted-foreground) sobre a folha; em Valores, sobre
+   o miolo. */
+html:has([data-demo="nutricao"]) { scrollbar-color: oklch(0.42 0.11 358) oklch(0.935 0.03 356); }
+html:has([data-demo="nutricao"] .pagina-miolo) { scrollbar-color: oklch(0.42 0.11 358) oklch(0.988 0.006 356); }
 body:has([data-demo="nutricao"]) > a[href="#conteudo"] { display: none; }
 
 [data-demo="nutricao"] {
@@ -252,6 +258,10 @@ body:has([data-demo="nutricao"]) > a[href="#conteudo"] { display: none; }
 /* ================================================================== 4 · OS PAPÉIS DA ESCALA (os oito; o h1 pelo elemento) */
 [data-demo="nutricao"] h1, [data-demo="nutricao"] .t-h1 { font-family: var(--font-titulo); font-weight: var(--peso-titulo); font-size: var(--text-h1); line-height: var(--text-h1--line-height); letter-spacing: var(--text-h1--letter-spacing); word-spacing: var(--palavras-h1); }
 [data-demo="nutricao"] h1 .linha { display: block; }
+/* O h2 da cena 2 com a quebra desenhada na mesa ("Não prescrevo nada / antes de ouvir."; D18, item 3); no celular, corre. */
+@media (width >= 64rem) {
+  [data-demo="nutricao"] .linha-na-mesa { display: block; }
+}
 [data-demo="nutricao"] .t-display { font-family: var(--font-titulo); font-weight: var(--peso-titulo); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); word-spacing: var(--palavras-display); }
 [data-demo="nutricao"] .t-h2 { font-family: var(--font-titulo); font-weight: var(--peso-titulo); font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: var(--text-h2--letter-spacing); word-spacing: var(--palavras-h2); }
 [data-demo="nutricao"] .t-h3 { font-family: var(--font-texto); font-weight: var(--peso-h3); font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); word-spacing: normal; }
@@ -274,20 +284,29 @@ body:has([data-demo="nutricao"]) > a[href="#conteudo"] { display: none; }
   white-space: nowrap; position: relative; overflow: hidden;
   transition: background-color var(--mov-dur-cor) var(--mov-curva-cor);
 }
-[data-demo="nutricao"] .acao .seta { width: 34px; height: 12px; flex: none; transition: width var(--mov-dur-entrada-m) var(--mov-curva-move); }
+/* Sob o ponteiro, a ação não muda de largura (D18, item 4): a seta avança por transform, dentro do respiro da direita
+   (antes, a largura da seta crescia de 34 para 44 px, e o botão com ela). */
+[data-demo="nutricao"] .acao .seta { width: 34px; height: 12px; flex: none; transition: transform var(--mov-dur-entrada-m) var(--mov-curva-move); }
 [data-demo="nutricao"] .acao.pequena { min-height: var(--alvo-minimo); padding: 0 16px; }
 @media (hover: hover) {
   [data-demo="nutricao"] .acao:hover { background: var(--primary-hover); }
-  [data-demo="nutricao"] .acao:hover .seta { width: 44px; }
+  [data-demo="nutricao"] .acao:hover .seta { transform: translateX(var(--mov-desloca-m)); }
 }
+/* A faca passa uma vez e sai (D18, item 4): um fio claro, inteiro (antes, a 70%), que corta da esquerda para a direita
+   sob o rótulo e se recolhe pela direita, em 300 ms (--acao-dur-faca), a cada vez que o ponteiro entra; antes, ficava
+   como sublinhado enquanto o ponteiro estivesse ali. Só por transform. Reduzido: 0 ms, e o fio não aparece (a cor fica). */
 [data-demo="nutricao"] .acao.com-faca { isolation: isolate; }
 [data-demo="nutricao"] .acao.com-faca::after {
   content: ""; position: absolute; left: 22px; right: 22px; bottom: 10px; height: 1.5px; z-index: -1;
-  background: var(--primary-foreground); opacity: 0.7; transform: scaleX(0); transform-origin: left center;
-  transition: transform var(--acao-dur-faca) var(--cena-curva-faca);
+  background: var(--primary-foreground); transform: scaleX(0); transform-origin: left center;
 }
 @media (hover: hover) {
-  [data-demo="nutricao"] .acao.com-faca:hover::after { transform: scaleX(1); }
+  [data-demo="nutricao"] .acao.com-faca:hover::after { animation: nt-faca-da-acao var(--acao-dur-faca) var(--cena-curva-faca) both; }
+}
+@keyframes nt-faca-da-acao {
+  0% { transform: translateX(0) scaleX(0); }
+  50% { transform: translateX(0) scaleX(1); }
+  100% { transform: translateX(100%) scaleX(0); }
 }
 [data-demo="nutricao"] .acao:active { background: var(--foreground); transform: translateY(1px); }
 [data-demo="nutricao"] .acao.invertida { background: var(--campo-foreground); color: var(--foreground); }
@@ -319,6 +338,7 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
 [data-demo="nutricao"] .pular:focus-visible { width: auto; height: auto; clip-path: none; left: var(--grade-margem); top: 10px; z-index: 10; padding: 12px 18px; min-height: var(--alvo-minimo); display: inline-flex; align-items: center; background: var(--foreground); color: var(--campo-foreground); border-radius: var(--radius-acao); text-decoration: none; outline-color: var(--ring); }
 @media (prefers-reduced-motion: reduce) {
   [data-demo="nutricao"] .acao, [data-demo="nutricao"] .acao .seta, [data-demo="nutricao"] .acao.com-faca::after { transition: none; }
+  [data-demo="nutricao"] .acao.com-faca:hover::after { animation: none; }
 }
 @media (forced-colors: active) {
   [data-demo="nutricao"] :is(.acao, .trocar) { border: 1px solid ButtonText; }
@@ -451,14 +471,17 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
 [data-demo="nutricao"] .item { border-top: var(--fio) solid var(--foreground); }
 /* Consultório: o caminho desenhado (as posições em porcentagem da caixa de 810 × 804: na mesa, os px da tela). */
 [data-demo="nutricao"] .caminho { margin: 0; overflow: hidden; }
-[data-demo="nutricao"] .caminho > img, [data-demo="nutricao"] .caminho .fios { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+[data-demo="nutricao"] .caminho > picture > img, [data-demo="nutricao"] .caminho .fios { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* O <picture> sem fonte alternativa só tira o desenho do pré-carregamento que o servidor anuncia às outras páginas (D18,
+   item 8; D17, item 3): fora da caixa, o <img> fica onde estava. */
+[data-demo="nutricao"] picture.sem-pre-carga { display: contents; }
 [data-demo="nutricao"] .caminho .fios { overflow: visible; pointer-events: none; z-index: 2; }
 [data-demo="nutricao"] .caminho .rotulo-do-mapa { position: absolute; margin: 0; white-space: nowrap; z-index: 2; }
 
 /* ================================================================== 9 · AS PEÇAS IGUAIS NAS DUAS LARGURAS */
 [data-demo="nutricao"] .pedido-ato { display: grid; justify-items: start; }
-[data-demo="nutricao"] .pedido-ato .botao-diz { margin-top: 22px; }
-[data-demo="nutricao"] .pedido-ato .mensagem { margin-top: 8px; }
+/* A mensagem entre aspas logo depois do título (D18, item 2): o vão que o título tinha até a frase que saiu. */
+[data-demo="nutricao"] .pedido-ato .mensagem { margin-top: 22px; }
 [data-demo="nutricao"] .pedido-acao .numero { white-space: nowrap; }
 [data-demo="nutricao"] .pedido-ato .so-na-demo { margin-top: 8px; max-width: 640px; }
 [data-demo="nutricao"] .pedido-miudo {
@@ -485,7 +508,7 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
 [data-demo="nutricao"] .consultorio-chegar .depois-dos-modos { display: grid; gap: 14px; justify-items: start; }
 [data-demo="nutricao"] .consultorio-chegar .depois-dos-modos .acao { margin-top: 10px; }
 [data-demo="nutricao"] .nao-encontrada-texto { display: grid; gap: 26px; justify-items: start; }
-[data-demo="nutricao"] .nao-encontrada-moldura { border: var(--fio) solid var(--foreground); display: grid; place-items: center; align-content: center; gap: 18px; }
+[data-demo="nutricao"] .nao-encontrada-moldura { border: var(--fio) solid var(--foreground); display: grid; place-items: center; align-content: center; gap: 18px; height: 100%; }
 [data-demo="nutricao"] .nao-encontrada-moldura img { width: 300px; height: 300px; }
 
 /* ================================================================== 7 · A MESA (a partir de 64rem): as telas, em px */
@@ -613,7 +636,7 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   /* A página que não existe. */
   [data-demo="nutricao"] .nao-encontrada { min-height: 804px; align-content: start; }
   [data-demo="nutricao"] .nao-encontrada-texto { grid-column: 2 / 9; grid-row: 1; margin-top: 170px; }
-  [data-demo="nutricao"] .nao-encontrada-moldura { grid-column: 10 / 14; grid-row: 1; margin: 150px 0 0; height: 470px; }
+  [data-demo="nutricao"] .nao-encontrada-quadro { grid-column: 10 / 14; grid-row: 1; margin: 150px 0 0; height: 470px; }
 }
 
 /* ================================================================== 7b · ENTRE 64rem E 90rem (de 1024 a 1439 px): a mesa das telas, que
@@ -745,7 +768,9 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
 
   /* Cena 3 · o plano (o pico), com o tambor ao polegar. A couve da emenda sangra à esquerda e atravessa o corte. */
   [data-demo="nutricao"] .cena-3 { padding-bottom: 92px; align-content: start; }
-  [data-demo="nutricao"] .emenda-couve { position: absolute; left: -60px; top: -190px; width: 340px; height: 276px; margin: 0; z-index: 2; pointer-events: none; }
+  /* Abaixo de 351 px, a couve (com os fios e os nomes) desliza para a esquerda o que falta para o "talo" terminar a 20 px
+     da borda (D18, item 8; D17, item 1: a 320, ele saía 11 px da janela); de 351 px em diante, onde a tela a pôs. */
+  [data-demo="nutricao"] .emenda-couve { position: absolute; left: min(-60px, 100% - 411px); top: -190px; width: 340px; height: 276px; margin: 0; z-index: 2; pointer-events: none; }
   [data-demo="nutricao"] .couve-legenda { position: absolute; left: 20px; top: 104px; width: 150px; margin: 0; z-index: 3; }
   [data-demo="nutricao"] .plano-texto { grid-column: 2 / 6; grid-row: 1; margin-top: 160px; padding-top: 0; }
   [data-demo="nutricao"] .plano-texto .t-h2 { margin-bottom: 20px; }
@@ -798,13 +823,15 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
      cima e, no pé, a beterraba inteira com os quatro nomes, cuja raiz desce ao rodapé. */
   [data-demo="nutricao"] .cena-6 { padding-bottom: 300px; align-content: start; }
   [data-demo="nutricao"] .pedido-texto { grid-column: 2 / 6; grid-row: 1; margin-top: 152px; display: grid; align-content: start; position: relative; z-index: 2; }
-  [data-demo="nutricao"] .pedido-ato .botao-diz { margin-top: 18px; }
+  [data-demo="nutricao"] .pedido-ato .mensagem { margin-top: 18px; }
   [data-demo="nutricao"] .pedido-acao { display: flex; flex-direction: column; align-items: stretch; justify-self: stretch; gap: 4px; margin-top: 20px; }
   [data-demo="nutricao"] .pedido-acao .numero { align-self: flex-start; }
   [data-demo="nutricao"] .pedido-ato .so-na-demo { margin-top: 4px; }
   [data-demo="nutricao"] .pedido-miudo { margin-top: 32px; padding-top: 18px; grid-template-columns: 1fr; row-gap: 12px; max-width: none; }
   [data-demo="nutricao"] .pedido-miudo .caminhos { flex-wrap: wrap; column-gap: 24px; row-gap: 0; margin-top: 0; }
-  [data-demo="nutricao"] .cena6-beterraba { position: absolute; left: auto; right: 21px; top: auto; bottom: -121px; width: 269px; height: 445px; margin: 0; z-index: 1; pointer-events: none; }
+  /* Abaixo de 330 px, a beterraba encosta um pouco mais à direita, para o "casca" ficar a 8 px da borda da esquerda (D18,
+     item 8; D17, item 1: a 320, ele saía 1,6 px); a "folha", à direita, fica a 8 px da outra borda. */
+  [data-demo="nutricao"] .cena6-beterraba { position: absolute; left: auto; right: min(21px, 100% - 308.6px); top: auto; bottom: -121px; width: 269px; height: 445px; margin: 0; z-index: 1; pointer-events: none; }
   [data-demo="nutricao"] .cena6-legenda { position: relative; grid-column: 2 / 4; grid-row: 2; margin: 40px 0 0; width: 132px; z-index: 3; }
 
   /* O rodapé (o verso): uma coluna, na ordem da mesa. */
@@ -850,7 +877,8 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   /* A página que não existe. */
   [data-demo="nutricao"] .nao-encontrada { padding-bottom: 64px; align-content: start; }
   [data-demo="nutricao"] .nao-encontrada-texto { grid-row: 1; margin-top: 26px; gap: 20px; }
-  [data-demo="nutricao"] .nao-encontrada-moldura { grid-column: 3 / 6; grid-row: 2; margin: 40px 0 0; height: 300px; gap: 10px; padding: 0 12px; }
+  [data-demo="nutricao"] .nao-encontrada-quadro { grid-column: 3 / 6; grid-row: 2; margin: 40px 0 0; height: 300px; }
+  [data-demo="nutricao"] .nao-encontrada-moldura { gap: 10px; padding: 0 12px; }
   [data-demo="nutricao"] .nao-encontrada-moldura img { width: 200px; height: 200px; }
   [data-demo="nutricao"] .nao-encontrada-moldura figcaption { text-align: center; }
 
@@ -858,6 +886,21 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   [data-demo="nutricao"] :is(.chamadas, .fio-do-plano) { display: none; }
 }
 
+/* ================================================================== 8b · ENTRE 431 E 1023 px (sem tela: as telas do celular param em 430, e a
+   mesa começa em 1024). O texto corrido com a medida de até ~75 caracteres por linha (D18, item 8; D17, item 2: a 768 px,
+   até 101 caracteres; no rodapé, até 122); a linha da ação, a identificação de Valores e os rótulos presos ficam como
+   estão. E os h2 sem uma palavra sozinha na última linha (D18, item 3), menos o da cena 2, que já tem a quebra dele. */
+@media (430px < width < 64rem) {
+  [data-demo="nutricao"] :is(main p, main dd, .rodape p):not(.fecho, .valores-quem, .rotulo-do-mapa) { max-width: 32em; }
+  [data-demo="nutricao"] .t-h2:not(.cena-2-titulo) { text-wrap: balance; }
+}
+
 /* ================================================================== 10 · A TROCA DE PÁGINA
    A página que sai e a que entra são o invólucro do template (ilhas/demos/nutricao/entrada-da-pagina.tsx). Sem a ilha, nada. */
 [data-demo="nutricao"] .pagina-da-nutricao { display: block; }
+/* O fundo da troca (D18, item 6): preso à janela, atrás das páginas (as seções vêm depois dele na ordem do documento) e do
+   cabeçalho (z-index 3); fora da troca, não existe. A navegação diz a página nova (data-para) e o acende com a saída; o
+   tom é o da primeira cena dela: a capa do início e a abertura do Consultório na folha, a de Valores no miolo. */
+[data-demo="nutricao"] .fundo-da-troca { display: none; position: fixed; inset: 0; pointer-events: none; opacity: 0; background: var(--background); }
+[data-demo="nutricao"] .fundo-da-troca[data-para] { display: block; }
+[data-demo="nutricao"] .fundo-da-troca[data-para="valores"] { background: var(--card); }

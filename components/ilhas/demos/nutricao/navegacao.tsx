@@ -15,11 +15,16 @@ import { estadoDaTroca } from "./estado-da-troca";
 // (80–200 ms, no template: entrada-da-pagina.tsx). Pela tecla (o clique sem ponteiro), com movimento reduzido ou com a
 // pausa, a troca é seca: o Link do Next segue sozinho. Sem script, vínculos comuns, com o aria-current do servidor.
 // (N6, 10.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real.)
+// N8 (D18, item 6): o fundo da troca, no tom da primeira cena da página nova (o data-para diz qual; nutricao.css), acende
+// com a saída e fica até a troca terminar, quando a página nova já desenha o mesmo tom. E o roteador parte um quadro antes
+// do fim da saída (antes, depois dela): a página nova monta no quadro em que a de antes se apaga, e não um depois, só com o
+// fundo (o quadro vazio). A de antes sai da árvore quando a nova entra: os dois títulos nunca juntos.
 
 type Item = { id: string; caminho: string; rotulo: string };
 
 const semBarra = (c: string) => (c.length > 1 && c.endsWith("/") ? c.slice(0, -1) : c);
 const so = (cena: Cena, alvo: string): Cena => ({ ...cena, batidas: cena.batidas.filter((b) => b.alvo === alvo) });
+const QUADRO = 1000 / 60;
 
 export function NavegacaoDaNutricao({ itens, rotulo }: { itens: readonly Item[]; rotulo: string }) {
   const caminho = semBarra(usePathname());
@@ -27,7 +32,7 @@ export function NavegacaoDaNutricao({ itens, rotulo }: { itens: readonly Item[];
   const nav = useRef<HTMLElement>(null);
   const fio = useRef<HTMLSpanElement>(null);
   const [trocando, setTrocando] = useState(false);
-  const troca = useRef<{ destino: string; fio?: Animation; chegou: boolean; reserva?: number } | null>(null);
+  const troca = useRef<{ destino: string; fio?: Animation; fundo?: Animation; chegou: boolean; reserva?: number } | null>(null);
   const caminhoAgora = useRef(caminho);
 
   const encerrar = () => {
@@ -35,6 +40,8 @@ export function NavegacaoDaNutricao({ itens, rotulo }: { itens: readonly Item[];
     if (!t) return;
     window.clearTimeout(t.reserva);
     t.fio?.cancel();
+    t.fundo?.cancel();
+    document.querySelector(".fundo-da-troca")?.removeAttribute("data-para");
     troca.current = null;
     setTrocando(false);
   };
@@ -60,10 +67,13 @@ export function NavegacaoDaNutricao({ itens, rotulo }: { itens: readonly Item[];
     const faixa = (a: HTMLElement): Faixa => ({ x: a.offsetLeft, largura: a.offsetWidth });
     const cena = trocaDePagina(faixa(de), faixa(para));
     const pagina = document.querySelector("[data-pagina-da-nutricao]");
+    const fundo = document.querySelector<HTMLElement>(".fundo-da-troca");
     flushSync(() => setTrocando(true));
+    fundo?.setAttribute("data-para", item.id);
     const [animacaoDoFio] = paraWaapi(so(cena, ".fio-da-navegacao"), raizDe({ ".fio-da-navegacao": fio.current }), { reduzido: false });
     const saida = paraWaapi(so(cena, ".pagina-antes"), raizDe({ ".pagina-antes": pagina }), { reduzido: false });
-    const t = { destino: item.caminho, fio: animacaoDoFio, chegou: false, reserva: 0 };
+    const [animacaoDoFundo] = paraWaapi(so(cena, ".fundo-da-troca"), raizDe({ ".fundo-da-troca": fundo }), { reduzido: false });
+    const t = { destino: item.caminho, fio: animacaoDoFio, fundo: animacaoDoFundo, chegou: false, reserva: 0 };
     troca.current = t;
     estadoDaTroca.pendente = true;
     estadoDaTroca.inicio = performance.now();
@@ -82,10 +92,16 @@ export function NavegacaoDaNutricao({ itens, rotulo }: { itens: readonly Item[];
       },
       () => {},
     );
-    Promise.all(saida.map((a) => a.finished)).then(
-      () => router.push(item.caminho),
-      () => {},
-    );
+    const batidaDaSaida = cena.batidas.find((b) => b.alvo === ".pagina-antes");
+    const fimDaSaida = batidaDaSaida ? batidaDaSaida.inicio + batidaDaSaida.duracao : 0;
+    // Pelo relógio da própria saída (ela começa um quadro depois do clique): parte quando faltam um quadro e meio para o fim.
+    const ir = () => {
+      if (troca.current !== t) return;
+      const [a] = saida;
+      if (!a || a.playState === "finished" || Number(a.currentTime ?? 0) >= fimDaSaida - 1.5 * QUADRO) router.push(item.caminho);
+      else requestAnimationFrame(ir);
+    };
+    requestAnimationFrame(ir);
   }
 
   return (

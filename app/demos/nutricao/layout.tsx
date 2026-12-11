@@ -21,6 +21,8 @@ export default function LayoutDaNutricao({ children }: { children: React.ReactNo
         {cabecalho.pular}
       </a>
       <Cabecalho />
+      {/* O fundo da troca de página (D18, item 6): parado e fora da vista; a navegação o acende no tom da página nova. */}
+      <span className="fundo-da-troca" aria-hidden="true" />
       {children}
     </div>
   );

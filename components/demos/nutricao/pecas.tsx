@@ -54,6 +54,19 @@ export const EmLinhas = ({ linhas }: { linhas: Linhas }) => (
   </>
 );
 
+/** Um título com a quebra desenhada só na mesa (D18, item 3): cada linha um bloco a partir de 64rem; no celular, as linhas
+ *  correm juntas, separadas por um espaço, e quebram onde a largura pedir. */
+export const EmLinhasNaMesa = ({ linhas }: { linhas: Linhas }) => (
+  <>
+    {linhas.map((l, i) => (
+      <span key={l} className="linha-na-mesa">
+        {i > 0 && " "}
+        {l}
+      </span>
+    ))}
+  </>
+);
+
 /** Um fio de chamada: cada caminho com o halo por baixo e o ponto na ponta que toca a parte. `esticado` e `raio`, os do
  *  celular (N7): o desenho da peça mostrado em outra escala (preserveAspectRatio="none", o traço sem escala pelo CSS) e o
  *  ponto no raio da caixa da peça, para dar os 3 px da tela. */
