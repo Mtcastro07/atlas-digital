@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PaginaNaoEncontrada } from "@/components/demos/nutricao/nao-encontrada";
-import { tituloDaNaoEncontrada } from "@/components/demos/nutricao/metadados";
-import { naoEncontrada } from "@/conteudo/demos/nutricao";
+import { metadadosDaNaoEncontrada } from "@/components/demos/nutricao/metadados";
 
 // Qualquer endereço desconhecido sob /demos/nutricao: a página que não existe, dentro da folha, sem a 404 do Atlas
 // (fechamento com o Impeccable, 16.10.2026; o mesmo padrão do pet shop).
@@ -22,7 +21,8 @@ import { naoEncontrada } from "@/conteudo/demos/nutricao";
 
 export const dynamic = "force-static";
 
-export const metadata: Metadata = { title: tituloDaNaoEncontrada(naoEncontrada.rotulo) };
+// D20, item 4: o título e a descrição próprios (antes, só o título; a descrição era a do Atlas).
+export const metadata: Metadata = metadadosDaNaoEncontrada();
 
 function Responder404(): React.ReactNode {
   notFound();

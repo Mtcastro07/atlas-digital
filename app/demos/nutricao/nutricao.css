@@ -150,8 +150,10 @@
   --cena-deriva-metade-2-y: 9.5px;
   --tambor-passo: 420ms;
   --tambor-dur-reduzida: 150ms;
-  --tambor-intervalo: 640ms;
-  --tambor-espera-da-rolagem: 200ms;
+  /* D20, item 1: a volta é ida e volta (o passo, a pausa e o passo de volta: 420 + 180 + 420 ms), em escada de 330 ms
+     (antes, 640), sem esperar a rolagem parar (sai a espera de 200 ms): 2 × 330 + 1.020 = 1.680 ms, no teto de 1.700. */
+  --tambor-intervalo: 330ms;
+  --tambor-pausa-da-volta: 180ms;
   --acao-dur-faca: 300ms;
   --troca-dur-fio: 200ms;
   --troca-dur-saida: 80ms;
@@ -248,7 +250,9 @@ body:has([data-demo="nutricao"]) > a[href="#conteudo"] { display: none; }
 [data-demo="nutricao"] *, [data-demo="nutricao"] *::before, [data-demo="nutricao"] *::after { box-sizing: border-box; }
 [data-demo="nutricao"] :is(h1, h2, h3, p, figure) { margin: 0; }
 [data-demo="nutricao"] :is(h1, h2, h3) { font-family: var(--font-titulo); font-weight: var(--peso-titulo); letter-spacing: normal; text-wrap: wrap; font-kerning: auto; }
-[data-demo="nutricao"] p { text-wrap: wrap; }
+/* O texto corrido sem palavra sozinha na última linha (D20, item 5: os 10 `straggler` do Impeccable): `pretty`, que só
+   mexe no fim do parágrafo. Os títulos ficam com a quebra desenhada (wrap, acima). */
+[data-demo="nutricao"] :is(p, li, dd, figcaption) { text-wrap: pretty; }
 [data-demo="nutricao"] a { color: inherit; }
 [data-demo="nutricao"] img { display: block; max-width: none; }
 [data-demo="nutricao"] main { display: block; }
@@ -316,6 +320,11 @@ body:has([data-demo="nutricao"]) > a[href="#conteudo"] { display: none; }
 }
 /* O vínculo dentro da frase fica na linha (WCAG 2.5.8, a exceção "inline"). */
 [data-demo="nutricao"] :is(.numero, .nao-encontrada-texto .t-lide) .ligacao, [data-demo="nutricao"] .ligacao.na-linha { display: inline; min-height: 0; }
+/* Os três nomes das páginas no texto da 404 (D20, item 4): o alvo com 24 px de altura ou mais, sem mudar o desenho. O
+   respiro em cima e embaixo de um vínculo na linha não mexe na linha (nem na quebra, nem no sublinhado): só aumenta a
+   área que recebe o toque e o clique, de ~1 em (19 px a 390) para 1 em + 2 × (12,5 px − 0,5 em), uns 25 px; o entrelinha
+   do lide (1,38 em) deixa as caixas de duas linhas sem se tocar. */
+[data-demo="nutricao"] .nao-encontrada-texto .t-lide .ligacao { padding-block: max(0px, 12.5px - 0.5em); }
 /* O "Trocar" numa linha só, em toda largura (D15, item 2). */
 [data-demo="nutricao"] .trocar {
   display: inline-flex; align-items: center; gap: 10px; min-height: var(--alvo-minimo); padding: 0 16px; white-space: nowrap;
@@ -502,6 +511,32 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
 [data-demo="nutricao"] .rodape-colofao { color: var(--verso-muted); }
 [data-demo="nutricao"] .rodape-selo { border: var(--fio) solid var(--verso-muted); padding: 12px 14px; }
 [data-demo="nutricao"] .rodape-credito { color: var(--verso-muted); }
+/* Os avisos do site, em toda página (D20, item 7): "Privacidade" e, com o símbolo de acessibilidade antes, "Acessibilidade",
+   numa linha, no corpo das páginas do rodapé e com o mesmo alvo (48 px). O símbolo (24 px) fica sobre o respiro da
+   esquerda do vínculo e não recebe o ponteiro: o toque nele é o toque no vínculo, e o anel de foco envolve os dois. */
+[data-demo="nutricao"] .rodape-avisos { display: flex; flex-wrap: wrap; align-items: center; align-content: start; column-gap: 28px; row-gap: 0; }
+[data-demo="nutricao"] .rodape-avisos .aviso { position: relative; display: inline-flex; }
+[data-demo="nutricao"] .rodape-avisos a { min-height: var(--alvo-minimo); display: inline-flex; align-items: center; text-decoration: none; }
+[data-demo="nutricao"] .rodape-avisos .aviso-acessibilidade a { padding-left: 34px; }
+[data-demo="nutricao"] .rodape-avisos .simbolo-de-acessibilidade { position: absolute; left: 0; top: calc(50% - 12px); width: 24px; height: 24px; pointer-events: none; z-index: 1; }
+[data-demo="nutricao"] .rodape-avisos a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: var(--fio); text-underline-offset: 6px; }
+@media (hover: hover) {
+  [data-demo="nutricao"] .rodape-avisos a:hover { text-decoration: underline; text-decoration-thickness: var(--fio); text-underline-offset: 6px; }
+}
+/* As páginas legais (D20, item 7): a composição de Valores, na folha. O texto corrido a até 75 caracteres por linha (o lide
+   e os blocos, medidos a 320, 390, 768, 1024, 1440 e 1920); a segunda linha do h1 recuada como a de Valores, mas o recuo
+   cede quando a palavra não cabe nele (o ::before encolhe até zero, e a palavra nunca): a 320 px, "acessibilidade." não
+   entra na margem (D21, resposta 4). */
+[data-demo="nutricao"] .legal-titulo .linha + .linha { display: flex; }
+[data-demo="nutricao"] .legal-titulo .linha + .linha::before { content: ""; flex: 0 1 var(--recuo-do-titulo); min-width: 0; }
+[data-demo="nutricao"] .legal-lide { max-width: 31em; }
+[data-demo="nutricao"] .legal-texto { max-width: 31.5em; }
+[data-demo="nutricao"] .legal-texto > * + * { margin-top: 12px; }
+[data-demo="nutricao"] .legal-texto ul { margin-bottom: 0; padding-left: 1.25em; list-style-type: "–  "; }
+[data-demo="nutricao"] .legal-texto li + li { margin-top: 6px; }
+[data-demo="nutricao"] .legal-texto li::marker { color: var(--muted-foreground); }
+[data-demo="nutricao"] .legal-bloco { border-top: var(--fio) solid var(--foreground); }
+[data-demo="nutricao"] .legal-data { text-align: right; }
 [data-demo="nutricao"] .valores-perguntas .pergunta .t-h3 { max-width: 30ch; }
 [data-demo="nutricao"] .consultorio-chegar .modos { display: grid; }
 [data-demo="nutricao"] .consultorio-chegar .modo { display: grid; padding: 22px 0 24px; border-top: var(--fio) solid var(--foreground); align-items: baseline; }
@@ -589,14 +624,28 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   [data-demo="nutricao"] .pedido-miudo { grid-template-columns: 1fr 1fr; }
   [data-demo="nutricao"] .pedido-miudo .caminhos { gap: 32px; }
 
-  /* O rodapé · o vinho, o colofão e o selo de ficção. */
+  /* O rodapé · o vinho, o colofão e o selo de ficção. As linhas escritas (D20, item 7): os avisos, depois das páginas no
+     documento, ficam na linha do colofão, embaixo delas. */
   [data-demo="nutricao"] .rodape { padding: 96px 0 56px; row-gap: 40px; }
-  [data-demo="nutricao"] .rodape-quem { grid-column: 2 / 6; }
-  [data-demo="nutricao"] .rodape-onde { grid-column: 6 / 10; }
-  [data-demo="nutricao"] .rodape-paginas { grid-column: 10 / 14; }
-  [data-demo="nutricao"] .rodape-colofao { grid-column: 2 / 9; }
-  [data-demo="nutricao"] .rodape-selo { grid-column: 2 / 9; }
-  [data-demo="nutricao"] .rodape-credito { grid-column: 10 / 14; align-self: end; }
+  [data-demo="nutricao"] .rodape-quem { grid-column: 2 / 6; grid-row: 1; }
+  [data-demo="nutricao"] .rodape-onde { grid-column: 6 / 10; grid-row: 1; }
+  [data-demo="nutricao"] .rodape-paginas { grid-column: 10 / 14; grid-row: 1; }
+  [data-demo="nutricao"] .rodape-avisos { grid-column: 10 / 14; grid-row: 2; margin-top: -12px; }
+  [data-demo="nutricao"] .rodape-colofao { grid-column: 2 / 9; grid-row: 2; align-self: start; }
+  [data-demo="nutricao"] .rodape-selo { grid-column: 2 / 9; grid-row: 3; }
+  [data-demo="nutricao"] .rodape-credito { grid-column: 10 / 14; grid-row: 3; align-self: end; }
+
+  /* As páginas legais (D20, item 7): a abertura de Valores (o h1 na grade toda, a segunda linha a quatro colunas, o lide
+     nas oito primeiras) e os blocos no talão: o fio em cima, o h2 nas colunas 1 a 4 e o texto da 5 em diante, na linha
+     do recuo do título. A data no pé, à direita, como a identificação de Valores. */
+  [data-demo="nutricao"] .legal-abertura { padding-bottom: 128px; align-content: start; }
+  [data-demo="nutricao"] .legal-titulo { --recuo-do-titulo: calc(4 * (var(--grade-coluna) + var(--grade-vao)) - 0.3px); grid-column: 2 / 14; grid-row: 1; margin-top: 46px; }
+  [data-demo="nutricao"] .legal-lide { grid-column: 2 / 10; grid-row: 2; margin-top: 28px; }
+  [data-demo="nutricao"] .legal-blocos { grid-column: 2 / 14; grid-row: 3; margin-top: 44px; display: grid; grid-template-columns: repeat(12, minmax(0, var(--grade-coluna))); column-gap: var(--grade-vao); }
+  [data-demo="nutricao"] .legal-bloco { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; padding: 22px 0 24px; align-items: start; }
+  [data-demo="nutricao"] .legal-bloco > h2 { grid-column: 1 / 5; }
+  [data-demo="nutricao"] .legal-bloco > .legal-texto { grid-column: 5 / 13; padding-top: 6px; }
+  [data-demo="nutricao"] .legal-data { grid-column: 9 / 14; grid-row: 4; margin-top: 16px; }
 
   /* Valores: a composição do h1 (o talão de recibo). */
   [data-demo="nutricao"] .valores-abertura { min-height: 804px; align-content: start; }
@@ -705,8 +754,8 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   [data-demo="nutricao"] .pular:focus-visible { left: var(--grade-margem-celular); }
 
   /* O cabeçalho sem o "Menu" (D9, item 3): a placa, com o CRN, e os três vínculos numa linha embaixo dela; o lugar e a
-     ação saem (a capa os tem; nas outras páginas, a ação embaixo do lide: D16, C). A 404 fica como desenhada (D16): a
-     ação do cabeçalho numa terceira linha, na largura toda. */
+     ação saem (a capa os tem; nas outras páginas, a ação embaixo do lide: D16, C). Na 404, também (D20, item 4: antes, a
+     ação numa terceira linha, como desenhada em D16; agora o "Voltar à consulta" é o único botão cheio da página). */
   [data-demo="nutricao"] .cabecalho { height: auto; grid-template-rows: 58px 48px; }
   [data-demo="nutricao"] .placa { grid-row: 1; }
   [data-demo="nutricao"] .navegacao { grid-row: 2; gap: 0; justify-content: space-between; align-self: start; }
@@ -714,8 +763,6 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   [data-demo="nutricao"] .navegacao a[aria-current="page"]::after, [data-demo="nutricao"] .navegacao a:hover::after { bottom: 9px; }
   [data-demo="nutricao"] .fio-da-navegacao { bottom: 9px; }
   [data-demo="nutricao"] .cabecalho :is(.lugar, .acao) { display: none; }
-  [data-demo="nutricao"]:has(.nao-encontrada) .cabecalho { grid-template-rows: 58px 48px auto; }
-  [data-demo="nutricao"]:has(.nao-encontrada) .cabecalho .acao { display: inline-flex; grid-row: 3; justify-self: stretch; justify-content: center; margin: 2px 0 6px; }
 
   /* A ação na largura toda, com o rótulo ao meio (a da capa, a do lide, a do fim e a do pedido). */
   [data-demo="nutricao"] :is(.acoes, .acao-da-abertura, .pedido-acao, .valores-perguntas .fecho, .depois-dos-modos) .acao { justify-content: center; }
@@ -834,9 +881,19 @@ html:not(.js) [data-demo="nutricao"] .trocar { display: none; }
   [data-demo="nutricao"] .cena6-beterraba { position: absolute; left: auto; right: min(21px, 100% - 308.6px); top: auto; bottom: -121px; width: 269px; height: 445px; margin: 0; z-index: 1; pointer-events: none; }
   [data-demo="nutricao"] .cena6-legenda { position: relative; grid-column: 2 / 4; grid-row: 2; margin: 40px 0 0; width: 132px; z-index: 3; }
 
-  /* O rodapé (o verso): uma coluna, na ordem da mesa. */
+  /* O rodapé (o verso): uma coluna, na ordem da mesa; os avisos logo depois das páginas (D20, item 7). */
   [data-demo="nutricao"] .rodape { padding: 88px 0 48px; row-gap: 32px; }
+  [data-demo="nutricao"] .rodape-avisos { margin-top: -20px; }
   [data-demo="nutricao"] .rodape-credito { align-self: start; }
+
+  /* As páginas legais (D20, item 7): a abertura de Valores no celular (a segunda linha do h1 recuada uma coluna, que cede
+     se a palavra não couber) e os blocos em fichas, como as perguntas de Valores. */
+  [data-demo="nutricao"] .legal-abertura { padding-bottom: 72px; align-content: start; }
+  [data-demo="nutricao"] .legal-titulo { --recuo-do-titulo: calc((100% - 3 * var(--grade-vao-celular)) / 4); grid-row: 1; margin-top: 26px; }
+  [data-demo="nutricao"] .legal-lide { grid-row: 2; margin-top: 18px; }
+  [data-demo="nutricao"] .legal-blocos { grid-row: 3; margin-top: 32px; }
+  [data-demo="nutricao"] .legal-bloco { padding: 18px 0 22px; display: grid; gap: 8px; }
+  [data-demo="nutricao"] .legal-data { grid-row: 4; margin-top: 18px; }
 
   /* Valores · a composição do h1 e o talão em fichas; a ação só do celular embaixo do lide (D16, C). */
   [data-demo="nutricao"] .valores-abertura { padding-bottom: 40px; align-content: start; }

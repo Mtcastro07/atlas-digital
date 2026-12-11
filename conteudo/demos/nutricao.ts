@@ -24,6 +24,12 @@
 // texto exato: o intervalo do retorno sem o coloquial, "cerca de 30 dias" (1); sai a frase de interface da cena 6, e a
 // remarcação sem o "basta" (2); os dois h2 que deixavam uma palavra sozinha na última linha, com o fim da frase preso por
 // espaços que não quebram, e o "2 dias úteis" inteiro (3).
+// Na porta do rascunho (N9, D20, 11.12.2026; o redator, a pedido do condutor simulado; a ratificar pelo condutor real): a
+// nota da cena 5 pelo que cada norma diz (2; normas I35); a frase do formato na voz dela, diferente no Início e no
+// Consultório (3), e por isso fora de `frases`; a descrição da 404 (4; normas T14); as duas páginas legais, que não contam
+// no limite de três (7): `paginasLegais`, `legais`, `avisoDePrivacidade`, `declaracaoDeAcessibilidade`. As frases que o
+// aviso repete do Início (o dado de saúde, o número fictício) passam a `frases`, com a mesma redação. O que a declaração
+// afirma leva o marcador "[a medir na porta]": o verificador mede, confirma e tira o marcador (ou corrige a frase).
 
 import { creditoDoPlano, seloDeFiccao, whatsappVisivel } from "./comum";
 
@@ -79,6 +85,23 @@ export type Nomes = readonly string[];
 
 /** Uma opção do tambor das trocas: o nome na linha do plano e a legenda do desenho na janela. */
 export type Opcao = { id: string; nome: string; legenda: Legenda };
+
+/**
+ * Uma página legal (o aviso de privacidade, a declaração de acessibilidade): obrigação, e não conteúdo; não conta no
+ * limite de três páginas do Essencial (producao/esteira/17-conformidade-e-normas.md, seção 4; D20, item 7). Os mesmos
+ * campos de `Pagina`, para os mesmos metadados: o <title> "Página · Nutrição Icaraí · demonstração" e a descrição com
+ * " Estabelecimento fictício." acrescentado. `rotulo` é o nome do vínculo no rodapé de toda página.
+ */
+export type PaginaLegal = Omit<Pagina, "id"> & { id: "privacidade" | "acessibilidade" };
+
+/** Um bloco de uma página legal: o h2 e os parágrafos, a lista, ou os dois (os parágrafos antes da lista). */
+export type BlocoLegal = { titulo: string; paragrafos?: readonly string[]; itens?: readonly string[] };
+
+/**
+ * O texto de uma página legal, na composição de Valores (D20, item 7): o h1 em duas linhas, a segunda recuada; o lide;
+ * os blocos em texto corrido de até 75 caracteres por linha; a data no pé (`legais.data`).
+ */
+export type TextoLegal = { titulo: Linhas; lide: string; blocos: readonly BlocoLegal[]; data: string };
 
 /** Uma refeição do tambor. A linha do plano é "laranja, ou mamão, ou goiaba." (`linhaDoPlano`). */
 export type Refeicao = {
@@ -175,8 +198,8 @@ const horarioPorLinha = horario.aberto.map((g) => `${g.dias}, ${g.horas}.`);
    ============================================================================================================ */
 
 export const frases = {
-  /** Início, cena 2; Consultório. (§1, §4; CFN 760/2023, art. 8º, D2: o formato entre os que ela indicar.) */
-  formato: "A consulta é presencial, em Icaraí, ou por vídeo. O formato se escolhe entre os que eu indicar para o seu caso.",
+  // O formato (presencial ou por vídeo, entre os que ela indicar) saiu daqui em D20, item 3: a mesma regra, com um texto
+  // em cada página (`inicio.primeiraConsulta.formato`, `consultorio.formato`).
   /** Início, cena 6; Consultório. (§3, composto) */
   prazoDeResposta: `Respondo em até ${prazos.resposta}, com os horários livres da semana.`,
   /** Início, cena 4; Valores. (§2, "sem fidelidade nem prazo mínimo"; D2) */
@@ -185,6 +208,11 @@ export const frases = {
   remarcacao: `Para remarcar ou cancelar, avise por mensagem com ${prazos.remarcacao} de antecedência.`,
   /** Toda página: nome, profissão e registro (CFN 599/2018, art. 21; CFN 856/2026, art. 24). */
   identificacao: `${negocio.profissional}, ${negocio.profissao}, ${negocio.registro}`,
+  /** Início, cena 6; o aviso de privacidade. (Lei 13.709/2018, art. 11; D2) */
+  dadoDeSaude: "Nenhum dado de saúde é pedido antes da consulta.",
+  /** Início, cena 6; o aviso de privacidade. Só na demo (D4): o fim do fluxo é um número que não existe (comum.ts,
+   *  `whatsappFicticio`). */
+  soNaDemo: "Neste site de exemplo, o número é fictício, e a mensagem não chega a ninguém.",
 } as const;
 
 /* ============================================================================================================
@@ -332,7 +360,12 @@ export const inicio = {
     lide: "Na primeira consulta, a conversa é sobre o que você come e como, a sua rotina, os horários de trabalho e o que já tentou antes.",
     /** (§2; §6, as perguntas práticas) */
     exames: "Se tiver exames recentes, traga. Ajudam, mas não são exigidos.",
-    formato: frases.formato,
+    /** (§1, diferencial 3; §4; CFN 760/2023, art. 8º e parágrafo único, D2: a nutricionista indica, e a pessoa escolhe
+     *  entre os indicados.) D20, item 3: na voz dela, e não o passivo "se escolhe", que se repetia igual no Consultório.
+     *  A segunda frase é a segunda na primeira pessoa da cena (a outra é o h2), sem outra colada nela. Medido no build
+     *  servido, com o texto trocado no DOM: as mesmas linhas de 320 a 1920 px (a 430, uma a menos). Antes: "A consulta é
+     *  presencial, em Icaraí, ou por vídeo. O formato se escolhe entre os que eu indicar para o seu caso." */
+    formato: "A consulta é presencial, em Icaraí, ou por vídeo. Indico os formatos para o seu caso, e você escolhe entre eles.",
     /** Os fios na folha de couve que atravessa a emenda 2 → 3 (E4, até dois na cena 2). */
     nomes: ["nervura", "talo"] satisfies Nomes,
     /** A legenda da couve, junto do fio do "talo", como a dos outros alimentos (D14, resposta 3; D6, condição 1). "A folha
@@ -387,9 +420,20 @@ export const inicio = {
   ausencia: {
     titulo: "Este site não mostra resultado de paciente.",
     lide: "Nem depoimento, nem avaliação, nem fotografia de antes e depois.",
-    /** Na voz dela, duas frases (D9, item 6); a 856 no futuro (D12). Nunca que a 599 "veda depoimento" (D2, item 4). */
+    /**
+     * Na voz dela (D9, item 6); a 856 no futuro (D12). Nunca que a 599 "veda depoimento" (D2, item 4). D20, item 2 (normas
+     * I35): cada norma pelo que diz. A 599 veda garantir resultado (art. 56: "alegar exclusividade ou garantia dos
+     * resultados") e a imagem do corpo como resultado (art. 58: "imagem corporal de si ou de terceiros, atribuindo
+     * resultados"); mostrar resultado de paciente é da 856 (art. 69, § 2º), em vigor em 23.01.2027 (CFN 858/2026). A
+     * primeira pessoa só na primeira frase; "a mesma razão" aponta para o resultado de paciente, logo antes. Sem "a partir
+     * de", que a conferência de termos lê como preço (P4). Medido no build servido, com o texto trocado no DOM: a 1440 e a
+     * 1920, de 4 para 5 linhas (a cena não muda de altura); de 320 a 430, uma linha a mais (+25 px na cena); a 1024 e a
+     * 1280, as mesmas. Antes: "As normas do Conselho Federal de Nutrição não me permitem mostrar resultado de paciente
+     * nem prometer resultado (Resolução CFN 599/2018; a partir de 23.01.2027, também a CFN 856/2026). Depoimento e
+     * avaliação contam o resultado de outra pessoa e ficam fora pela mesma razão."
+     */
     norma:
-      "As normas do Conselho Federal de Nutrição não me permitem mostrar resultado de paciente nem prometer resultado (Resolução CFN 599/2018; a partir de 23.01.2027, também a CFN 856/2026). Depoimento e avaliação contam o resultado de outra pessoa e ficam fora pela mesma razão.",
+      "As normas do Conselho Federal de Nutrição não me permitem garantir resultado nem mostrar o corpo de paciente como resultado (CFN 599/2018). Em 23.01.2027, a CFN 856/2026 passa a vedar mostrar resultado de paciente. Depoimento e avaliação contam o resultado de outra pessoa e ficam fora pela mesma razão.",
     /** A moldura vazia, com fio, como toda prancha (D9, item 6). Não é alimento: sem "Desenho.". */
     legenda: { vista: "A moldura de uma foto de antes e depois, vazia de propósito." } satisfies Legenda,
   },
@@ -402,14 +446,14 @@ export const inicio = {
     /** A mensagem pronta, escrita grande, entre aspas curvas na tela: “Olá. Gostaria de agendar uma consulta.” */
     mensagem: acao.mensagem,
     /** Só na demo (D4): o fim do fluxo é um número que não existe. (comum.ts, `whatsappFicticio`) */
-    soNaDemo: "Neste site de exemplo, o número é fictício, e a mensagem não chega a ninguém.",
+    soNaDemo: frases.soNaDemo,
     prazo: frases.prazoDeResposta,
     /** (§3) Sem a pessoa: a frase do prazo, logo acima, já é a primeira pessoa da cena. */
     horario: `Horário do consultório: ${horario.aberto.map((g) => `${g.dias.toLowerCase()}, ${g.horas}`).join("; ")}.`,
     /** (nicho, seção 5.1; D2: só o tipo, o formato e o período) */
     oQueDizer: "Na conversa, diga se é primeira consulta ou retorno, se prefere o consultório ou o vídeo e o período do dia.",
     /** (Lei 13.709/2018, art. 11; D2) */
-    dadoDeSaude: "Nenhum dado de saúde é pedido antes da consulta.",
+    dadoDeSaude: frases.dadoDeSaude,
     caminhos: { rotulo: "Outras páginas", valores: "Ver os valores", consultorio: "Como chegar ao consultório" },
     /** Os fios na beterraba inteira (E4, quatro). */
     nomes: ["folha", "talo", "casca", "raiz"] satisfies Nomes,
@@ -487,7 +531,12 @@ export const consultorio = {
       { id: "carro", modo: "De carro", texto: "Estacionamento rotativo na rua." },
     ],
   },
-  formato: frases.formato,
+  /** (§1, diferencial 3; §4; CFN 760/2023, art. 8º e parágrafo único, D2.) D20, item 3: a mesma regra da cena 2 do Início,
+   *  noutro texto, a partir da sala. A primeira pessoa só na primeira frase: a frase seguinte da página, o prazo
+   *  ("Respondo em até…"), também é dela, e antes as duas ficavam coladas. Medido no build servido, com o texto trocado no
+   *  DOM: as mesmas linhas de 320 a 1920 px (a 430, uma a menos). Antes: a frase da cena 2, "A consulta é presencial, em
+   *  Icaraí, ou por vídeo. O formato se escolhe entre os que eu indicar para o seu caso." */
+  formato: "Se o vídeo servir para o seu caso, eu indico os dois formatos. A escolha entre a sala e o vídeo é sua.",
   /** Obrigatório nesta página (nicho, seção 4.1). */
   prazo: frases.prazoDeResposta,
 } as const;
@@ -499,6 +548,12 @@ export const consultorio = {
 export const naoEncontrada = {
   /** O <title>, sem a marca (os metadados a acrescentam). */
   rotulo: "Página não encontrada",
+  /** A meta description (D20, item 4; normas T14, o texto proposto). Antes, a do Atlas, do layout raiz ("Sites
+   *  profissionais para pequenos negócios de Niterói…"), sem "Estabelecimento fictício.". Como nas outras páginas, os
+   *  metadados acrescentam " Estabelecimento fictício." (components/demos/nutricao/metadados.ts, `FICTICIO`): publicada,
+   *  "A página procurada não existe no site da Nutrição Icaraí, nutricionista em Icaraí, Niterói. Estabelecimento
+   *  fictício." (§1) */
+  descricao: `A página procurada não existe no site da ${negocio.nome}, ${negocio.profissao} em ${negocio.bairro}.`,
   titulo: ["Esta página", "não existe."] satisfies Linhas,
   /** "O site tem três páginas: a consulta, os valores e o consultório.", cada página um vínculo (D9, item 10). */
   texto: {
@@ -516,3 +571,208 @@ export const naoEncontrada = {
   voltar: "Voltar à consulta",
   legenda: { vista: "Meia beterraba, em traço. Desenho." } satisfies Legenda,
 } as const;
+
+/* ============================================================================================================
+   As páginas legais (D20, item 7): o aviso de privacidade e a declaração de acessibilidade
+   ============================================================================================================ */
+
+// Obrigação de todo site, e não conteúdo: não contam no limite de três páginas (producao/esteira/17-conformidade-e-normas.md,
+// seções 3.3 e 4; 03-planos.md). Os modelos: producao/esteira/modelos/aviso-de-privacidade.md e declaracao-de-acessibilidade.md;
+// o precedente do mesmo plano: o pet shop (conteudo/demos/petshop.ts). Adaptadas à ficção: nada se coleta; nenhum cookie,
+// armazenamento ou pedido a outro domínio (medido em 11.12.2026, relatorio-de-qa--celular--2026-12-11.md); o WhatsApp
+// fictício; quem responde de verdade pelo endereço, a Atlas Digital (conteudo/privacidade.ts, "Quem responde").
+// A voz: "você" para quem lê, os fatos sem pessoa, e nenhuma frase na primeira pessoa (a folha de voz pede no máximo duas
+// por cena): é a norma citada, como a nota de D2 na folha, e o "eu" de uma pessoa fictícia num texto legal confundiria
+// quem responde de fato. Fora de `paginas`, que a navegação do cabeçalho e a vitrine do Atlas (conteudo/nichos.ts) leem.
+
+export const paginasLegais = [
+  {
+    id: "privacidade",
+    caminho: `${raiz}/privacidade`,
+    rotulo: "Privacidade",
+    titulo: "Aviso de privacidade",
+    tituloCurto: "Aviso de privacidade",
+    descricao: "Os dados de quem visita este site: nenhum cookie, nada gravado no aparelho e o pedido de horário só pelo WhatsApp.",
+    descricaoCurta: "Nenhum cookie e nada gravado no aparelho.",
+  },
+  {
+    id: "acessibilidade",
+    caminho: `${raiz}/acessibilidade`,
+    rotulo: "Acessibilidade",
+    titulo: "Declaração de acessibilidade",
+    tituloCurto: "Declaração de acessibilidade",
+    descricao: `O padrão seguido, o que foi verificado e as limitações conhecidas do site da ${negocio.nome}, ${negocio.profissao} em ${negocio.bairro}.`,
+    descricaoCurta: "O padrão seguido, o que foi verificado e as limitações conhecidas.",
+  },
+] as const satisfies readonly PaginaLegal[];
+
+export type IdDaPaginaLegal = (typeof paginasLegais)[number]["id"];
+export const paginaLegalDe = (id: IdDaPaginaLegal) => paginasLegais.find((p) => p.id === id)!;
+
+/** O que as duas páginas legais pedem à moldura. */
+export const legais = {
+  /** O nome acessível do grupo dos dois vínculos no rodapé de toda página (o <nav>), ao lado de "Páginas, no rodapé". */
+  navegacao: "Avisos do site",
+  /**
+   * O nome do símbolo de acessibilidade (Lei 13.146/2015, art. 63, § 1º: "símbolo de acessibilidade em destaque"), para
+   * quando o desenho estiver sozinho, sem palavra ao lado. No vínculo do rodapé, ao lado de "Acessibilidade", o desenho
+   * fica fora da árvore (aria-hidden) e o vínculo se chama pela palavra; com os dois, o leitor de tela diria "Símbolo de
+   * acessibilidade Acessibilidade". A forma do símbolo é do advogado (17-conformidade-e-normas.md, seção 3.3).
+   */
+  simbolo: "Símbolo de acessibilidade",
+  /** O pé de cada página legal. */
+  data: (d: string) => `Atualizado em ${d}.`,
+} as const;
+
+/** O aviso de privacidade (producao/esteira/modelos/aviso-de-privacidade.md, os blocos [SEMPRE]; sem formulário nem
+ *  Agenda: o Essencial, sem módulo). */
+export const avisoDePrivacidade: TextoLegal = {
+  titulo: ["Aviso de", "privacidade."],
+  lide: "O que este site faz com os dados de quem o visita (Lei 13.709/2018, a LGPD).",
+  blocos: [
+    {
+      titulo: "Quem responde",
+      paragrafos: [
+        // O modelo pede o controlador; no site real, a profissional pessoa física, com o registro e o endereço (§1, §3). O
+        // canal: o WhatsApp, o único contato (§3: telefone fixo, e-mail e redes não há).
+        "Num site real, quem responde pelos dados é a nutricionista, com o nome, o registro e o endereço do rodapé. Os pedidos sobre os seus dados vão pelo WhatsApp dela.",
+        // A verdade da ficção: o endereço é o do site do Atlas, e o aviso dele diz quem responde (conteudo/privacidade.ts).
+        "Neste site de exemplo, ela é fictícia, e quem responde é a Atlas Digital, que mantém o endereço. O aviso de privacidade dela fica em agenciaatlasdigital.com/privacidade.",
+      ],
+    },
+    {
+      titulo: "O que o site não faz",
+      // Medido em 11.12.2026 nas quatro páginas de então: 0 cookie, 0 armazenamento, 0 pedido externo; a régua das duas
+      // páginas novas mede de novo. Sem formulário: o Essencial, sem módulo (briefing, cabeçalho).
+      itens: [
+        "Não usa cookies nem grava nada no seu navegador.",
+        "Não usa ferramenta de análise nem de publicidade.",
+        "Não carrega nada de outro endereço: as letras, os desenhos e os scripts vêm do próprio site.",
+        "Não tem formulário: não recebe nem guarda o que você escreve.",
+      ],
+    },
+    {
+      titulo: "O registro do servidor",
+      // O modelo e o aviso do Atlas (conteudo/privacidade.ts, "O registro do servidor"); o prazo, o da hospedagem, sem número.
+      paragrafos: [
+        "Como em todo site, o servidor da hospedagem (Hostinger) registra cada acesso: o endereço IP, a data e a hora, a página pedida e o navegador.",
+        "O registro serve para manter o site no ar e seguro (LGPD, art. 7º, IX: o legítimo interesse) e fica pelo prazo da hospedagem.",
+      ],
+    },
+    {
+      titulo: "O pedido de horário pelo WhatsApp",
+      paragrafos: [
+        `O botão “${acao.rotulo}” abre o aplicativo com a mensagem pronta: “${acao.mensagem}”`,
+        "Nada passa por este site: a mensagem só sai quando você a envia, e no aplicativo valem as regras do WhatsApp.",
+        // Como a conversa seria tratada num site real (o pedido do condutor, D20, item 7). O prazo de guarda não está no
+        // briefing: fica dito que o aviso real o traz, sem número (pergunta ao condutor).
+        "Num site real, a conversa chega à nutricionista e serve para responder ao pedido de horário. A base legal é o pedido de quem escreve, antes de um contrato (LGPD, art. 7º, V). O aviso de um site real diz também por quanto tempo a conversa fica guardada.",
+        // O modelo, [AGENDA], "Saúde e psicologia": o motivo da consulta se trata no atendimento, não no site.
+        `${frases.dadoDeSaude} O motivo da consulta fica para o atendimento.`,
+        frases.soNaDemo,
+      ],
+    },
+    {
+      titulo: "O vínculo do mapa",
+      // consultorio.mapa: só o vínculo, em nova aba, sem incorporação (17-conformidade-e-normas.md, seção 3.6).
+      paragrafos: [`Na página do consultório, “${consultorio.mapa.rotulo}” leva ao OpenStreetMap, numa nova aba, e lá valem as regras dele.`],
+    },
+    {
+      titulo: "Com quem os dados ficam",
+      itens: [
+        "Com a hospedagem (Hostinger), que guarda o registro do servidor.",
+        "Com o WhatsApp, quando você envia a mensagem.",
+        "Nenhum dado é vendido nem cedido para publicidade.",
+      ],
+    },
+    {
+      titulo: "Os seus direitos",
+      paragrafos: [
+        "A LGPD (art. 18) garante a confirmação de que há dados seus, o acesso, a correção, a eliminação e a informação sobre com quem foram compartilhados.",
+        "O pedido vai a quem responde pelos dados, no alto deste aviso.",
+        // Lei 13.709/2018, art. 18, § 1º; o aviso do Atlas diz o mesmo.
+        "Cabe ainda reclamação à Autoridade Nacional de Proteção de Dados (ANPD).",
+      ],
+    },
+    {
+      titulo: "Segurança e mudanças",
+      paragrafos: ["O site usa conexão cifrada (HTTPS).", "Se passar a tratar dados de outra forma, este aviso muda antes, com a data nova no pé."],
+    },
+  ],
+  /** A data do texto. */
+  data: "11.12.2026",
+};
+
+/**
+ * A declaração de acessibilidade (producao/esteira/modelos/declaracao-de-acessibilidade.md): só o que se mede na demo.
+ * Cada medida leva "[a medir na porta]": o verificador mede, tira o marcador e põe a data da verificação (ou corrige a
+ * frase, ou a passa às limitações). As limitações são as que se sabem hoje (relatorio-de-qa--celular--2026-12-11.md;
+ * pedidos.md, P3).
+ */
+export const declaracaoDeAcessibilidade: TextoLegal = {
+  titulo: ["Declaração de", "acessibilidade."],
+  lide: `A ${negocio.nome} quer que qualquer pessoa consiga usar este site. Também com leitor de tela, só pelo teclado, com o texto ampliado ou com menos movimento.`,
+  blocos: [
+    {
+      titulo: "O padrão seguido",
+      paragrafos: [
+        "O padrão é o das Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2, no nível AA.",
+        // O caput do art. 63: "conforme as melhores práticas e diretrizes de acessibilidade adotadas internacionalmente".
+        "A Lei Brasileira de Inclusão pede as diretrizes adotadas internacionalmente (Lei 13.146/2015, art. 63).",
+      ],
+    },
+    {
+      titulo: "O que foi verificado",
+      // As larguras da régua: 390 px (o celular) e 1440 px (o computador).
+      paragrafos: ["Em [a medir na porta], em todas as páginas, na largura de um celular e na de um computador:"],
+      itens: [
+        "o contraste de todo texto com o fundo [a medir na porta];",
+        "a navegação completa pelo teclado, com o foco sempre visível [a medir na porta];",
+        `o primeiro Tab em “${cabecalho.pular}” [a medir na porta];`,
+        "os nomes dos botões e dos vínculos, que dizem o que cada um faz [a medir na porta];",
+        "a legenda em texto dos desenhos [a medir na porta];",
+        // A régua, bloco 1: 44 px de área de acerto nas larguras de toque; o vínculo no meio do texto fica de fora (WCAG 2.5.8).
+        "a área de toque de 44 px ou mais no celular (fora os vínculos no meio do texto) [a medir na porta];",
+        // WCAG 1.4.10 (320 px).
+        "o texto sem rolagem para o lado, de 320 px de largura para cima [a medir na porta];",
+        "a verificação automática do Atlas Digital (a régua), página por página, sem falha [a medir na porta];",
+        "o site sem JavaScript: o texto, os vínculos e o pedido pelo WhatsApp funcionam [a medir na porta].",
+      ],
+    },
+    {
+      titulo: "O movimento",
+      paragrafos: [
+        // O que se move sozinho: o momento da capa (D8, 1.400 ms), as emendas 2 → 3 e 5 → 6 (D12, E1, 600 ms) e a volta do
+        // tambor (D20, item 1, ida e volta, até 1.700 ms). A pausa: esta demo não tem o botão, porque nada passa de 5 s
+        // (components/ilhas/demos/nutricao/ambiente.ts; WCAG 2.2.2).
+        "O que se move sozinho: a abertura da capa, dois cortes na página inicial e a volta das trocas do plano.",
+        "Cada movimento dura menos de 5 segundos e para: por isso, não há botão de pausa [a medir na porta].",
+        // A deriva da capa, ligada à rolagem, só na mesa (nutricao.css, `.deriva-1` e `.deriva-2`).
+        "No computador, as metades da beterraba da capa se afastam um pouco com a rolagem.",
+        "Com a preferência por menos movimento, nada disso se move, e nenhum conteúdo some [a medir na porta].",
+      ],
+    },
+    {
+      titulo: "Limitações conhecidas",
+      itens: [
+        // pedidos.md, P3: o teste com pessoas, pendente.
+        "o site ainda não foi lido por uma pessoa com leitor de tela;",
+        // relatorio-de-qa--celular--2026-12-11.md: "Ficam de fora: o teste da vitrine, o aparelho real e o Firefox".
+        "a verificação foi feita no Chrome; faltam o Firefox e um celular de verdade [a medir na porta];",
+        "o mapa do consultório é desenho; o endereço e o caminho estão também em texto.",
+      ],
+    },
+    {
+      titulo: "Encontrou uma barreira?",
+      paragrafos: [
+        "Num site real, chame no WhatsApp do rodapé, dizendo a página e o que aconteceu.",
+        // (§3, composto: o prazo de resposta a uma mensagem.)
+        `A resposta sai em até ${prazos.resposta}.`,
+        "Neste site de exemplo, o número é fictício.",
+        "Conte à Atlas Digital, pelos contatos de agenciaatlasdigital.com.",
+      ],
+    },
+  ],
+  /** A data da verificação, pelo verificador. */
+  data: "[a medir na porta]",
+};

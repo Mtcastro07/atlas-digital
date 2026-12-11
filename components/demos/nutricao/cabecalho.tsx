@@ -8,8 +8,8 @@ import { AcaoWhatsApp } from "./pecas";
 // O cabeçalho da Nutrição Icaraí, em toda página (o layout): a placa da porta (o nome e, embaixo, quem atende, com o
 // registro: o CRN à vista em toda página, também no celular), as três páginas, o lugar e a ação. No celular, a placa e as
 // três páginas numa linha (sem "Menu": D9, item 3; até quatro vínculos à vista); o lugar e a ação saem (a capa os tem; em
-// Valores e no Consultório, a ação só do celular embaixo do lide, D16), e na 404 a ação fica numa terceira linha, como
-// desenhada (D16; nutricao.css, pelo :has). (N6, 10.12.2026; N7, 11.12.2026.)
+// Valores e no Consultório, a ação só do celular embaixo do lide, D16). Na 404, também sai (D20, item 4; antes, numa
+// terceira linha, como desenhada em D16): o "Voltar à consulta" é o único botão cheio. (N6, 10.12.2026; N7, 11.12.2026.)
 
 export function Cabecalho() {
   const itens = paginas.map(({ id, caminho, rotulo }) => ({ id, caminho, rotulo }));

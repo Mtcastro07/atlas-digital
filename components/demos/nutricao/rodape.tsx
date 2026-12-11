@@ -1,15 +1,20 @@
 import Link from "next/link";
 
-import { paginas, rodape, type IdDaPagina } from "@/conteudo/demos/nutricao";
+import { legais, paginas, paginasLegais, rodape, type IdDaPagina, type IdDaPaginaLegal } from "@/conteudo/demos/nutricao";
 
 import { NumeroDoWhatsapp } from "./pecas";
+import { SimboloDeAcessibilidade } from "./simbolos";
 
 // O rodapé · o verso da prancha (o vinho): quem atende, com o conselho por extenso (D2), o endereço e o horário, as
 // páginas, o colofão (com o apoio de ferramenta automatizada: CFN 856/2026, art. 37), o selo de ficção e o crédito do
 // plano. Em cada página (dentro do invólucro do template), para a raiz da beterraba da cena 6 passar por cima dele.
 // (N6, 10.12.2026.)
+// D20, item 7 (11.12.2026): em toda página, os dois avisos ("Privacidade" e "Acessibilidade", as páginas legais, que não
+// contam no limite de três) num grupo próprio, logo depois das páginas; o símbolo de acessibilidade, com o nome dele,
+// antes do vínculo "Acessibilidade", que se chama só pela palavra. O símbolo fica por cima do respiro da esquerda do
+// vínculo (sem receber o ponteiro): o toque nele é o toque no vínculo, e o anel de foco envolve os dois.
 
-export function Rodape({ atual }: { atual?: IdDaPagina }) {
+export function Rodape({ atual }: { atual?: IdDaPagina | IdDaPaginaLegal }) {
   return (
     <footer className="rodape grade" id="rodape" data-cena="rodape" data-ancora="rodape">
       <div className="rodape-quem" data-ancora="rodape-quem">
@@ -40,6 +45,16 @@ export function Rodape({ atual }: { atual?: IdDaPagina }) {
           <Link key={p.id} href={p.caminho} aria-current={p.id === atual ? "page" : undefined}>
             {p.rotulo}
           </Link>
+        ))}
+      </nav>
+      <nav className="rodape-avisos t-corpo" aria-label={legais.navegacao} data-ancora="rodape-avisos">
+        {paginasLegais.map((p) => (
+          <span key={p.id} className={`aviso aviso-${p.id}`}>
+            {p.id === "acessibilidade" && <SimboloDeAcessibilidade nome={legais.simbolo} />}
+            <Link href={p.caminho} aria-current={p.id === atual ? "page" : undefined}>
+              {p.rotulo}
+            </Link>
+          </span>
         ))}
       </nav>
       <p className="t-rotulo rodape-colofao" data-ancora="rodape-colofao">

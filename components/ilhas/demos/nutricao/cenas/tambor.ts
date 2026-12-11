@@ -7,11 +7,10 @@
 //             (09-movimento.md, seção 2: nada animado em ação de teclado). Reduzido (rodada 1, D9, item 9): a troca
 //             sem giro, por tamborTrocaReduzida: a faixa nova já no lugar e, por cima, a cópia da faixa de antes, que se
 //             dissolve em 150 ms. Antes, o "dissolve" do kit levava a faixa nova de opacidade 0 a 1 e a janela piscava vazia.
-//   a volta   a passiva B (D7): quando o tambor fica à vista pela primeira vez, com a rolagem parada, as três janelas dão um
-//             passo cada, uma depois da outra (o café, o almoço, o jantar), e param. 3 × 420 ms, a 640 ms uma da outra:
-//             1,7 s, uma vez por visita. Não roda com movimento reduzido nem com a pausa da demo (o repouso, o desenho do
-//             fio, é a pose que se lê sozinha); por isso o protótipo não a chama nesses casos, e o "final" abaixo não se usa.
-//             Fora da tela, não começa.
+//   a volta   a passiva B (D7), refeita em D20, item 1 (abaixo, tamborVaiEVolta): quando o tambor fica à vista pela
+//             primeira vez, as três janelas avançam uma opção e voltam à aprovada, uma depois da outra (o café, o almoço,
+//             o jantar), e param. Uma vez por visita. Não roda com movimento reduzido nem com a pausa da demo (o repouso,
+//             o desenho do fio, é a pose que se lê sozinha). Fora da tela, não começa.
 // Os alvos são relativos ao tambor ([data-ancora="tambor"]); a faixa de cada refeição é [data-refeicao="<refeição>"] .faixa.
 import type { Batida, Cena } from "../cena";
 
@@ -23,21 +22,53 @@ const passo = (alvo: string, inicio: number, curso = PASSO_DO_TAMBOR): Batida =>
   reduzido: "final",
 });
 
-/** N8 (D18, item 5; 11.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real): a volta
- *  termina na tela aprovada (laranja, abóbora e couve). Primeiro, a volta inteira (três passos por janela, 2.540 ms); o
- *  condutor a devolveu ao tempo de antes, porque encurta as entradas (o perfil, seção 5.2). Agora, um passo por janela,
- *  como em D7, a 640 ms uma da outra: 2 × 640 + 420 = 1.700 ms. A volta PARTE da opção antes da aprovada (a última da
- *  linha: goiaba, cenoura e espinafre), na qual a ilha põe cada janela ao hidratar, e o passo, o mesmo da pessoa, pousa
- *  na primeira (PARTIDA_DA_VOLTA). Sem script, com movimento reduzido e na pausa, a volta não roda e a janela fica na
- *  aprovada, com o negrito dela. */
-export const PARTIDA_DA_VOLTA = (opcoes: number) => opcoes - 1;
+/** D20, item 1 (a porta do rascunho, 11.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo
+ *  condutor real): o tambor nunca fica fora da tela aprovada. O repouso é sempre laranja, abóbora e couve, e a hidratação
+ *  não muda nada (sai a partida de D18/D19, que punha goiaba, cenoura e espinafre na janela ao hidratar). A volta passa a
+ *  ser IDA E VOLTA: cada janela avança uma opção (o passo da pessoa: 420 ms, a curva do tambor), fica nela um instante
+ *  (180 ms) e volta à aprovada (outros 420 ms, a mesma curva), em escada de 330 ms: 2 × 330 + 1.020 = 1.680 ms, dentro do
+ *  teto de 1.700. Dispara com ~35% da cena à vista (LIMIAR_DA_VOLTA: na mesa, o tambor; no celular, cada refeição); se a
+ *  cena sai da vista no meio, a janela pousa na aprovada na hora (a animação se cancela: o transform volta a nada). Sem
+ *  script, com movimento reduzido e na pausa: parado na aprovada. A linha do plano e a legenda não mudam durante a volta
+ *  (o estado não muda: só a faixa anda e volta). */
+export const VAI_E_VOLTA = { ida: 420, pausa: 180, volta: 420, intervalo: 330 } as const;
+export const TETO_DA_VOLTA = 1700;
+export const LIMIAR_DA_VOLTA = 0.35;
 
-/** A volta única ao entrar à vista (D7, B). */
+/** A ida e volta de uma janela, depois de `atraso` (a escada), num curso de `curso` px. A curva do tambor vai em cada
+ *  trecho (a ida e a volta); a curva da batida é a "marca", que a ilha passa como linear, para as duas não se somarem. */
+export const tamborVaiEVolta = (curso: number, atraso: number, curvaDoTambor: string, pausa: number = VAI_E_VOLTA.pausa): Cena => {
+  const { ida, volta } = VAI_E_VOLTA;
+  const duracao = ida + pausa + volta;
+  const em = (ms: number) => +(ms / duracao).toFixed(5);
+  return {
+    nome: "tambor-vai-e-volta",
+    gatilho: "visivel",
+    teto: atraso + duracao,
+    batidas: [
+      {
+        alvo: ".faixa", inicio: atraso, duracao, curva: "marca", propriedades: ["transform"],
+        quadros: [
+          { transform: "translateY(0px)", offset: 0, easing: curvaDoTambor },
+          { transform: `translateY(-${curso}px)`, offset: em(ida) },
+          { transform: `translateY(-${curso}px)`, offset: em(ida + pausa), easing: curvaDoTambor },
+          { transform: "translateY(0px)", offset: 1 },
+        ],
+        reduzido: "final",
+      },
+    ],
+  };
+};
+
+/** A volta inteira na mesa, as três janelas em escada (para a validação da partitura: termina em 1.680 ms). */
 export const tamborVolta: Cena = {
   nome: "tambor-volta",
   gatilho: "visivel",
-  teto: 1700,
-  batidas: [passo('[data-refeicao="cafe"] .faixa', 0), passo('[data-refeicao="almoco"] .faixa', 640), passo('[data-refeicao="jantar"] .faixa', 1280)],
+  teto: TETO_DA_VOLTA,
+  batidas: (["cafe", "almoco", "jantar"] as const).map((id, ordem) => ({
+    ...tamborVaiEVolta(PASSO_DO_TAMBOR, ordem * VAI_E_VOLTA.intervalo, "cubic-bezier(0.65, 0, 0.35, 1)").batidas[0],
+    alvo: `[data-refeicao="${id}"] .faixa`,
+  })),
 };
 
 /** O passo de uma janela, pelo botão "Trocar". A raiz é a refeição tocada. */
@@ -65,17 +96,6 @@ export const tamborTrocaReduzida: Cena = {
 /** N7 (11.12.2026; agente construtor, a pedido do condutor simulado; a ratificar pelo condutor real): o celular
  *  (identidade.md, "O premium no celular"). O passo, o mesmo (420 ms, vertical, a curva do tambor), no curso da janela do
  *  celular: o espécime de 144 px e o vão de 12, 156 px (o token --tambor-curso de nutricao.css; na mesa, os 240 de cima).
- *  A volta única por refeição: no celular as três janelas não entram juntas, e cada uma dá o seu passo quando fica inteira
- *  à vista, com a rolagem parada 200 ms; as que ficam juntas, a 640 ms uma da outra (o `atraso`). A raiz é a refeição. */
+ *  A volta por refeição: no celular as três janelas não entram juntas, e cada uma dá a sua ida e volta (tamborVaiEVolta, no
+ *  curso do celular) quando ~35% dela fica à vista; as que entram juntas, em escada (o `atraso`). A raiz é a refeição. */
 export const tamborPassoNoCurso = (curso: number): Cena => ({ ...tamborPasso, batidas: [{ ...passo(".faixa", 0, curso), reduzido: "dissolve" }] });
-/** O passo da volta de uma refeição, depois de `atraso` (a escada de 640 ms); na mesa e no celular. */
-export const tamborVoltaDaRefeicao = (curso: number, atraso: number): Cena => ({
-  nome: "tambor-volta-da-refeicao",
-  gatilho: "visivel",
-  teto: atraso + 420,
-  batidas: [passo(".faixa", atraso, curso)],
-});
-export const tamborVoltaNoCurso = (curso: number): Cena => ({
-  ...tamborVolta,
-  batidas: tamborVolta.batidas.map((b) => ({ ...b, quadros: [{ transform: "translateY(0px)" }, { transform: `translateY(-${curso}px)` }] })),
-});
